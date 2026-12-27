@@ -1,0 +1,68 @@
+{
+  "label": "green-469ebad-staff",
+  "failed": 0,
+  "results": {
+    "pos": [
+      {
+        "name": "a re-entered, larger order is blocked until the earlier one is checked",
+        "ok": true,
+        "detail": {
+          "orders": 1,
+          "lines": 1,
+          "qty": 1,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 0,
+          "outbox": 0
+        }
+      },
+      {
+        "name": "two Dosas billed once each, subtotal 26000",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 0,
+          "outbox": 0
+        }
+      }
+    ],
+    "lostExpiry": [
+      {
+        "name": "expired credential: dishes dropped, guest told to ask staff",
+        "ok": true,
+        "detail": [
+          {
+            "state": "UNVERIFIABLE",
+            "lines": []
+          }
+        ]
+      }
+    ],
+    "lostTurnover": [
+      {
+        "name": "the next visit is not blocked or shown the previous one",
+        "ok": true,
+        "detail": {
+          "closed": 200,
+          "noBar": true,
+          "next": {
+            "orders": 1,
+            "lines": 1,
+            "qty": 1,
+            "tasks": 0,
+            "billQty": 0,
+            "subtotal": 0,
+            "audit": 1,
+            "outbox": 1
+          }
+        }
+      }
+    ]
+  }
+}

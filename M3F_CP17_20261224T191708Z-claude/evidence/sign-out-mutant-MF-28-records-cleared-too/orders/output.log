@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\sign-out.spec.ts:139:1 › @orders MF-28: signing out before, during and after sending an order never makes two, and never forgets one (3.2s)
+
+
+  1) tests\e2e\m3f\sign-out.spec.ts:139:1 › @orders MF-28: signing out before, during and after sending an order never makes two, and never forgets one 
+
+    Error: recorded only if it left
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      168 |     const onRecord = (await stored(page, SENT)).length;
+      169 |     if (point === 'stored, no answer') expected += 1;
+    > 170 |     else expect(onRecord, 'recorded only if it left').toBe(requests.length - from);
+          |                                                       ^
+      171 |     if (point !== 'same moment') expect(onRecord, point).toBe(1);
+      172 |     await held?.release(); // after the sign-out: refused if it had not been stored
+      173 |     await expect.poll(() => written(visit).orders).toBe(expected);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\sign-out.spec.ts:170:55
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP17_20261224T191708Z-claude\evidence\sign-out-mutant-MF-28-records-cleared-too\orders\artifacts\m3f-sign-out--orders-MF-28-9bc91-s-two-and-never-forgets-one\error-context.md
+
+  1 failed
+    tests\e2e\m3f\sign-out.spec.ts:139:1 › @orders MF-28: signing out before, during and after sending an order never makes two, and never forgets one 

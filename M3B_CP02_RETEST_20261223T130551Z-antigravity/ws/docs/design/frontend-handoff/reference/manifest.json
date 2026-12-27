@@ -1,0 +1,612 @@
+[
+  {
+    "id": "A01-menu",
+    "phase": "13A",
+    "name": "Hybrid Hospitality Menu · QR entry",
+    "notes": "Open menu directly from /guest/table/:qrId. Restaurant identity first, table context persistent. Restrained featured cards then compact category rows; sticky cart above four-tab nav. Replace plate illustrations with licensed or restaurant-provided photography.",
+    "states": "Inactive browse-only; invalid QR; provisional device; sold out; slow network; empty search.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "A02-qr-states",
+    "phase": "13A",
+    "name": "QR entry and credential states",
+    "notes": "Three mutually exclusive state specimens, not one combined screen. No login, PIN or OTP. Provisional access and replacement policy require G03 approval. Never attach an old token to a new visit.",
+    "states": "Invalid QR, inactive table, provisional access, closed/revoked credential.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/G03"
+  },
+  {
+    "id": "A03-customization",
+    "phase": "13A",
+    "name": "Dish customization bottom sheet",
+    "notes": "Mobile sheet overlays menu; keep required choices and price visible. Simple items can add directly. Quantity and modifiers determine quote; distinct customizations remain distinct lines.",
+    "states": "Missing required option; sold out; stale quote; keyboard open; dismiss/restore focus.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "A04-cart",
+    "phase": "13A",
+    "name": "Family cart and review",
+    "notes": "One family representative; quantities, edit/remove, exact server quote. Keep cart on failed submission; reuse idempotency key for same uncertain request. Clear only on confirmed creation.",
+    "states": "Empty; quote conflict; submitting; unknown outcome; safe retry.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0"
+  },
+  {
+    "id": "A05-orders",
+    "phase": "13A",
+    "name": "Live order tracking and partial readiness",
+    "notes": "Order decision and derived per-line progress, no invented ETA. Show partial readiness, rejection reason and staff additions only under approved credential. Additional order stays in same visit.",
+    "states": "Submitted; accepted; rejected reason; partially ready; served; cancelled.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "A06-service",
+    "phase": "13A",
+    "name": "Table service and active requests",
+    "notes": "Initial types WATER, NAPKINS, ASSISTANCE, BILL; no duplicate open request. BILL enters cashier queue, does not finalize. Extra cutlery/clear table from chat are optional, not initial API types.",
+    "states": "Requested, claimed, in progress, completed, cancelled, connection lost.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "A07-bill",
+    "phase": "13A",
+    "name": "Consolidated bill and checkout",
+    "notes": "Consolidated accepted charges across QR/POS after full access approval. No Pay Now or gateway. Request bill creates one BILL request; settlement only after cashier verification.",
+    "states": "Bill requested; review; finalized unpaid; settled; restricted access.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/G03/G04"
+  },
+  {
+    "id": "A08-receipt",
+    "phase": "13A",
+    "name": "Guest receipt",
+    "notes": "Receipt is immutable snapshot. Show before closure under approved access; post-close receipt grant deferred. Browser printing. No real fiscal invoice until G04.",
+    "states": "Restricted/expired grant; print view; payment pending.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/G04"
+  },
+  {
+    "id": "A09-conflicts",
+    "phase": "13A",
+    "name": "Order and cart conflict states",
+    "notes": "Mutually exclusive specimens. Preserve cart, show actual rejection reason; price change requires explicit review. Unknown outcome read then safe same-key retry. No silent repricing.",
+    "states": "Price conflict, sold out, rejected, unknown outcome.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0"
+  },
+  {
+    "id": "B01-tasks-mobile",
+    "phase": "13B",
+    "name": "Waiter My Tasks · phone",
+    "notes": "Mobile default: prioritized work, table/source/age visible. Group by order, service and serving; shared assistance distinct. Priority is rules + age, not fabricated AI score.",
+    "states": "All caught up; overdue; claimed elsewhere; disconnect; role revoked.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "B02-adaptive-desktop",
+    "phase": "13B",
+    "name": "Adaptive waiter workspace · desktop",
+    "notes": "Desktop combines floor, tasks and table inspector; one selected context. Actual floor physical state independent from derived phase; alerts separate. No hover-only action.",
+    "states": "No selected table; floor filters; stale state; mobile task fallback.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "B03-floor-mobile",
+    "phase": "13B",
+    "name": "Live floor · phone",
+    "notes": "Configured simple grid; capacity and party count, state label + attention icon. Tap tile opens context. Grid must reflow without overflow; accessible list alternative.",
+    "states": "Available, occupied, cleaning, independent alerts; selected table.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "B04-activate",
+    "phase": "13B",
+    "name": "Open dining session",
+    "notes": "Party size and primary waiter. Atomic create; one active session per physical table. Do not ask guest PII.",
+    "states": "Concurrent activation, capacity validation, already occupied, inactive table.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0"
+  },
+  {
+    "id": "B05-inbox",
+    "phase": "13B",
+    "name": "Order confirmation inbox",
+    "notes": "Review full lines, modifiers, price and routing. Accept atomically or reject with reason. No silent edits. Explicit verification gate before full guest access.",
+    "states": "Already confirmed, stale quote, sold out, reject reason, unknown outcome.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/G03"
+  },
+  {
+    "id": "B06-pos",
+    "phase": "13B",
+    "name": "Staff POS · desktop",
+    "notes": "Persistent table context; catalog left, cart right. No food images needed in POS. Direct staff dispatch P06 is not confirmed; if rejected, use normal acceptance policy.",
+    "states": "Empty cart, customizations, unavailable, stale quote, closed session.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0"
+  },
+  {
+    "id": "B07-pos-mobile",
+    "phase": "13B",
+    "name": "Staff POS · phone",
+    "notes": "Mobile catalog + contextual cart; review opens sheet or separate view. Keep table locked to active session.",
+    "states": "Keyboard open, long item names, cart review, session changed.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "B08-serving",
+    "phase": "13B",
+    "name": "Serving queue",
+    "notes": "Group by destination table, preserve station. Only authorized waiter marks served; ready is not served.",
+    "states": "Already served, cancelled line, stale state, empty queue.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0"
+  },
+  {
+    "id": "B09-session",
+    "phase": "13B",
+    "name": "Dining session detail and timeline",
+    "notes": "Orders / Service / Bill / Timeline tabs; timeline rendered from actual events. Other tabs shown as reference summary, not extra dashboard filler. Departure separate from settlement.",
+    "states": "Paid but occupied; cleaning; assigned waiter changed; restricted resource.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "B10-assistance",
+    "phase": "13B",
+    "name": "Shared staff assistance",
+    "notes": "Claim atomic; task owner differs from table owner. Escalation changes visibility, not automatic reassignment.",
+    "states": "Already claimed, completed elsewhere, revoked assignment, no requests.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "B11-close-clean",
+    "phase": "13B",
+    "name": "Departure and table cleaning",
+    "notes": "Three successive visual states, not simultaneous. Close only after authorized checks, settlement and departure; then cleaning → available. Abnormal visits gated G05.",
+    "states": "Unpaid, pending tasks, closed credential, cleaning completion.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0"
+  },
+  {
+    "id": "C01-kds",
+    "phase": "13C",
+    "name": "Hybrid Station Ticket System · landscape",
+    "notes": "Confirmed hybrid: order/table station tickets, independent line actions, distinct modifier lines. Large labels and touch controls; no prices. FIFO + overdue highlight; default assigned station. All-station switch only authorized.",
+    "states": "Queued, preparing, ready, cancellation notice, disconnected, stale action.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "C02-ticket-mobile",
+    "phase": "13C",
+    "name": "Kitchen ticket · compact device",
+    "notes": "Compact single-column ticket; actions disabled while disconnected. Timer uses backend timestamps and displays last known value while stale.",
+    "states": "Reconnect snapshot; disabled actions; long instructions; contrast/readability.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "C03-stations",
+    "phase": "13C",
+    "name": "Station overview and workload",
+    "notes": "Task counts and configurable threshold only; no measured utilization. Cross-station navigation permission-scoped.",
+    "states": "No active stations, unassigned user, threshold exceeded, stale data.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "C04-coordination",
+    "phase": "13C",
+    "name": "Cross-station order and ready queue",
+    "notes": "Separate queue, prep and serving duration; served counts as prepared. Ready queue not a kitchen serve action. Order status derived from eligible lines.",
+    "states": "Partial readiness, cancellation, no ready dishes, completed history.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "C05-availability",
+    "phase": "13C",
+    "name": "Kitchen manual availability and history",
+    "notes": "Availability change authorized, sync menu/POS. No automatic cancellation; no reverse state or post-start cancellation until G05. History preserves records.",
+    "states": "Permission denied, sold-out conflict, cancellation acknowledgement.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "D01-cashier-desktop",
+    "phase": "13D",
+    "name": "Adaptive Financial Command Center",
+    "notes": "Desktop queue / inspector / settlement, three panels where width allows. Right pane represents next state, not simultaneous draft and finalized state in production. Actual action is disabled until finalization and verified payment. Tablet 2 panels + drawer; phone sequential.",
+    "states": "Requested is a BILL service task; Draft / Finalized / Settled; unknown payment outcome.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "D02-settlement-mobile",
+    "phase": "13D",
+    "name": "Settlement · sequential phone",
+    "notes": "Specimen of one sequential step; cashier phone uses its own navigation. Cash tender/change separate; UPI/card reference per policy. No partial/mixed payment.",
+    "states": "Insufficient cash; stale revision; pending outcome; already settled; external failed.",
+    "w": 390,
+    "h": 844,
+    "priority": "P0/G04/G05"
+  },
+  {
+    "id": "D03-bill-review",
+    "phase": "13D",
+    "name": "Bill review and unresolved issues",
+    "notes": "Checkout review locks new orders; BILL task resolved atomically. Pending submissions and unfinished eligible items block finalization. No unapproved discount, void, or correction control.",
+    "states": "Blocked finalization, authorized reopen, revised bill, zero-total/abandoned exception.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/G04/G05"
+  },
+  {
+    "id": "D04-receipt",
+    "phase": "13D",
+    "name": "Cashier receipt and print view",
+    "notes": "Immutable receipt snapshot. Demo label until fiscal approval. No editing settled charges. Printer format and actual tax rules not verified.",
+    "states": "Receipt lookup, print, unavailable receipt.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/G04"
+  },
+  {
+    "id": "D05-transactions",
+    "phase": "13D",
+    "name": "Transaction history",
+    "notes": "Date/method/table/receipt filters; identity and reference inspection permission scoped. Export only if implemented. All totals from eligible settlements.",
+    "states": "No results; empty date range; loading; unauthorized export.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "D06-reconciliation",
+    "phase": "13D",
+    "name": "Daily reconciliation · gated extension",
+    "notes": "P2 only; not required for first release. No auto write-off. Actual reconciliation policies must precede implementation.",
+    "states": "Unmatched, unavailable statement, correction pending.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2/G04/G05"
+  },
+  {
+    "id": "D07-external-settlement",
+    "phase": "13D",
+    "name": "External UPI / card settlement",
+    "notes": "External payment recording, not payment gateway. Explicit verification and revision check, idempotency. Reference policy G04; no card secrets.",
+    "states": "External failure, unknown response, duplicate settlement, stale revision.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/G04/G05"
+  },
+  {
+    "id": "E01-overview",
+    "phase": "13E",
+    "name": "Hybrid Intelligence Workspace · desktop",
+    "notes": "Hybrid owner home: essential financial and current operational indicators, attention panel, drill-downs. No all-chart dashboard, no unsupported shifts/profit. Historical comparison only if comparable.",
+    "states": "Zero vs missing, stale snapshot, permission-scoped metrics, no alerts.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E02-pulse",
+    "phase": "13E",
+    "name": "Restaurant Pulse · exception investigation",
+    "notes": "Explainable rule evidence, elapsed time, entity, scope and action. Acknowledgement not resolution. Drill-down to authorized entity; no fake cause.",
+    "states": "All clear, resolved, acknowledged, permission denied, stale, duplicate rule.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E03-overview-mobile",
+    "phase": "13E",
+    "name": "Owner mobile · urgent visibility",
+    "notes": "Mobile urgent visibility and concise financial summary; owner-specific navigation drawer in production. No dense desktop charts forced onto phone.",
+    "states": "Stale, empty, alert detail, long numbers.",
+    "w": 390,
+    "h": 844,
+    "priority": "P1"
+  },
+  {
+    "id": "E04-live-floor",
+    "phase": "13E",
+    "name": "Owner live operations and floor",
+    "notes": "Owner shares same floor domain as waiter, broader context and permitted drill-down. This fixture uses 12 tables separately from 24-table overview. Physical status and phase separate.",
+    "states": "Empty area, inactive tables, live disconnected, multiple dining areas.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E05-sales",
+    "phase": "13E",
+    "name": "Sales analytics",
+    "notes": "Date range, metric definition, units and drill-down records; no profit without costs. Use actual collected amounts, not quoted order value. Chart includes accessible data alternative in production.",
+    "states": "No data, genuine zero, partial period, stale, permissions.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E06-menu-analytics",
+    "phase": "13E",
+    "name": "Menu performance intelligence",
+    "notes": "Rank by chosen measure; document time basis and cancelled quantity exclusions. Distinct gross item sales vs settled collections; no profitability.",
+    "states": "No sold items, archived items, sold-out duration if data exists.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E07-occupancy",
+    "phase": "13E",
+    "name": "Occupancy and dining intelligence",
+    "notes": "Heatmap requires complete table history; duration measured from session open/close; explicit denominator. Accessible detail table alternative.",
+    "states": "Missing history, closed periods, no sessions, genuine zero.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E08-kitchen-analytics",
+    "phase": "13E",
+    "name": "Kitchen efficiency analytics",
+    "notes": "Use common eligible cohort for stacked durations and clearly label sample count. Separate queue/cooking/serving. No invented capacity or causal claim.",
+    "states": "No completed cohort, outliers, missing timestamp, station inactive.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E09-service-analytics",
+    "phase": "13E",
+    "name": "Service and staff workload analytics",
+    "notes": "Measure request acknowledgement/resolution, escalation and assistance from records. No shift tracking/payroll or employee ranking.",
+    "states": "No tasks, incomplete timing, scoped staff details.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E10-briefing",
+    "phase": "13E",
+    "name": "Daily intelligence briefing · optional",
+    "notes": "P2 deterministic template from measured records, with direct metric provenance. No LLM, causal claim or invented insight.",
+    "states": "No qualifying data; incomplete business day; missing target.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2"
+  },
+  {
+    "id": "E11-day-close",
+    "phase": "13E",
+    "name": "Restaurant Day Close · optional",
+    "notes": "P2 requires approved exception and reconciliation policy. Auto checks, review blockers, authorized closure only.",
+    "states": "Unpaid departure, abandoned session, mismatch, manager exception.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2/G04/G05"
+  },
+  {
+    "id": "E12-menu-admin",
+    "phase": "13E",
+    "name": "Menu administration",
+    "notes": "Catalog table + item editor; category, descriptions, variants/modifiers, verified allergens, photo and station. Manual availability. Do not delete history.",
+    "states": "Validation, upload failure, stale edit, archive conflict.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "E13-tables-admin",
+    "phase": "13E",
+    "name": "Tables, floor configuration and QR",
+    "notes": "Simple grid coordinates, permanent unique QR, printable only when actual link exists. No drag/resize architectural editor in core. Active session cannot be silently removed.",
+    "states": "Duplicate QR/table label, active session conflict, invalid grid position.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "E14-staff-admin",
+    "phase": "13E",
+    "name": "Staff and permission administration",
+    "notes": "Staff identity, role and permission management; station assignment and revocation. No fake role switch or arbitrary access.",
+    "states": "Disabled account, permission change, last owner protection, scope conflict.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "E15-stations-rules",
+    "phase": "13E",
+    "name": "Kitchen stations and operational rules",
+    "notes": "Structured station settings and rule thresholds; permissions and audit. Thresholds not industry benchmarks; no arbitrary code execution.",
+    "states": "Invalid target, disabled station with assigned items, rule change audit.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P1"
+  },
+  {
+    "id": "E16-settings-audit",
+    "phase": "13E",
+    "name": "Restaurant profile, financial settings and audit",
+    "notes": "Profile branding/hours/timezone, financial settings gated, audit history. Asset licensing/name clearance G07. Scope admin access to authorized users.",
+    "states": "Validation, unauthorized changes, fiscal gate, no audit rows.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "F01-hero",
+    "phase": "13F",
+    "name": "Landing hero and navigation",
+    "notes": "Connected Hospitality Intelligence: two-column editorial story and product composition, no generic SaaS gradient or fake traction. Restaurant photo/actual product captures replace illustrations after build. QR bypass, staff login /ops/login.",
+    "states": "Mobile reflow, real links, reduced motion, loading assets.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2"
+  },
+  {
+    "id": "F02-story",
+    "phase": "13F",
+    "name": "Landing · problem and connected journey",
+    "notes": "Sections 03–04: fair fragmented vs connected comparison; seven-step manually controlled product story, no forced scroll. Use actual product captures; do not claim measured outcomes.",
+    "states": "Keyboard navigation, step change, reduced motion, mobile rail.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2"
+  },
+  {
+    "id": "F03-roles-pulse",
+    "phase": "13F",
+    "name": "Landing · role explorer and Restaurant Pulse",
+    "notes": "Sections 05–06: role rail and preview; deliberate dark editorial Pulse section, clear rule-based language. Do not invent live data on public site.",
+    "states": "Role switch, mobile selector, contrast on inverse surface.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2"
+  },
+  {
+    "id": "F04-engineering-lab-footer",
+    "phase": "13F",
+    "name": "Landing · engineering, Experience Lab, CTA/footer",
+    "notes": "Sections 07–09: evidence-backed claims, optional isolated lab, real CTA destinations only. Lab P2 after core; hide CTA until available. No fake commercial SaaS claims.",
+    "states": "Unavailable lab, reduced motion, accessible footer, no live mutation.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2"
+  },
+  {
+    "id": "F05-landing-full",
+    "phase": "13F",
+    "name": "Complete landing page · desktop",
+    "notes": "Full nine-section narrative in canonical order. Reference board is long and uses static preview components; implement as semantic route with isolated assets and no staff bundle. Basic landing before optional lab only after P0/P1.",
+    "states": "Responsive, link integrity, actual captures, motion and loading.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P2"
+  },
+  {
+    "id": "F06-hero-mobile",
+    "phase": "13F",
+    "name": "Landing hero · phone",
+    "notes": "Headline and primary CTA first, preview stacked below. Mobile nav drawer must replace hidden links in production; avoid overflow and heavy animation.",
+    "states": "320px, 390px, keyboard/menu, image loading.",
+    "w": 390,
+    "h": 844,
+    "priority": "P2"
+  },
+  {
+    "id": "G00-login",
+    "phase": "13G",
+    "name": "Staff sign-in · shared authentication",
+    "notes": "New supplemental visual default: staff login needed by core; no guest login or open registration. No mock role bypass. Use actual auth contract and approved role redirect.",
+    "states": "Invalid credentials, submitting, disabled account, revoked session, no access.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0"
+  },
+  {
+    "id": "G01-foundations",
+    "phase": "13G",
+    "name": "Design tokens, typography and spacing",
+    "notes": "Canonical values from blueprint/DESIGN_TOKENS.css. Reference uses installed fallback fonts; Manrope and Playfair Display runtime/asset validation pending. Terracotta decorative only. No component-local hex in production except documented assets.",
+    "states": "Contrast, font fallback, zoom, long text.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "G02-components",
+    "phase": "13G",
+    "name": "Shared components and domain patterns",
+    "notes": "Reference components are static; use real accessible primitives (Radix/selectively adapted shadcn) and Lucide, not copied nonsemantic HTML. Domain state mapping centralized; server decides actions.",
+    "states": "Focus, hover, disabled, busy, validation, permissions.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "G03-states",
+    "phase": "13G",
+    "name": "Loading, empty, error, disconnected and denied",
+    "notes": "State specimens apply to every relevant view; retain prior data during background refetch. Unknown mutation outcome requires read/retry, not false failure/success. No fake control functionality.",
+    "states": "All six states; keyboard focus return; reduced motion.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/P1"
+  },
+  {
+    "id": "G04-responsive",
+    "phase": "13G",
+    "name": "Responsive workspace composition · tablet",
+    "notes": "Tablet example at 960×768 with compact rail. At phone use B01 task-first; desktop B02 multi-panel. Layout based on available width, not scaled screenshots.",
+    "states": "320/360/390/768/1024/1280/1440/1920, text zoom, safe area.",
+    "w": 960,
+    "h": 768,
+    "priority": "P1"
+  },
+  {
+    "id": "H01-review",
+    "phase": "13H",
+    "name": "Design verification and release gates",
+    "notes": "Review reconciles chat concepts to v0.2. No production-ready claim. M0 must resolve relevant gates; M1 foundation only after explicit authorization.",
+    "states": "Runtime QA not run; actual restaurant validation not run.",
+    "w": 1440,
+    "h": 900,
+    "priority": "M0"
+  },
+  {
+    "id": "H02-flow",
+    "phase": "13H",
+    "name": "End-to-end cross-role flow map",
+    "notes": "Trace every UI command to the authorized backend action and all affected role updates. Preserve independent states. Use API_CONTRACTS and TRD rather than inventing endpoints.",
+    "states": "Cross-device recovery and authorization tests pending.",
+    "w": 1440,
+    "h": 900,
+    "priority": "P0/M0"
+  }
+]

@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3d\guest-visit.spec.ts:123:1 › @notes a note goes from the phone to the right station only, as plain text, and the guest can read it back (6.2s)
+
+
+  1) tests\e2e\m3d\guest-visit.spec.ts:123:1 › @notes a note goes from the phone to the right station only, as plain text, and the guest can read it back 
+
+    Error: expect(locator).toHaveAccessibleDescription(expected) failed
+
+    Locator: getByLabel(/Kitchen note/)
+    Expected pattern: /A note is a request to the kitchen, not an allergy guarantee/
+    Received string:  ""
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleDescription" getByLabel(/Kitchen note/) with timeout 5000ms
+      - waiting for getByLabel(/Kitchen note/)
+        14 × locator resolved to <input value="" type="text" maxlength="240" placeholder="e.g., less spicy, extra chutney" class="mt-1 w-full rounded-xl border px-3 py-2 text-sm"/>
+           - unexpected value ""
+
+
+      130 |     await guest.getByRole('button', { name: `Customize and add ${dish}`, exact: true }).click();
+      131 |     const field = guest.getByLabel(/Kitchen note/);
+    > 132 |     await expect(field).toHaveAccessibleDescription(NOTICE);
+          |                         ^
+      133 |     await expect(guest.getByText(NOTICE)).toBeVisible();
+      134 |     await field.fill(note);
+      135 |     return field;
+        at write (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:132:25)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:137:17
+
+    Error Context: F:\DineFlow-Review-Packages\M3D_CP10_20261224T133258Z-claude\evidence\guest-visit-red-cp09-guest\notes\artifacts\m3d-guest-visit--notes-a-n-9d072--the-guest-can-read-it-back\error-context.md
+
+  1 failed
+    tests\e2e\m3d\guest-visit.spec.ts:123:1 › @notes a note goes from the phone to the right station only, as plain text, and the guest can read it back 

@@ -1,0 +1,91 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t183316z_c8bfb807",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 0,
+  "failed": 12,
+  "notRun": 0,
+  "timeouts": 7
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/receipt-number.int.test.ts",
+   "startedAt": "2026-12-24T18:33:19.985Z",
+   "seconds": 76,
+   "exit": 1,
+   "passed": 0,
+   "failed": 12,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01 M3-I-FIN-03: the second payment takes the next free number",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01: five taken numbers in a row, and the sixth is stored",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)",
+     "message": "Error: expected 3 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is rolled back: the second keeps the number (ten times)",
+     "message": "Error: expected 4 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-03: a payment that was uncertain and is confirmed gets its number the same way",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: any other rule that is broken is an error at once, not a reason to try another number",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-07: another restaurant may have the same number, without a second attempt",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+     "message": "Error: expected 3 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told",
+     "message": "Error: expected 3 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-I-FIN-02: every way of paying keeps its meaning MF-08: cash with change, UPI, card after a failure, reversed and paid again, unpaid departure, nothing to pay",
+     "message": "AssertionError: expected 500 to be 201 // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 7
+  }
+ ]
+}

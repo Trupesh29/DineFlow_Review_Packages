@@ -1,0 +1,36 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t131943z_06246c9a",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 17,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-24T13:19:46.751Z",
+   "seconds": 14,
+   "exit": 1,
+   "passed": 17,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is something else (a fault of another kind is not disguised); afterwards the same request succeeds",
+     "message": "AssertionError: expected [ 503, 'ORDER_NUMBER_UNAVAILABLE' ] to deeply equal [ 500, 'INTERNAL_ERROR' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

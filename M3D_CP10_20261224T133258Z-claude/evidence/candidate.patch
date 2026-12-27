@@ -1,0 +1,2078 @@
+diff --git a/apps/api/package.json b/apps/api/package.json
+index 539b8db..73b9d35 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -12,9 +12,9 @@
+     "build": "tsc -p tsconfig.build.json",
+     "typecheck": "tsc -p tsconfig.json --noEmit",
+     "start:prod": "node dist/main.js",
+-    "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
++    "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts src/realtime/tests/guest-revoked-sync.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/orders/tests/shared-dishes.int.test.ts src/modules/orders/tests/guest-notes.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts src/realtime/tests/guest-revoked-sync.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/prisma.config.ts b/apps/api/prisma.config.ts
+index 2e7773e..f27f5c8 100644
+--- a/apps/api/prisma.config.ts
++++ b/apps/api/prisma.config.ts
+@@ -1,3 +1,5 @@
++import { spawnSync } from 'node:child_process';
++import path from 'node:path';
+ import { defineConfig } from 'prisma/config';
+ import { loadLocalDevelopmentEnv } from '../../scripts/dev/load-local-env.mjs';
+ 
+@@ -17,6 +19,16 @@ if (!databaseUrl && !databaseFreeCommands.has(command) && !helpRequested) {
+   );
+ }
+ 
++// Every command that applies migrations passes through here, so the check for the order number sequence cannot be left out.
++if (databaseUrl && !helpRequested && process.argv.includes('migrate') && ['deploy', 'dev'].some((name) => process.argv.includes(name))) {
++  if (process.argv.some((arg) => arg === '--url' || arg.startsWith('--url='))) {
++    throw new Error('Pass the database through DATABASE_URL, not --url: the check before a migration reads DATABASE_URL.');
++  }
++  const check = path.resolve(import.meta.dirname, '../../scripts/verification/m3/order-sequence-preflight.mjs');
++  const { status } = spawnSync(process.execPath, [check], { stdio: ['ignore', 'ignore', 'inherit'], env: process.env });
++  if (status !== 0) throw new Error('No migration was started. See "Order number sequence REFUSED" above.');
++}
++
+ // Prisma client generation validates that a datasource URL exists but does not
+ // connect to PostgreSQL. This sentinel is used only for database-free commands.
+ const GENERATION_ONLY_URL =
+diff --git a/apps/api/src/modules/menu/menu-quotation.service.ts b/apps/api/src/modules/menu/menu-quotation.service.ts
+index d2bad0a..bb22204 100644
+--- a/apps/api/src/modules/menu/menu-quotation.service.ts
++++ b/apps/api/src/modules/menu/menu-quotation.service.ts
+@@ -5,7 +5,7 @@ import {
+   NotFoundException,
+   UnprocessableEntityException,
+ } from '@nestjs/common';
+-import type { OrderLineInput, OrderQuotationDto, QuotationLineDto } from '@dineflow/contracts';
++import { normalizeNote, type OrderLineInput, type OrderQuotationDto, type QuotationLineDto } from '@dineflow/contracts';
+ import { PrismaService } from '../../database/prisma.service.js';
+ import { Prisma } from '../../generated/prisma/client.js';
+ 
+@@ -100,6 +100,8 @@ export class MenuQuotationService {
+ 
+     const uniqueMenuItemIds = [...new Set(itemsInput.map((l) => l.menuItemId))].sort();
+ 
++    // Nobody can change or price these dishes until the order is written. NO KEY, because guests' order lines refer to dishes too:
++    // a full lock would make them wait, and two orders with the same dishes could then wait for each other (F-NEW-04).
+     if (options?.lockMenuItems) {
+       await tx.$queryRaw`
+         SELECT id
+@@ -107,7 +109,7 @@ export class MenuQuotationService {
+         WHERE restaurant_id = ${restaurantId}
+           AND id IN (${Prisma.join(uniqueMenuItemIds)})
+         ORDER BY id ASC
+-        FOR UPDATE
++        FOR NO KEY UPDATE
+       `;
+     }
+ 
+@@ -309,7 +311,8 @@ export class MenuQuotationService {
+         lineAmountMinor,
+         pricingVersion: item.pricingVersion,
+         modifiers: selectedModifiers,
+-        instructions: line.instructions?.trim() ? line.instructions.trim() : null,
++        // Cleaned here and not in the request, whose hash must stay what it was for a retry begun before M3D.
++        instructions: normalizeNote(line.instructions),
+       });
+     }
+ 
+diff --git a/apps/api/src/modules/orders/order-acceptance.service.ts b/apps/api/src/modules/orders/order-acceptance.service.ts
+index ef0f4bb..f00158c 100644
+--- a/apps/api/src/modules/orders/order-acceptance.service.ts
++++ b/apps/api/src/modules/orders/order-acceptance.service.ts
+@@ -240,7 +240,7 @@ export class OrderAcceptanceService {
+       { lockMenuItems: true, checkExpectedPricingVersion: true },
+     );
+ 
+-    const createdOrder = await createNumberedOrder(tx, now, {
++    const createdOrder = await createNumberedOrder(tx, {
+       restaurantId: params.staff.restaurantId,
+       sessionId: session.id,
+       source: 'POS',
+diff --git a/apps/api/src/modules/orders/order-number.ts b/apps/api/src/modules/orders/order-number.ts
+index 3a9b290..246b09a 100644
+--- a/apps/api/src/modules/orders/order-number.ts
++++ b/apps/api/src/modules/orders/order-number.ts
+@@ -1,48 +1,51 @@
+-import { randomUUID } from 'node:crypto';
+-import { HttpException, HttpStatus } from '@nestjs/common';
+-import type { Prisma } from '../../generated/prisma/client.js';
++import { HttpException, HttpStatus, Logger } from '@nestjs/common';
++import { Prisma } from '../../generated/prisma/client.js';
+ 
+-const NUMBERS_PER_SECOND = 900;
+-/** Two full seconds; far more than orders can arrive in one moment. */
+-const MAX_ATTEMPTS = 2 * NUMBERS_PER_SECOND;
+-/** Lock space of its own; idempotency keys use the single-number space. */
+-const LOCK_SPACE = 0x0d1f_0001;
++const logger = new Logger('OrderNumber');
++/** The sequence is missing, may not be used, or has no number left. Trying again cannot help. */
++const SEQUENCE_UNUSABLE = new Set(['42P01', '42501', '2200H']);
++const NUMBER_TAKEN = 'orders_restaurant_id_display_number_key';
+ 
+-const two = (n: number) => String(n).padStart(2, '0');
++/** What PostgreSQL itself said about a failed statement. */
++function databaseCause(err: unknown): { originalCode?: string; constraint?: { index?: string } } | undefined {
++  if (!(err instanceof Prisma.PrismaClientKnownRequestError)) return undefined;
++  return (err.meta as { driverAdapterError?: { cause?: { originalCode?: string; constraint?: { index?: string } } } } | undefined)?.driverAdapterError?.cause;
++}
++
++function unavailable(reason: string): HttpException {
++  logger.error(`No order number: ${reason}`);
++  return new HttpException(
++    { error: { code: 'ORDER_NUMBER_UNAVAILABLE', message: 'The order could not be numbered and was not placed. Please try again in a moment.' } },
++    HttpStatus.SERVICE_UNAVAILABLE,
++  );
++}
+ 
+-/** ORD-HHMMSS-nnn in UTC. `step` counts on from `start` through all 900 numbers of the second, then through those of the next. */
+-function orderNumber(now: Date, start: number, step: number): string {
+-  const at = new Date(now.getTime() + Math.floor(step / NUMBERS_PER_SECOND) * 1000);
+-  const n = 100 + ((start + step) % NUMBERS_PER_SECOND);
+-  return `ORD-${two(at.getUTCHours())}${two(at.getUTCMinutes())}${two(at.getUTCSeconds())}-${n}`;
++/** ORD-000001, ORD-000002 and so on; from ORD-1000000 on simply longer. Text all the way: a JavaScript number would lose digits. */
++async function nextOrderNumber(tx: Prisma.TransactionClient): Promise<string> {
++  try {
++    const [row] = await tx.$queryRaw<[{ n: string }]>`SELECT nextval('public.order_display_number_seq')::text AS n`;
++    return `ORD-${row.n.padStart(6, '0')}`;
++  } catch (err) {
++    const code = databaseCause(err)?.originalCode;
++    if (code && SEQUENCE_UNUSABLE.has(code)) throw unavailable(`the sequence cannot be used (${code})`);
++    throw err;
++  }
+ }
+ 
+ /**
+- * Creates an order under a display number that no other order of the restaurant has or is about to get. The unique index decides;
+- * a taken number is passed over without an error, so it can no longer fail the order.
+- *
+- * Every number is first claimed until the end of the transaction, without waiting: one that another open transaction has claimed
+- * is passed over too. The insert therefore never waits for another order, and this step cannot become part of a deadlock,
+- * whatever locks the caller holds.
++ * Creates an order under the next number of the database (D-08). Call it when nothing is left that could refuse the order: a number
++ * is never given twice, so one taken by an order that is then given up stays unused. Taking it waits for no other order.
+  */
+ export async function createNumberedOrder(
+   tx: Prisma.TransactionClient,
+-  now: Date,
+-  data: Omit<Prisma.OrderCreateManyInput, 'id' | 'displayNumber'>,
++  data: Omit<Prisma.OrderUncheckedCreateInput, 'id' | 'displayNumber' | 'items'>,
+ ): Promise<{ id: string; displayNumber: string }> {
+-  const start = Math.floor(Math.random() * NUMBERS_PER_SECOND);
+-  for (let step = 0; step < MAX_ATTEMPTS; step += 1) {
+-    const displayNumber = orderNumber(now, start, step);
+-    const [claim] = await tx.$queryRaw<Array<{ mine: boolean }>>`
+-      SELECT pg_try_advisory_xact_lock(${LOCK_SPACE}::int, hashtext(${`${data.restaurantId}:${displayNumber}`})) AS mine
+-    `;
+-    if (!claim?.mine) continue;
+-    const id = randomUUID();
+-    const { count } = await tx.order.createMany({ data: { ...data, id, displayNumber }, skipDuplicates: true });
+-    if (count === 1) return { id, displayNumber };
++  const displayNumber = await nextOrderNumber(tx);
++  try {
++    return await tx.order.create({ data: { ...data, displayNumber }, select: { id: true, displayNumber: true } });
++  } catch (err) {
++    // The sequence was put back, for example by an incomplete restore. Going on would only hide it.
++    if (databaseCause(err)?.constraint?.index === NUMBER_TAKEN) throw unavailable(`${displayNumber} is already in use`);
++    throw err;
+   }
+-  throw new HttpException(
+-    { error: { code: 'ORDER_NUMBER_UNAVAILABLE', message: 'The order could not be numbered and was not placed. Please try again in a moment.' } },
+-    HttpStatus.SERVICE_UNAVAILABLE,
+-  );
+ }
+diff --git a/apps/api/src/modules/orders/orders.service.ts b/apps/api/src/modules/orders/orders.service.ts
+index b6d232d..051b18a 100644
+--- a/apps/api/src/modules/orders/orders.service.ts
++++ b/apps/api/src/modules/orders/orders.service.ts
+@@ -302,7 +302,7 @@ export class OrdersService {
+         { lockMenuItems: false, checkExpectedPricingVersion: true },
+       );
+ 
+-      const bareOrder = await createNumberedOrder(tx, now, {
++      const bareOrder = await createNumberedOrder(tx, {
+         restaurantId: session.restaurantId,
+         sessionId: session.id,
+         source: 'QR',
+@@ -487,7 +487,11 @@ export class OrdersService {
+     });
+ 
+     return {
+-      orders: orders.map((o) => this.mapOrder(o)),
++      orders: orders.map((o) => {
++        const order = this.mapOrder(o);
++        // What staff write for the kitchen is not meant for the table.
++        return o.source === 'POS' ? { ...order, items: order.items.map((item) => ({ ...item, instructions: null })) } : order;
++      }),
+     };
+   }
+ 
+diff --git a/apps/api/src/modules/orders/tests/order-number.int.test.ts b/apps/api/src/modules/orders/tests/order-number.int.test.ts
+index 33873d8..c03c7d2 100644
+--- a/apps/api/src/modules/orders/tests/order-number.int.test.ts
++++ b/apps/api/src/modules/orders/tests/order-number.int.test.ts
+@@ -1,9 +1,9 @@
+ /**
+- * M3B CP05-C01, R04I-C-02: two orders never fail over the same display number. The clock and the random source are held still,
+- * so that every order starts from the same number; before the correction the second one failed with HTTP 500.
++ * M3-SYNC-07 (D-08): order numbers come from the database sequence. Carries on the regression checks of R04I-C-02 from M3B CP05-C01:
++ * two orders never fail over the same number, whatever the clock and the random source say.
+  */
+ import 'reflect-metadata';
+-import { randomBytes } from 'node:crypto';
++import { randomBytes, randomUUID } from 'node:crypto';
+ import type { INestApplication } from '@nestjs/common';
+ import { Test } from '@nestjs/testing';
+ import pg from 'pg';
+@@ -21,7 +21,7 @@ import { OrderAcceptanceService } from '../order-acceptance.service.js';
+ 
+ const PASS = 'DineFlowDemo!2026';
+ const ORIGIN = 'http://127.0.0.1:8080';
+-const FORMAT = /^ORD-([01]\d|2[0-3])[0-5]\d[0-5]\d-[1-9]\d\d$/;
++const FORMAT = /^ORD-\d{6,}$/;
+ 
+ type Json = Record<string, unknown> & { error?: { code: string }; id?: string; displayNumber?: string; sessionId?: string };
+ type Answer = { status: number; body: Json };
+@@ -50,12 +50,11 @@ class Actor {
+   }
+ }
+ 
+-describe('M3B CP05-C01 order display numbers (PostgreSQL integration)', () => {
++describe('M3D CP09 order display numbers (PostgreSQL integration)', () => {
+   let one: Instance;
+   let gate: pg.Client;
+   type Dish = { id: string; pricingVersion: number };
+   let dish: Dish;
+-  let otherDish: Dish;
+   let restaurantId: string;
+   const owner = new Actor();
+   const waiter = new Actor();
+@@ -96,7 +95,6 @@ describe('M3B CP05-C01 order display numbers (PostgreSQL integration)', () => {
+       expect((await who.send(one, 'POST', '/auth/login', { login: `${role}@ramanam.demo`, password: PASS })).status).toBe(200);
+     }
+     dish = await one.prisma.menuItem.findFirstOrThrow({ where: { externalKey: 'ram-item-rasam' }, select: { id: true, pricingVersion: true } });
+-    otherDish = await one.prisma.menuItem.findFirstOrThrow({ where: { name: 'Plain Dosa' }, select: { id: true, pricingVersion: true } });
+     restaurantId = (await one.prisma.restaurant.findUniqueOrThrow({ where: { slug: 'ramanam' } })).id;
+     gate = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
+     await gate.connect();
+@@ -152,16 +150,13 @@ describe('M3B CP05-C01 order display numbers (PostgreSQL integration)', () => {
+     v.phone.send(to, 'POST', '/guest/orders', { qrId: v.qr, observedSessionId: v.id, items: items(quantity, of) }, k);
+   const pos = (v: Visit, k = key(), to = one, quantity = 1) => waiter.send(to, 'POST', `/staff/sessions/${v.id}/pos-orders`, { items: items(quantity) }, k);
+ 
+-  /** From here on every order starts from the same number. */
++  /** The clock and the random source stand still: a number must depend on neither (regression of R04I-C-02). */
+   let day = 0;
+-  const holdRandom = () => vi.spyOn(Math, 'random').mockReturnValue(0.5);
+   function sameMoment() {
+-    // Another day each time, at a time of its own, so that the tests do not use up each other's numbers.
+-    const at = Date.UTC(2027, 0, 1 + ++day, 10, day, 0);
++    const at = Date.UTC(2027, 0, 1 + ++day, 10, 0, 0);
+     vi.useFakeTimers({ toFake: ['Date'], now: at });
+-    holdRandom();
+-    const time = `10${String(day).padStart(2, '0')}`;
+-    return { at, first: `ORD-${time}00-550`, number: (second: number, n: number) => `ORD-${time}${String(second).padStart(2, '0')}-${n}` };
++    vi.spyOn(Math, 'random').mockReturnValue(0.5);
++    return at;
+   }
+   /** The visits, phones and sign-ins were made at the real time and must still be valid at the held one. */
+   const keepSignedIn = async () => {
+@@ -176,6 +171,9 @@ describe('M3B CP05-C01 order display numbers (PostgreSQL integration)', () => {
+     return made;
+   };
+   const numberOf = (a: Answer) => a.body.displayNumber;
++  const count = (n: string | undefined) => BigInt(n!.slice(4));
++  /** The last number given out, read without taking one. */
++  const position = async () => BigInt((await gate.query('SELECT CASE WHEN is_called THEN last_value ELSE last_value - 1 END::text AS n FROM public.order_display_number_seq')).rows[0].n);
+   /** Everything one visit has: orders with their number and source, items, tasks, bill lines, total, order events and their deliveries, audit entries. */
+   async function ledger(v: Visit) {
+     const p = one.prisma;
+@@ -193,36 +191,52 @@ describe('M3B CP05-C01 order display numbers (PostgreSQL integration)', () => {
+       audit: await p.auditLog.count({ where: { targetId: { in: ids } } }),
+     };
+   }
++  const NOTHING = { orders: [], items: 0, tasks: 0, charges: 0, total: 0, events: 0, deliveries: 0, audit: 0 };
++  const keys = (v: Visit) => one.prisma.idempotencyRecord.count({ where: { OR: [{ operation: `staff.pos_orders.create:${v.id}` }, { responseBody: { path: ['sessionId'], equals: v.id } }] } });
+ 
+   it.each([
+     ['guest and guest', guest, guest],
+     ['guest and POS', guest, pos],
+     ['POS and guest', pos, guest],
+     ['POS and POS', pos, pos],
+-  ] as const)('regression: %s, two visits, one moment: both are placed, each with its own number', async (_name, first, second) => {
++  ] as const)('regression: %s, two visits, one moment: both are placed, with the next two numbers', async (_name, first, second) => {
+     const [a, b] = await visits(2);
+-    const t = sameMoment();
++    sameMoment();
++    const from = await position();
+     const answers = [await first(a!), await second(b!)];
+     expect(answers.map((x) => x.status)).toEqual([201, 201]);
+-    expect(answers.map(numberOf)).toEqual([t.first, t.number(0, 551)]);
++    expect(answers.map((x) => count(numberOf(x)))).toEqual([from + 1n, from + 2n]);
++    for (const x of answers) expect(numberOf(x)).toMatch(FORMAT);
+     expect(answers.map((x) => x.body.sessionId)).toEqual([a!.id, b!.id]);
+   });
+ 
+-  it('a number used on an earlier day is skipped and stays as it is', async () => {
+-    const [a, b] = await visits(2);
+-    const t = sameMoment();
+-    expect(numberOf(await pos(a!))).toBe(t.first);
+-    const old = await one.prisma.order.findFirstOrThrow({ where: { displayNumber: t.first } });
+-    vi.setSystemTime(t.at + 86_400_000);
+-    expect(numberOf(await pos(b!))).toBe(t.number(0, 551));
+-    expect(await one.prisma.order.findUniqueOrThrow({ where: { id: old.id } })).toEqual(old);
++  it('another day changes nothing: the numbers go on, and an order numbered the old way stays as it is and is listed beside the new ones', async () => {
++    const [a] = await visits(1);
++    const at = sameMoment();
++    const id = randomUUID();
++    await gate.query(
++      `INSERT INTO orders (id, restaurant_id, session_id, display_number, source, submitted_by_guest_id, decision_status, submitted_at, expires_at, updated_at)
++       SELECT $1, restaurant_id, id, 'ORD-100000-550', 'QR', (SELECT id FROM guest_credentials WHERE session_id = $2 LIMIT 1), 'REJECTED', $3, NULL, $3 FROM dining_sessions WHERE id = $2`,
++      [id, a!.id, new Date(at)],
++    );
++    const old = await one.prisma.order.findUniqueOrThrow({ where: { id } });
++    const today = numberOf(await guest(a!));
++    vi.setSystemTime(at + 86_400_000);
++    const tomorrow = numberOf(await pos(a!));
++    expect(count(tomorrow)).toBe(count(today) + 1n);
++    expect(await one.prisma.order.findUniqueOrThrow({ where: { id } })).toEqual(old);
++    const listed = [
++      await a!.phone.send(one, 'GET', '/guest/orders'),
++      await waiter.send(one, 'GET', `/staff/orders?sessionId=${a!.id}`),
++    ].map((x) => (x.body.orders as Array<{ displayNumber: string; sessionId: string }>).filter((o) => o.sessionId === a!.id).map((o) => o.displayNumber).sort());
++    for (const l of listed) expect(l).toEqual(['ORD-100000-550', today, tomorrow].sort());
++    expect((await waiter.send(one, 'GET', `/staff/orders/${id}`)).body.displayNumber).toBe('ORD-100000-550');
+   });
+ 
+-  it('an order still being written is not waited for, and nothing is lost when it is given up', async () => {
++  it('an order still being written is not waited for; given up, it leaves nothing but a gap', async () => {
+     const [a, b, c] = await visits(3);
+-    const t = sameMoment();
+-    // The first POS order has its number and is stopped at its kitchen task; a guest's order needs no task. It is for another
+-    // dish, because orders for the same dish wait for each other's hold on the menu, which has nothing to do with numbers.
++    const from = await position();
++    // The first POS order has its number and is stopped at its kitchen task; a guest's order needs no task.
+     await gate.query('BEGIN');
+     await gate.query('LOCK TABLE kitchen_tasks IN SHARE MODE');
+     one.acceptance.setTestFailureHook((stage) => {
+@@ -230,107 +244,147 @@ describe('M3B CP05-C01 order display numbers (PostgreSQL integration)', () => {
+     });
+     const stopped = pos(a!);
+     await expect.poll(async () => Number((await one.prisma.$queryRaw<Array<{ n: bigint }>>`SELECT count(*) AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'`)[0]!.n), { timeout: 4_000, interval: 10 }).toBe(1);
+-    const meanwhile = await Promise.race([guest(b!, key(), one, 1, otherDish), new Promise<null>((done) => setTimeout(() => done(null), 2_000))]);
++    const meanwhile = await Promise.race([guest(b!), new Promise<null>((done) => setTimeout(() => done(null), 2_000))]);
+     await gate.query('COMMIT');
+     expect((await stopped).status).toBe(500);
+-    expect(meanwhile && [meanwhile.status, numberOf(meanwhile)]).toEqual([201, t.number(0, 551)]);
+-    expect(await ledger(a!)).toEqual({ orders: [], items: 0, tasks: 0, charges: 0, total: 0, events: 0, deliveries: 0, audit: 0 });
++    expect(meanwhile && [meanwhile.status, count(numberOf(meanwhile))]).toEqual([201, from + 2n]);
++    expect(await ledger(a!)).toEqual(NOTHING);
++    expect(await keys(a!)).toBe(0);
+     one.acceptance.setTestFailureHook(null);
+-    expect(numberOf(await pos(c!)), 'the number given up is free again').toBe(t.first);
++    expect(count(numberOf(await pos(c!))), 'the number given up is not given again').toBe(from + 3n);
+   });
+ 
+   it('many at once, guests and POS, through two application instances: all placed, all different, all where they belong', async () => {
+     const all = await visits(8);
+     const two = await start();
+     extra.push(two.app);
+-    const t = sameMoment();
++    const from = await position();
+     const requests = all.flatMap((v, i) => [guest(v, key(), i % 2 ? one : two), pos(v, key(), i % 2 ? two : one), guest(v, key(), two), pos(v, key(), one)]);
+     const answers = await Promise.all(requests);
+     expect(answers.map((x) => x.status)).toEqual(Array(32).fill(201));
+     const numbers = answers.map((x) => numberOf(x)!);
+     expect(new Set(numbers).size).toBe(32);
+-    expect(numbers.every((n) => FORMAT.test(n))).toBe(true);
+-    expect(Math.max(...numbers.map((n) => Number(n.slice(-3))))).toBeLessThan(550 + 2 * 32);
++    expect(numbers.every((n) => FORMAT.test(n) && count(n) > from)).toBe(true);
++    expect(await position(), 'one number for each order').toBe(from + 32n);
+     expect(answers.map((x) => x.body.sessionId)).toEqual(all.flatMap((v) => Array(4).fill(v.id)));
+     for (const v of all) {
+       // Two waiting guest orders and two accepted POS orders of one Rasam each: 2 x 16000 + 2 x 400 + 2 x 400.
+       expect(await ledger(v)).toMatchObject({ items: 4, tasks: 2, charges: 2, total: 33600, events: 4, deliveries: 4, audit: 4 });
+     }
+-    expect(t.first.slice(0, 10)).toBe(numbers[0]!.slice(0, 10));
+   });
+ 
+   it('a newly started application continues where the last one stopped', async () => {
+     const [a, b] = await visits(2);
+     const before = await start();
+-    const t = sameMoment();
+-    expect(numberOf(await pos(a!, key(), before))).toBe(t.first);
++    const first = count(numberOf(await pos(a!, key(), before)));
+     await before.app.close();
+-    vi.mocked(Math.random).mockRestore(); // NestJS names its modules with it
+     const after = await start();
+     extra.push(after.app);
+-    holdRandom();
+-    expect(numberOf(await pos(b!, key(), after))).toBe(t.number(0, 551));
++    expect(count(numberOf(await pos(b!, key(), after)))).toBe(first + 1n);
+   });
+ 
+-  it.each([['guest', guest], ['POS', pos]] as const)('%s: a repeated request is the same order with the same number; another key is another order', async (_name, send) => {
++  it.each([['guest', guest], ['POS', pos]] as const)('%s: a repeated request is the same order and takes no second number; another key is another order', async (_name, send) => {
+     const [a] = await visits(1);
+-    const t = sameMoment();
++    const from = await position();
+     const k = key();
+     const same = await Promise.all([send(a!, k), send(a!, k), send(a!, k)]);
+     const again = await send(a!, k);
+-    expect([...same, again].map((x) => [x.status, x.body.id, numberOf(x)])).toEqual(Array(4).fill([201, again.body.id, t.first]));
++    expect([...same, again].map((x) => [x.status, x.body.id, count(numberOf(x))])).toEqual(Array(4).fill([201, again.body.id, from + 1n]));
+     const once = await ledger(a!);
+     expect(once.orders).toHaveLength(1);
+     expect((await send(a!, k, one, 2)).body.error?.code).toBe('IDEMPOTENCY_CONFLICT');
+     expect(await ledger(a!)).toEqual(once);
++    expect(await position()).toBe(from + 1n);
+     const other = await send(a!, key());
+-    expect([other.status, numberOf(other), other.body.id === again.body.id]).toEqual([201, t.number(0, 551), false]);
++    expect([other.status, count(numberOf(other)), other.body.id === again.body.id]).toEqual([201, from + 2n, false]);
+     const accepted = send === pos;
+     expect(await ledger(a!)).toMatchObject({ items: 2, tasks: accepted ? 2 : 0, charges: accepted ? 2 : 0, total: accepted ? 33600 : 0, events: 2, deliveries: 2, audit: 2 });
+   });
+ 
+-  /** Fills numbers of the held second and, if asked, of the one after it with finished orders of an earlier visit. */
+-  const fill = (v: Visit, t: ReturnType<typeof sameMoment>, seconds: number) =>
+-    gate.query(
+-      `INSERT INTO orders (id, restaurant_id, session_id, display_number, source, submitted_by_staff_id, decision_status, updated_at)
+-       SELECT gen_random_uuid(), $1, $2, $3 || lpad(s::text, 2, '0') || '-' || n, 'POS', (SELECT id FROM users WHERE login = 'waiter@ramanam.demo'), 'REJECTED', now()
+-       FROM generate_series(0, $4::int - 1) s, generate_series(100, 999) n`,
+-      [restaurantId, v.id, t.first.slice(0, 8), seconds],
+-    );
+-  /** Another open transaction also holds this many of the stored numbers: still taken, but refused in one step instead of two. Trying hundreds takes seconds. */
+-  const alsoHold = async (v: Visit, count: number) => {
+-    await gate.query('BEGIN');
+-    const held = await gate.query(
+-      `SELECT pg_advisory_xact_lock($2, hashtext(restaurant_id || ':' || display_number)) FROM (SELECT * FROM orders WHERE session_id = $1 ORDER BY display_number LIMIT $3) o`,
+-      [v.id, 0x0d1f_0001, count],
+-    );
+-    expect(held.rowCount).toBe(count);
+-  };
++  it('accepting a guest order keeps its number and takes none', async () => {
++    const [a] = await visits(1);
++    const placed = await guest(a!);
++    const from = await position();
++    const accepted = await waiter.send(one, 'POST', `/staff/orders/${placed.body.id}/accept`, { expectedVersion: 1 });
++    expect([accepted.status, numberOf(accepted)]).toEqual([200, numberOf(placed)]);
++    expect(await position()).toBe(from);
++  });
+ 
+-  it('goes on into the next second when all 900 numbers of one are used', async () => {
+-    const [old, a] = await visits(2);
+-    const t = sameMoment();
+-    await fill(old!, t, 1);
+-    await alsoHold(old!, 600);
+-    const answer = await pos(a!);
+-    expect([answer.status, numberOf(answer)]).toEqual([201, t.number(1, 550)]);
++  it('a refused request takes no number and stores nothing', async () => {
++    const [a, b] = await visits(2);
++    const from = await position();
++    const nobody = new Actor();
++    const changed = { ...dish, pricingVersion: dish.pricingVersion + 1 };
++    const send = (who: Actor, path: string, body: unknown) => who.send(one, 'POST', path, body);
++    const answers = [
++      await guest(a!, key(), one, 1, changed),
++      await send(a!.phone, '/guest/orders', { qrId: b!.qr, observedSessionId: b!.id, items: items() }),
++      await send(nobody, '/guest/orders', { qrId: a!.qr, observedSessionId: a!.id, items: items() }),
++      await send(a!.phone, `/staff/sessions/${a!.id}/pos-orders`, { items: items() }),
++      await send(waiter, `/staff/sessions/${a!.id}/pos-orders`, { items: items(1, { ...dish, id: randomUUID() }) }),
++      await send(waiter, `/staff/sessions/${randomUUID()}/pos-orders`, { items: items() }),
++    ];
++    expect(answers.map((x) => [x.status, x.body.error?.code])).toEqual([
++      [409, 'PRICE_CHANGED'], [409, 'STALE_VISIT_CONTEXT'], [401, 'UNAUTHENTICATED'], [401, 'UNAUTHENTICATED'], [404, 'MENU_ITEM_NOT_FOUND'], [404, 'SESSION_NOT_FOUND'],
++    ]);
++    expect(await position()).toBe(from);
++    for (const v of [a!, b!]) expect(await ledger(v)).toEqual(NOTHING);
+   });
+ 
+-  it('says so, and stores nothing, when it finds no free number', async () => {
+-    const [old, a] = await visits(2);
+-    const t = sameMoment();
+-    await fill(old!, t, 2);
+-    await alsoHold(old!, 1800);
+-    const answer = await pos(a!);
+-    expect([answer.status, answer.body.error?.code]).toEqual([503, 'ORDER_NUMBER_UNAVAILABLE']);
+-    expect(await ledger(a!)).toEqual({ orders: [], items: 0, tasks: 0, charges: 0, total: 0, events: 0, deliveries: 0, audit: 0 });
+-    expect(await one.prisma.idempotencyRecord.count({ where: { operation: `staff.pos_orders.create:${a!.id}` } })).toBe(0);
++  /** Puts something else in the place of the sequence for the length of one test. The real one is kept aside and never moved. */
++  async function instead(sql: string, run: () => Promise<void>) {
++    await gate.query('ALTER SEQUENCE public.order_display_number_seq RENAME TO order_display_number_seq_aside');
++    try {
++      if (sql) await gate.query(sql);
++      await run();
++    } finally {
++      await gate.query(`DO $$ DECLARE k "char" := (SELECT relkind FROM pg_class WHERE oid = to_regclass('public.order_display_number_seq')); BEGIN
++        IF k = 'S' THEN DROP SEQUENCE public.order_display_number_seq; ELSIF k = 'r' THEN DROP TABLE public.order_display_number_seq; END IF; END $$`);
++      await gate.query('ALTER SEQUENCE public.order_display_number_seq_aside RENAME TO order_display_number_seq');
++    }
++  }
++  const startingAt = (n: string) => `CREATE SEQUENCE public.order_display_number_seq AS BIGINT START WITH ${n} INCREMENT BY 1 NO CYCLE CACHE 1`;
++
++  it('grows past six digits and past what a JavaScript number can hold, without losing a digit', async () => {
++    const [a] = await visits(1);
++    await instead(startingAt('999999'), async () => expect([numberOf(await pos(a!)), numberOf(await guest(a!))]).toEqual(['ORD-999999', 'ORD-1000000']));
++    await instead(startingAt('9007199254740993'), async () => expect(numberOf(await pos(a!))).toBe('ORD-9007199254740993'));
++  });
++
++  it.each([
++    ['is missing', '', 503, 'ORDER_NUMBER_UNAVAILABLE'],
++    ['has no number left', `${startingAt('9223372036854775807')}; SELECT nextval('public.order_display_number_seq')`, 503, 'ORDER_NUMBER_UNAVAILABLE'],
++    ['is something else (a fault of another kind is not disguised)', 'CREATE TABLE public.order_display_number_seq (n int)', 500, 'INTERNAL_ERROR'],
++  ] as const)('stores nothing, for guest and POS, when the sequence %s; afterwards the same request succeeds', async (_name, sql, status, code) => {
++    const [a] = await visits(1);
++    const [g, p] = [key(), key()];
++    await instead(sql, async () => {
++      for (const x of [await guest(a!, g), await pos(a!, p)]) {
++        expect([x.status, x.body.error?.code]).toEqual([status, code]);
++        expect(JSON.stringify(x.body)).not.toMatch(/order_display_number_seq|nextval|relation/);
++      }
++      expect(await ledger(a!)).toEqual(NOTHING);
++      expect(await keys(a!)).toBe(0);
++    });
++    expect([(await guest(a!, g)).status, (await pos(a!, p)).status]).toEqual([201, 201]);
++    expect((await ledger(a!)).orders).toHaveLength(2);
++  });
++
++  it('a sequence that was put back repeats a number: that order is refused, not renumbered, and stores nothing', async () => {
++    const [a, b] = await visits(2);
++    const taken = await pos(a!);
++    const was = await ledger(a!);
++    await instead(startingAt(String(count(numberOf(taken)))), async () => {
++      const x = await pos(b!);
++      expect([x.status, x.body.error?.code]).toEqual([503, 'ORDER_NUMBER_UNAVAILABLE']);
++      expect(await ledger(b!)).toEqual(NOTHING);
++      expect(await ledger(a!)).toEqual(was);
++    });
+   });
+ 
+-  it('keeps the format, and the database still refuses a duplicate from anywhere else', async () => {
++  it('the database refuses a duplicate from anywhere else', async () => {
+     const [a] = await visits(1);
+     const placed = [await guest(a!), await pos(a!)].map((x) => numberOf(x)!);
+-    for (const n of placed) expect(n).toMatch(FORMAT);
+     const copy = one.prisma.$executeRaw`UPDATE orders SET display_number = ${placed[0]!} WHERE display_number = ${placed[1]!}`;
+     await expect(copy).rejects.toThrow(/orders_restaurant_id_display_number_key|23505|Unique constraint/);
+   });
+diff --git a/apps/guest/src/features/cart/CartDrawer.tsx b/apps/guest/src/features/cart/CartDrawer.tsx
+index dd934a3..5c58736 100644
+--- a/apps/guest/src/features/cart/CartDrawer.tsx
++++ b/apps/guest/src/features/cart/CartDrawer.tsx
+@@ -6,6 +6,7 @@ import { Button, Panel, StateBanner } from '@dineflow/ui';
+ import { guestApi } from '../../lib/api.ts';
+ import { refetchAfterChange } from '../../lib/refetchAfterChange.ts';
+ import { useModalDialog } from '../../lib/useModalDialog.ts';
++import { NOTE_NOTICE } from '../menu/noteNotice.ts';
+ import { useGuestCartStore, type CartLineItem } from './cartStore.ts';
+ import { EarlierOrderNotice } from './EarlierOrderNotice.tsx';
+ import { checkEarlierOrder, isSending, sendOrder, toOrderItems } from './orderSubmission.ts';
+@@ -318,6 +319,11 @@ export function CartDrawer({
+                 );
+               })}
+             </div>
++            {lines.some((l) => l.instructions) && (
++              <p className="text-xs leading-relaxed" style={{ color: 'var(--df-text-secondary)' }}>
++                {NOTE_NOTICE}
++              </p>
++            )}
+ 
+             {quoteQuery.data && (
+               <Panel>
+diff --git a/apps/guest/src/features/cart/cartStore.ts b/apps/guest/src/features/cart/cartStore.ts
+index d2a5600..f5b3231 100644
+--- a/apps/guest/src/features/cart/cartStore.ts
++++ b/apps/guest/src/features/cart/cartStore.ts
+@@ -1,3 +1,4 @@
++import { normalizeNote } from '@dineflow/contracts';
+ import { create } from 'zustand';
+ import { createJSONStorage, persist } from 'zustand/middleware';
+ import { orphanAllSubmissions, orphanSubmission } from './submission.ts';
+@@ -39,7 +40,7 @@ export function buildCartLineKey(input: {
+   instructions: string | null;
+ }): string {
+   const sortedMods = [...input.modifierOptionIds].sort().join(',');
+-  const normInstr = (input.instructions ?? '').trim();
++  const normInstr = normalizeNote(input.instructions) ?? '';
+   return `${input.menuItemId}::${input.variantId ?? 'BASE'}::${sortedMods}::${normInstr}`;
+ }
+ 
+diff --git a/apps/guest/src/features/menu/DishDetailSheet.tsx b/apps/guest/src/features/menu/DishDetailSheet.tsx
+index 1c298d4..0829676 100644
+--- a/apps/guest/src/features/menu/DishDetailSheet.tsx
++++ b/apps/guest/src/features/menu/DishDetailSheet.tsx
+@@ -1,8 +1,9 @@
+ import { useState } from 'react';
+-import type { MenuItemDto } from '@dineflow/contracts';
++import { NOTE_MAX_LENGTH, normalizeNote, type MenuItemDto } from '@dineflow/contracts';
+ import { Button, StatusPill } from '@dineflow/ui';
+ import { useModalDialog } from '../../lib/useModalDialog.ts';
+ import type { CartLineItem } from '../cart/cartStore.ts';
++import { NOTE_NOTICE } from './noteNotice.ts';
+ 
+ function formatRupees(paiseStr: string | bigint): string {
+   const p = typeof paiseStr === 'bigint' ? Number(paiseStr) : Number(paiseStr);
+@@ -259,7 +260,8 @@ export function DishDetailSheet({
+             Kitchen note (optional)
+             <input
+               type="text"
+-              maxLength={240}
++              maxLength={NOTE_MAX_LENGTH}
++              aria-describedby="dish-note-notice"
+               value={instructions}
+               onChange={(e) => setInstructions(e.target.value)}
+               placeholder="e.g., less spicy, extra chutney"
+@@ -267,6 +269,9 @@ export function DishDetailSheet({
+               style={{ borderColor: 'var(--df-border-subtle)' }}
+             />
+           </label>
++          <p id="dish-note-notice" className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--df-text-secondary)' }}>
++            {NOTE_NOTICE}
++          </p>
+         </div>
+ 
+         <div className="mt-5 flex items-center justify-between gap-3">
+@@ -304,7 +309,7 @@ export function DishDetailSheet({
+                 quantity,
+                 unitPriceMinor: unitMinor.toString(),
+                 pricingVersion: item.pricingVersion,
+-                instructions: instructions.trim() ? instructions.trim() : null,
++                instructions: normalizeNote(instructions),
+               })
+             }
+           >
+diff --git a/apps/guest/src/features/orders/GuestOrdersView.tsx b/apps/guest/src/features/orders/GuestOrdersView.tsx
+index c79d32f..f7125aa 100644
+--- a/apps/guest/src/features/orders/GuestOrdersView.tsx
++++ b/apps/guest/src/features/orders/GuestOrdersView.tsx
+@@ -117,6 +117,11 @@ export function GuestOrdersView({
+                           {item.modifiers.map((m) => m.nameSnapshot).join(', ')}
+                         </p>
+                       )}
++                      {item.instructions && (
++                        <p className="text-xs italic [overflow-wrap:anywhere]" style={{ color: 'var(--df-text-secondary)' }}>
++                          Your note: {item.instructions}
++                        </p>
++                      )}
+                       {order.decisionStatus === 'PENDING' && (
+                         <p className="text-xs font-medium" style={{ color: 'var(--df-warning-text)' }}>
+                           Waiting for confirmation
+diff --git a/apps/guest/src/features/service/GuestServiceView.tsx b/apps/guest/src/features/service/GuestServiceView.tsx
+index 50ca4c0..cdb8629 100644
+--- a/apps/guest/src/features/service/GuestServiceView.tsx
++++ b/apps/guest/src/features/service/GuestServiceView.tsx
+@@ -1,4 +1,4 @@
+-import { useState } from 'react';
++import { useRef, useState } from 'react';
+ import { useMutation, useQueryClient } from '@tanstack/react-query';
+ import { DineFlowApiError } from '@dineflow/api-client';
+ import type {
+@@ -55,6 +55,8 @@ export function GuestServiceView({
+ }) {
+   const qc = useQueryClient();
+   const [error, setError] = useState<string | null>(null);
++  /** Known at once, unlike the pending state of the mutation: the second tap of a double tap comes before the next render. */
++  const sending = useRef(false);
+ 
+   const createMut = useMutation({
+     mutationFn: (requestType: ServiceRequestTypeDto) =>
+@@ -74,6 +76,9 @@ export function GuestServiceView({
+       setError(err instanceof DineFlowApiError ? err.message : 'Unable to send request. Please try again.');
+       void refetchAfterChange(qc, ['guest', 'service-requests', observedSessionId]);
+     },
++    onSettled: () => {
++      sending.current = false;
++    },
+   });
+ 
+   if (guestSession?.status !== 'APPROVED') {
+@@ -130,7 +135,11 @@ export function GuestServiceView({
+                 <Button
+                   variant={opt.type === 'BILL' ? 'primary' : 'secondary'}
+                   disabled={disabled}
+-                  onClick={() => createMut.mutate(opt.type)}
++                  onClick={() => {
++                    if (sending.current) return;
++                    sending.current = true;
++                    createMut.mutate(opt.type);
++                  }}
+                 >
+                   {alreadyActive ? 'Active' : opt.type === 'BILL' ? 'Request bill' : 'Request'}
+                 </Button>
+diff --git a/packages/contracts/src/orders/index.ts b/packages/contracts/src/orders/index.ts
+index 4b0ebf1..77ff267 100644
+--- a/packages/contracts/src/orders/index.ts
++++ b/packages/contracts/src/orders/index.ts
+@@ -17,13 +17,30 @@ export type OrderDecisionStatusDto = z.infer<typeof orderDecisionStatusSchema>;
+ export const kitchenTaskStatusSchema = z.enum(['QUEUED', 'PREPARING', 'READY', 'CANCELLED']);
+ export type KitchenTaskStatusDto = z.infer<typeof kitchenTaskStatusSchema>;
+ 
++/** D-18. Counted before cleaning, which never makes a note longer. */
++export const NOTE_MAX_LENGTH = 240;
++
++/**
++ * The one form in which a preparation note is kept and shown, for guest and POS alike (M3-NOTE-01): blanks of any kind become one
++ * space; control characters and those that turn the direction of text around are taken out; joiners, which Indic scripts need, stay.
++ * A note without anything to see is no note.
++ */
++export function normalizeNote(note: string | null | undefined): string | null {
++  const text = (note ?? '')
++    .replace(/[\s\u0085]+/gu, ' ')
++    .replace(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/gu, '')
++    .replace(/ {2,}/g, ' ')
++    .trim();
++  return /[^\s\p{Cf}]/u.test(text) ? text : null;
++}
++
+ export const orderLineInputSchema = z
+   .object({
+     menuItemId: z.string().uuid(),
+     variantId: z.string().uuid().nullable().optional(),
+     modifierOptionIds: z.array(z.string().uuid()).max(30).default([]),
+     quantity: z.number().int().min(1).max(20),
+-    instructions: z.string().trim().max(240).nullable().optional(),
++    instructions: z.string().trim().max(NOTE_MAX_LENGTH).nullable().optional(),
+     expectedPricingVersion: z.number().int().min(1).optional(),
+   })
+   .strict();
+diff --git a/scripts/verification/m3/claim-transition-preflight.test.mjs b/scripts/verification/m3/claim-transition-preflight.test.mjs
+index 5643a45..9020335 100644
+--- a/scripts/verification/m3/claim-transition-preflight.test.mjs
++++ b/scripts/verification/m3/claim-transition-preflight.test.mjs
+@@ -88,7 +88,7 @@ test('recognises every migration file exactly as it is checked out here', () =>
+     const onDisk = createHash('sha256').update(readFileSync(new URL(`${m.name}/migration.sql`, dir))).digest('hex');
+     assert.ok(m.checksums.includes(onDisk), m.name);
+   }
+-  assert.equal(MIGRATIONS.length, 10);
++  assert.equal(MIGRATIONS.length, 11);
+ });
+ 
+ test('refuses when a database rule is missing, different or not in force', async () => {
+diff --git a/scripts/verification/m3/m3b-registry.mjs b/scripts/verification/m3/m3b-registry.mjs
+index 502c374..4a18de7 100644
+--- a/scripts/verification/m3/m3b-registry.mjs
++++ b/scripts/verification/m3/m3b-registry.mjs
+@@ -11,11 +11,11 @@ const GUEST_SITE = 'https://guest.example.test';
+ /** Every file is run completely, and must contain exactly this many checks. */
+ export const SUITES = Object.freeze([
+   { id: 'static', kind: 'static', files: { dependency: 5 } },
+-  { id: 'preflight', kind: 'node', files: { 'scripts/verification/m3/claim-transition-preflight.test.mjs': 9 } },
++  { id: 'preflight', kind: 'node', files: { 'scripts/verification/m3/claim-transition-preflight.test.mjs': 9, 'scripts/verification/m3/order-sequence-preflight.test.mjs': 6 } },
+   { id: 'controls', kind: 'node', files: { 'scripts/verification/m3/verify-m3b.test.mjs': 10 } },
+   {
+     id: 'api-unit', kind: 'vitest', cwd: 'apps/api',
+-    files: { 'apps/api/src/config/guest-address.unit.test.ts': 17, 'apps/api/src/config/guest-claim-limits.unit.test.ts': 7 },
++    files: { 'apps/api/src/config/guest-address.unit.test.ts': 17, 'apps/api/src/config/guest-claim-limits.unit.test.ts': 7, [`${API}orders/tests/note.unit.test.ts`]: 20 },
+   },
+   {
+     id: 'guest', kind: 'vitest', cwd: 'apps/guest',
+@@ -23,6 +23,7 @@ export const SUITES = Object.freeze([
+       'apps/guest/src/lib/startOrdering.test.tsx': 22,
+       'apps/guest/src/features/cart/GuestOrderRetry.test.tsx': 6,
+       'apps/guest/src/features/cart/GuestOrderSettlement.test.tsx': 22,
++      'apps/guest/src/features/orders/GuestNotes.test.tsx': 5,
+     },
+   },
+   {
+@@ -43,7 +44,9 @@ export const SUITES = Object.freeze([
+       'apps/api/src/realtime/tests/guest-revoked-sync.int.test.ts': 16,
+       [`${API}orders/tests/release-pending-orders.int.test.ts`]: 53,
+       [`${API}orders/tests/legacy-first-order.int.test.ts`]: 20,
+-      [`${API}orders/tests/order-number.int.test.ts`]: 13,
++      [`${API}orders/tests/order-number.int.test.ts`]: 18,
++      [`${API}orders/tests/shared-dishes.int.test.ts`]: 8,
++      [`${API}orders/tests/guest-notes.int.test.ts`]: 9,
+       [`${API}restaurant/tests/qr-management.int.test.ts`]: 16,
+       [`${API}orders/tests/reconciliation.int.test.ts`]: 6,
+       [`${API}orders/tests/idempotency.int.test.ts`]: 3,
+@@ -61,6 +64,7 @@ export const SUITES = Object.freeze([
+       [`${E2E}pos-draft-visit.spec.ts`]: 9,
+       [`${E2E}visit-journey.spec.ts`]: 1,
+       'tests/e2e/m3c/staff-sync.spec.ts': 3,
++      'tests/e2e/m3d/guest-visit.spec.ts': 4,
+     },
+     tags: {
+       [`${E2E}guest-claim.spec.ts`]: ['claim', 'race', 'tabs', 'nolocks', 'lost', 'r04', 'turnover', 'expired', 'widths'],
+@@ -70,6 +74,7 @@ export const SUITES = Object.freeze([
+       [`${E2E}pos-draft-visit.spec.ts`]: ['path1', 'path2', 'path3', 'path3b', 'stale', 'lost', 'discard', 'widths', 'access'],
+       [`${E2E}visit-journey.spec.ts`]: ['journey'],
+       'tests/e2e/m3c/staff-sync.spec.ts': ['sync', 'snapshot', 'visits'],
++      'tests/e2e/m3d/guest-visit.spec.ts': ['number', 'notes', 'states', 'menu'],
+     },
+     /** Guest site address per QR test; the others use the address under test itself. */
+     guestSite: { test: GUEST_SITE, permanent: GUEST_SITE, missing: null },
+diff --git a/apps/api/prisma/migrations/20261224130000_m3d_order_display_number/migration.sql b/apps/api/prisma/migrations/20261224130000_m3d_order_display_number/migration.sql
+new file mode 100644
+index 0000000..c9cecb5
+--- /dev/null
++++ b/apps/api/prisma/migrations/20261224130000_m3d_order_display_number/migration.sql
+@@ -0,0 +1 @@
++CREATE SEQUENCE "public"."order_display_number_seq" AS BIGINT START WITH 1 INCREMENT BY 1 NO CYCLE CACHE 1;
+diff --git a/apps/api/src/modules/orders/tests/guest-notes.int.test.ts b/apps/api/src/modules/orders/tests/guest-notes.int.test.ts
+new file mode 100644
+index 0000000..7937169
+--- /dev/null
++++ b/apps/api/src/modules/orders/tests/guest-notes.int.test.ts
+@@ -0,0 +1,278 @@
++/**
++ * M3D CP10: preparation notes from the phone and the staff POS to the kitchen (M3-NOTE-01, 03, 04), and dishes that cannot be
++ * ordered (M3-GST-03, 04).
++ */
++import 'reflect-metadata';
++import { createHash, randomBytes, randomUUID } from 'node:crypto';
++import type { INestApplication } from '@nestjs/common';
++import { Test } from '@nestjs/testing';
++import { io, type Socket } from 'socket.io-client';
++import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
++import { AppModule } from '../../../app.module.js';
++import { GlobalHttpExceptionFilter } from '../../../common/filters/http-exception.filter.js';
++import { requestIdMiddleware } from '../../../common/middleware/request-id.middleware.js';
++import { PrismaService } from '../../../database/prisma.service.js';
++import { runDemoSeed } from '../../../database/seed.js';
++import { assertSafeIntegrationTestDatabase } from '../../../database/test-db-guard.js';
++import { assertSeededMenu } from '../../../testing/menu-fixture.js';
++import { AuthService } from '../../auth/auth.service.js';
++import { OutboxDispatcherService } from '../../outbox/outbox.dispatcher.js';
++import { SessionsService } from '../../sessions/sessions.service.js';
++
++const PASS = 'DineFlowDemo!2026';
++const ORIGIN = 'http://127.0.0.1:8080';
++type Item = { menuItemId: string; stationId: string; quantity: number; instructions: string | null; quotedUnitPriceMinor: string };
++type Json = Record<string, unknown> & { error?: { code: string; message: string }; id?: string; version?: number; items?: Item[]; orders?: Array<{ id: string; source: string; items: Item[] }> };
++type Answer = { status: number; body: Json; text: string };
++type Dish = { id: string; name: string; pricingVersion: number; stationId: string; basePriceMinor: bigint };
++type Visit = { id: string; qr: string; phone: Actor };
++type Line = { dish: Dish; instructions?: string | null; quantity?: number };
++const key = () => randomBytes(12).toString('hex');
++const MESSY = '  less\t\tspicy \u202Eplease\u202C\u0000\n<img src=x onerror=alert(1)>  ';
++const CLEAN = 'less spicy please <img src=x onerror=alert(1)>';
++
++let base: string;
++class Actor {
++  readonly jar = new Map<string, string>();
++  get cookie() {
++    return [...this.jar].map(([k, v]) => `${k}=${v}`).join('; ');
++  }
++  async send(method: string, path: string, body?: unknown, idempotencyKey = key()): Promise<Answer> {
++    const res = await fetch(`${base}/api/v1${path}`, {
++      method,
++      headers: {
++        'content-type': 'application/json', origin: ORIGIN, 'idempotency-key': idempotencyKey, ...(this.jar.size ? { cookie: this.cookie } : {}),
++        'x-csrf-token': this.jar.get('df_csrf') ?? this.jar.get('df_guest_csrf') ?? '',
++      },
++      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
++    });
++    for (const c of res.headers.getSetCookie()) {
++      const [name, value] = c.split(';')[0]!.split('=') as [string, string];
++      this.jar.set(name, value);
++    }
++    const text = await res.text();
++    return { status: res.status, text, body: JSON.parse(text || '{}') as Json };
++  }
++}
++
++describe('M3D CP10 notes and orderable dishes (PostgreSQL integration)', () => {
++  let app: INestApplication;
++  let prisma: PrismaService;
++  let restaurantId: string;
++  let rasam: Dish;
++  let dosa: Dish;
++  let dosaCook: { id: string; login: string };
++  let movedStation: { userId: string; stationId: string } | null = null;
++  const [owner, waiter, kitchen, cook] = [new Actor(), new Actor(), new Actor(), new Actor()];
++  const sockets: Socket[] = [];
++  let nextTable = 0;
++
++  beforeAll(async () => {
++    if (!process.env.TEST_DATABASE_URL) throw new Error('TEST_DATABASE_URL must be set to a run-owned disposable database');
++    process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
++    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
++    app = moduleRef.createNestApplication();
++    app.setGlobalPrefix('api/v1');
++    app.use(requestIdMiddleware);
++    app.useGlobalFilters(new GlobalHttpExceptionFilter());
++    await app.listen(0, '127.0.0.1');
++    base = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}`;
++    prisma = moduleRef.get(PrismaService);
++    await assertSafeIntegrationTestDatabase(prisma);
++    const seedEnabled = process.env.DEMO_SEED_ENABLED;
++    process.env.DEMO_SEED_ENABLED = 'true';
++    try {
++      await runDemoSeed(prisma, PASS);
++    } finally {
++      if (seedEnabled === undefined) delete process.env.DEMO_SEED_ENABLED;
++      else process.env.DEMO_SEED_ENABLED = seedEnabled;
++    }
++    await assertSeededMenu(prisma);
++    app.get(AuthService).resetRateLimiter();
++    restaurantId = (await prisma.restaurant.findUniqueOrThrow({ where: { slug: 'ramanam' } })).id;
++    const find = (name: string) =>
++      prisma.menuItem.findFirstOrThrow({ where: { restaurantId, name }, select: { id: true, name: true, pricingVersion: true, stationId: true, basePriceMinor: true } });
++    [rasam, dosa] = [await find('Rasam'), await find('Plain Dosa')];
++    expect(rasam.stationId).not.toBe(dosa.stationId);
++    // A cook of their own for the Dosa station; the seeded cook keeps the others.
++    const seeded = await prisma.user.findFirstOrThrow({ where: { login: 'kitchen@ramanam.demo' } });
++    const role = await prisma.role.findUniqueOrThrow({ where: { key: 'KITCHEN' } });
++    dosaCook = await prisma.user.create({
++      data: { restaurantId, name: 'Dosa Cook', login: `cp10-${randomUUID()}@ramanam.demo`, passwordHash: seeded.passwordHash, active: true, userRoles: { create: { roleId: role.id } } },
++    });
++    await prisma.kitchenStaffAssignment.updateMany({ where: { userId: seeded.id, stationId: dosa.stationId }, data: { userId: dosaCook.id } });
++    movedStation = { userId: seeded.id, stationId: dosa.stationId };
++    for (const [who, login] of [[owner, 'owner@ramanam.demo'], [waiter, 'waiter@ramanam.demo'], [kitchen, 'kitchen@ramanam.demo'], [cook, dosaCook.login]] as const) {
++      expect((await who.send('POST', '/auth/login', { login, password: PASS })).status).toBe(200);
++    }
++  }, 180_000);
++  afterEach(() => {
++    for (const s of sockets.splice(0)) s.close();
++  });
++  afterAll(async () => {
++    try {
++      if (restaurantId) {
++        const visit = { table: { restaurantId, tableNumber: { startsWith: 'NT' } } };
++        await prisma.kitchenTask.deleteMany({ where: { orderItem: { order: { session: visit } } } });
++        await prisma.billItem.deleteMany({ where: { bill: { session: visit } } });
++        await prisma.orderItem.deleteMany({ where: { order: { session: visit } } });
++        await prisma.order.deleteMany({ where: { session: visit } });
++        await prisma.bill.deleteMany({ where: { session: visit } });
++        await prisma.guestCredential.deleteMany({ where: { session: visit } });
++        await prisma.guestBootstrap.deleteMany({ where: { session: visit } });
++        await prisma.waiterAssignment.deleteMany({ where: { session: visit } });
++        await prisma.diningSession.deleteMany({ where: visit });
++        await prisma.restaurantTable.deleteMany({ where: visit.table });
++      }
++      if (movedStation) await prisma.kitchenStaffAssignment.updateMany({ where: { userId: dosaCook.id }, data: { userId: movedStation.userId } });
++      if (dosaCook) {
++        await prisma.staffSession.deleteMany({ where: { userId: dosaCook.id } });
++        await prisma.userRole.deleteMany({ where: { userId: dosaCook.id } });
++        await prisma.user.delete({ where: { id: dosaCook.id } });
++      }
++      if (prisma) await assertSeededMenu(prisma);
++    } finally {
++      await app?.close();
++    }
++  });
++
++  async function openVisit(): Promise<Visit> {
++    app.get(SessionsService).resetRateLimiter();
++    const area = await prisma.diningArea.findFirstOrThrow({ where: { name: 'Main Hall' } });
++    const table = await owner.send('POST', '/admin/tables', { areaId: area.id, tableNumber: `NT${++nextTable}`, capacity: 4 });
++    const { id: primaryWaiterId } = await prisma.user.findFirstOrThrow({ where: { login: 'waiter@ramanam.demo' } });
++    const visit = await waiter.send('POST', '/staff/sessions', { tableId: table.body.id, guestCount: 2, primaryWaiterId });
++    expect([table.status, visit.status]).toEqual([201, 201]);
++    const place = { qrId: table.body.qrIdentifier as string, observedSessionId: visit.body.id! };
++    const phone = new Actor();
++    expect((await phone.send('POST', '/guest/sessions/bootstrap', place)).status).toBe(200);
++    expect((await phone.send('POST', '/guest/sessions/claim', place)).status).toBe(200);
++    return { id: visit.body.id!, qr: place.qrId, phone };
++  }
++  const items = (lines: Line[]) => lines.map((l) => ({ menuItemId: l.dish.id, quantity: l.quantity ?? 1, expectedPricingVersion: l.dish.pricingVersion, instructions: l.instructions }));
++  const guest = (v: Visit, lines: Line[], k = key()) => v.phone.send('POST', '/guest/orders', { qrId: v.qr, observedSessionId: v.id, items: items(lines) }, k);
++  const pos = (v: Visit, lines: Line[], k = key()) => waiter.send('POST', `/staff/sessions/${v.id}/pos-orders`, { items: items(lines) }, k);
++  const accept = (order: Json) => waiter.send('POST', `/staff/orders/${order.id}/accept`, { expectedVersion: order.version });
++  const notes = (a: Answer) => a.body.items!.map((i) => i.instructions);
++  const total = async (v: Visit) => Number((await prisma.bill.findUniqueOrThrow({ where: { sessionId: v.id } })).subtotalMinor);
++
++  it.each([['guest', guest], ['POS', pos]] as const)('M3-NOTE-01: %s: a note is stored clean, the same way for both; an empty one is none', async (_name, send) => {
++    const v = await openVisit();
++    const answer = await send(v, [{ dish: rasam, instructions: MESSY }, { dish: rasam, instructions: ' \u200B\u0007 ' }, { dish: rasam, instructions: `क्\u200Dष कम` }, { dish: rasam }]);
++    expect(answer.status, answer.text).toBe(201);
++    expect(notes(answer)).toEqual([CLEAN, null, 'क्\u200Dष कम', null]);
++    expect((await prisma.orderItem.findMany({ where: { orderId: answer.body.id! }, orderBy: { createdAt: 'asc' } })).map((i) => i.instructions)).toEqual(notes(answer));
++    const tooLong = await send(v, [{ dish: rasam, instructions: 'x'.repeat(241) }]);
++    expect([tooLong.status, tooLong.body.error?.code]).toEqual([400, 'VALIDATION_ERROR']);
++  });
++
++  it('M3-I-NOTE-02, M3-NOTE-03: two notes on one dish are two lines, each at its station, and cost nothing', async () => {
++    const v = await openVisit();
++    const placed = await guest(v, [{ dish: rasam, instructions: 'less salt' }, { dish: rasam, instructions: 'no garlic' }, { dish: dosa, instructions: 'crisp' }]);
++    expect((await accept(placed.body)).status).toBe(200);
++    expect(await total(v)).toBe(2 * Number(rasam.basePriceMinor) + Number(dosa.basePriceMinor));
++    const tasks = await prisma.kitchenTask.findMany({ where: { orderItem: { orderId: placed.body.id! } }, include: { orderItem: true } });
++    expect(tasks.map((t) => [t.stationId === t.orderItem.stationId, t.orderItem.instructions]).sort()).toEqual([[true, 'crisp'], [true, 'less salt'], [true, 'no garlic']]);
++    const same = await openVisit();
++    const plain = await guest(same, [{ dish: rasam, quantity: 2 }, { dish: dosa }]);
++    expect((await accept(plain.body)).status).toBe(200);
++    expect(await total(same)).toBe(await total(v));
++    const lines = await prisma.billItem.findMany({ where: { bill: { sessionId: v.id } } });
++    expect(JSON.stringify(lines.map((l) => l.descriptionSnapshot))).not.toMatch(/salt|garlic|crisp/);
++  });
++
++  it('M3-S17, M3-NOTE-04: a cook gets neither task nor note of another station, by request or by socket', async () => {
++    const v = await openVisit();
++    const seen: Record<string, string[]> = { kitchen: [], cook: [] };
++    for (const [name, who] of [['kitchen', kitchen], ['cook', cook]] as const) {
++      const socket = io(base, { path: '/socket.io', transports: ['websocket'], reconnection: false, extraHeaders: { origin: ORIGIN, cookie: who.cookie } });
++      sockets.push(socket);
++      socket.onAny((event: string, body: unknown) => seen[name]!.push(JSON.stringify([event, body])));
++    }
++    await expect.poll(() => Object.values(seen).every((l) => l.some((f) => f.startsWith('["df:ready"')))).toBe(true);
++    const placed = await guest(v, [{ dish: rasam, instructions: 'SECRET-RASAM' }, { dish: dosa, instructions: 'SECRET-DOSA' }]);
++    expect((await accept(placed.body)).status).toBe(200);
++    await app.get(OutboxDispatcherService).dispatchPending(200, { allowWhilePaused: true });
++    const read = (who: Actor, station: string) => who.send('GET', `/kitchen/stations/${station}/tasks`);
++    const [own, foreign, cooks, cooksForeign] = [await read(kitchen, rasam.stationId), await read(kitchen, dosa.stationId), await read(cook, dosa.stationId), await read(cook, rasam.stationId)];
++    expect([own.status, foreign.status, cooks.status, cooksForeign.status]).toEqual([200, 403, 200, 403]);
++    expect([own.text.includes('SECRET-RASAM'), own.text.includes('SECRET-DOSA')]).toEqual([true, false]);
++    expect([cooks.text.includes('SECRET-DOSA'), cooks.text.includes('SECRET-RASAM')]).toEqual([true, false]);
++    expect(foreign.text + cooksForeign.text).not.toContain('SECRET');
++    await expect.poll(() => [seen.kitchen!, seen.cook!].every((l) => l.some((f) => f.includes('order.accepted')))).toBe(true);
++    expect(JSON.stringify(seen)).not.toContain('SECRET');
++    // One started task: only its own station hears of it.
++    const task = await prisma.kitchenTask.findFirstOrThrow({ where: { orderItem: { orderId: placed.body.id! }, stationId: dosa.stationId } });
++    const before = { kitchen: seen.kitchen!.length, cook: seen.cook!.length };
++    expect((await kitchen.send('POST', `/kitchen/tasks/${task.id}/start`, { expectedVersion: task.version })).status).toBe(403);
++    expect((await cook.send('POST', `/kitchen/tasks/${task.id}/start`, { expectedVersion: task.version })).status).toBe(201);
++    await app.get(OutboxDispatcherService).dispatchPending(200, { allowWhilePaused: true });
++    await expect.poll(() => seen.cook!.length).toBeGreaterThan(before.cook);
++    expect(seen.kitchen!.slice(before.kitchen).join()).not.toContain(dosa.stationId);
++  });
++
++  it('M3-GST-05: guests read the notes of the orders sent from the table, never what staff wrote for the kitchen; other visits and stale phones read nothing', async () => {
++    const [v, other] = [await openVisit(), await openVisit()];
++    expect((await guest(v, [{ dish: rasam, instructions: 'my own words' }])).status).toBe(201);
++    expect((await pos(v, [{ dish: rasam, instructions: 'STAFF ONLY regular guest, be quick' }])).status).toBe(201);
++    const mine = await v.phone.send('GET', '/guest/orders');
++    expect(mine.body.orders!.map((o) => [o.source, o.items[0]!.instructions]).sort()).toEqual([['POS', null], ['QR', 'my own words']]);
++    expect(mine.text).not.toContain('STAFF ONLY');
++    const theirs = await other.phone.send('GET', '/guest/orders');
++    expect([theirs.status, theirs.body.orders]).toEqual([200, []]);
++    const inbox = await waiter.send('GET', `/staff/orders?sessionId=${v.id}`);
++    expect(inbox.text).toContain('STAFF ONLY');
++    const credential = await prisma.guestCredential.findFirstOrThrow({ where: { sessionId: v.id, status: 'APPROVED' } });
++    await prisma.guestCredential.update({ where: { id: credential.id }, data: { status: 'REVOKED', revokedAt: new Date() } });
++    expect((await v.phone.send('GET', '/guest/orders')).status).toBe(401);
++    expect((await guest(v, [{ dish: rasam }])).status).toBe(401);
++  });
++
++  it('M3-I-NOTE-04: old notes stay as they were written, also when their order is accepted', async () => {
++    const v = await openVisit();
++    const placed = await guest(v, [{ dish: rasam, instructions: 'x' }, { dish: rasam }]);
++    const old = 'written  before\tM3D ';
++    const line = await prisma.orderItem.findFirstOrThrow({ where: { orderId: placed.body.id!, instructions: 'x' } });
++    await prisma.orderItem.update({ where: { id: line.id }, data: { instructions: old } });
++    const accepted = await accept(placed.body);
++    expect(accepted.status).toBe(200);
++    expect(notes(accepted).sort()).toEqual([null, old].sort());
++    expect((await prisma.orderItem.findUniqueOrThrow({ where: { id: line.id } })).instructions).toBe(old);
++  });
++
++  it.each([['guest', guest], ['POS', pos]] as const)('M3-I-NOTE-04: %s: a request first sent to the version before M3D is recognised when it is repeated, not refused', async (_name, send) => {
++    const v = await openVisit();
++    const k = key();
++    const lines = [{ dish: rasam, instructions: ' two  blanks ' }];
++    const first = await send(v, lines, k);
++    expect(first.status).toBe(201);
++    const record = await prisma.idempotencyRecord.findFirstOrThrow({ where: { idempotencyKey: k } });
++    // Exactly what the version before computed: the request as parsed, its note only trimmed.
++    const parsed = { menuItemId: rasam.id, modifierOptionIds: [], quantity: 1, instructions: 'two  blanks', expectedPricingVersion: rasam.pricingVersion };
++    const request = send === guest ? { qrId: v.qr, observedSessionId: v.id, items: [parsed] } : { sessionId: v.id, items: [parsed] };
++    expect(record.requestHash).toBe(createHash('sha256').update(JSON.stringify(request)).digest('hex'));
++    const again = await send(v, lines, k);
++    expect([again.status, again.body.id]).toEqual([201, first.body.id]);
++    const changed = await send(v, [{ dish: rasam, instructions: 'something else' }], k);
++    expect([changed.status, changed.body.error?.code]).toEqual([409, 'IDEMPOTENCY_CONFLICT']);
++    expect(await prisma.order.count({ where: { sessionId: v.id } })).toBe(1);
++  });
++
++  it('M3-I-GST-03: a dish that is sold out or has no price is refused by name, for guest and POS; no order is made', async () => {
++    const v = await openVisit();
++    const noPrice = await prisma.menuItem.findFirstOrThrow({ where: { restaurantId, pricingStatus: 'PRICE_REQUIRED' }, select: { id: true, name: true, pricingVersion: true, stationId: true, basePriceMinor: true } });
++    await prisma.menuItem.update({ where: { id: rasam.id }, data: { available: false } });
++    try {
++      for (const send of [guest, pos]) {
++        for (const dish of [rasam, noPrice]) {
++          const x = await send(v, [{ dish: dosa }, { dish }]);
++          expect([409, 422]).toContain(x.status);
++          expect(x.body.error!.message).toContain(dish.name);
++        }
++      }
++    } finally {
++      await prisma.menuItem.update({ where: { id: rasam.id }, data: { available: true } });
++    }
++    expect(await prisma.order.count({ where: { sessionId: v.id } })).toBe(0);
++  });
++});
+diff --git a/apps/api/src/modules/orders/tests/note.unit.test.ts b/apps/api/src/modules/orders/tests/note.unit.test.ts
+new file mode 100644
+index 0000000..50c95d7
+--- /dev/null
++++ b/apps/api/src/modules/orders/tests/note.unit.test.ts
+@@ -0,0 +1,39 @@
++import { describe, expect, it } from 'vitest';
++import { NOTE_MAX_LENGTH, normalizeNote, orderLineInputSchema } from '@dineflow/contracts';
++
++const at = (...codes: number[]) => String.fromCodePoint(...codes);
++
++describe('M3-U-NOTE-01 preparation notes', () => {
++  it.each([
++    ['nothing', null, null],
++    ['missing', undefined, null],
++    ['only blanks', '  \t \n ', null],
++    ['spaces around', '  less spicy  ', 'less spicy'],
++    ['runs of blanks, tabs and lines', 'less   spicy\t\tno\r\n\r\nonion', 'less spicy no onion'],
++    ['no-break, em and ideographic space, line separator', `a${at(0xa0, 0x2003)}b${at(0x3000)}c${at(0x2028)}d`, 'a b c d'],
++    ['next line, a control character that separates', `one${at(0x85)}two`, 'one two'],
++    ['control characters', `ex${at(0)}tra${at(7)} chut${at(0x1b)}ney${at(0x7f, 0x9b)}`, 'extra chutney'],
++    ['only control characters', at(0, 1, 2, 0x7f), null],
++    ['bidi embedding and override', `${at(0x202e)}ycips on${at(0x202c)}`, 'ycips on'],
++    ['bidi isolates', `${at(0x2066)}no${at(0x2069)} ${at(0x2068)}salt${at(0x2069)}`, 'no salt'],
++    ['only characters nobody can see', at(0x200b, 0x200d, 0x2060), null],
++    ['Hindi with a joiner', `क्${at(0x200d)}ष कम मिर्च`, `क्${at(0x200d)}ष कम मिर्च`],
++    ['Malayalam and Bengali with joiners', `ന്${at(0x200d)} র${at(0x200d)}্যা`, `ന്${at(0x200d)} র${at(0x200d)}্যা`],
++    ['a non-joiner', `क्${at(0x200c)}ष`, `क्${at(0x200c)}ष`],
++    ['Tamil, Telugu, Gujarati', 'காரம் குறைவாக తక్కువ కారం ઓછું તીખું', 'காரம் குறைவாக తక్కువ కారం ઓછું તીખું'],
++    ['Arabic with a direction mark', `بدون بصل${at(0x200f)} 2`, `بدون بصل${at(0x200f)} 2`],
++    ['a joined emoji', '👨‍👩‍👧 share', '👨‍👩‍👧 share'],
++    ['markup, which stays plain text', '<b>no</b> <script>alert(1)</script> &amp;', '<b>no</b> <script>alert(1)</script> &amp;'],
++  ])('%s', (_name, given, expected) => {
++    expect(normalizeNote(given)).toBe(expected);
++    expect(normalizeNote(normalizeNote(given))).toBe(expected);
++  });
++
++  it('is limited to 240 characters for guest and POS alike, and cleaning never makes it longer', () => {
++    const line = (instructions: string) => orderLineInputSchema.safeParse({ menuItemId: '00000000-0000-4000-8000-000000000001', quantity: 1, instructions }).success;
++    expect(NOTE_MAX_LENGTH).toBe(240);
++    expect([line('x'.repeat(240)), line('x'.repeat(241)), line(` ${'x'.repeat(240)} `)]).toEqual([true, false, true]);
++    const long = `${at(0x202e)}${'a\tb'.repeat(79)}`;
++    expect(normalizeNote(long)!.length).toBeLessThanOrEqual(long.length);
++  });
++});
+diff --git a/apps/api/src/modules/orders/tests/shared-dishes.int.test.ts b/apps/api/src/modules/orders/tests/shared-dishes.int.test.ts
+new file mode 100644
+index 0000000..0c53698
+--- /dev/null
++++ b/apps/api/src/modules/orders/tests/shared-dishes.int.test.ts
+@@ -0,0 +1,278 @@
++/**
++ * M3-SYNC-06 (F-NEW-04, M3-S02): orders for the same dishes from different visits never end in a deadlock, and the menu still
++ * cannot change under an order that is being priced. Every meeting is arranged with locks and checked; nothing relies on timing.
++ */
++import 'reflect-metadata';
++import { randomBytes } from 'node:crypto';
++import type { INestApplication } from '@nestjs/common';
++import { Test } from '@nestjs/testing';
++import pg from 'pg';
++import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
++import { AppModule } from '../../../app.module.js';
++import { GlobalHttpExceptionFilter } from '../../../common/filters/http-exception.filter.js';
++import { requestIdMiddleware } from '../../../common/middleware/request-id.middleware.js';
++import { PrismaService } from '../../../database/prisma.service.js';
++import { runDemoSeed } from '../../../database/seed.js';
++import { assertSafeIntegrationTestDatabase } from '../../../database/test-db-guard.js';
++import { assertSeededMenu } from '../../../testing/menu-fixture.js';
++import { AuthService } from '../../auth/auth.service.js';
++import { SessionsService } from '../../sessions/sessions.service.js';
++
++const PASS = 'DineFlowDemo!2026';
++const ORIGIN = 'http://127.0.0.1:8080';
++const HOLD = 77_001;
++const HELD_QUANTITY = 7;
++type Json = Record<string, unknown> & { error?: { code: string; message: string }; id?: string; version?: number };
++type Answer = { status: number; body: Json };
++type Dish = { id: string; name: string; pricingVersion: number; version: number };
++type Line = { dish: Dish; quantity: number };
++const key = () => randomBytes(12).toString('hex');
++
++describe('M3D CP09 orders for the same dishes (PostgreSQL integration)', () => {
++  let app: INestApplication;
++  let base: string;
++  let prisma: PrismaService;
++  let gate: pg.Client;
++  let restaurantId: string;
++  let low: Dish;
++  let high: Dish;
++  let nextTable = 0;
++
++  class Actor {
++    readonly jar = new Map<string, string>();
++    async send(method: string, path: string, body?: unknown, idempotencyKey = key()): Promise<Answer> {
++      const res = await fetch(`${base}${path}`, {
++        method,
++        headers: {
++          'content-type': 'application/json', origin: ORIGIN, 'idempotency-key': idempotencyKey,
++          ...(this.jar.size ? { cookie: [...this.jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {}),
++          'x-csrf-token': this.jar.get('df_csrf') ?? this.jar.get('df_guest_csrf') ?? '',
++        },
++        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
++      });
++      for (const c of res.headers.getSetCookie()) {
++        const [name, value] = c.split(';')[0]!.split('=') as [string, string];
++        this.jar.set(name, value);
++      }
++      return { status: res.status, body: (await res.json()) as Json };
++    }
++  }
++  const owner = new Actor();
++  const waiter = new Actor();
++  type Visit = { id: string; qr: string; phone: Actor };
++
++  /** A guest's order line of HELD_QUANTITY waits, before it is written, until the gate lets go. The lines before it are already written. */
++  const HOLD_TRIGGER = `
++    CREATE FUNCTION test_hold_line() RETURNS trigger LANGUAGE plpgsql AS $$
++    BEGIN PERFORM pg_advisory_xact_lock_shared(${HOLD}); RETURN NEW; END $$;
++    CREATE TRIGGER test_hold_line BEFORE INSERT ON order_items FOR EACH ROW WHEN (NEW.quantity = ${HELD_QUANTITY}) EXECUTE FUNCTION test_hold_line();`;
++  const dropTrigger = 'DROP TRIGGER IF EXISTS test_hold_line ON order_items; DROP FUNCTION IF EXISTS test_hold_line();';
++
++  beforeAll(async () => {
++    if (!process.env.TEST_DATABASE_URL) throw new Error('TEST_DATABASE_URL must be set to a run-owned disposable database');
++    process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
++    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
++    app = moduleRef.createNestApplication();
++    app.setGlobalPrefix('api/v1');
++    app.use(requestIdMiddleware);
++    app.useGlobalFilters(new GlobalHttpExceptionFilter());
++    await app.listen(0, '127.0.0.1');
++    base = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}/api/v1`;
++    prisma = moduleRef.get(PrismaService);
++    await assertSafeIntegrationTestDatabase(prisma);
++    const seedEnabled = process.env.DEMO_SEED_ENABLED;
++    process.env.DEMO_SEED_ENABLED = 'true';
++    try {
++      await runDemoSeed(prisma, PASS);
++    } finally {
++      if (seedEnabled === undefined) delete process.env.DEMO_SEED_ENABLED;
++      else process.env.DEMO_SEED_ENABLED = seedEnabled;
++    }
++    await assertSeededMenu(prisma);
++    app.get(AuthService).resetRateLimiter();
++    for (const [who, role] of [[owner, 'owner'], [waiter, 'waiter']] as const) {
++      expect((await who.send('POST', '/auth/login', { login: `${role}@ramanam.demo`, password: PASS })).status).toBe(200);
++    }
++    restaurantId = (await prisma.restaurant.findUniqueOrThrow({ where: { slug: 'ramanam' } })).id;
++    gate = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
++    await gate.connect();
++    await gate.query(dropTrigger + HOLD_TRIGGER);
++  }, 180_000);
++
++  const dishes = async () => {
++    const found = await prisma.menuItem.findMany({
++      where: { restaurantId, name: { in: ['Rasam', 'Plain Dosa'] } }, orderBy: { id: 'asc' }, select: { id: true, name: true, pricingVersion: true, version: true },
++    });
++    [low, high] = found as [Dish, Dish];
++    expect(found).toHaveLength(2);
++  };
++  afterEach(async () => {
++    await gate.query('ROLLBACK');
++    await gate.query('SELECT pg_advisory_unlock_all()');
++  });
++  afterAll(async () => {
++    try {
++      if (gate) await gate.query(dropTrigger);
++      if (restaurantId) {
++        const visit = { table: { restaurantId, tableNumber: { startsWith: 'SD' } } };
++        await prisma.kitchenTask.deleteMany({ where: { orderItem: { order: { session: visit } } } });
++        await prisma.billItem.deleteMany({ where: { bill: { session: visit } } });
++        await prisma.orderItem.deleteMany({ where: { order: { session: visit } } });
++        await prisma.order.deleteMany({ where: { session: visit } });
++        await prisma.bill.deleteMany({ where: { session: visit } });
++        await prisma.guestCredential.deleteMany({ where: { session: visit } });
++        await prisma.guestBootstrap.deleteMany({ where: { session: visit } });
++        await prisma.waiterAssignment.deleteMany({ where: { session: visit } });
++        await prisma.diningSession.deleteMany({ where: visit });
++        await prisma.restaurantTable.deleteMany({ where: visit.table });
++        await assertSeededMenu(prisma);
++      }
++    } finally {
++      await gate?.end();
++      await app?.close();
++    }
++  });
++
++  async function openVisit(): Promise<Visit> {
++    app.get(SessionsService).resetRateLimiter();
++    const area = await prisma.diningArea.findFirstOrThrow({ where: { name: 'Main Hall' } });
++    const table = await owner.send('POST', '/admin/tables', { areaId: area.id, tableNumber: `SD${++nextTable}`, capacity: 4 });
++    const { id: primaryWaiterId } = await prisma.user.findFirstOrThrow({ where: { login: 'waiter@ramanam.demo' } });
++    const visit = await waiter.send('POST', '/staff/sessions', { tableId: table.body.id, guestCount: 2, primaryWaiterId });
++    expect([table.status, visit.status]).toEqual([201, 201]);
++    const place = { qrId: table.body.qrIdentifier as string, observedSessionId: visit.body.id! };
++    const phone = new Actor();
++    expect((await phone.send('POST', '/guest/sessions/bootstrap', place)).status).toBe(200);
++    expect((await phone.send('POST', '/guest/sessions/claim', place)).status).toBe(200);
++    return { id: visit.body.id!, qr: place.qrId, phone };
++  }
++  const items = (lines: Line[]) => lines.map((l) => ({ menuItemId: l.dish.id, quantity: l.quantity, expectedPricingVersion: l.dish.pricingVersion }));
++  const guest = (v: Visit, lines: Line[]) => v.phone.send('POST', '/guest/orders', { qrId: v.qr, observedSessionId: v.id, items: items(lines) });
++  const pos = (v: Visit, lines: Line[]) => waiter.send('POST', `/staff/sessions/${v.id}/pos-orders`, { items: items(lines) });
++  const accept = (order: Json) => waiter.send('POST', `/staff/orders/${order.id}/accept`, { expectedVersion: order.version });
++  const ledger = async (v: Visit) => {
++    const order = { sessionId: v.id };
++    return {
++      orders: (await prisma.order.findMany({ where: order, orderBy: { createdAt: 'asc' } })).map((o) => `${o.source} ${o.decisionStatus}`),
++      lines: await prisma.orderItem.count({ where: { order } }),
++      tasks: await prisma.kitchenTask.count({ where: { orderItem: { order } } }),
++      charges: await prisma.billItem.count({ where: { bill: { sessionId: v.id } } }),
++      subtotal: Number((await prisma.bill.findUniqueOrThrow({ where: { sessionId: v.id } })).subtotalMinor),
++    };
++  };
++  const price = async (d: Dish) => Number((await prisma.menuItem.findUniqueOrThrow({ where: { id: d.id } })).basePriceMinor);
++
++  /** Sessions of this database that wait for a lock, with what they wait for. */
++  const waiting = async () =>
++    (await gate.query<{ pid: number; event: string; blockers: number[] }>(
++      `SELECT pid, wait_event AS event, pg_blocking_pids(pid) AS blockers FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' AND pid <> pg_backend_pid()`,
++    )).rows;
++  const deadlocks = async () => {
++    await gate.query('SELECT pg_stat_clear_snapshot()');
++    return Number((await gate.query('SELECT deadlocks FROM pg_stat_database WHERE datname = current_database()')).rows[0].deadlocks);
++  };
++  const settled = (p: Promise<Answer>) => {
++    const s = { done: false };
++    void p.finally(() => (s.done = true)).catch(() => {});
++    return s;
++  };
++
++  /**
++   * The guest's first line is written and its second is held. Then staff order or accept the same dishes and either finish or wait
++   * for the guest. Only then may the guest go on. With a lock that also blocks foreign keys, this is a deadlock every time.
++   */
++  async function meet(guestCart: Dish[], staff: 'POS' | 'accept') {
++    const [a, b] = [await openVisit(), await openVisit()];
++    let waitingOrder: Json = {};
++    if (staff === 'accept') {
++      const placed = await guest(b, [{ dish: low, quantity: 1 }, { dish: high, quantity: 1 }]);
++      expect(placed.status).toBe(201);
++      waitingOrder = placed.body;
++    }
++    const before = await deadlocks();
++    await gate.query('SELECT pg_advisory_lock($1)', [HOLD]);
++    const guestAnswer = guest(a, [{ dish: guestCart[0]!, quantity: 1 }, { dish: guestCart[1]!, quantity: HELD_QUANTITY }]);
++    await expect.poll(async () => (await waiting()).filter((w) => w.event === 'advisory').length, { timeout: 4_000, interval: 10 }).toBe(1);
++    const guestPid = (await waiting())[0]!.pid;
++    const staffAnswer = staff === 'POS' ? pos(b, [{ dish: high, quantity: 1 }, { dish: low, quantity: 1 }]) : accept(waitingOrder);
++    const staffState = settled(staffAnswer);
++    let staffWaitedForGuest = false;
++    await expect.poll(async () => (staffWaitedForGuest ||= (await waiting()).some((w) => w.blockers.includes(guestPid))) || staffState.done, { timeout: 4_000, interval: 10 }).toBe(true);
++    await gate.query('SELECT pg_advisory_unlock($1)', [HOLD]);
++    const answers = await Promise.all([guestAnswer, staffAnswer]);
++    return { a, b, statuses: answers.map((x) => x.status), staffWaitedForGuest, deadlocks: (await deadlocks()) - before };
++  }
++
++  it.each([
++    ['POS', 'highest dish first', true], ['POS', 'lowest dish first', false], ['accept', 'highest dish first', true], ['accept', 'lowest dish first', false],
++  ] as const)('M3-S02: a guest order being written and a staff %s for the same dishes, %s: both succeed', async (staff, _name, highFirst) => {
++    await dishes();
++    const r = await meet(highFirst ? [high, low] : [low, high], staff);
++    expect(r).toMatchObject({ statuses: [201, staff === 'POS' ? 201 : 200], staffWaitedForGuest: false, deadlocks: 0 });
++    expect(await ledger(r.a)).toEqual({ orders: ['QR PENDING'], lines: 2, tasks: 0, charges: 0, subtotal: 0 });
++    expect(await ledger(r.b)).toEqual({ orders: [`${staff === 'POS' ? 'POS' : 'QR'} ACCEPTED`], lines: 2, tasks: 2, charges: 2, subtotal: (await price(low)) + (await price(high)) });
++  });
++
++  it('M3-S02: many visits, the same two dishes in both orders, guests, POS and acceptance at once: nothing fails and nothing is lost', async () => {
++    await dishes();
++    const all: Visit[] = [];
++    for (let i = 0; i < 6; i += 1) all.push(await openVisit());
++    const cart = (i: number): Line[] => (i % 2 ? [low, high] : [high, low]).map((dish) => ({ dish, quantity: 1 }));
++    const placed = await Promise.all(all.map((v, i) => guest(v, cart(i))));
++    expect(placed.map((x) => x.status)).toEqual(Array(6).fill(201));
++    const before = await deadlocks();
++    const answers = await Promise.all(all.flatMap((v, i) => [guest(v, cart(i)), pos(v, cart(i + 1)), accept(placed[i]!.body)]));
++    expect(answers.map((x) => x.status)).toEqual(all.flatMap(() => [201, 201, 200]));
++    expect(await deadlocks()).toBe(before);
++    const both = (await price(low)) + (await price(high));
++    for (const v of all) expect(await ledger(v)).toMatchObject({ lines: 6, tasks: 4, charges: 4, subtotal: 2 * both });
++  });
++
++  it('M3-S08, M3-S09: while a staff order is being written, the menu change waits; the order keeps its price and the next one is refused by name', async () => {
++    await dishes();
++    const [a, b] = [await openVisit(), await openVisit()];
++    // The order has priced its dishes and stops at its first kitchen task.
++    await gate.query('BEGIN');
++    await gate.query('LOCK TABLE kitchen_tasks IN SHARE MODE');
++    const order = pos(a, [{ dish: low, quantity: 1 }]);
++    await expect.poll(async () => (await waiting()).length, { timeout: 4_000, interval: 10 }).toBe(1);
++    const orderPid = (await waiting())[0]!.pid;
++    const soldOut = owner.send('POST', `/admin/menu/items/${low.id}/availability`, { available: false, expectedVersion: low.version });
++    await expect.poll(async () => (await waiting()).some((w) => w.blockers.includes(orderPid)), { timeout: 4_000, interval: 10 }).toBe(true);
++    await gate.query('COMMIT');
++    expect([(await order).status, (await soldOut).status]).toEqual([201, 200]);
++    try {
++      expect(await ledger(a)).toMatchObject({ orders: ['POS ACCEPTED'], tasks: 1, charges: 1, subtotal: await price(low) });
++      const refused = await pos(b, [{ dish: low, quantity: 1 }]);
++      expect([refused.status, refused.body.error?.code, refused.body.error?.message.includes(low.name)]).toEqual([409, 'MENU_ITEM_UNAVAILABLE', true]);
++      expect(await ledger(b)).toMatchObject({ orders: [], lines: 0, tasks: 0, charges: 0, subtotal: 0 });
++    } finally {
++      const now = await prisma.menuItem.findUniqueOrThrow({ where: { id: low.id } });
++      expect((await owner.send('POST', `/admin/menu/items/${low.id}/availability`, { available: true, expectedVersion: now.version })).status).toBe(200);
++    }
++  });
++
++  it.each([['sold out', 'available = false', 'MENU_ITEM_UNAVAILABLE'], ['another price', 'base_price_minor = base_price_minor + 100, pricing_version = pricing_version + 1', 'PRICE_CHANGED']] as const)(
++    'M3-S08, M3-S09: a menu change under way (%s) is waited for, then POS and acceptance are refused and nothing is charged',
++    async (_name, change, code) => {
++      await dishes();
++      const was = await prisma.menuItem.findUniqueOrThrow({ where: { id: low.id } });
++      const [a, b] = [await openVisit(), await openVisit()];
++      const placed = await guest(b, [{ dish: low, quantity: 1 }]);
++      expect(placed.status).toBe(201);
++      try {
++        await gate.query('BEGIN');
++        await gate.query(`UPDATE menu_items SET ${change} WHERE id = $1`, [low.id]);
++        const answers = [pos(a, [{ dish: low, quantity: 1 }]), accept(placed.body)];
++        await expect.poll(async () => (await waiting()).length, { timeout: 4_000, interval: 10 }).toBe(2);
++        await gate.query('COMMIT');
++        for (const x of await Promise.all(answers)) expect([x.status, x.body.error?.code, x.body.error?.message.includes(low.name)]).toEqual([409, code, true]);
++        expect(await ledger(a)).toEqual({ orders: [], lines: 0, tasks: 0, charges: 0, subtotal: 0 });
++        expect(await ledger(b)).toEqual({ orders: ['QR PENDING'], lines: 1, tasks: 0, charges: 0, subtotal: 0 });
++      } finally {
++        await gate.query('ROLLBACK');
++        await prisma.menuItem.update({ where: { id: low.id }, data: { available: was.available, basePriceMinor: was.basePriceMinor, pricingVersion: was.pricingVersion } });
++      }
++    },
++  );
++});
+diff --git a/apps/guest/src/features/menu/noteNotice.ts b/apps/guest/src/features/menu/noteNotice.ts
+new file mode 100644
+index 0000000..8c93720
+--- /dev/null
++++ b/apps/guest/src/features/menu/noteNotice.ts
+@@ -0,0 +1,2 @@
++/** M3-NOTE-05: stands wherever a guest writes a note or reviews one before sending it. */
++export const NOTE_NOTICE = 'A note is a request to the kitchen, not an allergy guarantee. If you have an allergy, please tell our staff before you order.';
+diff --git a/apps/guest/src/features/orders/GuestNotes.test.tsx b/apps/guest/src/features/orders/GuestNotes.test.tsx
+new file mode 100644
+index 0000000..39ce194
+--- /dev/null
++++ b/apps/guest/src/features/orders/GuestNotes.test.tsx
+@@ -0,0 +1,121 @@
++import '@testing-library/jest-dom/vitest';
++import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { useGuestCartStore } from '../cart/cartStore.ts';
++import { toOrderItems } from '../cart/orderSubmission.ts';
++import { guestSession, menu, QR, rasam, renderGuest, resetGuestStorage, settle, tableFor } from '../../test/guestHarness.tsx';
++
++const api = vi.hoisted(() => ({
++  resolvePublicTable: vi.fn(), getPublicMenu: vi.fn(), getGuestSession: vi.fn(), getGuestOrders: vi.fn(), getGuestBill: vi.fn(),
++  getGuestServiceRequests: vi.fn(), quoteGuestOrder: vi.fn(), setCsrfToken: vi.fn(),
++}));
++vi.mock('../../lib/api.ts', () => ({ guestApi: api }));
++vi.mock('socket.io-client', () => ({ io: () => ({ on: () => {}, off: () => {}, disconnect: () => {} }) }));
++
++const SCOPE = `${QR}::s1`;
++const NOTICE = /A note is a request to the kitchen, not an allergy guarantee/;
++const noPrice = { ...rasam, id: 'm2', name: 'Bottled Water', pricingStatus: 'PRICE_REQUIRED', available: false };
++const soldOut = { ...rasam, id: 'm3', name: 'Medu Vada', available: false, dietaryTags: ['Vegetarian'] };
++const item = (id: string, instructions: string | null) => ({
++  id, menuItemId: 'm1', stationId: 'st', stationName: 'Main Kitchen', nameSnapshot: 'Rasam', variantId: null, variantNameSnapshot: null, quantity: 1,
++  quotedUnitPriceMinor: '16000', acceptedUnitPriceMinor: null, acceptedLineAmountMinor: null, pricingVersionSnapshot: 1, instructions, modifiers: [],
++  kitchenTaskStatus: null, kitchenTaskServedAt: null, kitchenTaskVersion: null,
++});
++const order = (id: string, decisionStatus: string, items: unknown[], more = {}) => ({
++  id, displayNumber: `ORD-00000${id}`, source: 'QR', decisionStatus, submittedAt: '2026-01-01T10:00:00.000Z', version: 1, quotedSubtotalMinor: '16000',
++  acceptedSubtotalMinor: null, decisionReason: null, items, ...more,
++});
++
++beforeEach(() => {
++  resetGuestStorage();
++  api.resolvePublicTable.mockResolvedValue(tableFor('s1'));
++  api.getPublicMenu.mockResolvedValue({ ...menu, items: [rasam, noPrice, soldOut] });
++  api.getGuestSession.mockResolvedValue(guestSession('s1'));
++  api.getGuestOrders.mockResolvedValue({ orders: [] });
++  api.getGuestBill.mockResolvedValue({ bill: null });
++  api.getGuestServiceRequests.mockResolvedValue({ requests: [], sessionStatus: 'OPEN' });
++  api.quoteGuestOrder.mockRejectedValue(new Error('not needed here'));
++});
++afterEach(() => {
++  cleanup();
++  vi.clearAllMocks();
++});
++
++const write = async (note: string) => {
++  fireEvent.click(await screen.findByRole('button', { name: 'Customize and add Rasam' }));
++  const field = screen.getByLabelText(/Kitchen note/);
++  fireEvent.change(field, { target: { value: note } });
++  return field;
++};
++const add = () => fireEvent.click(screen.getByRole('button', { name: /Add to order/ }));
++const lines = () => useGuestCartStore.getState().cartsByScope[SCOPE] ?? [];
++
++describe('M3D CP10 notes on the phone', () => {
++  it('M3-NOTE-05: the field says that a note is no allergy guarantee, also to a screen reader, and is limited to 240', async () => {
++    renderGuest();
++    const field = await write('no nuts');
++    expect(field).toHaveAccessibleDescription(NOTICE);
++    expect(field).toHaveAttribute('maxlength', '240');
++    expect(within(screen.getByRole('dialog')).getByText(NOTICE)).toBeVisible();
++  });
++
++  it('M3-NOTE-05: the cart says it again when a note is about to be sent, and only then', async () => {
++    renderGuest();
++    await write('');
++    add();
++    fireEvent.click(await screen.findByRole('button', { name: /View cart/ }));
++    expect(screen.queryByText(NOTICE)).toBeNull();
++    fireEvent.click(screen.getByRole('button', { name: 'Close cart' }));
++    await write('no nuts');
++    add();
++    fireEvent.click(await screen.findByRole('button', { name: /View cart/ }));
++    expect(screen.getByText(NOTICE)).toBeVisible();
++    expect(screen.getByText('Note: no nuts')).toBeVisible();
++  });
++
++  it('M3-NOTE-01, M3-NOTE-03: the cart holds the note as it will be sent; other words make another line, the same words do not', async () => {
++    renderGuest();
++    for (const note of ['less  spicy\t', ' less spicy', 'no garlic', '   ', '']) {
++      await write(note);
++      add();
++    }
++    expect(lines().map((l) => [l.instructions, l.quantity])).toEqual([['less spicy', 2], ['no garlic', 1], [null, 2]]);
++    expect(toOrderItems(SCOPE).map((l) => l.instructions)).toEqual(['less spicy', 'no garlic', null]);
++    expect(new Set(lines().map((l) => l.unitPriceMinor))).toEqual(new Set(['16000']));
++  });
++
++  it('M3-GST-05: the orders show the guest’s own notes as plain text, whatever became of the order', async () => {
++    const markup = '<img src=x onerror=alert(1)> less salt';
++    api.getGuestOrders.mockResolvedValue({
++      orders: [
++        order('1', 'PENDING', [item('a', 'less spicy'), item('b', null)]),
++        order('2', 'ACCEPTED', [{ ...item('c', markup), kitchenTaskStatus: 'READY' }, { ...item('d', null), kitchenTaskStatus: 'READY', kitchenTaskServedAt: '2026-01-01T10:20:00.000Z' }]),
++        order('3', 'REJECTED', [item('e', 'extra hot')], { decisionReason: 'Kitchen closed' }),
++        order('4', 'EXPIRED', [item('f', null)]),
++        order('5', 'WITHDRAWN', [item('g', null)]),
++      ],
++    });
++    const { container } = renderGuest();
++    fireEvent.click(await screen.findByRole('button', { name: /^Orders/ }));
++    await waitFor(() => expect(screen.getByText('Your note: less spicy')).toBeVisible());
++    expect(screen.getByText(`Your note: ${markup}`)).toBeVisible();
++    expect(screen.getByText('Your note: extra hot')).toBeVisible();
++    expect(screen.getAllByText(/^Your note:/)).toHaveLength(3);
++    expect(container.querySelector('img[src="x"]')).toBeNull();
++    expect(screen.getAllByText('Waiting for confirmation')).toHaveLength(2);
++    expect(screen.getByText('Ready for serving · Main Kitchen')).toBeVisible();
++    expect(screen.getByText('Served · Main Kitchen')).toBeVisible();
++    expect(['PENDING', 'ACCEPTED', 'REJECTED', 'EXPIRED', 'WITHDRAWN'].map((s) => screen.getAllByText(s).length)).toEqual([1, 1, 1, 1, 1]);
++    expect(screen.getAllByRole('button', { name: 'Withdraw order' })).toHaveLength(1);
++  });
++
++  it('M3-GST-04: a dish without a price points to staff and cannot be added; a sold-out one says so; only recorded dietary tags are shown', async () => {
++    renderGuest();
++    expect(await screen.findByText('Ask staff for price')).toBeVisible();
++    await settle();
++    expect(screen.getByText('Sold out')).toBeVisible();
++    for (const name of ['Bottled Water', 'Medu Vada']) expect(screen.queryByRole('button', { name: `Customize and add ${name}` })).toBeNull();
++    expect(screen.getByText('Soups · Vegetarian')).toBeVisible();
++    expect(screen.getAllByText('Soups', { selector: 'p' })).toHaveLength(2);
++  });
++});
+diff --git a/scripts/verification/m3/order-sequence-preflight.mjs b/scripts/verification/m3/order-sequence-preflight.mjs
+new file mode 100644
+index 0000000..d95cb54
+--- /dev/null
++++ b/scripts/verification/m3/order-sequence-preflight.mjs
+@@ -0,0 +1,85 @@
++/**
++ * M3-MIG-01: may the sequence for order numbers be created in this database? Only if nothing has its name, and no order of any
++ * restaurant already carries a number the sequence would give out (ORD- and at least six digits). Numbers like ORD-142233-417 do not match.
++ *
++ * prisma.config.ts runs this before every "migrate deploy" and "migrate dev", so a refusal comes before the first statement and
++ * leaves data and migration history as they were. Once the migration is applied there is nothing left to decide.
++ *
++ *   DATABASE_URL=... node scripts/verification/m3/order-sequence-preflight.mjs
++ *
++ * Reads only, never repairs or renumbers, prints no connection details, and treats every error or unexpected answer as a refusal.
++ */
++import { createRequire } from 'node:module';
++import process from 'node:process';
++import { pathToFileURL, URL } from 'node:url';
++
++const LIMIT_MS = 30_000;
++export const MIGRATION = '20261224130000_m3d_order_display_number';
++export const SEQUENCE = 'order_display_number_seq';
++
++const one = (result, field, type) => {
++  const value = result?.rows?.length === 1 ? result.rows[0]?.[field] : undefined;
++  if (typeof value !== type || (type === 'number' && !(Number.isInteger(value) && value >= 0))) throw new Error('unexpected');
++  return value;
++};
++
++/**
++ * @param {{ connect(): Promise<unknown>, query(sql: string): Promise<any>, end(): Promise<unknown> }} client
++ * @returns {Promise<{ ready: boolean, reason: string }>}
++ */
++export async function checkOrderSequence(client) {
++  let at = 'connection';
++  const has = async (table) => one(await client.query(`SELECT to_regclass('public.${table}') IS NOT NULL AS found`), 'found', 'boolean');
++  const decide = async () => {
++    at = 'migrations';
++    if (await has('_prisma_migrations')) {
++      const applied = one(await client.query(`SELECT count(*)::int AS n FROM public._prisma_migrations WHERE migration_name = '${MIGRATION}' AND finished_at IS NOT NULL AND rolled_back_at IS NULL`), 'n', 'number');
++      if (applied) return { ready: true, reason: 'the sequence migration is already applied' };
++    }
++    const problems = [];
++    at = 'name';
++    if (await has(SEQUENCE)) problems.push(`something named ${SEQUENCE} already exists and did not come from this migration`);
++    at = 'orders';
++    if (await has('orders')) {
++      const taken = one(await client.query(`SELECT count(*)::int AS n FROM public.orders WHERE display_number COLLATE "C" ~ '^ORD-[0-9]{6,}$'`), 'n', 'number');
++      if (taken) problems.push(`${taken} order(s) already have a number of the new form`);
++    }
++    return problems.length ? { ready: false, reason: problems.join('; ') } : { ready: true, reason: 'the name is free and no order has a number of the new form' };
++  };
++  try {
++    await client.connect();
++    await client.query('BEGIN TRANSACTION READ ONLY');
++    await client.query(`SET LOCAL statement_timeout = ${LIMIT_MS}`);
++    await client.query(`SET LOCAL lock_timeout = ${LIMIT_MS}`);
++    const result = await decide();
++    at = 'end of the check';
++    await client.query('ROLLBACK');
++    return result;
++  } catch (err) {
++    // Prisma creates a database that does not exist yet; there is no order in it.
++    if (at === 'connection' && err?.code === '3D000') return { ready: true, reason: 'the database does not exist yet' };
++    // The code only: messages can carry the host, user or database name.
++    return { ready: false, reason: `the check could not be completed (${at}: ${err?.code ?? 'no usable answer'})` };
++  } finally {
++    // A connection that never answered may never close either; the process ends regardless.
++    void Promise.resolve(client.end()).catch(() => {});
++  }
++}
++
++async function main() {
++  let result = { ready: false, reason: 'DATABASE_URL is not set' };
++  if (process.env.DATABASE_URL) {
++    try {
++      const { Client } = createRequire(new URL('../../../apps/api/package.json', import.meta.url))('pg');
++      const client = new Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: LIMIT_MS, query_timeout: LIMIT_MS + 1_000 });
++      client.on('error', () => {});
++      result = await checkOrderSequence(client);
++    } catch {
++      result = { ready: false, reason: 'the check could not be started' };
++    }
++  }
++  process.stderr.write(`Order number sequence ${result.ready ? 'READY' : 'REFUSED'}: ${result.reason}\n`);
++  process.exit(result.ready ? 0 : 1);
++}
++
++if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+diff --git a/scripts/verification/m3/order-sequence-preflight.test.mjs b/scripts/verification/m3/order-sequence-preflight.test.mjs
+new file mode 100644
+index 0000000..358de51
+--- /dev/null
++++ b/scripts/verification/m3/order-sequence-preflight.test.mjs
+@@ -0,0 +1,113 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { readdirSync, readFileSync } from 'node:fs';
++import { createServer } from 'node:net';
++import process from 'node:process';
++import test from 'node:test';
++import { fileURLToPath, URL } from 'node:url';
++import { checkOrderSequence, MIGRATION, SEQUENCE } from './order-sequence-preflight.mjs';
++
++const API = fileURLToPath(new URL('../../../apps/api', import.meta.url));
++const MIGRATIONS = new URL('../../../apps/api/prisma/migrations/', import.meta.url);
++const SECRET = 'do-not-print-me';
++const n = (value) => ({ rows: [{ n: value }] });
++const found = (value) => ({ rows: [{ found: value }] });
++const failure = (code) => Object.assign(new Error(`${SECRET} ${code}`), { code });
++
++/** A database at the ten earlier migrations with nothing in the way, except for what is passed; any answer may be an Error or something odd. */
++function fake({ connect, history = found(true), applied = n(0), name = found(false), orders = found(true), taken = n(0) } = {}) {
++  const statements = [];
++  const answer = (value) => {
++    if (value instanceof Error) throw value;
++    return value;
++  };
++  return {
++    statements,
++    connect: async () => answer(connect),
++    query: async (sql) => {
++      statements.push(sql);
++      if (sql.includes("to_regclass('public._prisma_migrations')")) return answer(history);
++      if (sql.includes(`to_regclass('public.${SEQUENCE}')`)) return answer(name);
++      if (sql.includes("to_regclass('public.orders')")) return answer(orders);
++      if (sql.includes('FROM public._prisma_migrations')) return answer(applied);
++      if (sql.includes('FROM public.orders')) return answer(taken);
++      return { rows: [] };
++    },
++    end: async () => {},
++  };
++}
++
++test('is ready when the name is free and no order has a number of the new form', async () => {
++  for (const state of [{}, { history: found(false), orders: found(false) }, { applied: n(1), name: found(true), taken: n(7) }]) {
++    assert.equal((await checkOrderSequence(fake(state))).ready, true);
++  }
++  assert.equal((await checkOrderSequence(fake({ connect: failure('3D000') }))).ready, true, 'a database that is still to be created');
++});
++
++test('refuses a taken name and taken numbers, and names both at once', async () => {
++  const name = await checkOrderSequence(fake({ name: found(true) }));
++  assert.deepEqual([name.ready, name.reason], [false, `something named ${SEQUENCE} already exists and did not come from this migration`]);
++  const taken = await checkOrderSequence(fake({ taken: n(3) }));
++  assert.deepEqual([taken.ready, taken.reason], [false, '3 order(s) already have a number of the new form']);
++  assert.equal((await checkOrderSequence(fake({ name: found(true), taken: n(1) }))).reason.split('; ').length, 2);
++});
++
++test('refuses on every kind of failure and never repeats the message', async () => {
++  const odd = [undefined, null, {}, { rows: [] }, { rows: [{}] }, { rows: [null] }, n('0'), n(-1), n(NaN), found('true')];
++  const cases = [
++    ...['ECONNREFUSED', '28P01'].map((code) => ({ connect: failure(code) })),
++    ...['history', 'applied', 'name', 'orders', 'taken'].flatMap((part) => [...odd, failure('57014'), failure('42501'), failure('3D000')].map((value) => ({ [part]: value ?? {} }))),
++  ];
++  for (const state of cases) {
++    const result = await checkOrderSequence(fake(state));
++    assert.equal(result.ready, false, JSON.stringify(state));
++    assert.ok(!result.reason.includes(SECRET));
++  }
++});
++
++test('reads inside a read-only transaction with time limits and changes nothing', async () => {
++  const client = fake();
++  await checkOrderSequence(client);
++  assert.equal(client.statements[0], 'BEGIN TRANSACTION READ ONLY');
++  assert.match(client.statements[1], /^SET LOCAL statement_timeout = [1-9]\d*$/);
++  assert.match(client.statements[2], /^SET LOCAL lock_timeout = [1-9]\d*$/);
++  assert.equal(client.statements.at(-1), 'ROLLBACK');
++  assert.ok(client.statements.slice(3, -1).every((s) => s.startsWith('SELECT ')));
++});
++
++test('the migration is the approved statement and nothing else, after all others', () => {
++  const names = readdirSync(MIGRATIONS, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
++  assert.equal(names.at(-1), MIGRATION);
++  assert.equal(
++    readFileSync(new URL(`${MIGRATION}/migration.sql`, MIGRATIONS), 'utf8').replaceAll('\r\n', '\n'),
++    `CREATE SEQUENCE "public"."${SEQUENCE}" AS BIGINT START WITH 1 INCREMENT BY 1 NO CYCLE CACHE 1;\n`,
++  );
++});
++
++test('no "migrate deploy" or "migrate dev" gets past a refusal, and other commands do not ask', async () => {
++  // Nothing listens here, so the check cannot be completed; Prisma itself would report P1001.
++  const port = await new Promise((r) => {
++    const s = createServer().listen(0, '127.0.0.1', () => {
++      const p = s.address().port;
++      s.close(() => r(p));
++    });
++  });
++  const prisma = (...args) => {
++    const r = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', ...args], {
++      cwd: API, encoding: 'utf8', env: { ...process.env, DATABASE_URL: `postgresql://user:${SECRET}@127.0.0.1:${port}/dineflow_verify_none`, CHECKPOINT_DISABLE: '1' },
++    });
++    return { exit: r.status, out: r.stdout + r.stderr };
++  };
++  for (const args of [['migrate', 'deploy'], ['migrate', 'deploy', '--schema', 'prisma/schema.prisma'], ['migrate', 'dev', '--create-only', '--name', 'none']]) {
++    const r = prisma(...args);
++    assert.notEqual(r.exit, 0);
++    assert.match(r.out, /Order number sequence REFUSED: the check could not be completed \(connection: ECONNREFUSED\)/);
++    assert.ok(!/P1001/.test(r.out) && !r.out.includes(SECRET), 'Prisma must not have reached the database');
++  }
++  const elsewhere = prisma('migrate', 'dev', '--url', `postgresql://user:${SECRET}@127.0.0.1:${port}/other`);
++  assert.notEqual(elsewhere.exit, 0);
++  assert.match(elsewhere.out, /--url/);
++  const status = prisma('migrate', 'status');
++  assert.ok(/P1001/.test(status.out) && !/Order number sequence/.test(status.out));
++  assert.equal(prisma('validate').exit, 0);
++});
+diff --git a/tests/e2e/m3d/guest-visit.spec.ts b/tests/e2e/m3d/guest-visit.spec.ts
+new file mode 100644
+index 0000000..ea492d0
+--- /dev/null
++++ b/tests/e2e/m3d/guest-visit.spec.ts
+@@ -0,0 +1,299 @@
++/**
++ * M3D on the real screens, from the phone to the cashier. Every test needs its own fresh, disposable, seeded database.
++ */
++import { execFileSync } from 'node:child_process';
++import path from 'node:path';
++import { expect, test, type Browser, type Page } from '@playwright/test';
++
++const need = (name: string) => {
++  const value = process.env[name];
++  if (!value) throw new Error(`${name} is required for the M3D suite`);
++  return value;
++};
++const BASE = need('BASE_URL');
++const CONTAINER = need('M3B_DB_CONTAINER');
++const DB = need('VERIFY_DB_NAME');
++const PASS = need('DEMO_STAFF_PASSWORD');
++const REPORT = need('M3B_REPORT_DIR');
++if (!/^dineflow-m3b-[a-z0-9-]+$/.test(CONTAINER) || !/^dineflow_verify_m3b_[a-z0-9_]+$/.test(DB)) {
++  throw new Error('The M3D suite only runs against its own disposable database');
++}
++const psql = (statement: string) =>
++  execFileSync('docker', ['exec', CONTAINER, 'psql', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-U', 'dineflow', '-d', DB, '-c', statement], { encoding: 'utf8' }).trim();
++const sql = (query: string) => psql(`BEGIN TRANSACTION READ ONLY; ${query}; COMMIT;`);
++
++const problems: string[] = [];
++let table: { id: string; qr: string };
++
++test.beforeEach(async () => {
++  problems.length = 0;
++  const [id, qr] = sql(`SELECT id || '|' || qr_identifier FROM restaurant_tables WHERE table_number = 'T5'`).split('|');
++  table = { id: id!, qr: qr! };
++  const login = await fetch(`${BASE}/api/v1/auth/login`, {
++    method: 'POST', headers: { 'content-type': 'application/json', origin: BASE }, body: JSON.stringify({ login: 'waiter@ramanam.demo', password: PASS }),
++  });
++  const cookies = login.headers.getSetCookie().map((c) => c.split(';')[0]!);
++  const opened = await fetch(`${BASE}/api/v1/staff/sessions`, {
++    method: 'POST',
++    headers: {
++      'content-type': 'application/json', origin: BASE, cookie: cookies.join('; '), 'idempotency-key': crypto.randomUUID(),
++      'x-csrf-token': decodeURIComponent(cookies.find((c) => c.startsWith('df_csrf='))!.slice(8)),
++    },
++    body: JSON.stringify({ tableId: table.id, guestCount: 2, primaryWaiterId: sql(`SELECT id FROM users WHERE login = 'waiter@ramanam.demo'`) }),
++  });
++  expect(opened.status).toBe(201);
++});
++test.afterEach(() => expect(problems, 'page errors, console errors and server errors').toEqual([]));
++
++async function newPage(browser: Browser, width: number) {
++  const context = await browser.newContext({ viewport: { width, height: 900 } });
++  const page = await context.newPage();
++  context.on('weberror', (e) => problems.push(e.error().message));
++  context.on('response', (r) => r.status() >= 500 && problems.push(`${r.status()} ${r.url()}`));
++  // A page asks once who is signed in; the browser itself logs that 401.
++  page.on('console', (m) => m.type() === 'error' && !/status of 401/.test(m.text()) && problems.push(m.text()));
++  return page;
++}
++async function staff(browser: Browser, role: string, width = 1280) {
++  const page = await newPage(browser, width);
++  await page.goto(`${BASE}/ops/login`);
++  await page.getByLabel('Email').fill(`${role}@ramanam.demo`);
++  await page.getByRole('textbox', { name: 'Password' }).fill(PASS);
++  await page.getByRole('button', { name: 'Sign in' }).click();
++  await expect(page.getByRole('button', { name: 'Sign in' })).toHaveCount(0);
++  return page;
++}
++async function phone(browser: Browser, width = 375) {
++  const page = await newPage(browser, width);
++  await page.goto(`${BASE}/guest/table/${table.qr}`);
++  await page.getByRole('button', { name: 'Start Ordering' }).first().click();
++  await expect(page.getByText(/Verified table access active/).first()).toBeVisible();
++  return page;
++}
++async function add(page: Page, dish: string) {
++  await page.getByPlaceholder(/Search/).first().fill(dish);
++  await page.getByRole('button', { name: `Customize and add ${dish}`, exact: true }).click();
++  await page.getByRole('button', { name: /Add to order/ }).click();
++}
++const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
++const shot = (page: Page, name: string) => page.screenshot({ path: path.join(REPORT, `${name}.png`), fullPage: true });
++
++test('@number one order number, the same on the phone and on every staff screen, also with more than six digits', async ({ browser }) => {
++  test.setTimeout(90_000);
++  psql(`SELECT setval('public.order_display_number_seq', 1234566)`); // this disposable database only, and only forward
++  const number = 'ORD-1234567';
++  const guest = await phone(browser);
++  await add(guest, 'Rasam');
++  await guest.getByRole('button', { name: /View cart/ }).click();
++  await guest.getByRole('button', { name: /Submit order/ }).click();
++  await expect(guest.getByText('PENDING').first()).toBeVisible();
++  await expect(guest.getByText(new RegExp(`${number}\\b`)).first()).toBeVisible();
++  expect(sql(`SELECT display_number FROM orders`)).toBe(number);
++  expect(await fits(guest)).toBe(true);
++
++  const waiter = await staff(browser, 'waiter', 375);
++  await waiter.getByRole('button', { name: /^Orders\b/ }).first().click();
++  await expect(waiter.getByText(new RegExp(`QR order · ${number}\\b`))).toBeVisible();
++  expect(await fits(waiter)).toBe(true);
++  await waiter.getByRole('button', { name: 'Accept order', exact: true }).click();
++  await expect(waiter.getByText(new RegExp(`Order ${number} for Table T5 accepted`))).toBeVisible();
++
++  const kitchen = await staff(browser, 'kitchen', 768);
++  await kitchen.getByRole('tab', { name: sql(`SELECT s.name FROM menu_items i JOIN kitchen_stations s ON s.id = i.station_id WHERE i.name = 'Rasam'`) }).click();
++  await expect(kitchen.getByText(number, { exact: true })).toBeVisible();
++  await kitchen.getByRole('button', { name: 'Start preparing' }).click();
++  await kitchen.getByRole('button', { name: 'Mark ready' }).click();
++  expect(await fits(kitchen)).toBe(true);
++  await shot(kitchen, 'number-kitchen');
++
++  await waiter.getByRole('button', { name: /^Serving\b/ }).first().click();
++  await expect(waiter.getByText(new RegExp(`${number} ·`))).toBeVisible();
++  await waiter.getByRole('button', { name: 'Mark served' }).click();
++  const cashier = await staff(browser, 'cashier');
++  await cashier.getByRole('button', { name: 'Select Table T5 bill' }).first().click();
++  await expect(cashier.getByText(new RegExp(`${number} · .* · Served`))).toBeVisible();
++  await shot(cashier, 'number-cashier');
++  await expect(guest.getByText('ACCEPTED').first()).toBeVisible();
++  expect(sql(`SELECT total_minor FROM bills`)).toBe('16800');
++});
++
++const NOTICE = /A note is a request to the kitchen, not an allergy guarantee/;
++const station = (dish: string) => sql(`SELECT s.name FROM menu_items i JOIN kitchen_stations s ON s.id = i.station_id WHERE i.name = '${dish}'`);
++
++test('@notes a note goes from the phone to the right station only, as plain text, and the guest can read it back', async ({ browser }) => {
++  test.setTimeout(90_000);
++  const markup = '<img src=x onerror="document.title=1"> less salt';
++  const guest = await phone(browser);
++  const title = await guest.title();
++  const write = async (dish: string, note: string) => {
++    await guest.getByPlaceholder(/Search/).first().fill(dish);
++    await guest.getByRole('button', { name: `Customize and add ${dish}`, exact: true }).click();
++    const field = guest.getByLabel(/Kitchen note/);
++    await expect(field).toHaveAccessibleDescription(NOTICE);
++    await expect(guest.getByText(NOTICE)).toBeVisible();
++    await field.fill(note);
++    return field;
++  };
++  const field = await write('Rasam', 'x'.repeat(300));
++  await expect(field).toHaveValue('x'.repeat(240));
++  await field.fill(`  ${markup}  `);
++  await shot(guest, 'notes-field-375');
++  await field.press('Tab');
++  await guest.getByRole('button', { name: /Add to order/ }).click();
++  await write('Rasam', 'no garlic');
++  await guest.getByRole('button', { name: /Add to order/ }).click();
++  await write('Plain Dosa', 'क्‍रिस्पी, crisp');
++  await guest.getByRole('button', { name: /Add to order/ }).click();
++  await guest.getByRole('button', { name: /View cart/ }).click();
++  await expect(guest.getByText(`Note: ${markup}`)).toBeVisible();
++  await expect(guest.getByText('Note: no garlic')).toBeVisible();
++  await expect(guest.getByText(NOTICE)).toBeVisible();
++  await shot(guest, 'notes-cart-375');
++  await guest.getByRole('button', { name: /Submit order/ }).click();
++  await expect(guest.getByText('Waiting for confirmation').first()).toBeVisible();
++  for (const note of [markup, 'no garlic', 'क्‍रिस्पी, crisp']) await expect(guest.getByText(`Your note: ${note}`)).toBeVisible();
++  expect(await fits(guest)).toBe(true);
++  await shot(guest, 'notes-orders-375');
++  expect(sql(`SELECT count(*) FROM kitchen_tasks`), 'nothing reaches the kitchen before staff accept').toBe('0');
++
++  const waiter = await staff(browser, 'waiter');
++  await waiter.getByRole('button', { name: /^Orders\b/ }).first().click();
++  await expect(waiter.getByText(`Note: ${markup}`)).toBeVisible();
++  await waiter.getByRole('button', { name: 'Accept order', exact: true }).click();
++  await expect(guest.getByText('ACCEPTED').first()).toBeVisible();
++
++  const kitchen = await staff(browser, 'kitchen', 768);
++  await kitchen.getByRole('tab', { name: station('Rasam') }).click();
++  await expect(kitchen.getByText(`Note: ${markup}`)).toBeVisible();
++  await expect(kitchen.getByText('Note: no garlic')).toBeVisible();
++  await expect(kitchen.getByText(/crisp/)).toHaveCount(0);
++  await kitchen.getByRole('tab', { name: station('Plain Dosa') }).click();
++  await expect(kitchen.getByText('Note: क्‍रिस्पी, crisp')).toBeVisible();
++  await expect(kitchen.getByText('Note: no garlic')).toHaveCount(0);
++  await shot(kitchen, 'notes-kitchen-768');
++  for (const page of [guest, waiter, kitchen]) expect(await page.locator('img[src="x"]').count()).toBe(0);
++  expect(await guest.title()).toBe(title);
++  // Two Rasam and one Plain Dosa, whatever the notes say.
++  expect(sql(`SELECT subtotal_minor = (SELECT 2 * a.base_price_minor + b.base_price_minor FROM menu_items a, menu_items b WHERE a.name = 'Rasam' AND b.name = 'Plain Dosa') FROM bills`)).toBe('t');
++});
++
++test('@states the phone shows what became of every order, by itself and after a lost connection', async ({ browser }) => {
++  test.setTimeout(90_000);
++  const guest = await phone(browser);
++  await expect(guest.getByText('Ask staff for price').first()).toBeVisible();
++  const noPrice = sql(`SELECT name FROM menu_items WHERE pricing_status = 'PRICE_REQUIRED' ORDER BY name LIMIT 1`);
++  await guest.getByPlaceholder(/Search/).first().fill(noPrice);
++  await expect(guest.getByRole('heading', { name: noPrice })).toBeVisible();
++  await expect(guest.getByRole('button', { name: `Customize and add ${noPrice}`, exact: true })).toHaveCount(0);
++  const send = async () => {
++    await guest.getByRole('button', { name: /^Menu/ }).first().click();
++    await add(guest, 'Rasam');
++    await guest.getByRole('button', { name: /View cart/ }).click();
++    await guest.getByRole('button', { name: /Submit order/ }).click();
++    await expect(guest.getByText('Waiting for confirmation')).toHaveCount(1);
++  };
++  await send();
++  await guest.getByRole('button', { name: 'Withdraw order' }).click();
++  await expect(guest.getByText('WITHDRAWN', { exact: true })).toBeVisible();
++
++  await send();
++  const waiter = await staff(browser, 'waiter');
++  await waiter.getByRole('button', { name: /^Orders\b/ }).first().click();
++  await waiter.getByRole('button', { name: /^Reject/ }).first().click();
++  await waiter.getByRole('textbox').last().fill('Rasam is finished for today');
++  await waiter.getByRole('button', { name: /Confirm reject/i }).click();
++  await expect(guest.getByText('REJECTED', { exact: true })).toBeVisible();
++  await expect(guest.getByText(/Rasam is finished for today/)).toBeVisible();
++  expect(sql(`SELECT (SELECT count(*) FROM kitchen_tasks) || ' ' || (SELECT count(*) FROM bill_items)`)).toBe('0 0');
++
++  // The phone is out of reach while staff accept and the kitchen begins; afterwards it is right without a reload.
++  await send();
++  await guest.context().setOffline(true);
++  await waiter.getByRole('button', { name: 'Accept order', exact: true }).click();
++  await expect(waiter.getByText(/accepted and queued for kitchen/)).toBeVisible();
++  const kitchen = await staff(browser, 'kitchen', 1280);
++  await kitchen.getByRole('tab', { name: station('Rasam') }).click();
++  await kitchen.getByRole('button', { name: 'Start preparing' }).click();
++  await kitchen.getByRole('button', { name: 'Mark ready' }).click();
++  await expect(guest.getByText('Waiting for confirmation')).toHaveCount(1);
++  problems.splice(0, problems.length, ...problems.filter((p) => !/ERR_INTERNET_DISCONNECTED/.test(p)));
++  await guest.context().setOffline(false);
++  await expect(guest.getByText(/Ready for serving/)).toBeVisible({ timeout: 15_000 });
++  await expect(guest.getByText(/^Served/)).toHaveCount(0);
++  await waiter.getByRole('button', { name: /^Serving\b/ }).first().click();
++  await waiter.getByRole('button', { name: 'Mark served' }).click();
++  await expect(guest.getByText(/^Served/)).toBeVisible();
++  for (const text of ['WITHDRAWN', 'REJECTED', 'ACCEPTED']) await expect(guest.getByText(text, { exact: true })).toBeVisible();
++  await shot(guest, 'states-375');
++  problems.splice(0, problems.length, ...problems.filter((p) => !/ERR_INTERNET_DISCONNECTED/.test(p)));
++});
++
++/** Staff work that is not what the test is about, done through the same API the screens use. */
++async function staffApi(role: string) {
++  const signIn = await fetch(`${BASE}/api/v1/auth/login`, {
++    method: 'POST', headers: { 'content-type': 'application/json', origin: BASE }, body: JSON.stringify({ login: `${role}@ramanam.demo`, password: PASS }),
++  });
++  const cookies = signIn.headers.getSetCookie().map((c) => c.split(';')[0]!);
++  const csrf = decodeURIComponent(cookies.find((c) => c.startsWith('df_csrf='))!.slice(8));
++  return async (url: string, body: unknown) => {
++    const res = await fetch(`${BASE}/api/v1${url}`, {
++      method: 'POST', body: JSON.stringify(body),
++      headers: { 'content-type': 'application/json', origin: BASE, cookie: cookies.join('; '), 'x-csrf-token': csrf, 'idempotency-key': crypto.randomUUID() },
++    });
++    expect(res.ok, `${url} ${res.status}`).toBe(true);
++  };
++}
++const version = (from: string) => Number(sql(`SELECT version FROM ${from}`));
++
++test('@menu menu, photos, service, bill and receipt of one visit', async ({ browser }) => {
++  test.setTimeout(90_000);
++  const [withPhoto, photo] = sql(`SELECT name || '|' || image_key FROM menu_items WHERE image_key IS NOT NULL AND available AND pricing_status = 'FIXED' ORDER BY name LIMIT 1`).split('|') as [string, string];
++  const guest = await phone(browser);
++  for (const tab of ['Menu', 'Orders', 'Service', 'Bill']) await expect(guest.getByRole('button', { name: new RegExp(`^${tab}`) }).first()).toBeVisible();
++  const image = guest.getByRole('img', { name: withPhoto, exact: true });
++  await guest.getByPlaceholder(/Search/).first().fill(withPhoto);
++  await expect.poll(() => image.first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
++  await guest.getByRole('button', { name: `Customize and add ${withPhoto}`, exact: true }).click();
++  await expect(guest.getByRole('dialog').getByRole('img', { name: withPhoto })).toBeVisible();
++  await guest.keyboard.press('Escape');
++  await expect(guest.getByRole('dialog')).toHaveCount(0);
++  // Tags on the page are those of the database, no more.
++  const tags = sql(`SELECT array_to_string(dietary_tags, ', ') FROM menu_items WHERE name = 'Rasam'`);
++  await guest.getByPlaceholder(/Search/).first().fill('Rasam');
++  await expect(guest.getByText(`Soups · ${tags}`).first()).toBeVisible();
++  // The same menu with the photo missing: the dish stays, without a broken picture.
++  const other = await newPage(browser, 1280);
++  await other.route(`**${photo}`, (r) => r.fulfill({ status: 404, body: '' }));
++  await other.goto(`${BASE}/guest/table/${table.qr}`);
++  await other.getByRole('searchbox', { name: 'Search menu' }).fill(withPhoto);
++  await expect(other.getByRole('heading', { name: withPhoto, exact: true })).toBeVisible();
++  await expect(other.getByRole('img', { name: withPhoto, exact: true })).toHaveCount(0);
++  await other.getByRole('searchbox', { name: 'Search menu' }).fill('');
++  await other.getByRole('navigation', { name: 'Menu categories' }).getByRole('button', { name: /^Soups/ }).click();
++  await expect(other.getByRole('heading', { level: 3 })).toHaveCount(Number(sql(`SELECT count(*) FROM menu_items i JOIN menu_categories c ON c.id = i.category_id WHERE c.name = 'Soups' AND i.archived_at IS NULL`)));
++  expect(await fits(other)).toBe(true);
++  problems.splice(0, problems.length, ...problems.filter((p) => !/status of 404/.test(p)));
++
++  await add(guest, 'Rasam');
++  await guest.getByRole('button', { name: /View cart/ }).click();
++  await guest.getByRole('button', { name: /Submit order/ }).click();
++  await expect(guest.getByText('PENDING').first()).toBeVisible();
++  await guest.getByRole('button', { name: /^Service/ }).first().click();
++  const water = guest.getByRole('button', { name: /^Request$/ }).first();
++  await water.dblclick();
++  await expect.poll(() => sql(`SELECT count(*) FROM service_requests`)).toBe('1');
++  const [waiter, kitchen, cashier] = [await staffApi('waiter'), await staffApi('kitchen'), await staffApi('cashier')];
++  const id = (from: string) => sql(`SELECT id FROM ${from}`);
++  await waiter(`/staff/orders/${id('orders')}/accept`, { expectedVersion: 1 });
++  await kitchen(`/kitchen/tasks/${id('kitchen_tasks')}/start`, { expectedVersion: version('kitchen_tasks') });
++  await kitchen(`/kitchen/tasks/${id('kitchen_tasks')}/ready`, { expectedVersion: version('kitchen_tasks') });
++  await waiter(`/service/ready-items/${id('kitchen_tasks')}/serve`, { expectedVersion: version('kitchen_tasks') });
++  await guest.getByRole('button', { name: /^Bill/ }).first().click();
++  await expect(guest.getByText('₹168').first()).toBeVisible();
++  await cashier(`/billing/sessions/${id('dining_sessions')}/begin-checkout`, { expectedVersion: version('dining_sessions') });
++  await cashier(`/billing/bills/${id('bills')}/finalize`, { expectedVersion: version('bills') });
++  await cashier(`/billing/bills/${id('bills')}/settle`, { billRevisionId: sql(`SELECT current_revision_id FROM bills`), method: 'CASH', amountMinor: '16800', cashTenderMinor: '20000', outcome: 'CONFIRMED' });
++  await expect(guest.getByText(sql(`SELECT receipt_number FROM receipts`)).first()).toBeVisible();
++  expect(await fits(guest)).toBe(true);
++  await shot(guest, 'menu-receipt-375');
++});

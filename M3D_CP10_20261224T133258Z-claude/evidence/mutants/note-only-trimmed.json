@@ -1,0 +1,41 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t133955z_b7ffbffb",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 7,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/guest-notes.int.test.ts",
+   "startedAt": "2026-12-24T13:39:59.010Z",
+   "seconds": 8,
+   "exit": 1,
+   "passed": 7,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-NOTE-01: guest: a note is stored clean, the same way for both; an empty one is none",
+     "message": "AssertionError: {\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"An unexpected error occurred.\",\"requestId\":\"cd4fcd1e-5b8a-42ba-8456-040153c04071\"}}: expected 500 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-NOTE-01: POS: a note is stored clean, the same way for both; an empty one is none",
+     "message": "AssertionError: {\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"An unexpected error occurred.\",\"requestId\":\"c90b4443-dd8f-4f96-b785-84838ea2e7a0\"}}: expected 500 to be 201 // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

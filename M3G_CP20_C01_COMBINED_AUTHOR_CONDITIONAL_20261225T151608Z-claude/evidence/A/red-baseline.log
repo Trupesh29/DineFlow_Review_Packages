@@ -1,0 +1,67 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g21/apps/operations
+
+ ❯ src/lib/coalescedRefresh.test.ts (15 tests | 3 failed) 179ms
+   ❯ reloads after live events (15)
+     × answers 200 events during one slow reload with that reload and one more 82ms
+     × keeps showing newer states while events never stop coming 50ms
+     × does not count an answer that was already on its way when the event came 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/coalescedRefresh.test.ts > reloads after live events > answers 200 events during one slow reload with that reload and one more
+AssertionError: expected 200 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 200
+
+ ❯ src/lib/coalescedRefresh.test.ts:81:27
+     79|     await pass(5000);
+     80|     expect(bills.shown()).toBe(200);
+     81|     expect(bills.asked.n).toBe(2);
+       |                           ^
+     82|     expect(bills.asked.most).toBe(1);
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/coalescedRefresh.test.ts > reloads after live events > keeps showing newer states while events never stop coming
+AssertionError: expected 0 to be greater than 80
+ ❯ src/lib/coalescedRefresh.test.ts:94:40
+     92|       await pass(100);
+     93|     }
+     94|     expect(bills.seen.length - before).toBeGreaterThan(80);
+       |                                        ^
+     95|     expect(truth - bills.shown()!).toBeLessThan(10);
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/coalescedRefresh.test.ts > reloads after live events > does not count an answer that was already on its way when the event came
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/lib/coalescedRefresh.test.ts:104:27
+    102|     change('bill.settled');
+    103|     await pass(2000);
+    104|     expect(bills.shown()).toBe(1);
+       |                           ^
+    105|     // the same for a reload somebody else started later
+    106|     void qc.refetchQueries({ queryKey: ['billing', 'bills'] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Start at  20:51:06
+   Duration  5.96s (environment 65%, import 27%, tests 3%, transform 3%, setup 1%)
+

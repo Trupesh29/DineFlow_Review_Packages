@@ -1,0 +1,8 @@
+requirement_id,status,independent_evidence,notes
+M3-POS-01,PASS,"posCarts.test.ts 24/24; WaiterPosPanel.visitCarts.test.tsx 18/18; pos-carts.spec.ts @late/@keep/@turnover/@closing","One cart per restaurant+staff+visit"
+M3-POS-02,PASS,"pos-carts.spec.ts @turnover/@closing/@unknown; WaiterPosPanel.draftVisit.test.tsx 19/19","Explicit visit; closed/checkout read-only"
+M3-POS-03,PASS,"pos-carts.spec.ts @late; posCarts.test.ts; WaiterPosPanel.lostAnswer.test.tsx 7/7","Response settles only its own order/lineIds"
+M3-POS-04,PASS,"pos-notes.spec.ts @price/@keys/@reason; WaiterPosPanel.notes.test.tsx 21/21","Explicit price accept; keyboard; a11y; CP14-F-01 noted"
+M3-POS-05,PASS,"pos-orders.int.test.ts 21/21; idempotency.int.test.ts 3/3; reconciliation.int.test.ts 6/6","Server enforces role/tenant/CSRF/price/visit/race"
+M3-POS-07,PASS,"pos-tabs.spec.ts 7/7 on plain HTTP LAN 192.168.56.1 (isSecureContext=false, no Web Locks)","IndexedDB strict tx + dual TURN + 128-bit random ID"
+M3-NOTE-02,PASS,"pos-notes.spec.ts @kitchen; guest-notes.int.test.ts 9/9; pos-orders.int.test.ts privacy","Exact allergy notice; 240/241; zero guest/cashier leakage"

@@ -1,0 +1,48 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 1 failed) 2766ms
+   ❯ a sign-out that is not confirmed (11)
+     × MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1097ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 106 passed (107)
+   Start at  01:17:32
+   Duration  6.45s (tests 44%, environment 29%, import 24%, transform 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:226:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

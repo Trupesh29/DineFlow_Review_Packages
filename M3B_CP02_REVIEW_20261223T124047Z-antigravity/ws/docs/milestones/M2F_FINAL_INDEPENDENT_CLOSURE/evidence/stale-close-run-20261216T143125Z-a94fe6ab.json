@@ -1,0 +1,39 @@
+{
+  "runId": "20261216T143125Z-a94fe6ab",
+  "gitSha": "efed3255781a48756105a2f8714785ba6f578c63",
+  "dataset": "ramanam",
+  "database": "dineflow_verify_m2fr_20261216t143125z_a94fe6ab",
+  "target": "run-owned disposable M2F reproduction database on test server port 5435",
+  "browserTestStatus": "FAIL_ETIMEDOUT",
+  "browserResult": {
+    "reproduction": "NOT_REACHED",
+    "closeResponseStatus": 409,
+    "closeResponseBody": {
+      "error": {
+        "code": "STALE_VERSION",
+        "message": "Dining session was modified. Refresh and retry.",
+        "requestId": "c6dd68d9-78fb-4bdc-b580-0459955fd4d7"
+      }
+    }
+  },
+  "testOutput": [
+    "[1/1] docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:32:1 › holds a committed old close response until a newer T1 session is visible"
+  ],
+  "actualDatabaseProof": null,
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 2,
+      "containers": [
+        "dineflow-m2f-stale-20261216t143125z_a94fe6ab"
+      ],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fr_20261216t143125z_a94fe6ab"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "stageError": "spawnSync C:\\WINDOWS\\system32\\cmd.exe ETIMEDOUT"
+}

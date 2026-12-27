@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens (8.8s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens 
+
+    Error: no order leaves the browser
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "0cf9ac77-8cec-4e35-b7f6-e27c9adb0470",
+    + ]
+
+      184 |     await page.screenshot({ path: path.join(REPORT, `${name}.png`), fullPage: true });
+      185 |     record(name, { intendedVisit: t5, laterVisit: later, ...run });
+    > 186 |     expect(run.requests, 'no order leaves the browser').toEqual([]);
+          |                                                         ^
+      187 |     expect(run.after, 'nothing is written anywhere').toEqual(run.before);
+      188 |     await expect(blockedNotice(page, 'T5')).toBeVisible();
+      189 |     await expect(line(page)).toBeVisible();
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:186:57
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\path3\artifacts\m3b-pos-draft-visit--path3-c3c42-ses-and-another-table-opens\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens 

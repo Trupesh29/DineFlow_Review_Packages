@@ -1,0 +1,181 @@
+{
+ "md": {
+  "MD-01": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/fresh-seed.json; CP08 package: evidence/prisma-gate/runs.json",
+   "Database part"
+  ],
+  "MD-02": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/upgrade.json",
+   ""
+  ],
+  "MD-03": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json; evidence/numbers/compatibility.json",
+   ""
+  ],
+  "MD-04": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/upgrade.json",
+   ""
+  ],
+  "MD-05": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-17": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-21": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/reconciliation.json",
+   ""
+  ],
+  "MD-22": [
+   "AUTHOR_VERIFIED",
+   "evidence/numbers/compatibility.json",
+   "Integrated: M3C build beside new numbers and back"
+  ],
+  "MD-24": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/reconciliation.json; CANDIDATE_MANIFEST.json",
+   ""
+  ],
+  "MD-06": [
+   "AUTHOR_VERIFIED",
+   "evidence/numbers/two-restaurants.json",
+   ""
+  ],
+  "MD-07": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-08": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-09": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json; evidence/numbers/two-processes-cp09.json",
+   "576 orders, 48 at once; plus 32 at once in the suite"
+  ],
+  "MD-10": [
+   "AUTHOR_VERIFIED",
+   "evidence/numbers/two-processes-cp09.json",
+   "12 rounds; one process restarted halfway"
+  ],
+  "MD-11": [
+   "AUTHOR_VERIFIED",
+   "evidence/numbers/two-restaurants.json",
+   ""
+  ],
+  "MD-12": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-13": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-14": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json; evidence/numbers/compatibility.json; evidence/error-surfaces.json",
+   ""
+  ],
+  "MD-15": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-16": [
+   "AUTHOR_VERIFIED",
+   "evidence/deadlock/rep-A.txt; evidence/deadlock/rep-B.txt; evidence/deadlock/red-old-lock.json",
+   "20 of 20 repeats; deadlock reproduced first"
+  ],
+  "MD-18": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/integration.json; evidence/numbers/compatibility.json",
+   ""
+  ],
+  "MD-19": [
+   "AUTHOR_VERIFIED",
+   "evidence/guest-visit-cp09/number/output.log",
+   "Seven digits, on four screens; repeated on the final candidate"
+  ],
+  "MD-20": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/financial.json; evidence/essential-logs/oracle.json",
+   "Repeated on the final candidate"
+  ],
+  "MD-23": [
+   "AUTHOR_VERIFIED",
+   "tools/mutants-cp09.json; evidence/retired-allocator.txt",
+   ""
+  ]
+ },
+ "extra": [
+  [
+   "CP08-01",
+   "Prisma 7.10.1 accepts the standalone sequence",
+   "M3-MIG-01",
+   "P1",
+   "No difference names the sequence; history equals database",
+   "Added column is reported; missing sequence is caught by the catalog check",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/prisma-gate/runs.json",
+   "29 checks"
+  ],
+  [
+   "CP08-02",
+   "The check before the migration cannot be left out",
+   "M3-MIG-01",
+   "P1",
+   "migrate deploy and dev stop before the database is reached",
+   "Hook removed: the test fails",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/essential-logs/mutant-no-hook.txt; CP08 package: evidence/essential-logs/harness.log",
+   "Going around it needs another configuration file or raw SQL"
+  ],
+  [
+   "CP08-03",
+   "Taken numbers and names are refused in any restaurant",
+   "M3-MIG-01",
+   "P1",
+   "Nothing changes, not even the history",
+   "Old-style numbers alone pass",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/upgrade.json",
+   "6 refusals"
+  ],
+  [
+   "CP08-04",
+   "Backup, restore and operator recovery",
+   "M3-MIG-02",
+   "P2",
+   "Next number is free",
+   "Restore without the position begins at 1",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/sequence.json",
+   ""
+  ],
+  [
+   "CP08-05",
+   "Rights of a separate application role",
+   "M3-MIG-01",
+   "P2",
+   "USAGE is needed and enough; setval denied",
+   "No USAGE: 42501",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/sequence.json",
+   "Hosting obligation G06"
+  ]
+ ]
+}

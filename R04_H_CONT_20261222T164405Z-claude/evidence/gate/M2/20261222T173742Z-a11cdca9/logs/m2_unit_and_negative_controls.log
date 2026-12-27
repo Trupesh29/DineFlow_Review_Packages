@@ -1,0 +1,125 @@
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (4.4616ms)
+✔ test configuration never inherits the persistent development database URL (2.2674ms)
+✔ production configuration is never supplemented from the local env file (3.0353ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (44.8881ms)
+✔ normalizes /ops to the operations base path (9.974ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (1.6034ms)
+✔ seed wrapper propagates a child failure exit code (0.942ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.2599
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.9967ms)
+  ✔ missing OpenSSL everywhere throws (0.7222ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.6516ms)
+  ✔ OpenSSL major version below 3 throws (0.7205ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.5809ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.4757ms)
+  ✔ version parser (1.2154ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (6.5868ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (313.101ms)
+  ✔ the private key never appears in provenance (255.6142ms)
+  ✔ wrong SAN is rejected (135.7684ms)
+  ✔ missing localhost SAN is rejected (164.3451ms)
+  ✔ key mismatch is rejected (333.763ms)
+  ✔ validity longer than 24h is rejected (129.0897ms)
+  ✔ RSA key below 2048 bits is rejected (108.3276ms)
+  ✔ expired (not currently valid) certificate is rejected (113.0471ms)
+  ✔ pin mismatch is rejected (234.7656ms)
+  ✔ a corrupted certificate is rejected (104.9226ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.7807ms)
+✔ M1 offline TLS: generation and independent validation (1894.3275ms)
+(node:55676) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/DineFlow/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to F:\DineFlow\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (1.3333ms)
+✔ report directory is required, owned, canonical and paired with screenshots (47.1073ms)
+✔ valid observed report contracts and post-cleanup finalization (24.7718ms)
+✔ missing, malformed and incomplete reports fail closed (19.064ms)
+✔ console error and missing checkpoint fail closed (19.7642ms)
+✔ cleanup failure cannot finalize PASS (12.6008ms)
+[verify:m2g:scenario] Shared API runtime cleanup: PASS ["dineflow-m2g-apirt-t"]
+[verify:m2g:scenario] Shared API runtime cleanup: FAIL []
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (6.5185ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.4091ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (2081.0533ms)
+✔ 4. container DATABASE_URL is derived only from a validated run-owned 5435 target (0.8344ms)
+✔ 5. API trusted-proxy range must be one private run-network CIDR (/16../30) (1.1064ms)
+✔ 6. only run-owned verification resource names are accepted; protected names are refused (0.4794ms)
+✔ 7. container API environment is an explicit allow-list and never inherits arbitrary host variables (0.209ms)
+✔ 8. registry removes containers before volumes before networks and reports volume failures (0.6583ms)
+✔ 9. API runtime volume is registered for cleanup before any build step can fail (0.4815ms)
+✔ 10. scenario CLI always removes the shared runtime and fails closed on runtime cleanup failure (1.8628ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-7brJ4U\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (137.8416ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (3.6467ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (1.4651ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (2.2875ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (1.9643ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (0.4701ms)
+✔ O01-O08: valid complete synthetic record, finalization, and deterministic index verification (77.9ms)
+✔ O02: legitimate partial timeout record preserves unknown action timing without inventing cause (0.6124ms)
+✔ OBS-F01: integrity failure, same-size tamper, incomplete PRESENT, and absent/empty index cannot yield PASS (23.9241ms)
+✔ OBS-F02: identity mismatch between metadata, artifactIndex, and entries is rejected (15.6771ms)
+✔ OBS-F03: cleanup fail-closed matrix across all primary and cleanup outcomes (27.9765ms)
+✔ OBS-F04: finalization contract, fault injection at boundaries, and collision preservation (142.0834ms)
+✔ OBS-F05: invocation isolation, Windows unsafe segments, and symlink/junction rejection (4.4835ms)
+✔ OBS-F06: privacy contract rejects freeform note/label and secret sentinels without echoing (0.6126ms)
+✔ OBS-F07: timing, real calendar dates, duration hierarchy, and outcome consistency (1.7076ms)
+✔ O04: separate invented HTTP/HTTPS labels maintain independent namespaces without network activity (42.481ms)
+✔ O03/O07: RESTRICTED and NOT_COLLECTED remain explicit and cannot be promoted to PASS (2.7913ms)
+✔ OBS-R01: stale cached indexVerification is ignored; fresh rootDir verification or blocking INCOMPLETE required (14.7497ms)
+✔ OBS-R02: authoritative reader rejects artifact tamper/deletion and contradictory summary, preserves valid FAIL/INCOMPLETE (176.1795ms)
+✔ OBS-R03: case-insensitive reserved constituent names and case-only duplicate paths are rejected (10.9417ms)
+✔ OBS-R04: timing hierarchy enforces all known pairs including action <= stage when test is null (0.6018ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (3.2144ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (10.6377ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (2.6101ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (1974.0627ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (81.6701ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (1.0777ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (182.4961ms)
+✔ IC03: distinct valid run/invocation identity and duplicate/mismatched rejection (4.9019ms)
+✔ IC04: invented HTTP/HTTPS labels produce independent namespaces with no cross-invocation artifact reuse (136.6537ms)
+✔ IC05: synthetic complete primary/evidence/cleanup PASS produces finalized authoritative PASS (83.1683ms)
+✔ IC06: synthetic primary FAIL/ERROR remains failure even if evidence complete; evidence error does not erase primary (69.6863ms)
+✔ IC07: synthetic TIMEOUT remains failure; unknown action timing null and no invented cause (83.9754ms)
+✔ IC08: required absent/empty/missing evidence cannot PASS under REQUIRE_INDEX (49.2817ms)
+✔ IC09: same-size tampered or deleted synthetic artifact cannot PASS; authoritative read rejects (77.3253ms)
+✔ IC10 & IC11: cleanup FAIL, UNKNOWN, and NOT_RUN block PASS (174.1ms)
+✔ IC12: missing finalization record is rejected; partial package not authoritative (57.7198ms)
+✔ IC13: duplicate invocation/collision rejected and original bytes preserved (53.0088ms)
+✔ IC14: sensitive sentinel is not echoed in shared metadata, summaries, or errors (1.0484ms)
+✔ IC15: unauthorized diagnostic collection request rejected or represented RESTRICTED (56.3125ms)
+✔ IC16: unexecuted invocation accurately represented with null timings and no fabricated PASS (47.2941ms)
+✔ R01-R04: resolveIntegratedOverallStatus enforces fail-closed outcome integration (0.5774ms)
+✔ R05: explicit foreign artifact invocation identity rejected; absent identity assigned (39.8112ms)
+✔ R06-R08: same-size mutation, deletion/resize, and caller descriptor mutation after completion rejected/isolated (61.7736ms)
+✔ R09-R11: duplicate completion, unexecuted-to-completed, early failure, and outside-scope selection (180.263ms)
+✔ RR13 & RR17: both expected HTTP/HTTPS executed PASS with standard timing reports and cleanup PASS yield overall PASS (161.8004ms)
+✔ RR14 & RR18 & RR19: missing expected invocation, duplicate/wrong ID, or tampered timing-report.json blocks PASS (69.7202ms)
+✔ RR15 & RR16 & RR22: observation exceptions never replace primary error, skip command, or block cleanup; unauthorized detailed collection stays RESTRICTED (41.3738ms)
+✔ RT-F02: clock, start/end, and reporting callback faults isolate primary command, preserve falsy/sentinel errors, and reach caller cleanup (1.8949ms)
+✔ RR05 & RR09 & RR10: genuine command boundary observations yield validated timing-report.json with null test/action (19.0118ms)
+✔ RR06 & RR07: missing, empty, or arbitrary hashed timing-report.json is rejected semantically (9.8079ms)
+✔ RR08: disallowed fields and secret sentinels are rejected without echoing (0.5871ms)
+✔ RR11: invalid UTC calendar dates, negative/nonfinite durations, and contradictory hierarchy rejected (0.7806ms)
+✔ RR12: unexecuted invocation cannot contain fabricated timings or emit PRESENT timing-report.json (1.6164ms)
+✔ RT-F01: terminal completed outcomes require valid endedAtUtc across validator, emitter, and reader (16.9781ms)
+ℹ tests 89
+ℹ suites 2
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2482.2838

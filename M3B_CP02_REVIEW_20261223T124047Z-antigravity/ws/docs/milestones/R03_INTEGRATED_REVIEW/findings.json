@@ -1,0 +1,96 @@
+[
+  {
+    "id": "R03-F001",
+    "title": "Fresh local startup and safe Ramanam database selection",
+    "priority": "P1",
+    "domain": "runtime-reproducibility",
+    "status": "CLOSED",
+    "acceptedSourceCommit": "df56bec5a9f49ccd086b772e6ed2e4e7fff35577",
+    "evidenceConfidence": [
+      "CONFIRMED BY FRESH POWERSHELL COMMAND EXECUTION",
+      "CONFIRMED BY API AND PROXY HTTP READINESS",
+      "CONFIRMED BY BROWSER OBSERVATION",
+      "CONFIRMED BY READ-ONLY DATABASE IDENTITY AND MIGRATION QUERY"
+    ],
+    "sourceLocation": [
+      "scripts/dev/load-local-env.mjs",
+      "scripts/dev/start-local.mjs",
+      "scripts/dev/run-api.mjs",
+      "apps/api/prisma.config.ts",
+      "apps/api/src/database/prisma.service.ts",
+      "README.md"
+    ],
+    "reproduction": "From a fresh PowerShell process with the ignored root .env present and no manually imported DATABASE_URL, run pnpm dev:local through the authorized local Docker/database path. The command validates 127.0.0.1:5434/dineflow_ramanam, starts four owned services, API and same-origin proxy readiness return HTTP 200, and the Guest and Operations pages render in Brave.",
+    "expectedBehavior": "The documented local startup loads development configuration, connects only to the current Ramanam database, starts all documented local services, and cleans only its own child processes on Ctrl+C.",
+    "observedBehavior": "The committed startup passes from a fresh process. Prisma no longer silently falls back to legacy dineflow_dev. A non-elevated sandbox attempt returned ETIMEDOUT to the Docker-mapped host PostgreSQL port; the same command passed through the already-authorized local access path.",
+    "evidence": [
+      "evidence/startup-elevated-20261214T220814/acceptance.json",
+      "evidence/startup-elevated-20261214T220814/pnpm-dev-local.log",
+      "evidence/committed-runs/M1-20261214T164727Z-6e06b7b8/manifest.json"
+    ],
+    "recommendation": "No R03 correction remains. Keep pnpm dev:local as the documented all-services startup; use the standalone service commands only when intentionally developing a single service.",
+    "suggestedMilestone": "Closed in R03"
+  },
+  {
+    "id": "R03-F002",
+    "title": "Historical integration timing and fixture-cleanup failure",
+    "priority": "P2",
+    "domain": "test-reliability",
+    "status": "INTERMITTENT_NOT_REPRODUCED_RESIDUAL_RISK",
+    "acceptedSourceCommit": "df56bec5a9f49ccd086b772e6ed2e4e7fff35577",
+    "evidenceConfidence": [
+      "HISTORICAL FAILURE PRESERVED",
+      "FINAL FULL INTEGRATION SUITES PASSED",
+      "M2D-BEFORE-M2C ORDER PROBE PASSED",
+      "POST-CORRECTION DEPRECATION WARNINGS OBSERVED"
+    ],
+    "sourceLocation": [
+      "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+      "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+      "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+      "apps/api/src/modules/outbox/outbox.dispatcher.ts",
+      "apps/api/src/modules/menu/menu.service.ts"
+    ],
+    "reproduction": "The historical run 20261214t113238z timed out, left FK cleanup residue and observed retry count 2 instead of 1. Final committed run 20261214T164318Z-3c234df6 passed all 36 tests in 50.37 seconds; M1 Stage 3 passed 36/36 in 38.22 seconds; the M2D-before-M2C probe passed 9/9. Three pg@8 concurrent-query deprecation warnings still appeared in each full suite.",
+    "expectedBehavior": "The complete serial PostgreSQL suite passes without cross-file residue or retry timing instability, and its test controls do not overlap operations on the same transaction client.",
+    "observedBehavior": "The historical assertion failure was not reproduced in two final full runs or the targeted order probe. Polling pause now waits for in-flight dispatch and M2C cleanup was verified after M2D fixtures. The menu transaction reads are sequential. Three warnings about overlapping client.query calls remain and their full set of call sites/root cause was not isolated.",
+    "evidence": [
+      "evidence/final-regression-20261214T221207/integration-tests.log",
+      "evidence/final-regression-20261214T221207/verify-m1.log",
+      "evidence/R03_order_probe_20261214T164609Z-9ffbafe3.json",
+      "10_CONTINUATION_RESULTS.md"
+    ],
+    "recommendation": "Preserve the failing run, monitor under constrained load, and resolve remaining pg@8 concurrent-query warnings before a future pg major upgrade. Do not weaken retry assertions or increase timeouts without a demonstrated cause.",
+    "suggestedMilestone": "Monitor in subsequent authorized verification; not an R03 acceptance blocker"
+  },
+  {
+    "id": "R03-F003",
+    "title": "Owner menu catalog clipped at narrow viewport",
+    "priority": "P3",
+    "domain": "ui-responsive",
+    "status": "CLOSED",
+    "acceptedSourceCommit": "df56bec5a9f49ccd086b772e6ed2e4e7fff35577",
+    "evidenceConfidence": [
+      "BEFORE AND AFTER SCREENSHOTS",
+      "SEVEN VIEWPORT METRICS PASS",
+      "KEYBOARD AND TOUCH INTERACTIONS PASS"
+    ],
+    "sourceLocation": [
+      "apps/operations/src/features/owner-config/MenuCatalogPanel.tsx",
+      "apps/operations/src/layouts/WorkspaceShellFrame.tsx",
+      "apps/operations/src/workspaces/kitchen/KitchenWorkspace.tsx",
+      "scripts/verification/verify-r03-owner-responsive.mjs"
+    ],
+    "reproduction": "Run pnpm verify:r03:owner-responsive. The owner catalog is checked at 320, 390, 768, 779, 1024, 1440 and 1920 CSS-pixel widths on an owned database; page/body overflow, scroll-contained Availability reachability, keyboard/touch filtering and page errors are asserted.",
+    "expectedBehavior": "The owner can reach catalog actions at narrow viewports without page-level horizontal overflow; mobile navigation and kitchen controls remain reachable by touch.",
+    "observedBehavior": "All seven widths pass with no page-level horizontal overflow. The 640px-minimum catalog table scrolls inside its own panel where needed, including 320 and 390 widths, so Availability remains reachable. Mobile nav and kitchen touch controls meet 44px; keyboard and touch filtering pass.",
+    "evidence": [
+      "evidence/owner-responsive-before-20261214T154255Z-8cf1fb23/screenshots/owner-menu-779.png",
+      "evidence/owner-responsive-after-20261214T164647Z-70513300/results.json",
+      "evidence/owner-responsive-after-20261214T164647Z-70513300/screenshots/",
+      "evidence/committed-runs/M2D_RAMANAM-20261214T164517Z-a2a3c426/manifest.json"
+    ],
+    "recommendation": "No R03 correction remains. Preserve the original DineFlow theme and inner scroll containment.",
+    "suggestedMilestone": "Closed in R03"
+  }
+]

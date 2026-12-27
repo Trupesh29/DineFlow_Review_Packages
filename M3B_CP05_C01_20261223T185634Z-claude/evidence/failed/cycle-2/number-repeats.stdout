@@ -1,0 +1,17 @@
+1. order-number-repeated.int.test.ts exit 1 passed 12 failed 1 notRun 0 247s
+    x  (PostgreSQL integration) a newly started application continues where the last one stopped | Error: Nest can't resolve dependencies of the OrdersService (PrismaService, MenuQuotationService, MenuService, ?, OrderAcceptanceS
+NOT OK {"files":1,"passed":12,"failed":1,"notRun":0,"timeouts":0}  
+
+20 regression: guest and guest, two visits, one moment: both are placed, each with its own number
+20 regression: guest and POS, two visits, one moment: both are placed, each with its own number
+20 regression: POS and guest, two visits, one moment: both are placed, each with its own number
+20 regression: POS and POS, two visits, one moment: both are placed, each with its own number
+20 a number used on an earlier day is skipped and stays as it is
+20 an order still being written is not waited for, and nothing is lost when it is given up
+20 many at once, guests and POS, through two application instances: all placed, all different, all where they belong
+20 a newly started application continues where the last one stopped
+20 guest: a repeated request is the same order with the same number; another key is another order
+20 POS: a repeated request is the same order with the same number; another key is another order
+20 goes on into the next second when all 900 numbers of one are used
+20 says so, and stores nothing, when it finds no free number
+20 keeps the format, and the database still refuses a duplicate from anywhere else

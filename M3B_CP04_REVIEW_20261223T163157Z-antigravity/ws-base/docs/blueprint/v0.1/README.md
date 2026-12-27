@@ -1,0 +1,31 @@
+# DineFlow — Project blueprint
+
+**Version:** 0.1 | **Date:** 12 December 2026 | **Stage:** planning, not implementation | **Academic context:** sixth-semester SGP
+
+DineFlow is a session-centric restaurant operating platform connecting customer QR ordering, waiter POS, kitchen stations, staff coordination, cashier settlement and operational analytics. Product tagline candidate: *Every table. Every order. One flow.*
+
+## How to use this package
+
+Read this file first. If giving the package to an AI coding agent, extract the directory, place it in the project repository (or provide it as context), and instruct the agent to read `AGENTS.md`, `PRD.md`, `DECISIONS.md` and the relevant technical documents. Do not ask the agent to build all modules in one prompt. First review the open decisions, then authorize one milestone at a time.
+
+| File | Purpose |
+|---|---|
+| [DECISIONS.md](DECISIONS.md) | Confirmed choices, proposed defaults and unresolved gates |
+| [PRD.md](PRD.md) | Product scope, roles, requirements and acceptance criteria |
+| [TRD.md](TRD.md) | Engineering requirements, security, rules, analytics and test targets |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System topology, transaction/realtime architecture and deployment |
+| [DATABASE.md](DATABASE.md) | Logical schema, constraints, data lifecycle and migrations |
+| [API_CONTRACTS.md](API_CONTRACTS.md) | Draft REST and event contracts |
+| [DESIGN.md](DESIGN.md) | Modern Hospitality design system and role-specific UX |
+| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Phased vertical-slice roadmap, gates and SGP evidence |
+| [AGENTS.md](AGENTS.md) | AI engineering working agreement and handoff prompt |
+
+## Authority and evidence
+
+The original source is the supplied `SGP_Restaurant_Project_AI_Context_Report(2).md` (12 Dec 2026), followed by the user's explicit selections in our brainstorming conversation. The source report summarizes four reference videos; this package does not independently validate the videos or competitor behavior. User-approved product choices take precedence over earlier recommendations. Detailed contracts here are draft engineering recommendations, not tested implementation. If documents appear inconsistent, stop at the affected decision and resolve it; do not silently invent requirements. `DECISIONS.md` records the remaining review gates.
+
+## Starting instruction for a coding assistant
+
+> Read the DineFlow blueprint, especially AGENTS.md, DECISIONS.md and PRD.md. Explain the product and identify unresolved decisions and technical risks. Review any existing repository before changing it. Propose the smallest complete vertical slice and its acceptance tests. Do not implement until I authorize the milestone. Preserve the confirmed operating model and Modern Hospitality design direction. Do not claim work or tests that have not been performed.
+
+No code, deployed services, measured results, approved tax configuration or actual restaurant trial is included in this package.

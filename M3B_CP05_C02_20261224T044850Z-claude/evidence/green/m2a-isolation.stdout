@@ -1,0 +1,30 @@
+== alone
+1. m2a.int.test.ts exit 0 passed 5 failed 0 notRun 0 13s
+OK {"files":1,"passed":5,"failed":0,"notRun":0,"timeouts":0}  
+exit 0
+== claim-m2a
+1. guest-claim.int.test.ts exit 0 passed 28 failed 0 notRun 0 17s
+2. m2a.int.test.ts exit 0 passed 5 failed 0 notRun 0 12s
+OK {"files":2,"passed":33,"failed":0,"notRun":0,"timeouts":0}  
+exit 0
+== qr-m2a
+1. qr-management.int.test.ts exit 0 passed 16 failed 0 notRun 0 10s
+2. m2a.int.test.ts exit 0 passed 5 failed 0 notRun 0 13s
+OK {"files":2,"passed":21,"failed":0,"notRun":0,"timeouts":0}  
+exit 0
+== release-m2a
+1. release-pending-orders.int.test.ts exit 0 passed 53 failed 0 notRun 0 23s
+2. m2a.int.test.ts exit 0 passed 5 failed 0 notRun 0 11s
+OK {"files":2,"passed":58,"failed":0,"notRun":0,"timeouts":0}  
+exit 0
+alone | before m2a.int.test.ts | first in list undefined vundefined open undefined | T1 vundefined open undefined | all open visits 0
+alone | after m2a.int.test.ts | first in list T1 v1 open 0 | T1 v1 open 0 | all open visits 0
+claim-m2a | before guest-claim.int.test.ts | first in list undefined vundefined open undefined | T1 vundefined open undefined | all open visits 0
+claim-m2a | before m2a.int.test.ts | first in list CL1 v2 open 1 | T1 v1 open 0 | all open visits 44
+claim-m2a | after m2a.int.test.ts | first in list T1 v1 open 0 | T1 v1 open 0 | all open visits 0
+qr-m2a | before qr-management.int.test.ts | first in list undefined vundefined open undefined | T1 vundefined open undefined | all open visits 0
+qr-m2a | before m2a.int.test.ts | first in list QR1 v2 open 1 | T1 v1 open 0 | all open visits 10
+qr-m2a | after m2a.int.test.ts | first in list T1 v1 open 0 | T1 v1 open 0 | all open visits 0
+release-m2a | before release-pending-orders.int.test.ts | first in list undefined vundefined open undefined | T1 vundefined open undefined | all open visits 0
+release-m2a | before m2a.int.test.ts | first in list RL1 v2 open 1 | T1 v1 open 0 | all open visits 55
+release-m2a | after m2a.int.test.ts | first in list T1 v1 open 0 | T1 v1 open 0 | all open visits 0

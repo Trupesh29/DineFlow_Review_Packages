@@ -1,0 +1,13 @@
+DineFlow R04 Session 02 - Management & Exceptions
+22 December 2026 | Isolated 127.0.0.1:8090 | Times UTC
+Stopped early at cashier authorization restriction, per stop-if-access-fails instruction.
+
+S2-01 PARTIAL: Manager cancelled T2 queued Plain Dosa, ORD-130904-578 (PRE_PREP_CANCEL, -Rs 130). Butter Milk remains queued. Subtotal Rs 190 less Rs 130, CGST and SGST Rs 1.50 each, payable Rs 63. Cancellation PASS. Waiver NOT TESTED; no eligible item identified. 13:31:45.
+S2-02 FAIL/BLOCKED: Cashier authenticated and saw T3 CLOSED, UNPAID_EXCEPTION revision #1, Rs 63. UI requires Manager or Owner authorization (billing:settle_historical). No cashier settlement control appeared. No payment attempted; receipt and post-settlement availability remain untested. T3 was AVAILABLE before. 13:32:08.
+S2-03 NOT TESTED: stopped at S2-02 access restriction; station isolation and unauthorized access check unfinished.
+S2-04 PARTIAL: Owner UI: 16 categories, 106 items, 104 available, 2 price required, 4 active stations, 8 tables/2 areas. All 104 fixed prices and 6 staff were not independently verified. Manager Billing worked; Pulse (M5) and Analytics (M6) clicks did not visibly navigate; expected behavior unknown. 13:31:00-58.
+S2-05 refresh NOT TESTED: no dedicated refresh/reconnect. Cashier view after manager sign-out matched T2 adjustment and Rs 63 total.
+S2-05 overall PARTIAL: cross-role consistency observed; reconnect remains NOT TESTED. T1 untouched, last seen OCCUPIED; CLOSING not rechecked. No real payment or source/config changes. Staff roles were sequential in a private context separate from owner. No login error reproduced.
+
+Evidence: C:\Users\trupe\OneDrive\图片\Screenshots
+Screenshot 2026-12-22 190107.png: menu counts; 190150.png: T2 cancellation; 190217.png: cashier restriction. Names after first share the same "Screenshot 2026-12-22 " prefix.

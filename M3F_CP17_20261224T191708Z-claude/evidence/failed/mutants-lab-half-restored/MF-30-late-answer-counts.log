@@ -1,0 +1,115 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 3 failed) 1435ms
+   ❯ a sign-out that works (2)
+     × MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 158ms
+     × the same page can sign in and out again 153ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 41ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  3 failed | 104 passed (107)
+   Start at  01:14:49
+   Duration  6.46s (tests 44%, environment 27%, import 27%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes
+AssertionError: expected 'Rahul SecretT5 SecretSign outPay' not to match /Secret/
+
+- Expected:
+/Secret/
+
++ Received:
+"Rahul SecretT5 SecretSign outPay"
+
+ ❯ hidden src/features/auth/SignOut.test.tsx:66:60
+     64|   server.sent = [];
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+       |                                                            ^
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+     68|
+ ❯ src/features/auth/SignOut.test.tsx:95:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Signing out…"
+
+Here are the accessible roles:
+
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  [36m<button />[39m
+
+  Name "Pay":
+  [36m<button />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<p>[39m
+        [0mRahul Secret[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0mT5 Secret[0m
+      [36m</p>[39m
+      [36m<button>[39m
+        [0mSign out[0m
+      [36m</button>[39m
+      [36m<button>[39m
+        [0mPay[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/auth/SignOut.test.tsx:111:19
+    109|     expect(await screen.findByText('T5 Secret')).toBeInTheDocument();
+    110|     press('Sign out');
+    111|     expect(screen.getByRole('heading', { name: 'Signing out…' })).toBe…
+       |                   ^
+    112|     expect(await screen.findByRole('button', { name: 'Sign in' })).toB…
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over
+AssertionError: expected 'Rahul SecretT5 SecretSign outPay' not to match /Secret/
+
+- Expected:
+/Secret/
+
++ Received:
+"Rahul SecretT5 SecretSign outPay"
+
+ ❯ hidden src/features/auth/SignOut.test.tsx:66:60
+     64|   server.sent = [];
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+       |                                                            ^
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+     68|
+ ❯ src/features/auth/SignOut.test.tsx:236:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

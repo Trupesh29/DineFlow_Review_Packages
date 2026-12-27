@@ -1,0 +1,872 @@
+[
+ {
+  "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+  "from": 304,
+  "to": 753,
+  "test": "executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 1,
+   "PROMOTE": 1,
+   "call setupTableWithSingleDosa": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 53,
+  "statuses": "200 201 404 409",
+  "money": "745.50 178.50"
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+  "from": 755,
+  "to": 934,
+  "test": "enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STATE_PROVISIONAL": 1,
+   "call setupTableWithSingleDosa": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 19,
+  "statuses": "201 401 403 404",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+  "from": 936,
+  "to": 1172,
+  "test": "enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints",
+  "symbols": {
+   "call setupTableWithSingleDosa": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 20,
+  "statuses": "409 500",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+  "from": 1174,
+  "to": 1309,
+  "test": "M2E-F01 & V04: rejects empty/zero-total begin-checkout and finalization with zero side effects, and clears blockers after finalization/settlement",
+  "symbols": {
+   "call setupTableWithSingleDosa": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 27,
+  "statuses": "200 201 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+  "from": 1311,
+  "to": 1684,
+  "test": "M2E-F01: rejects empty guest BILL requests without side effects and safely continues through positive checkout",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 1,
+   "PROMOTE": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 87,
+  "statuses": "200 201 409",
+  "money": "17850 17000"
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+  "from": 761,
+  "to": 1010,
+  "test": "A04, A05, A09, A10: closure invariants, no-charge empty/zero-after-checkout, connected guest socket revocation, Family B isolation, and rollback",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 1,
+   "PROMOTE": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 20,
+  "statuses": "200 201 401 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+  "from": 1012,
+  "to": 1723,
+  "test": "F01 & F02: UNPAID_EXCEPTION rejects OPEN/ACKNOWLEDGED service requests and concurrent request/closure race",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 2,
+   "STAFF_VERIFY": 2,
+   "PROMOTE": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 50,
+  "statuses": "200 201 401 409 500",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+  "from": 278,
+  "to": 414,
+  "test": "L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over",
+  "symbols": {
+   "call guestVisit": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 54,
+  "statuses": "200 201 401 409 500",
+  "money": "19950"
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+  "from": 416,
+  "to": 443,
+  "test": "L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged",
+  "symbols": {
+   "call guestVisit": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 9,
+  "statuses": "201 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+  "from": 445,
+  "to": 472,
+  "test": "L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request",
+  "symbols": {
+   "call guestVisit": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 7,
+  "statuses": "201",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+  "from": 474,
+  "to": 546,
+  "test": "FIN-01: zero-value visit (13000 cancellation + 6000 waiver) closes as NO_CHARGE with zero tax, no payment, turnover and guest revocation",
+  "symbols": {
+   "call guestVisit": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 25,
+  "statuses": "200 201 400 401 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+  "from": 243,
+  "to": 370,
+  "test": "enforces station-scoped kitchen authorization, state machine transitions, serving separation, and concurrency locks",
+  "symbols": {
+   "call openTableAndPlaceAcceptedOrders": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 21,
+  "statuses": "200 403 409",
+  "money": "42000 44100"
+ },
+ {
+  "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+  "from": 372,
+  "to": 670,
+  "test": "enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff",
+  "symbols": {
+   "call openTableAndPlaceAcceptedOrders": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 50,
+  "statuses": "201 409",
+  "money": "44100"
+ },
+ {
+  "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+  "from": 672,
+  "to": 890,
+  "test": "enforces live Socket.IO authentication, room isolation, and connected-socket revocation",
+  "symbols": {
+   "STAFF_VERIFY": 1,
+   "PROMOTE": 1,
+   "REPLACEMENT_REQUEST": 1,
+   "call openTableAndPlaceAcceptedOrders": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 14,
+  "statuses": "200 201",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+  "from": 892,
+  "to": 1104,
+  "test": "enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "call openTableAndPlaceAcceptedOrders": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 9,
+  "statuses": "201",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+  "from": 239,
+  "to": 366,
+  "test": "treats concurrent same-key requests as one request across the whole visit",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 2,
+   "STAFF_VERIFY": 2,
+   "call promote": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 8,
+  "statuses": "201 401",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+  "from": 368,
+  "to": 401,
+  "test": "records one replacement request and one service request for concurrent same-key submissions",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 1,
+   "REPLACEMENT_REQUEST": 1,
+   "call promote": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 4,
+  "statuses": "200 201",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+  "from": 404,
+  "to": 432,
+  "test": "lets a browser that lost the first answer repeat it and recover its credential, with one order",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 11,
+  "statuses": "200 201 401",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+  "from": 313,
+  "to": 496,
+  "test": "enforces G03 first-order guest security, recovery, isolation, and promotion",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 5
+  },
+  "harnessCalls": 0,
+  "assertions": 19,
+  "statuses": "200 201 401 403 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+  "from": 498,
+  "to": 653,
+  "test": "executes full QR accept, additional guest order, Staff POS, consolidated bill, and rejects menu-edit snapshot mutation",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 2,
+   "PROMOTE": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 15,
+  "statuses": "200 201 409",
+  "money": "5000"
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+  "from": 655,
+  "to": 755,
+  "test": "rolls back cleanly on failure injection and prevents duplicate acceptance under concurrency",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 3
+  },
+  "harnessCalls": 0,
+  "assertions": 8,
+  "statuses": "200 500",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+  "from": 757,
+  "to": 953,
+  "test": "rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 2,
+   "STAFF_VERIFY": 2,
+   "PROMOTE": 2,
+   "REPLACEMENT_REQUEST": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 10,
+  "statuses": "200 201 401 403 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+  "from": 186,
+  "to": 203,
+  "test": "reports a committed additional order as it now stands and writes nothing",
+  "symbols": {
+   "call approvedVisit": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 7,
+  "statuses": "200 201",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+  "from": 205,
+  "to": 219,
+  "test": "voids an unused key so the late original can never create an order",
+  "symbols": {
+   "call approvedVisit": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 7,
+  "statuses": "200 201 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+  "from": 221,
+  "to": 238,
+  "test": "settles a submit and a check that arrive together one way only",
+  "symbols": {
+   "call approvedVisit": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 1,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+  "from": 240,
+  "to": 262,
+  "test": "does the same for the first order, on the browser bootstrap, without issuing a credential",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 8,
+  "statuses": "200 201 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+  "from": 264,
+  "to": 284,
+  "test": "answers only the credential that sent it, and nothing after the table turns over",
+  "symbols": {
+   "call approvedVisit": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 9,
+  "statuses": "201 400 401 403 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+  "from": 286,
+  "to": 309,
+  "test": "settles a staff POS order the same way, per staff member",
+  "symbols": {
+   "call approvedVisit": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 9,
+  "statuses": "200 201 403 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts",
+  "from": 393,
+  "to": 408,
+  "test": "an order of a phone nobody ever approved gains nothing when that phone is %s",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 1,
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 1,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+  "from": 551,
+  "to": 562,
+  "test": "is closed for a visit that was ever claimed, also after expiry and release",
+  "symbols": {
+   "call firstOrder": 3
+  },
+  "harnessCalls": 0,
+  "assertions": 0,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+  "from": 564,
+  "to": 582,
+  "test": "never turns an unverified credential into access, and its stored answer and check still work after a claim",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "ROUTE_FIRST_ORDER_RECONCILE": 2,
+   "PROMOTE": 1,
+   "STATE_PROVISIONAL": 2,
+   "call firstOrder": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 9,
+  "statuses": "200 201 403 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+  "from": 654,
+  "to": 674,
+  "test": "notices the changes these checks rely on noticing",
+  "symbols": {
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 2,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+  "from": 176,
+  "to": 346,
+  "test": "resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation",
+  "symbols": {
+   "ISSUE_PROVISIONAL": 1,
+   "STAFF_VERIFY": 6,
+   "PROMOTE": 2,
+   "REPLACEMENT_REQUEST": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 23,
+  "statuses": "200 201 401 409 422",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+  "from": 565,
+  "to": 681,
+  "test": "enforces atomic session activation rollback, idempotency conflict, and guest security negative cases",
+  "symbols": {
+   "ISSUE_PROVISIONAL": 1,
+   "STAFF_VERIFY": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 11,
+  "statuses": "200 201 403 409",
+  "money": ""
+ },
+ {
+  "path": "apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts",
+  "from": 482,
+  "to": 862,
+  "test": "closes guest RT-01 paths: session closure mid-handshake, credential expiry mid-handshake, and promotion/replacement mid-handshake",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "STAFF_VERIFY": 2,
+   "PROMOTE": 3,
+   "REPLACEMENT_REQUEST": 1,
+   "call createApprovedGuestForTable": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 25,
+  "statuses": "200 201",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+  "from": 94,
+  "to": 101,
+  "test": "reuses the key and bootstrap, then recovers the credential the lost answer carried",
+  "symbols": {
+   "call expectSameRequestRepeated": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 3,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+  "from": 103,
+  "to": 108,
+  "test": "does so after the cart was closed and reopened",
+  "symbols": {
+   "call expectSameRequestRepeated": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 0,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+  "from": 110,
+  "to": 117,
+  "test": "does so after a page reload",
+  "symbols": {
+   "call expectSameRequestRepeated": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 0,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+  "from": 119,
+  "to": 137,
+  "test": "ignores a 401 from the replaced credential while recovering",
+  "symbols": {
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 4,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+  "from": 139,
+  "to": 149,
+  "test": "uses a new key for the next order after one succeeded",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 1,
+   "call initialCalls": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 1,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 241,
+  "to": 250,
+  "test": "is checked on its bootstrap, signs the guest back in and asks about extras",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 2,
+   "METHOD_FIRST_ORDER_RECONCILE": 1,
+   "call initialLost": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 4,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 252,
+  "to": 264,
+  "test": "takes over the credential of the unanswered order even when an older one still works",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 1,
+   "METHOD_FIRST_ORDER_RECONCILE": 1,
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 3,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 266,
+  "to": 283,
+  "test": "still confirms the order when the phone can no longer be signed back in",
+  "symbols": {
+   "METHOD_FIRST_ORDER_RECONCILE": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 4,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 285,
+  "to": 297,
+  "test": "asks the guest to see staff when the bootstrap has expired, and never resends by itself",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 2,
+   "call initialLost": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 5,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 320,
+  "to": 324,
+  "test": "has the order on record before anything is awaited",
+  "symbols": {
+   "call startSlowFirstOrder": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 1,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 326,
+  "to": 332,
+  "test": "leaves no doubt when the set-up fails, since nothing was sent",
+  "symbols": {
+   "call startSlowFirstOrder": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 2,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 334,
+  "to": 344,
+  "test": "does not send if another tab has taken the order over meanwhile",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 1,
+   "call startSlowFirstOrder": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 2,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+  "from": 346,
+  "to": 360,
+  "test": "after the browser closed there, a check needs no server: nothing had been sent",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 1,
+   "METHOD_FIRST_ORDER_RECONCILE": 1,
+   "call startSlowFirstOrder": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 4,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/lib/startOrdering.test.tsx",
+  "from": 85,
+  "to": 96,
+  "test": "signs this browser in, keeps the cart and sends nothing by itself",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 7,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/lib/startOrdering.test.tsx",
+  "from": 98,
+  "to": 112,
+  "test": "comes before Submit order in the cart, and the order then uses the ordinary route",
+  "symbols": {
+   "METHOD_FIRST_ORDER": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 5,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/lib/startOrdering.test.tsx",
+  "from": 297,
+  "to": 307,
+  "test": "is checked on its own bootstrap before a new one replaces it",
+  "symbols": {
+   "METHOD_FIRST_ORDER_RECONCILE": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 4,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/lib/startOrdering.test.tsx",
+  "from": 309,
+  "to": 320,
+  "test": "stops there when that order exists: its own access is used and nothing is claimed",
+  "symbols": {
+   "METHOD_FIRST_ORDER_RECONCILE": 1,
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 3,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/guest/src/lib/startOrdering.test.tsx",
+  "from": 322,
+  "to": 329,
+  "test": "is neither dropped nor skipped when it cannot be checked now",
+  "symbols": {
+   "METHOD_FIRST_ORDER_RECONCILE": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 3,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx",
+  "from": 152,
+  "to": 158,
+  "test": "has nothing to release when the phone is already gone",
+  "symbols": {
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 2,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "tests/e2e/m2c-ordering.spec.ts",
+  "from": 9,
+  "to": 167,
+  "test": "Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and browser isolation",
+  "symbols": {
+   "UI_TEXT": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 29,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "tests/e2e/m2c-ramanam-acceptance.spec.ts",
+  "from": 14,
+  "to": 222,
+  "test": "Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, withdrawal, MRP check & browser isolation",
+  "symbols": {
+   "UI_TEXT": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 43,
+  "statuses": "",
+  "money": "420.00 10.50 441.00 710.00 130.00"
+ },
+ {
+  "path": "tests/e2e/m2d-operations.spec.ts",
+  "from": 9,
+  "to": 299,
+  "test": "Full Ramanam M2D lifecycle: M2C ₹745.50 setup, station KDS, live Socket.IO updates, serving, water request, BILL -> CLOSING, and responsive checks",
+  "symbols": {
+   "UI_TEXT": 4
+  },
+  "harnessCalls": 0,
+  "assertions": 63,
+  "statuses": "",
+  "money": "745.50"
+ },
+ {
+  "path": "tests/e2e/m2e-billing-settlement.spec.ts",
+  "from": 32,
+  "to": 349,
+  "test": "Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness",
+  "symbols": {
+   "UI_TEXT": 6
+  },
+  "harnessCalls": 0,
+  "assertions": 65,
+  "statuses": "",
+  "money": "745.50 54.50 178.50 924.00"
+ },
+ {
+  "path": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+  "from": 493,
+  "to": 584,
+  "test": "A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, and Family B activation",
+  "symbols": {
+   "UI_TEXT": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 17,
+  "statuses": "401",
+  "money": ""
+ },
+ {
+  "path": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+  "from": 586,
+  "to": 820,
+  "test": "A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390",
+  "symbols": {
+   "UI_TEXT": 2
+  },
+  "harnessCalls": 0,
+  "assertions": 56,
+  "statuses": "401",
+  "money": "84.00"
+ },
+ {
+  "path": "tests/e2e/m3b/guest-claim.spec.ts",
+  "from": 99,
+  "to": 136,
+  "test": "@claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order",
+  "symbols": {
+   "UI_TEXT": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 17,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "tests/e2e/m3b/guest-claim.spec.ts",
+  "from": 203,
+  "to": 230,
+  "test": "@r04 an unanswered first order is settled before Start Ordering can replace its bootstrap",
+  "symbols": {
+   "ROUTE_FIRST_ORDER": 1,
+   "ROUTE_FIRST_ORDER_RECONCILE": 1,
+   "UI_TEXT": 1,
+   "STATE_PROVISIONAL": 1
+  },
+  "harnessCalls": 0,
+  "assertions": 5,
+  "statuses": "",
+  "money": ""
+ },
+ {
+  "path": "tests/e2e/m2g/m2g-master.spec.ts",
+  "from": 32,
+  "to": 741,
+  "test": "CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy",
+  "symbols": {},
+  "harnessCalls": 11,
+  "assertions": 71,
+  "statuses": "200 403 404",
+  "money": "130.00 160.00 441.00"
+ }
+]

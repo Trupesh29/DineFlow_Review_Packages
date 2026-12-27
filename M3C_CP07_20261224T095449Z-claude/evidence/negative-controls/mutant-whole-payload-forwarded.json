@@ -1,0 +1,41 @@
+{
+ "workspace": "c2w",
+ "database": "dineflow_verify_int_20261224t100551z_1de38f81",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 6,
+  "failed": 2,
+  "notRun": 8,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/realtime/tests/guest-revoked-sync.int.test.ts",
+   "startedAt": "2026-12-24T10:05:55.398Z",
+   "seconds": 13,
+   "exit": 1,
+   "passed": 6,
+   "failed": 2,
+   "notRun": 8,
+   "failures": [
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) D-C04: what staff type when they release a phone an event stored before, with the text and more in it, is delivered without any of it and stays as it was stored",
+     "message": "AssertionError: expected [ 'credentialId', 'eventId', …(10) ] to deeply equal [ 'eventId', 'occurredAt', …(6) ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told waiter, cashier, manager and owner of this restaurant, once; no kitchen, no phone, no neighbour",
+     "message": "AssertionError: expected [ 'eventId', 'occurredAt', …(7) ] to deeply equal [ 'eventId', 'occurredAt', …(6) ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

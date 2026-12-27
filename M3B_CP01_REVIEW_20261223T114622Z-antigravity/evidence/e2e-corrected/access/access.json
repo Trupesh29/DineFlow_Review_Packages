@@ -1,0 +1,55 @@
+{
+  "results": {
+    "nobody": 401,
+    "kitchen": 403,
+    "cashier": 403,
+    "waiterDuringCheckout": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "SESSION_NOT_OPEN",
+          "message": "POS orders can only be created while the dining session is OPEN.",
+          "requestId": "b2696982-fb1f-4e62-b242-bfd4297bc0b5"
+        }
+      }
+    }
+  },
+  "before": {
+    "visits": {
+      "81db5848-b82b-428b-bad3-6c95e36a7720": {
+        "table": "T5",
+        "status": "CLOSING",
+        "orders": 1,
+        "lines": 1,
+        "quantity": 1,
+        "tasks": 1,
+        "billLines": 1,
+        "billTotalMinor": "16800"
+      }
+    },
+    "payments": 0,
+    "receipts": 0,
+    "audit": 7,
+    "outbox": 3,
+    "idempotency": 3
+  },
+  "after": {
+    "visits": {
+      "81db5848-b82b-428b-bad3-6c95e36a7720": {
+        "table": "T5",
+        "status": "CLOSING",
+        "orders": 1,
+        "lines": 1,
+        "quantity": 1,
+        "tasks": 1,
+        "billLines": 1,
+        "billTotalMinor": "16800"
+      }
+    },
+    "payments": 0,
+    "receipts": 0,
+    "audit": 7,
+    "outbox": 3,
+    "idempotency": 3
+  }
+}

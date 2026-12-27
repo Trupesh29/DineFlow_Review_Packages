@@ -1,0 +1,48 @@
+{
+  "name": "dineflow",
+  "private": true,
+  "packageManager": "pnpm@11.29.1",
+  "engines": {
+    "node": ">=24.13.1 <25"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @dineflow/api dev",
+    "dev:guest": "pnpm --filter @dineflow/guest dev",
+    "dev:ops": "pnpm --filter @dineflow/operations dev",
+    "dev:local": "node scripts/dev/start-local.mjs",
+    "test:dev-config": "node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs",
+    "build": "pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "eslint apps packages",
+    "test": "pnpm -r --if-present test",
+    "test:int": "pnpm --filter @dineflow/api test:int",
+    "test:e2e": "playwright test",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @dineflow/api prisma:migrate",
+    "verify:m1": "node scripts/verification/verify-m1.mjs",
+    "verify:m2": "node scripts/verification/verify-m2.mjs",
+    "verify:m2:browser": "node scripts/verification/verify-m2-browser.mjs",
+    "verify:m2c:ramanam": "node scripts/verification/verify-m2c-ramanam.mjs",
+    "verify:m2d:ramanam": "node scripts/verification/verify-m2d-ramanam.mjs",
+    "verify:m2e:ramanam": "node scripts/verification/verify-m2e-ramanam.mjs",
+    "verify:m2f:ramanam": "node scripts/verification/verify-m2f-ramanam.mjs",
+    "verify:m2g:ramanam": "node scripts/verification/m2g/verify-m2g-ramanam.mjs",
+    "verify:m2g:smoke": "node scripts/verification/m2g/verify-m2g-smoke.mjs",
+    "verify:m2g:scenario": "node scripts/verification/m2g/verify-m2g-scenario.mjs",
+    "verify:m2g:responsive": "node scripts/verification/m2g/verify-m2g-responsive.mjs",
+    "demo:ramanam:start": "node scripts/verification/m2g/demo-ramanam-start.mjs",
+    "demo:ramanam:stop": "node scripts/verification/m2g/demo-ramanam-stop.mjs",
+    "verify:r03:owner-responsive": "node scripts/verification/verify-r03-owner-responsive.mjs",
+    "verify:ramanam": "node scripts/verification/verify-ramanam.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

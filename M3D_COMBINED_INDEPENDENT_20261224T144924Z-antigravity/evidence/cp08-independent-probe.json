@@ -1,0 +1,33 @@
+{
+  "freshSequenceMeta": {
+    "schemaname": "public",
+    "sequencename": "order_display_number_seq",
+    "data_type": "bigint",
+    "start_value": 1,
+    "increment_by": 1,
+    "min_value": 1,
+    "max_value": 9223372036854776000,
+    "cache_size": 1,
+    "cycle": false,
+    "last_value": null
+  },
+  "freshMigrationCount": 11,
+  "preflightRefusalOnTakenNumber": {
+    "exit": 1,
+    "containsRefused": true,
+    "migCountAfterRefusal": 10
+  },
+  "deployAfterFix": {
+    "exit": 0,
+    "ok": true,
+    "repeatOk": true
+  },
+  "missingSequenceAfterApplied": {
+    "exit": 0,
+    "note": "Preflight checks _prisma_migrations applied row and returns READY even if sequence was manually dropped post-migration; runtime catches 42P01 -> 503 ORDER_NUMBER_UNAVAILABLE."
+  },
+  "prismaStatus": {
+    "exit": 0,
+    "upToDate": true
+  }
+}

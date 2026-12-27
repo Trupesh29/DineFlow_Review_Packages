@@ -1,0 +1,16 @@
+1. order-number.int.test.ts exit 1 passed 1 failed 12 notRun 0 18s
+    x ession: guest and guest, two visits, one moment: both are placed, each with its own number | AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]
+    x gression: guest and POS, two visits, one moment: both are placed, each with its own number | AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]
+    x gression: POS and guest, two visits, one moment: both are placed, each with its own number | AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]
+    x regression: POS and POS, two visits, one moment: both are placed, each with its own number | AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]
+    x ers (PostgreSQL integration) a number used on an earlier day is skipped and stays as it is | AssertionError: expected undefined to be 'ORD-100500-551' // Object.is equality
+    x n) an order still being written is not waited for, and nothing is lost when it is given up | AssertionError: expected null to deeply equal [ 201, 'ORD-100600-551' ]
+    x d POS, through two application instances: all placed, all different, all where they belong | AssertionError: expected [ 500, 500, 500, 500, 201, 500, …(26) ] to deeply equal [ 201, 201, 201, 201, 201, 201, …(26) ]
+    x  (PostgreSQL integration) a newly started application continues where the last one stopped | AssertionError: expected undefined to be 'ORD-100800-551' // Object.is equality
+    x t: a repeated request is the same order with the same number; another key is another order | AssertionError: expected [ 500, undefined, false ] to deeply equal [ 201, 'ORD-100900-551', false ]
+    x S: a repeated request is the same order with the same number; another key is another order | AssertionError: expected [ 500, undefined, false ] to deeply equal [ 201, 'ORD-101000-551', false ]
+    x (PostgreSQL integration) goes on into the next second when all 900 numbers of one are used | AssertionError: expected [ 500, undefined ] to deeply equal [ 201, 'ORD-101101-550' ]
+    x numbers (PostgreSQL integration) says so, and stores nothing, when it finds no free number | AssertionError: expected [ 500, 'INTERNAL_ERROR' ] to deeply equal [ 503, 'ORDER_NUMBER_UNAVAILABLE' ]
+NOT OK {"files":1,"passed":1,"failed":12,"notRun":0,"timeouts":0}  
+exit 1
+violations 42

@@ -1,0 +1,19 @@
+Control,Check,Planted fault,Must happen,Status
+NG-01,MG-41,Adapter switched off for one connection to port 5435,The run stops before any test,NOT_RUN
+NG-02,MG-41,"A writing session to dineflow_ramanam, dineflow_dev, dineflow_test and dineflow_m1a_spike","Refused four times, by name",NOT_RUN
+NG-03,MG-41,"""docker compose up"", ""docker rm"" and ""docker volume rm"" for a protected name",Refused three times,NOT_RUN
+NG-04,MG-02,One of the 120 history files missing in the copy,M2 gate ends with an error,NOT_RUN
+NG-05,MG-02,A copy with an uncommitted change,"Refused before the start: M2G would test the commit, not the change",NOT_RUN
+NG-06,"MG-01, MG-02",A test container that cannot be removed,Exit not 0,NOT_RUN
+NG-07,MG-43,Empty report; report of another run; zero checks,Refused three times,NOT_RUN
+NG-08,MG-05,Gateway cuts one idle connection,The cause is in the log as ECONNRESET,NOT_RUN
+NG-09,MG-25,The checks of each requirement taken away in turn,55 of 55 noticed,NOT_RUN
+NG-10,MG-27,One paisa more in T5,DIFFERS,NOT_RUN
+NG-11,MG-38,"One order deleted, one payment doubled, in a copy of the finished database",Both reported,NOT_RUN
+NG-12,MG-29,API answers 600 ms later,p95 target reported as missed,NOT_RUN
+NG-13,MG-29,One of a hundred answers replaced by a 500,Run fails,NOT_RUN
+NG-14,MG-29,Refusals by the address limit,"Counted as refusals, never as success",NOT_RUN
+NG-15,MG-31,One client does not read again after returning,Named as wrong,NOT_RUN
+NG-16,MG-36,A browser with the 20 s question changed to 5 s,Difference reported,NOT_RUN
+NG-17,MG-26,A 400-pixel wide box on a 320-pixel page,Reported,NOT_RUN
+NG-18,MG-44,A forgotten network with the run's label,"Reported, exit not 0",NOT_RUN

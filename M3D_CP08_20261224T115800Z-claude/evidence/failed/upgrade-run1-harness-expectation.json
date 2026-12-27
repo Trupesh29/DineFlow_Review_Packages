@@ -1,0 +1,268 @@
+{
+ "checks": [
+  {
+   "check": "history holds old numbers of two restaurants, bills, payments and receipts",
+   "ok": true,
+   "seen": "35ec2cd6-d6e4-4536-bbb1-2b583554196e|1c46904b-c29a-425c-9c21-6532dcc03069|ORD-125456-298\ndcaeae90-81fe-40ae-bea7-21a9ee4b2540|1c46904b-c29a-425c-9c21-6532dcc03069|ORD-125451-998\no2|r2|ORD-091500-417\no3|r2|OLD-7F3A21\no4|r2|ORD-12345"
+  },
+  {
+   "check": "the upgrade runs, after the guard said ready",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "only the sequence and the history entry are new",
+   "ok": false,
+   "seen": [
+    "table changed public._prisma_migrations: 10 -> 11 rows",
+    "catalog sequences: 0:a2e4822a98337283e39f7b60acf85ec9 -> 1:50de5f4abdd24c9a30c51ff0e0a2d443",
+    "catalog relationAcl: 181:d4217475ee2a3640091ff9b15aae44b6 -> 182:f992a09294d7fd96443a9c82987f5ad0",
+    "catalog databaseAcl: 1:2aaa3af7b69baea3b488746098075e6a -> 1:d671309e5d2a5a35e2845969e3724882"
+   ]
+  },
+  {
+   "check": "every order keeps its id, restaurant and number",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "no line, task, bill, payment or receipt lost its parent",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "settled money is the same",
+   "ok": true,
+   "seen": "2|30976|30976"
+  },
+  {
+   "check": "a second deploy does nothing",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\n\nNo pending migrations to apply.\nOrder number sequence READY: the sequence migration is already applied\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "the ten earlier files are the same as in M3C",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "their entries and checksums in the database are unchanged",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "control: one changed number and one lost receipt are noticed",
+   "ok": true,
+   "seen": [
+    "table changed public.orders: 5 -> 5 rows",
+    "table changed public.receipts: 2 -> 1 rows",
+    "catalog databaseAcl: 1:2aaa3af7b69baea3b488746098075e6a -> 1:2c4bc457268170b5e6fd34d6dde6f3d1"
+   ]
+  },
+  {
+   "check": "refused: six digits",
+   "ok": true,
+   "seen": {
+    "exit": 1,
+    "out": "Order number sequence REFUSED: 1 order(s) already have a number of the new form\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n",
+    "dd": []
+   }
+  },
+  {
+   "check": "refused: thirteen digits in the other restaurant",
+   "ok": true,
+   "seen": {
+    "exit": 1,
+    "out": "Order number sequence REFUSED: 1 order(s) already have a number of the new form\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n",
+    "dd": []
+   }
+  },
+  {
+   "check": "refused: foreign sequence",
+   "ok": true,
+   "seen": {
+    "exit": 1,
+    "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n",
+    "dd": []
+   }
+  },
+  {
+   "check": "refused: foreign table",
+   "ok": true,
+   "seen": {
+    "exit": 1,
+    "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n",
+    "dd": []
+   }
+  },
+  {
+   "check": "refused: foreign view",
+   "ok": true,
+   "seen": {
+    "exit": 1,
+    "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n",
+    "dd": []
+   }
+  },
+  {
+   "check": "refused: both at once",
+   "ok": true,
+   "seen": {
+    "exit": 1,
+    "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration; 1 order(s) already have a number of the new form\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n",
+    "dd": []
+   }
+  },
+  {
+   "check": "once the cause is gone the same command succeeds",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_no_both%20at%20once\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "without the guard PostgreSQL still refuses the taken name (42P07)",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\nLoaded Prisma config from prisma.around.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\nError: P3018\n\nA migration failed to apply. New migrations cannot be applied before the error is recovered from. Read more about how to resolve migration issues in a production database: https://pris.ly/d/migrate-resolve\n\nMigration name: 20261224130000_m3d_order_display_number\n\nDatabase error code: 42P07\n\nDatabase error:\nERROR: relation \"order_display_number_seq\" already exists\n\nDbError { severity: \"ERROR\", parsed_severity: Some(Error), code: SqlState(E42P07), message: \"relation \\\"order_display_number_seq\\\" already exists\", detail: None, hint: None, position: None, where_: None, schema: None, table: None, column: None, datatype: None, constraint: None, file: Some(\"heap.c\"), line: Some(1470), routine: Some(\"heap_create_with_catalog\") }\n\n\n"
+  },
+  {
+   "check": "and only an unfinished history entry is left",
+   "ok": true,
+   "seen": [
+    "table changed public._prisma_migrations: 10 -> 11 rows"
+   ]
+  },
+  {
+   "check": "Prisma does not go on by itself after a failed migration (P3009)",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\nError: P3009\n\nmigrate found failed migrations in the target database, new migrations will not be applied. Read more about how to resolve migration issues in a production database: https://pris.ly/d/migrate-resolve\nThe `20261224130000_m3d_order_display_number` migration started at 2026-12-24 12:57:14.489094 UTC failed\n\n\n"
+  },
+  {
+   "check": "it can be marked as rolled back",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\nMigration 20261224130000_m3d_order_display_number marked as rolled back.\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "and then applied",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "a new installation creates the database and applies all eleven",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_absent\", schema \"public\" at \"127.0.0.1:63704\"\n\nPostgreSQL database dineflow_verify_m3b_22045d51_m_absent created at 127.0.0.1:63704\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261212183405_m1b_foundation_init`\nApplying migration `20261212184924_m1c_identity_rbac_sessions`\nApplying migration `20261213121000_m2a_restaurant_menu_tables_f03`\nApplying migration `20261213140000_m2b_sessions_guest_credentials_bill`\nApplying migration `20261213153000_m2a_ramanam_pricing_tagline_order`\nApplying migration `20261213190000_m2c_ordering_engine`\nApplying migration `20261214090000_m2d_service_requests`\nApplying migration `20261215000000_m2e_billing_revisions_payments_receipts`\nApplying migration `20261216000000_m2f_exceptions_and_adjustments`\nApplying migration `20261216120000_m2f_adjustment_bill_fk`\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261212183405_m1b_foundation_init/\n    └─ migration.sql\n  └─ 20261212184924_m1c_identity_rbac_sessions/\n    └─ migration.sql\n  └─ 20261213121000_m2a_restaurant_menu_tables_f03/\n    └─ migration.sql\n  └─ 20261213140000_m2b_sessions_guest_credentials_bill/\n    └─ migration.sql\n  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/\n    └─ migration.sql\n  └─ 20261213190000_m2c_ordering_engine/\n    └─ migration.sql\n  └─ 20261214090000_m2d_service_requests/\n    └─ migration.sql\n  └─ 20261215000000_m2e_billing_revisions_payments_receipts/\n    └─ migration.sql\n  └─ 20261216000000_m2f_exceptions_and_adjustments/\n    └─ migration.sql\n  └─ 20261216120000_m2f_adjustment_bill_fk/\n    └─ migration.sql\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the database does not exist yet\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  }
+ ],
+ "runs": [
+  {
+   "label": "upgrade with history",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_up",
+   "exit": 0,
+   "ms": 1622,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "deploy again",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_up",
+   "exit": 0,
+   "ms": 1534,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\n\nNo pending migrations to apply.\nOrder number sequence READY: the sequence migration is already applied\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "refusal: six digits",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_six digits",
+   "exit": 1,
+   "ms": 1372,
+   "out": "Order number sequence REFUSED: 1 order(s) already have a number of the new form\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n"
+  },
+  {
+   "label": "refusal: thirteen digits in the other restaurant",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_thirteen digits in the other restaurant",
+   "exit": 1,
+   "ms": 1389,
+   "out": "Order number sequence REFUSED: 1 order(s) already have a number of the new form\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n"
+  },
+  {
+   "label": "refusal: foreign sequence",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_foreign sequence",
+   "exit": 1,
+   "ms": 1423,
+   "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n"
+  },
+  {
+   "label": "refusal: foreign table",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_foreign table",
+   "exit": 1,
+   "ms": 1357,
+   "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n"
+  },
+  {
+   "label": "refusal: foreign view",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_foreign view",
+   "exit": 1,
+   "ms": 1384,
+   "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n"
+  },
+  {
+   "label": "refusal: both at once",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_both at once",
+   "exit": 1,
+   "ms": 1372,
+   "out": "Order number sequence REFUSED: something named order_display_number_seq already exists and did not come from this migration; 1 order(s) already have a number of the new form\nFailed to load config file \"C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\dw\\apps\\api\" as a TypeScript/JavaScript module. Error: Error: No migration was started. See \"Order number sequence REFUSED\" above.\n"
+  },
+  {
+   "label": "after the cause is gone",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_no_both at once",
+   "exit": 0,
+   "ms": 1532,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_no_both%20at%20once\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "fault: guard left out, name taken",
+   "command": "prisma migrate deploy --config prisma.around.config.ts",
+   "database": "dineflow_verify_m3b_22045d51_m_fail",
+   "exit": 1,
+   "ms": 1557,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\nLoaded Prisma config from prisma.around.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\nError: P3018\n\nA migration failed to apply. New migrations cannot be applied before the error is recovered from. Read more about how to resolve migration issues in a production database: https://pris.ly/d/migrate-resolve\n\nMigration name: 20261224130000_m3d_order_display_number\n\nDatabase error code: 42P07\n\nDatabase error:\nERROR: relation \"order_display_number_seq\" already exists\n\nDbError { severity: \"ERROR\", parsed_severity: Some(Error), code: SqlState(E42P07), message: \"relation \\\"order_display_number_seq\\\" already exists\", detail: None, hint: None, position: None, where_: None, schema: None, table: None, column: None, datatype: None, constraint: None, file: Some(\"heap.c\"), line: Some(1470), routine: Some(\"heap_create_with_catalog\") }\n\n\n"
+  },
+  {
+   "label": "deploy after a failure",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_fail",
+   "exit": 1,
+   "ms": 1565,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\nError: P3009\n\nmigrate found failed migrations in the target database, new migrations will not be applied. Read more about how to resolve migration issues in a production database: https://pris.ly/d/migrate-resolve\nThe `20261224130000_m3d_order_display_number` migration started at 2026-12-24 12:57:14.489094 UTC failed\n\n\n"
+  },
+  {
+   "label": "mark as rolled back",
+   "command": "prisma migrate resolve --rolled-back 20261224130000_m3d_order_display_number",
+   "database": "dineflow_verify_m3b_22045d51_m_fail",
+   "exit": 0,
+   "ms": 1386,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\nMigration 20261224130000_m3d_order_display_number marked as rolled back.\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "deploy after recovery",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_fail",
+   "exit": 0,
+   "ms": 1551,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_fail\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "database does not exist yet",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_absent",
+   "exit": 0,
+   "ms": 2311,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_absent\", schema \"public\" at \"127.0.0.1:63704\"\n\nPostgreSQL database dineflow_verify_m3b_22045d51_m_absent created at 127.0.0.1:63704\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261212183405_m1b_foundation_init`\nApplying migration `20261212184924_m1c_identity_rbac_sessions`\nApplying migration `20261213121000_m2a_restaurant_menu_tables_f03`\nApplying migration `20261213140000_m2b_sessions_guest_credentials_bill`\nApplying migration `20261213153000_m2a_ramanam_pricing_tagline_order`\nApplying migration `20261213190000_m2c_ordering_engine`\nApplying migration `20261214090000_m2d_service_requests`\nApplying migration `20261215000000_m2e_billing_revisions_payments_receipts`\nApplying migration `20261216000000_m2f_exceptions_and_adjustments`\nApplying migration `20261216120000_m2f_adjustment_bill_fk`\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261212183405_m1b_foundation_init/\n    └─ migration.sql\n  └─ 20261212184924_m1c_identity_rbac_sessions/\n    └─ migration.sql\n  └─ 20261213121000_m2a_restaurant_menu_tables_f03/\n    └─ migration.sql\n  └─ 20261213140000_m2b_sessions_guest_credentials_bill/\n    └─ migration.sql\n  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/\n    └─ migration.sql\n  └─ 20261213190000_m2c_ordering_engine/\n    └─ migration.sql\n  └─ 20261214090000_m2d_service_requests/\n    └─ migration.sql\n  └─ 20261215000000_m2e_billing_revisions_payments_receipts/\n    └─ migration.sql\n  └─ 20261216000000_m2f_exceptions_and_adjustments/\n    └─ migration.sql\n  └─ 20261216120000_m2f_adjustment_bill_fk/\n    └─ migration.sql\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the database does not exist yet\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  }
+ ]
+}

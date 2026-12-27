@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\menu-live.spec.ts:206:1 › @waiting MF-22: a phone at a table without a visit offers ordering soon after staff open it, without a reload (46.4s)
+
+
+  1) tests\e2e\m3f\menu-live.spec.ts:206:1 › @waiting MF-22: a phone at a table without a visit offers ordering soon after staff open it, without a reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Start Ordering' }).first()
+    Expected: visible
+    Timeout: 45000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Start Ordering' }).first() with timeout 45000ms
+      - waiting for getByRole('button', { name: 'Start Ordering' }).first()
+
+
+      216 |   await expect(page.getByRole('button', { name: 'Start Ordering' })).toHaveCount(0);
+      217 |   const visit = await openVisit(waiter, 'T2');
+    > 218 |   await expect(page.getByRole('button', { name: 'Start Ordering' }).first()).toBeVisible({ timeout: 45_000 });
+          |                                                                              ^
+      219 |   expect(loads).toBe(0);
+      220 |   expect(sql(`SELECT count(*) FROM guest_credentials`), 'seeing it is not claiming it').toBe('0');
+      221 |   await startOrdering(page);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\menu-live.spec.ts:218:78
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP16_20261224T185033Z-claude\evidence\menu-live-red\waiting\artifacts\m3f-menu-live--waiting-MF--e4c3a-ff-open-it-without-a-reload\error-context.md
+
+  1 failed
+    tests\e2e\m3f\menu-live.spec.ts:206:1 › @waiting MF-22: a phone at a table without a visit offers ordering soon after staff open it, without a reload 

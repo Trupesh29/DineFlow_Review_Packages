@@ -1,0 +1,2260 @@
+diff --git a/apps/api/package.json b/apps/api/package.json
+index 5919cd4..eba0dd3 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -14,7 +14,7 @@
+     "start:prod": "node dist/main.js",
+     "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/src/modules/kitchen/tests/m2d.int.test.ts b/apps/api/src/modules/kitchen/tests/m2d.int.test.ts
+index ba026ca..e813a1d 100644
+--- a/apps/api/src/modules/kitchen/tests/m2d.int.test.ts
++++ b/apps/api/src/modules/kitchen/tests/m2d.int.test.ts
+@@ -29,11 +29,6 @@ function cookiePair(setCookies: string[], name: string): string {
+   return '';
+ }
+ 
+-function cookieVal(setCookies: string[], name: string): string {
+-  const pair = cookiePair(setCookies, name);
+-  return pair ? pair.slice(name.length + 1) : '';
+-}
+-
+ async function waitForEvent<T>(
+   events: T[],
+   predicate: (e: T) => boolean,
+@@ -785,7 +780,7 @@ describe('M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security
+     await waitForEvent([kitchenSocket], (s) => !s.connected);
+     expect(kitchenSocket.connected).toBe(false);
+ 
+-    // Explicit guest replacement -> old guestSocket receives guest.revoked and disconnects, receives NO subsequent session events
++    // Staff release the guest's phone, another one claims -> old guestSocket receives guest.revoked and disconnects, receives NO subsequent session events
+     const boot2Res = await fetch(`${baseUrl}/guest/sessions/bootstrap`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:5175' },
+@@ -795,51 +790,21 @@ describe('M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security
+     const boot2Body = (await boot2Res.json()) as { csrfToken: string };
+     const boot2Cookie = cookiePair(boot2Sc, 'df_guest_bootstrap');
+ 
+-    const repReqRes = await fetch(`${baseUrl}/guest/sessions/replacement-request`, {
+-      method: 'POST',
+-      headers: {
+-        'content-type': 'application/json',
+-        origin: 'http://127.0.0.1:5175',
+-        cookie: boot2Cookie,
+-        'x-csrf-token': boot2Body.csrfToken,
+-        'idempotency-key': `rep-req-${Date.now()}`,
+-      },
+-      body: JSON.stringify({ qrId: table.qrIdentifier, observedSessionId: session.id }),
+-    });
+-    expect(repReqRes.status).toBe(201);
+-    const repSc = getSetCookies(repReqRes);
+-    const repBody = (await repReqRes.json()) as {
+-      credentialId: string;
+-      correlationRef: string;
+-      version: number;
+-    };
+-    const repProvCookie = cookiePair(repSc, 'df_guest_session');
+-    const repProvCsrf = cookieVal(repSc, 'df_guest_csrf');
+-
+-    const repStaffRes = await fetch(`${baseUrl}/staff/sessions/${session.id}/replace-guest`, {
++    const holder = await prisma.guestCredential.findFirstOrThrow({ where: { sessionId: session.id, status: 'APPROVED' } });
++    const releaseRes = await fetch(`${baseUrl}/staff/sessions/${session.id}/revoke-guest`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({
+-        credentialId: repBody.credentialId,
+-        correlationRef: repBody.correlationRef,
+-        expectedVersion: repBody.version ?? 1,
+-      }),
+-    });
+-    expect(repStaffRes.status).toBe(200);
+-
+-    const repPromRes = await fetch(`${baseUrl}/guest/session/promote`, {
+-      method: 'POST',
+-      headers: {
+-        'content-type': 'application/json',
+-        origin: 'http://127.0.0.1:5175',
+-        cookie: `${boot2Cookie}; ${repProvCookie}`,
+-        'x-csrf-token': repProvCsrf,
+-      },
+-      body: JSON.stringify({}),
+-    });
+-    expect(repPromRes.status).toBe(200);
+-    const repPromSc = getSetCookies(repPromRes);
+-    const newGuestCookie = cookiePair(repPromSc, 'df_guest_session');
++      body: JSON.stringify({ credentialId: holder.id, reason: 'Guest changed phone', expectedVersion: holder.version }),
++    });
++    expect(releaseRes.status).toBe(200);
++    const newGuestCookie = (
++      await claimTable(
++        baseUrl,
++        { qrId: table.qrIdentifier, observedSessionId: session.id },
++        { cookie: boot2Cookie, csrf: boot2Body.csrfToken },
++        'http://127.0.0.1:5175',
++      )
++    ).cookie;
+ 
+     await waitForEvent(guestRevoked, () => true);
+     await waitForEvent([guestSocket], (s) => !s.connected);
+diff --git a/apps/api/src/modules/orders/order-acceptance.service.ts b/apps/api/src/modules/orders/order-acceptance.service.ts
+index 02c9338..ef0f4bb 100644
+--- a/apps/api/src/modules/orders/order-acceptance.service.ts
++++ b/apps/api/src/modules/orders/order-acceptance.service.ts
+@@ -14,7 +14,6 @@ import {
+   type TaxPolicySnapshot,
+ } from '../menu/menu-quotation.service.js';
+ import { OutboxService } from '../outbox/outbox.service.js';
+-import { SessionsService } from '../sessions/sessions.service.js';
+ import { createNumberedOrder } from './order-number.js';
+ import { decidePendingOrder, lockPendingOrder } from './pending-order.js';
+ 
+@@ -39,7 +38,6 @@ export class OrderAcceptanceService {
+ 
+   constructor(
+     @Inject(MenuQuotationService) private readonly quotationService: MenuQuotationService,
+-    @Inject(SessionsService) private readonly sessionsService: SessionsService,
+     @Inject(OutboxService) private readonly outbox: OutboxService,
+   ) {}
+ 
+@@ -56,8 +54,6 @@ export class OrderAcceptanceService {
+       staff: StaffIdentityDto;
+       orderId: string;
+       expectedVersion: number;
+-      verifyGuestCredentialId?: string;
+-      correlationRef?: string;
+       requestId?: string;
+     },
+   ): Promise<{ orderId: string; sessionId: string; displayNumber: string }> {
+@@ -106,44 +102,19 @@ export class OrderAcceptanceService {
+       },
+     });
+ 
+-    // Guest verification check for QR orders
+     if (order.source === 'QR' && order.submittedByGuestId) {
+       const cred = order.submittedByGuest;
+-      const now = new Date();
+-      const live = cred && cred.status !== 'REVOKED' && cred.status !== 'EXPIRED' && cred.expiresAt > now;
+       // A phone that was once approved vouches for the orders it sent, even after it was released or expired. That says
+-      // nothing about its access, which stays ended. A phone nobody approved vouches for nothing.
+-      if (!cred || cred.sessionId !== session.id || (!live && cred.approvedAt === null)) {
++      // nothing about its access, which stays ended. A phone nobody approved vouches for nothing, and nobody can approve
++      // one any more: phones get access by pressing Start Ordering.
++      if (!cred || cred.sessionId !== session.id || cred.approvedAt === null) {
+         throw new ConflictException({
+           error: {
+             code: 'GUEST_CREDENTIAL_INVALID',
+-            message: 'Guest verification credential has expired or been revoked.',
++            message: 'This order came from a phone that was never approved, so it cannot be accepted. Reject it instead.',
+           },
+         });
+       }
+-
+-      if (cred.status === 'PROVISIONAL' && cred.promotionAuthorizedAt === null) {
+-        if (!params.verifyGuestCredentialId || params.verifyGuestCredentialId !== cred.id) {
+-          throw new ConflictException({
+-            error: {
+-              code: 'GUEST_VERIFICATION_REQUIRED',
+-              message: 'Physical verification of the guest correlation reference is required to accept this order.',
+-            },
+-          });
+-        }
+-        await this.sessionsService.authorizeGuestApprovalInTx(
+-          tx,
+-          params.staff,
+-          session.id,
+-          {
+-            credentialId: cred.id,
+-            correlationRef: params.correlationRef ?? cred.correlationRef,
+-            expectedVersion: cred.version,
+-          },
+-          cred.isReplacement ? 'REPLACEMENT' : 'FIRST_APPROVAL',
+-          now,
+-        );
+-      }
+     }
+ 
+     const taxPolicy: TaxPolicySnapshot = {
+diff --git a/apps/api/src/modules/orders/orders.service.ts b/apps/api/src/modules/orders/orders.service.ts
+index 79df39d..b6d232d 100644
+--- a/apps/api/src/modules/orders/orders.service.ts
++++ b/apps/api/src/modules/orders/orders.service.ts
+@@ -712,8 +712,7 @@ export class OrdersService {
+         staff,
+         orderId,
+         expectedVersion: input.expectedVersion,
+-        verifyGuestCredentialId: input.verifyGuestCredentialId,
+-        correlationRef: input.correlationRef,
++        // Staff pages loaded before CP06 still send a verified phone along; it no longer counts for anything.
+         requestId,
+       });
+ 
+diff --git a/apps/api/src/modules/orders/tests/idempotency.int.test.ts b/apps/api/src/modules/orders/tests/idempotency.int.test.ts
+index 48b340c..6d59137 100644
+--- a/apps/api/src/modules/orders/tests/idempotency.int.test.ts
++++ b/apps/api/src/modules/orders/tests/idempotency.int.test.ts
+@@ -362,7 +362,7 @@ describe('idempotent mutations under concurrency (PostgreSQL integration)', () =
+     expect(problems).toEqual([]);
+   }, 120000);
+ 
+-  it('records one replacement request and one service request for concurrent same-key submissions', async () => {
++  it('records one service request for concurrent same-key submissions, and nothing for a retired replacement request', async () => {
+     const problems: string[] = [];
+     const waiter = await loginAs('waiter@ramanam.demo');
+     const items = await menu();
+@@ -379,19 +379,19 @@ describe('idempotent mutations under concurrency (PostgreSQL integration)', () =
+       status: 201, rows: { requests: 1 }, changed: { requestType: 'NAPKINS' },
+     });
+ 
+-    // The replacement contract answers a repeat with USE_RECOVERY_ENDPOINT, never a second credential.
++    // The retired replacement request never creates a credential, however often and however fast it is repeated.
+     const second = await bootstrap(t2.qrIdentifier);
+     const key = `idem-replace-${crypto.randomUUID()}`;
+     const body = { qrId: t2.qrIdentifier, observedSessionId: second.observedSessionId };
+     const before = await counts();
+     const replies = await Promise.all(Array.from({ length: PARALLEL }, () => post('/guest/sessions/replacement-request', body, second.headers, key)));
+     const statuses = replies.map((r) => r.status).sort();
+-    const codes = replies.filter((r) => r.status !== 201).map((r) => r.body?.error?.code);
+-    if (statuses.join() !== '201,409,409' || codes.some((c) => c !== 'USE_RECOVERY_ENDPOINT')) {
++    const codes = replies.map((r) => r.body?.error?.code);
++    if (statuses.join() !== '410,410,410' || codes.some((c) => c !== 'CLAIM_REQUIRED')) {
+       problems.push(`replacement request: statuses ${statuses.join(',')} codes ${codes.join(',')}`);
+     }
+     const rows = delta(before, await counts());
+-    if (JSON.stringify(rows) !== '{"credentials":1}') problems.push(`replacement request: rows ${JSON.stringify(rows)}`);
++    if (JSON.stringify(rows) !== '{}') problems.push(`replacement request: rows ${JSON.stringify(rows)}`);
+     expect(problems).toEqual([]);
+   }, 60000);
+ 
+diff --git a/apps/api/src/modules/orders/tests/legacy-first-order.int.test.ts b/apps/api/src/modules/orders/tests/legacy-first-order.int.test.ts
+index 17106ac..f91f6da 100644
+--- a/apps/api/src/modules/orders/tests/legacy-first-order.int.test.ts
++++ b/apps/api/src/modules/orders/tests/legacy-first-order.int.test.ts
+@@ -276,11 +276,10 @@ describe('M3B CP05 retired first-order route and the orders it left (PostgreSQL
+ 
+   describe('CP03-F-01: an order from a phone nobody verified', () => {
+     /** Another phone holds the table, held it, or the old phone itself ended. */
+-    const SITUATIONS: Record<string, { after: (w: Awaited<ReturnType<typeof leftBehind>>) => Promise<unknown>; code: string }> = {
+-      'another phone holds the table': { after: (w) => claimed(w.visit), code: 'APPROVED_CREDENTIAL_EXISTS' },
++    const SITUATIONS: Record<string, { after: (w: Awaited<ReturnType<typeof leftBehind>>) => Promise<unknown> }> = {
++      'another phone holds the table': { after: (w) => claimed(w.visit) },
+       'the old phone has expired': {
+         after: (w) => prisma.guestCredential.update({ where: { id: w.order.credentialId }, data: { expiresAt: new Date(Date.now() - 1000) } }),
+-        code: 'GUEST_CREDENTIAL_INVALID',
+       },
+       'the old phone was released': {
+         after: async (w) => {
+@@ -288,14 +287,12 @@ describe('M3B CP05 retired first-order route and the orders it left (PostgreSQL
+           const done = await staff.waiter!.send('POST', `/staff/sessions/${w.visit.id}/revoke-guest`, { credentialId: w.order.credentialId, reason: 'Guest left', expectedVersion: version });
+           expect(done.status).toBe(200);
+         },
+-        code: 'GUEST_CREDENTIAL_INVALID',
+       },
+       'the old phone was released and another one claimed': {
+         after: async (w) => {
+           await SITUATIONS['the old phone was released']!.after(w);
+           await claimed(w.visit);
+         },
+-        code: 'GUEST_CREDENTIAL_INVALID',
+       },
+       'another phone claimed and was released': {
+         after: async (w) => {
+@@ -303,7 +300,6 @@ describe('M3B CP05 retired first-order route and the orders it left (PostgreSQL
+           const held = await prisma.guestCredential.findFirstOrThrow({ where: { sessionId: w.visit.id, status: 'APPROVED' } });
+           expect((await staff.waiter!.send('POST', `/staff/sessions/${w.visit.id}/revoke-guest`, { credentialId: held.id, reason: 'Guest left', expectedVersion: held.version })).status).toBe(200);
+         },
+-        code: 'GUEST_VERIFICATION_REQUIRED',
+       },
+     };
+ 
+@@ -312,8 +308,7 @@ describe('M3B CP05 retired first-order route and the orders it left (PostgreSQL
+       const situation = SITUATIONS[name]!;
+       await situation.after(w);
+       const credential = await prisma.guestCredential.findUniqueOrThrow({ where: { id: w.order.credentialId } });
+-      const verify = situation.code !== 'GUEST_VERIFICATION_REQUIRED';
+-      await refused(() => accept(w.order, staff.waiter, verify), 409, situation.code);
++      for (const verify of [true, false]) await refused(() => accept(w.order, staff.waiter, verify), 409, 'GUEST_CREDENTIAL_INVALID');
+       expect(await prisma.guestCredential.findUniqueOrThrow({ where: { id: w.order.credentialId } })).toEqual(credential);
+ 
+       expect(outcome(await reject(w.order))).toEqual([200]);
+@@ -341,12 +336,12 @@ describe('M3B CP05 retired first-order route and the orders it left (PostgreSQL
+       expect(await traces(w.order.orderId)).toEqual({ status: 'EXPIRED', ...NOTHING, events: ['order.expired'] });
+     });
+ 
+-    it('can still be verified and accepted by staff while no phone was ever approved', async () => {
++    it('cannot be verified and accepted by staff any more, even while no phone was ever approved', async () => {
+       const w = await leftBehind();
+-      await refused(() => accept(w.order, staff.waiter, false), 409, 'GUEST_VERIFICATION_REQUIRED');
+-      expect(outcome(await accept(w.order))).toEqual([200]);
+-      expect(await traces(w.order.orderId)).toEqual({ status: 'ACCEPTED', tasks: 1, charges: 1, bill: 16800n, events: ['order.accepted'] });
+-      await refused(() => reject(w.order), 409, 'ORDER_ALREADY_DECIDED');
++      for (const verify of [true, false]) await refused(() => accept(w.order, staff.waiter, verify), 409, 'GUEST_CREDENTIAL_INVALID');
++      expect(await traces(w.order.orderId)).toEqual({ status: 'PENDING', ...NOTHING, events: [] });
++      expect(outcome(await reject(w.order))).toEqual([200]);
++      await refused(() => accept(w.order), 409, 'ORDER_ALREADY_DECIDED');
+     });
+ 
+     it('is for waiter, manager and owner only', async () => {
+@@ -396,12 +391,10 @@ describe('M3B CP05 retired first-order route and the orders it left (PostgreSQL
+       const w = await leftBehind();
+       const calls = [() => reject(w.order), () => accept(w.order)];
+       const [won, lost] = await inOrder(w.visit, ...(order === 'reject first' ? calls : calls.reverse()));
+-      expect([outcome(won!), outcome(lost!)]).toEqual([[200], [409, 'ORDER_ALREADY_DECIDED']]);
+-      expect(await traces(w.order.orderId)).toEqual(
+-        order === 'reject first'
+-          ? { status: 'REJECTED', ...NOTHING, events: ['order.rejected'] }
+-          : { status: 'ACCEPTED', tasks: 1, charges: 1, bill: 16800n, events: ['order.accepted'] },
++      expect([outcome(won!), outcome(lost!)]).toEqual(
++        order === 'reject first' ? [[200], [409, 'ORDER_ALREADY_DECIDED']] : [[409, 'GUEST_CREDENTIAL_INVALID'], [200]],
+       );
++      expect(await traces(w.order.orderId)).toEqual({ status: 'REJECTED', ...NOTHING, events: ['order.rejected'] });
+     });
+ 
+     it('expiry while a rejection waits for its turn: expired once, never both', async () => {
+diff --git a/apps/api/src/modules/orders/tests/m2c.int.test.ts b/apps/api/src/modules/orders/tests/m2c.int.test.ts
+index c07573d..51f96ad 100644
+--- a/apps/api/src/modules/orders/tests/m2c.int.test.ts
++++ b/apps/api/src/modules/orders/tests/m2c.int.test.ts
+@@ -26,11 +26,6 @@ function cookiePair(setCookies: string[], name: string): string {
+   return '';
+ }
+ 
+-function cookieVal(setCookies: string[], name: string): string {
+-  const pair = cookiePair(setCookies, name);
+-  return pair ? pair.slice(name.length + 1) : '';
+-}
+-
+ describe('M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration)', () => {
+   let app: INestApplication;
+   let prisma: PrismaService;
+@@ -788,7 +783,7 @@ describe('M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (Postg
+     });
+     expect(acceptA.status).toBe(200);
+ 
+-    // Explicit replacement by Browser B revokes Browser A at promotion and preserves visit + orders
++    // Browser B takes over once staff release Browser A; the visit and its orders are preserved
+     const bootB = await fetch(`${baseUrl}/guest/sessions/bootstrap`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json' },
+@@ -797,42 +792,20 @@ describe('M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (Postg
+     const bootBBody = (await bootB.json()) as { csrfToken: string };
+     const bootBCookie = cookiePair(getSetCookies(bootB), 'df_guest_bootstrap');
+ 
+-    const repReq = await fetch(`${baseUrl}/guest/sessions/replacement-request`, {
+-      method: 'POST',
+-      headers: {
+-        'content-type': 'application/json',
+-        cookie: bootBCookie,
+-        'x-csrf-token': bootBBody.csrfToken,
+-        'idempotency-key': crypto.randomUUID(),
+-      },
+-      body: JSON.stringify({ qrId: table.qrIdentifier, observedSessionId: session.id }),
+-    });
+-    expect(repReq.status).toBe(201);
+-    const repCookies = getSetCookies(repReq);
+-    const repSess = cookiePair(repCookies, 'df_guest_session');
+-    const repCsrf = cookieVal(repCookies, 'df_guest_csrf');
+-    const repBody = (await repReq.json()) as { credentialId: string; correlationRef: string };
+-
+-    const repAuth = await fetch(`${baseUrl}/staff/sessions/${session.id}/replace-guest`, {
++    const holder = await prisma.guestCredential.findFirstOrThrow({ where: { sessionId: session.id, status: 'APPROVED' } });
++    const release = await fetch(`${baseUrl}/staff/sessions/${session.id}/revoke-guest`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({
+-        credentialId: repBody.credentialId,
+-        correlationRef: repBody.correlationRef,
+-        expectedVersion: 1,
+-      }),
++      body: JSON.stringify({ credentialId: holder.id, reason: 'Guest changed phone', expectedVersion: holder.version }),
+     });
+-    expect(repAuth.status).toBe(200);
+-
+-    const promB = await fetch(`${baseUrl}/guest/session/promote`, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json', cookie: repSess, 'x-csrf-token': repCsrf },
+-      body: JSON.stringify({}),
+-    });
+-    expect(promB.status).toBe(200);
+-    const promBCookies = getSetCookies(promB);
+-    const approvedB = cookiePair(promBCookies, 'df_guest_session');
+-    const approvedBCsrf = cookieVal(promBCookies, 'df_guest_csrf');
++    expect(release.status).toBe(200);
++    const guestB = await claimTable(
++      baseUrl,
++      { qrId: table.qrIdentifier, observedSessionId: session.id },
++      { cookie: bootBCookie, csrf: bootBBody.csrfToken },
++    );
++    const approvedB = guestB.cookie;
++    const approvedBCsrf = guestB.csrf;
+ 
+     // Old Browser A is now revoked -> 401
+     const oldAGet = await fetch(`${baseUrl}/guest/orders`, { headers: { cookie: approvedA } });
+diff --git a/apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts b/apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts
+index b8dbb29..ac4307f 100644
+--- a/apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts
++++ b/apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts
+@@ -405,7 +405,8 @@ describe('M3B CP04 release and waiting orders (PostgreSQL integration)', () => {
+       const cred = await credential(visit);
+       expect(cred).toMatchObject({ status: 'PROVISIONAL', approvedAt: null });
+       const verify = { verifyGuestCredentialId: cred.id, correlationRef: cred.correlationRef };
+-      await refused(() => accept(order), 409, 'GUEST_VERIFICATION_REQUIRED');
++      await refused(() => accept(order), 409, 'GUEST_CREDENTIAL_INVALID');
++      await refused(() => accept(order, verify), 409, 'GUEST_CREDENTIAL_INVALID');
+       if (how === 'released') await release(visit);
+       else await expirePhone(visit, phone, false);
+       await refused(() => accept(order), 409, 'GUEST_CREDENTIAL_INVALID');
+diff --git a/apps/api/src/modules/sessions/sessions.controller.ts b/apps/api/src/modules/sessions/sessions.controller.ts
+index 000e8e0..59fa582 100644
+--- a/apps/api/src/modules/sessions/sessions.controller.ts
++++ b/apps/api/src/modules/sessions/sessions.controller.ts
+@@ -1,4 +1,4 @@
+-import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post, Query, Req, Res } from '@nestjs/common';
++import { Body, Controller, Get, GoneException, HttpCode, HttpStatus, Inject, Param, Post, Query, Req, Res } from '@nestjs/common';
+ import { ApiOperation, ApiTags } from '@nestjs/swagger';
+ import {
+   closeSessionSchema,
+@@ -15,11 +15,9 @@ import {
+   type GuestClaimInput,
+   type GuestClaimResponseDto,
+   type GuestRecoverInput,
+-  type GuestReplacementRequestInput,
+   type GuestSessionStatusDto,
+   type MarkTableCleanInput,
+   type OpenDiningSessionInput,
+-  type StaffGuestVerificationInput,
+   type StaffIdentityDto,
+   type StaffRevokeGuestInput,
+ } from '@dineflow/contracts';
+@@ -77,6 +75,15 @@ function setGuestCookies(res: HttpRes, rawToken: string, rawCsrf: string, maxAge
+   });
+ }
+ 
++/** The staff-verified admission of before. Only pages loaded before its retirement still call it; guests press Start Ordering. */
++function retired(res: HttpRes, code: 'CLAIM_REQUIRED' | 'GUEST_VERIFICATION_RETIRED', message: string): never {
++  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
++  throw new GoneException({ error: { code, message } });
++}
++const GUEST_RETIRED = 'This page is out of date. Please reload it and press Start Ordering.';
++const STAFF_RETIRED =
++  'Phones are no longer verified by staff. The guest presses Start Ordering; if another phone holds the table, release it first. Please reload this page.';
++
+ @ApiTags('sessions-and-guest')
+ @Controller()
+ export class SessionsController {
+@@ -116,27 +123,23 @@ export class SessionsController {
+   }
+ 
+   @Post('staff/sessions/:id/approve-guest')
+-  @HttpCode(HttpStatus.OK)
+   @RequirePermissions(PERMISSIONS.ORDERS_CONFIRM)
+-  @ApiOperation({ summary: 'Authorize first-browser promotion after physical verification' })
++  @ApiOperation({ summary: 'Retired: staff verification of a first browser. Always 410' })
+   approveGuest(
+-    @CurrentStaff() staff: StaffIdentityDto,
+-    @Param('id') id: string,
+-    @Body(new ZodValidationPipe(staffGuestVerificationSchema)) body: StaffGuestVerificationInput,
+-  ) {
+-    return this.sessionsService.authorizeGuestApproval(staff, id, body, 'FIRST_APPROVAL');
++    @Body(new ZodValidationPipe(staffGuestVerificationSchema)) _body: unknown,
++    @Res({ passthrough: true }) res: HttpRes,
++  ): never {
++    return retired(res, 'GUEST_VERIFICATION_RETIRED', STAFF_RETIRED);
+   }
+ 
+   @Post('staff/sessions/:id/replace-guest')
+-  @HttpCode(HttpStatus.OK)
+   @RequirePermissions(PERMISSIONS.ORDERS_CONFIRM)
+-  @ApiOperation({ summary: 'Explicitly authorize replacement of existing approved guest browser' })
++  @ApiOperation({ summary: 'Retired: staff-verified device replacement. Always 410; release the device instead' })
+   replaceGuest(
+-    @CurrentStaff() staff: StaffIdentityDto,
+-    @Param('id') id: string,
+-    @Body(new ZodValidationPipe(staffGuestVerificationSchema)) body: StaffGuestVerificationInput,
+-  ) {
+-    return this.sessionsService.authorizeGuestApproval(staff, id, body, 'REPLACEMENT');
++    @Body(new ZodValidationPipe(staffGuestVerificationSchema)) _body: unknown,
++    @Res({ passthrough: true }) res: HttpRes,
++  ): never {
++    return retired(res, 'GUEST_VERIFICATION_RETIRED', STAFF_RETIRED);
+   }
+ 
+   @Post('staff/sessions/:id/revoke-guest')
+@@ -200,7 +203,7 @@ export class SessionsController {
+   }
+ 
+   // -------------------------------------------------------------------------
+-  // Guest Bootstrap, Replacement, Status, Promotion & Recovery
++  // Guest Bootstrap, Claim, Status & Recovery
+   // -------------------------------------------------------------------------
+ 
+   @Public()
+@@ -265,31 +268,14 @@ export class SessionsController {
+ 
+   @Public()
+   @Post('guest/sessions/replacement-request')
+-  @ApiOperation({ summary: 'Request staff-assisted device replacement when an approved browser exists' })
+-  async requestReplacement(
+-    @Body(new ZodValidationPipe(guestReplacementRequestSchema)) body: GuestReplacementRequestInput,
++  @ApiOperation({ summary: 'Retired: request for staff-verified device replacement. Always 410' })
++  requestReplacement(
++    @Body(new ZodValidationPipe(guestReplacementRequestSchema)) _body: unknown,
+     @Req() req: HttpReq,
+     @Res({ passthrough: true }) res: HttpRes,
+-  ) {
+-    const ip = req.ip ?? req.socket?.remoteAddress ?? '127.0.0.1';
+-    const cookies = parseCookieHeader(typeof req.headers.cookie === 'string' ? req.headers.cookie : undefined);
+-    const csrfHeader = typeof req.headers['x-csrf-token'] === 'string' ? req.headers['x-csrf-token'] : '';
+-    const idemKey = typeof req.headers['idempotency-key'] === 'string' ? req.headers['idempotency-key'] : undefined;
+-    const result = await this.sessionsService.requestReplacement(
+-      body,
+-      cookies[GUEST_BOOTSTRAP_COOKIE],
+-      csrfHeader,
+-      ip,
+-      idemKey,
+-    );
+-    setGuestCookies(res, result.rawToken, result.rawCsrfToken, 15 * 60 * 1000);
+-    return {
+-      credentialId: result.credentialId,
+-      correlationRef: result.correlationRef,
+-      expiresAt: result.expiresAt,
+-      observedSessionId: result.observedSessionId,
+-      csrfToken: result.rawCsrfToken,
+-    };
++  ): never {
++    this.sessionsService.checkGuestIpRate(req.ip ?? req.socket?.remoteAddress ?? '127.0.0.1');
++    return retired(res, 'CLAIM_REQUIRED', GUEST_RETIRED);
+   }
+ 
+   @GuestAuth('ANY_VALID')
+@@ -312,18 +298,9 @@ export class SessionsController {
+ 
+   @GuestAuth('PROVISIONAL')
+   @Post('guest/session/promote')
+-  @HttpCode(HttpStatus.OK)
+-  @ApiOperation({ summary: 'Browser-bound exchange of promoted provisional token for rotated approved credential' })
+-  async promote(@CurrentGuest() guest: AuthenticatedGuestContext, @Res({ passthrough: true }) res: HttpRes) {
+-    const result = await this.sessionsService.promoteGuestCredential(guest);
+-    setGuestCookies(res, result.rawToken, result.rawCsrfToken, result.expiresAt.getTime() - Date.now());
+-    return {
+-      status: 'APPROVED',
+-      expiresAt: result.expiresAt.toISOString(),
+-      sessionStatus: result.sessionStatus,
+-      observedSessionId: guest.sessionId,
+-      csrfToken: result.rawCsrfToken,
+-    };
++  @ApiOperation({ summary: 'Retired: exchange of a staff-verified credential for an approved one. Always 410' })
++  promote(@Res({ passthrough: true }) res: HttpRes): never {
++    return retired(res, 'CLAIM_REQUIRED', GUEST_RETIRED);
+   }
+ 
+   @Public()
+diff --git a/apps/api/src/modules/sessions/sessions.service.ts b/apps/api/src/modules/sessions/sessions.service.ts
+index 7a58554..dad4e65 100644
+--- a/apps/api/src/modules/sessions/sessions.service.ts
++++ b/apps/api/src/modules/sessions/sessions.service.ts
+@@ -18,7 +18,6 @@ import type {
+   GuestBootstrapInput,
+   GuestClaimInput,
+   GuestRecoverInput,
+-  GuestReplacementRequestInput,
+   MarkTableCleanInput,
+   MarkTableCleanResponseDto,
+   OpenDiningSessionInput,
+@@ -26,7 +25,6 @@ import type {
+   PublicTableResolutionDto,
+   SessionClosureOutcomeDto,
+   StaffFloorResponseDto,
+-  StaffGuestVerificationInput,
+   StaffIdentityDto,
+   StaffRevokeGuestInput,
+ } from '@dineflow/contracts';
+@@ -36,14 +34,12 @@ import { PrismaService } from '../../database/prisma.service.js';
+ import { Prisma } from '../../generated/prisma/client.js';
+ import { PERMISSIONS } from '../auth/auth.constants.js';
+ import { createImmutableBillRevisionInTx } from '../billing/billing-calculator.js';
+-import type { AuthenticatedGuestContext } from '../auth/decorators/decorators.js';
+ import { LoginRateLimiter } from '../auth/security/login-rate-limiter.js';
+ import { OutboxDispatcherService } from '../outbox/outbox.dispatcher.js';
+ import { OutboxService } from '../outbox/outbox.service.js';
+ import { RealtimeRevocationService } from '../../realtime/realtime-revocation.service.js';
+ 
+ const PROVISIONAL_TTL_MS = 15 * 60 * 1000;
+-const PROMOTION_WINDOW_MS = 5 * 60 * 1000;
+ const APPROVED_TTL_MS = 8 * 60 * 60 * 1000;
+ const BOOTSTRAP_TTL_MS = 30 * 60 * 1000;
+ const RECOVERY_WINDOW_MS = 5 * 60 * 1000;
+@@ -815,8 +811,8 @@ export class SessionsService {
+   }
+ 
+   /**
+-   * Internal service method for issuing a PROVISIONAL credential linked to a valid GuestBootstrap.
+-   * Called by M2B integration tests and M2C initial order submission (never exposed as a public bypass endpoint).
++   * Issues a PROVISIONAL credential as the retired admission did. No route reaches it: integration tests use it to build
++   * the credentials that policy left behind. Nothing can approve one any more.
+    */
+   async issueProvisionalInTx(
+     tx: Prisma.TransactionClient,
+@@ -959,359 +955,6 @@ export class SessionsService {
+     });
+   }
+ 
+-  async requestReplacement(
+-    input: GuestReplacementRequestInput,
+-    rawBootstrapToken: string | undefined,
+-    csrfHeader: string,
+-    ip: string,
+-    idempotencyKey?: string,
+-  ): Promise<{
+-    credentialId: string;
+-    correlationRef: string;
+-    rawToken: string;
+-    rawCsrfToken: string;
+-    expiresAt: string;
+-    observedSessionId: string;
+-  }> {
+-    this.checkGuestIpRate(ip);
+-
+-    if (!rawBootstrapToken) {
+-      throw new UnauthorizedException({
+-        error: { code: 'BOOTSTRAP_REQUIRED', message: 'Guest bootstrap session is required.' },
+-      });
+-    }
+-    const bootstrap = await this.prisma.guestBootstrap.findUnique({
+-      where: { tokenHash: hashOpaque(rawBootstrapToken) },
+-    });
+-    if (!bootstrap || bootstrap.revokedAt || bootstrap.expiresAt <= new Date()) {
+-      throw new UnauthorizedException({
+-        error: { code: 'BOOTSTRAP_EXPIRED', message: 'Guest bootstrap session is invalid or expired.' },
+-      });
+-    }
+-    if (bootstrap.sessionId !== input.observedSessionId) {
+-      throw new ConflictException({
+-        error: { code: 'STALE_VISIT_CONTEXT', message: 'Bootstrap session does not match observed visit.' },
+-      });
+-    }
+-    const presentedCsrf = Buffer.from(hashOpaque(csrfHeader), 'utf8');
+-    const expectedCsrf = Buffer.from(bootstrap.csrfTokenHash, 'utf8');
+-    if (!csrfHeader || presentedCsrf.length !== expectedCsrf.length || !timingSafeEqual(presentedCsrf, expectedCsrf)) {
+-      throw new ForbiddenException({ error: { code: 'CSRF_INVALID', message: 'Invalid CSRF token.' } });
+-    }
+-
+-    const table = await this.prisma.restaurantTable.findUnique({
+-      where: { qrIdentifier: input.qrId },
+-    });
+-    if (!table || !table.active) {
+-      throw new NotFoundException({ error: { code: 'INVALID_QR', message: 'Invalid or disabled QR.' } });
+-    }
+-
+-    const actorScope = `bootstrap:${bootstrap.id}`;
+-    const operation = 'guest.replacement_request';
+-
+-    // One transaction: a concurrent repeat must not issue a second credential.
+-    return this.prisma.$transaction(async (tx) => {
+-      // Check idempotency without storing raw tokens
+-      if (idempotencyKey && (await findIdempotencyRecord(tx, actorScope, operation, idempotencyKey))) {
+-        throw new ConflictException({
+-          error: {
+-            code: 'USE_RECOVERY_ENDPOINT',
+-            message: 'Replacement request already recorded. Use /guest/session/recover if cookie was lost.',
+-          },
+-        });
+-      }
+-
+-      await tx.$queryRaw`SELECT id FROM dining_sessions WHERE id = ${bootstrap.sessionId} FOR UPDATE`;
+-      const issued = await this.issueProvisionalInTx(tx, {
+-        sessionId: bootstrap.sessionId,
+-        bootstrapId: bootstrap.id,
+-        isReplacement: true,
+-      });
+-
+-      if (idempotencyKey) {
+-        await tx.idempotencyRecord.create({
+-          data: {
+-            actorScope,
+-            operation,
+-            idempotencyKey,
+-            requestHash: hashOpaque(JSON.stringify(input)),
+-            responseStatus: 201,
+-            responseBody: { credentialId: issued.credentialId, correlationRef: issued.correlationRef },
+-            expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+-          },
+-        });
+-      }
+-
+-      return {
+-        credentialId: issued.credentialId,
+-        correlationRef: issued.correlationRef,
+-        rawToken: issued.rawToken,
+-        rawCsrfToken: issued.rawCsrfToken,
+-        expiresAt: issued.expiresAt.toISOString(),
+-        observedSessionId: bootstrap.sessionId,
+-      };
+-    });
+-  }
+-
+-  async authorizeGuestApprovalInTx(
+-    tx: Prisma.TransactionClient,
+-    staff: StaffIdentityDto,
+-    sessionId: string,
+-    input: StaffGuestVerificationInput,
+-    mode: 'FIRST_APPROVAL' | 'REPLACEMENT',
+-    now = new Date(),
+-  ): Promise<void> {
+-    const session = await tx.diningSession.findFirst({
+-      where: { id: sessionId, restaurantId: staff.restaurantId },
+-    });
+-    if (!session) {
+-      throw new NotFoundException({ error: { code: 'SESSION_NOT_FOUND', message: 'Dining session not found.' } });
+-    }
+-    if (session.status !== 'OPEN') {
+-      throw new ConflictException({
+-        error: { code: 'SESSION_NOT_OPEN', message: 'Guest approval is only allowed while session is OPEN.' },
+-      });
+-    }
+-
+-    // Expire stale credentials before checking uniqueness
+-    await tx.guestCredential.updateMany({
+-      where: { sessionId: session.id, status: { in: ['PROVISIONAL', 'APPROVED'] }, expiresAt: { lte: now } },
+-      data: { status: 'EXPIRED', version: { increment: 1 } },
+-    });
+-
+-    const activeApproved = await tx.guestCredential.findFirst({
+-      where: { sessionId: session.id, status: 'APPROVED' },
+-    });
+-
+-    if (mode === 'FIRST_APPROVAL' && activeApproved) {
+-      throw new ConflictException({
+-        error: {
+-          code: 'APPROVED_CREDENTIAL_EXISTS',
+-          message: 'An approved guest browser already exists. Use explicit device replacement instead.',
+-        },
+-      });
+-    }
+-    if (mode === 'REPLACEMENT' && !activeApproved) {
+-      throw new ConflictException({
+-        error: { code: 'NO_APPROVED_CREDENTIAL', message: 'No active approved device exists to replace.' },
+-      });
+-    }
+-
+-    const livePendingPromo = await tx.guestCredential.findFirst({
+-      where: {
+-        sessionId: session.id,
+-        status: 'PROVISIONAL',
+-        promotionAuthorizedAt: { not: null },
+-        promotionConsumedAt: null,
+-      },
+-    });
+-    if (livePendingPromo) {
+-      if (livePendingPromo.promotionExpiresAt && livePendingPromo.promotionExpiresAt <= now) {
+-        // Clear expired grant so it does not permanently block legitimate recovery (B-R03)
+-        await tx.guestCredential.update({
+-          where: { id: livePendingPromo.id },
+-          data: { promotionAuthorizedAt: null, promotionExpiresAt: null, version: { increment: 1 } },
+-        });
+-      } else {
+-        throw new ConflictException({
+-          error: {
+-            code: 'PENDING_PROMOTION_EXISTS',
+-            message: 'Another guest promotion authorization is already pending for this visit.',
+-          },
+-        });
+-      }
+-    }
+-
+-    const candidate = await tx.guestCredential.findFirst({
+-      where: { id: input.credentialId, sessionId: session.id, restaurantId: staff.restaurantId },
+-    });
+-    if (!candidate || candidate.status !== 'PROVISIONAL') {
+-      throw new ConflictException({
+-        error: { code: 'CREDENTIAL_NOT_PROVISIONAL', message: 'Target guest credential is not eligible for approval.' },
+-      });
+-    }
+-    if (candidate.correlationRef.toUpperCase() !== input.correlationRef.trim().toUpperCase()) {
+-      throw new UnprocessableEntityException({
+-        error: { code: 'CORRELATION_REF_MISMATCH', message: 'Correlation reference does not match.' },
+-      });
+-    }
+-    if (candidate.version !== input.expectedVersion) {
+-      throw new ConflictException({
+-        error: { code: 'STALE_VERSION', message: 'Guest credential was modified. Refresh and retry.' },
+-      });
+-    }
+-
+-    const promoExpiry = new Date(Math.min(candidate.expiresAt.getTime(), now.getTime() + PROMOTION_WINDOW_MS));
+-    await tx.guestCredential.update({
+-      where: { id: candidate.id },
+-      data: {
+-        promotionAuthorizedAt: now,
+-        promotionExpiresAt: promoExpiry,
+-        approvedByUserId: staff.id,
+-        isReplacement: mode === 'REPLACEMENT',
+-        version: { increment: 1 },
+-      },
+-    });
+-
+-    await tx.auditLog.create({
+-      data: {
+-        restaurantId: staff.restaurantId,
+-        actorType: 'STAFF',
+-        actorId: staff.id,
+-        action: mode === 'REPLACEMENT' ? 'staff.guest.replacement_authorized' : 'staff.guest.approval_authorized',
+-        targetType: 'guest_credential',
+-        targetId: candidate.id,
+-        details: { sessionId: session.id, correlationRef: candidate.correlationRef },
+-      },
+-    });
+-
+-    await this.outbox.enqueueInTx(tx, {
+-      restaurantId: staff.restaurantId,
+-      eventType: 'guest.promotion.ready',
+-      aggregateType: 'guestCredential',
+-      aggregateId: candidate.id,
+-      aggregateVersion: candidate.version + 1,
+-      payload: { sessionId: session.id, isReplacement: mode === 'REPLACEMENT' },
+-      actorType: 'STAFF',
+-      actorId: staff.id,
+-    });
+-  }
+-
+-  async authorizeGuestApproval(
+-    staff: StaffIdentityDto,
+-    sessionId: string,
+-    input: StaffGuestVerificationInput,
+-    mode: 'FIRST_APPROVAL' | 'REPLACEMENT',
+-    now = new Date(),
+-  ): Promise<DiningSessionDetailDto> {
+-    await this.prisma.$transaction(async (tx) => {
+-      await tx.$queryRaw`SELECT id FROM dining_sessions WHERE id = ${sessionId} AND restaurant_id = ${staff.restaurantId} FOR UPDATE`;
+-      await this.authorizeGuestApprovalInTx(tx, staff, sessionId, input, mode, now);
+-    });
+-    this.outboxDispatcher?.triggerDispatch();
+-
+-    return this.getSessionDetail(staff, sessionId);
+-  }
+-
+-  async promoteGuestCredential(
+-    guest: AuthenticatedGuestContext,
+-    now = new Date(),
+-  ): Promise<{ rawToken: string; rawCsrfToken: string; expiresAt: Date; sessionStatus: 'OPEN' | 'CLOSING' | 'CLOSED' }> {
+-    let revokedPriorId: string | null = null;
+-    const promoted = await this.prisma.$transaction(async (tx) => {
+-      await tx.$queryRaw`SELECT id FROM dining_sessions WHERE id = ${guest.sessionId} FOR UPDATE`;
+-      const cred = await tx.guestCredential.findUniqueOrThrow({
+-        where: { id: guest.credentialId },
+-        include: { session: true },
+-      });
+-
+-      if (cred.session.status === 'CLOSED') {
+-        throw new UnauthorizedException({ error: { code: 'SESSION_EXPIRED', message: 'Dining session is closed.' } });
+-      }
+-      if (cred.status !== 'PROVISIONAL') {
+-        throw new ConflictException({
+-          error: { code: 'PROMOTION_ALREADY_USED', message: 'Credential is no longer provisional.' },
+-        });
+-      }
+-      if (!cred.promotionAuthorizedAt || cred.promotionConsumedAt !== null) {
+-        throw new ConflictException({
+-          error: { code: 'PROMOTION_NOT_AUTHORIZED', message: 'Staff verification has not been completed.' },
+-        });
+-      }
+-      if (!cred.promotionExpiresAt || cred.promotionExpiresAt <= now || cred.expiresAt <= now) {
+-        throw new UnauthorizedException({
+-          error: { code: 'PROMOTION_EXPIRED', message: 'Verification window expired. Please ask your waiter.' },
+-        });
+-      }
+-
+-      // Atomic revocation of any existing APPROVED credential on replacement (B-R02)
+-      const priorApproved = await tx.guestCredential.findFirst({
+-        where: { sessionId: cred.sessionId, status: 'APPROVED' },
+-      });
+-      if (priorApproved) {
+-        if (!cred.isReplacement) {
+-          throw new ConflictException({
+-            error: { code: 'APPROVED_CREDENTIAL_EXISTS', message: 'Another approved credential is already active.' },
+-          });
+-        }
+-        revokedPriorId = priorApproved.id;
+-        await tx.guestCredential.update({
+-          where: { id: priorApproved.id },
+-          data: {
+-            status: 'REVOKED',
+-            revokedAt: now,
+-            revokedByUserId: cred.approvedByUserId,
+-            revokeReason: 'Replaced by staff-verified guest device',
+-            version: { increment: 1 },
+-          },
+-        });
+-        await this.outbox.enqueueInTx(tx, {
+-          restaurantId: cred.restaurantId,
+-          eventType: 'guest.revoked',
+-          aggregateType: 'guestCredential',
+-          aggregateId: priorApproved.id,
+-          aggregateVersion: priorApproved.version + 1,
+-          payload: { sessionId: cred.sessionId, reason: 'replaced' },
+-          actorType: 'SYSTEM',
+-        });
+-      }
+-
+-      const newRawToken = randomBytes(32).toString('base64url');
+-      const newRawCsrf = randomBytes(32).toString('base64url');
+-      // B-R01: 8 hours measured from approval
+-      const newExpiresAt = new Date(now.getTime() + APPROVED_TTL_MS);
+-
+-      await tx.guestCredential.update({
+-        where: { id: cred.id },
+-        data: {
+-          status: 'APPROVED',
+-          tokenHash: hashOpaque(newRawToken),
+-          csrfTokenHash: hashOpaque(newRawCsrf),
+-          promotionConsumedAt: now,
+-          approvedAt: now,
+-          expiresAt: newExpiresAt,
+-          recoveryExpiresAt: new Date(now.getTime() + RECOVERY_WINDOW_MS),
+-          version: { increment: 1 },
+-        },
+-      });
+-
+-      await tx.auditLog.create({
+-        data: {
+-          restaurantId: cred.restaurantId,
+-          actorType: 'GUEST',
+-          actorId: cred.id,
+-          action: 'guest.credential.promoted',
+-          targetType: 'guest_credential',
+-          targetId: cred.id,
+-          details: { sessionId: cred.sessionId, isReplacement: cred.isReplacement },
+-        },
+-      });
+-
+-      await this.outbox.enqueueInTx(tx, {
+-        restaurantId: cred.restaurantId,
+-        eventType: 'guest.approved',
+-        aggregateType: 'guestCredential',
+-        aggregateId: cred.id,
+-        aggregateVersion: cred.version + 1,
+-        payload: { sessionId: cred.sessionId },
+-        actorType: 'GUEST',
+-        actorId: cred.id,
+-      });
+-
+-      return {
+-        rawToken: newRawToken,
+-        rawCsrfToken: newRawCsrf,
+-        expiresAt: newExpiresAt,
+-        sessionStatus: cred.session.status,
+-      };
+-    });
+-    if (revokedPriorId) {
+-      this.realtimeRevocation?.revokeGuestCredential(revokedPriorId, 'replaced');
+-    }
+-    this.outboxDispatcher?.triggerDispatch();
+-    return promoted;
+-  }
+-
+   async recoverGuestCredential(
+     input: GuestRecoverInput,
+     rawBootstrapToken: string | undefined,
+diff --git a/apps/api/src/modules/sessions/tests/guest-claim.int.test.ts b/apps/api/src/modules/sessions/tests/guest-claim.int.test.ts
+index f6e791c..5658663 100644
+--- a/apps/api/src/modules/sessions/tests/guest-claim.int.test.ts
++++ b/apps/api/src/modules/sessions/tests/guest-claim.int.test.ts
+@@ -580,7 +580,7 @@ describe('M3B CP03 direct guest claim (PostgreSQL integration)', () => {
+       expect((await guest.start(table, visit)).status).toBe(200);
+       expect((await credentials(visit)).map((c) => c.status)).toEqual(['PROVISIONAL', 'APPROVED']);
+       expect((await old.send('GET', '/guest/session')).body.status).toBe('PROVISIONAL');
+-      expect((await old.send('POST', '/guest/session/promote', {})).status).toBe(409);
++      await refused(() => old.send('POST', '/guest/session/promote', {}), 410, 'CLAIM_REQUIRED');
+       expect((await old.send('GET', '/guest/bill')).status).toBe(403);
+       const body = { qrId: table.qr, observedSessionId: visit, items: [{ menuItemId: dish.id, quantity: 1, expectedPricingVersion: dish.pricingVersion }] };
+       await refused(() => old.send('POST', '/guest/orders/initial', body, { csrf: bootCsrf, headers: { 'idempotency-key': 'inflight' } }), 410, 'CLAIM_REQUIRED');
+diff --git a/apps/api/src/modules/sessions/tests/m2b.int.test.ts b/apps/api/src/modules/sessions/tests/m2b.int.test.ts
+index 4d9a7b4..096d673 100644
+--- a/apps/api/src/modules/sessions/tests/m2b.int.test.ts
++++ b/apps/api/src/modules/sessions/tests/m2b.int.test.ts
+@@ -173,7 +173,7 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+     expect(outboxCount).toBe(1);
+   }, 30_000);
+ 
+-  it('resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation', async () => {
++  it('resolves public QR without leaking private data and enforces one claimed browser, release, recovery, expiry & socket isolation', async () => {
+     const waiter = await loginAs('waiter@ramanam.demo');
+     const ramanam = await prisma.restaurant.findUniqueOrThrow({ where: { slug: 'ramanam' } });
+     const t1 = await prisma.restaurantTable.findFirstOrThrow({ where: { restaurantId: ramanam.id, tableNumber: 'T1' } });
+@@ -220,7 +220,7 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+     });
+     expect(staleBoot.status).toBe(409);
+ 
+-    // Issue provisional credential internally (simulating M2C first-order prerequisite without HTTP test bypass)
++    // A credential from before Start Ordering, never verified
+     const provA = await sessionsService.issueProvisionalInternal({
+       sessionId: session.id,
+       bootstrapId: bootstrapRowA.id,
+@@ -235,43 +235,52 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+     const provSock = await authenticateGuestSocket(prisma, provCookieA);
+     expect(provSock?.authorizedRooms).toEqual([`guest:credential:${provA.credentialId}`]);
+ 
+-    // Wrong correlationRef fails
+-    const badRef = await fetch(`${baseUrl}/staff/sessions/${session.id}/approve-guest`, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({ credentialId: provA.credentialId, correlationRef: 'DF-0000', expectedVersion: 1 }),
+-    });
+-    expect(badRef.status).toBe(422);
+-
+-    // Staff approves browser A
+-    const approveRes = await fetch(`${baseUrl}/staff/sessions/${session.id}/approve-guest`, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({ credentialId: provA.credentialId, correlationRef: provA.correlationRef, expectedVersion: 1 }),
+-    });
+-    expect(approveRes.status).toBe(200);
+-
+-    // Browser A promotes -> gets rotated APPROVED token (8h from approval)
++    // Staff can no longer verify it, with a wrong or the right reference, and it cannot be promoted
++    for (const correlationRef of ['DF-0000', provA.correlationRef]) {
++      const approveRes = await fetch(`${baseUrl}/staff/sessions/${session.id}/approve-guest`, {
++        method: 'POST',
++        headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
++        body: JSON.stringify({ credentialId: provA.credentialId, correlationRef, expectedVersion: 1 }),
++      });
++      expect(approveRes.status).toBe(410);
++    }
+     const promoRes = await fetch(`${baseUrl}/guest/session/promote`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', cookie: provCookieA, 'x-csrf-token': provA.rawCsrfToken },
+       body: JSON.stringify({}),
+     });
+-    expect(promoRes.status).toBe(200);
+-    const promoCookies = promoRes.headers.getSetCookie();
+-    const approvedCookieA = cookiePair(promoCookies, 'df_guest_session');
+-    const approvedCsrfA = cookieVal(promoCookies, 'df_guest_csrf');
+-    expect(approvedCookieA).not.toBe(provCookieA);
++    expect(promoRes.status).toBe(410);
++    expect(await prisma.guestCredential.findUniqueOrThrow({ where: { id: provA.credentialId } })).toMatchObject({
++      status: 'PROVISIONAL', approvedAt: null, promotionAuthorizedAt: null, version: 1,
++    });
+ 
+-    // Replay of old provisional token fails
+-    expect((await fetch(`${baseUrl}/guest/session`, { headers: { cookie: provCookieA } })).status).toBe(401);
++    // Browser A presses Start Ordering -> gets an APPROVED token (8h from approval)
++    const claim = (bootCookie: string, csrf: string) =>
++      fetch(`${baseUrl}/guest/sessions/claim`, {
++        method: 'POST',
++        headers: { 'content-type': 'application/json', cookie: bootCookie, 'x-csrf-token': csrf },
++        body: JSON.stringify({ qrId: t1.qrIdentifier, observedSessionId: session.id }),
++      });
++    const claimResA = await claim(bootCookieA, bootBodyA.csrfToken);
++    expect(claimResA.status).toBe(200);
++    const claimedCookieA = cookiePair(claimResA.headers.getSetCookie(), 'df_guest_session');
++    expect(claimedCookieA).not.toBe(provCookieA);
++    // Repeating it from the same browser rotates the token, not the credential
++    const repeatA = await claim(bootCookieA, bootBodyA.csrfToken);
++    expect(repeatA.status).toBe(200);
++    const approvedCookieA = cookiePair(repeatA.headers.getSetCookie(), 'df_guest_session');
++    const credentialA = await prisma.guestCredential.findFirstOrThrow({ where: { sessionId: session.id, status: 'APPROVED' } });
++
++    // Replay of the replaced token fails, and the old provisional one opens nothing private
++    expect((await fetch(`${baseUrl}/guest/session`, { headers: { cookie: claimedCookieA } })).status).toBe(401);
++    expect((await fetch(`${baseUrl}/guest/bill`, { headers: { cookie: provCookieA } })).status).toBe(403);
+ 
+     // Approved socket gets session room
+     const appSock = await authenticateGuestSocket(prisma, approvedCookieA);
+     expect(appSock?.authorizedRooms).toEqual([`guest:session:${session.id}`]);
+ 
+     // Lost-cookie recovery on browser A works with bootstrap cookie + CSRF, and does not extend expiresAt
+-    const beforeRec = await prisma.guestCredential.findUniqueOrThrow({ where: { id: provA.credentialId } });
++    const beforeRec = await prisma.guestCredential.findUniqueOrThrow({ where: { id: credentialA.id } });
+     const recRes = await fetch(`${baseUrl}/guest/session/recover`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', cookie: bootCookieA, 'x-csrf-token': bootBodyA.csrfToken },
+@@ -280,10 +289,10 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+     expect(recRes.status).toBe(200);
+     const recCookies = recRes.headers.getSetCookie();
+     const recoveredCookieA = cookiePair(recCookies, 'df_guest_session');
+-    const afterRec = await prisma.guestCredential.findUniqueOrThrow({ where: { id: provA.credentialId } });
++    const afterRec = await prisma.guestCredential.findUniqueOrThrow({ where: { id: credentialA.id } });
+     expect(afterRec.expiresAt.getTime()).toBe(beforeRec.expiresAt.getTime());
+ 
+-    // Browser B requests replacement (since APPROVED exists)
++    // Browser B cannot ask to replace browser A, staff cannot do it either, and it cannot claim (B-R02)
+     const bootResB = await fetch(`${baseUrl}/guest/sessions/bootstrap`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json' },
+@@ -303,32 +312,24 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+       },
+       body: JSON.stringify({ qrId: t1.qrIdentifier, observedSessionId: session.id }),
+     });
+-    expect(repReqB.status).toBe(201);
+-    const repBodyB = (await repReqB.json()) as { credentialId: string; correlationRef: string; csrfToken: string };
+-    const repCookieB = cookiePair(repReqB.headers.getSetCookie(), 'df_guest_session');
+-
+-    // Ordinary approve-guest fails when APPROVED already exists (B-R02)
+-    const ordFail = await fetch(`${baseUrl}/staff/sessions/${session.id}/approve-guest`, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({ credentialId: repBodyB.credentialId, correlationRef: repBodyB.correlationRef, expectedVersion: 1 }),
+-    });
+-    expect(ordFail.status).toBe(409);
+-
+-    // Explicit replace-guest succeeds -> Browser B promotes -> Browser A is revoked!
++    expect(repReqB.status).toBe(410);
+     const repAuth = await fetch(`${baseUrl}/staff/sessions/${session.id}/replace-guest`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({ credentialId: repBodyB.credentialId, correlationRef: repBodyB.correlationRef, expectedVersion: 1 }),
++      body: JSON.stringify({ credentialId: provA.credentialId, correlationRef: provA.correlationRef, expectedVersion: 1 }),
+     });
+-    expect(repAuth.status).toBe(200);
++    expect(repAuth.status).toBe(410);
++    expect((await claim(bootCookieB, bootBodyB.csrfToken)).status).toBe(409);
++    expect((await fetch(`${baseUrl}/guest/session`, { headers: { cookie: recoveredCookieA } })).status).toBe(200);
+ 
+-    const promoB = await fetch(`${baseUrl}/guest/session/promote`, {
++    // Staff release browser A -> Browser B claims -> Browser A is revoked!
++    const release = await fetch(`${baseUrl}/staff/sessions/${session.id}/revoke-guest`, {
+       method: 'POST',
+-      headers: { 'content-type': 'application/json', cookie: repCookieB, 'x-csrf-token': repBodyB.csrfToken },
+-      body: JSON.stringify({}),
++      headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
++      body: JSON.stringify({ credentialId: afterRec.id, reason: 'Guest changed phone', expectedVersion: afterRec.version }),
+     });
+-    expect(promoB.status).toBe(200);
++    expect(release.status).toBe(200);
++    expect((await claim(bootCookieB, bootBodyB.csrfToken)).status).toBe(200);
+ 
+     // Browser A is immediately revoked and cannot recover using its old bootstrap
+     expect((await fetch(`${baseUrl}/guest/session`, { headers: { cookie: recoveredCookieA } })).status).toBe(401);
+@@ -342,7 +343,6 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+       ).status,
+     ).toBe(401);
+     expect(await authenticateGuestSocket(prisma, recoveredCookieA)).toBeNull();
+-    void approvedCsrfA;
+   }, 30_000);
+ 
+   it('enforces outbox lease ownership, retry backoff, and terminal FAILED state', async () => {
+@@ -647,7 +647,7 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+     });
+     expect([400, 409]).toContain(staleBoot.status);
+ 
+-    // Expired provisional credential cannot be approved or promoted
++    // Expired provisional credential cannot be approved
+     const bootResExp = await fetch(`${baseUrl}/guest/sessions/bootstrap`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json' },
+@@ -673,7 +673,8 @@ describe('M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integ
+         expectedVersion: 1,
+       }),
+     });
+-    expect([400, 409, 410]).toContain(approveExpired.status);
++    expect(approveExpired.status).toBe(410);
++    expect((await prisma.guestCredential.findUniqueOrThrow({ where: { id: expiredCred.credentialId } })).approvedAt).toBeNull();
+ 
+     // Verify no raw bearer tokens appear in idempotency records or operational events
+     const idemRows = await prisma.idempotencyRecord.findMany();
+diff --git a/apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts b/apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts
+index c243216..284b003 100644
+--- a/apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts
++++ b/apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts
+@@ -42,11 +42,6 @@ function cookiePair(setCookies: string[], name: string): string {
+   return '';
+ }
+ 
+-function cookieVal(setCookies: string[], name: string): string {
+-  const pair = cookiePair(setCookies, name);
+-  return pair ? pair.slice(name.length + 1) : '';
+-}
+-
+ async function waitFor<T>(predicate: () => T | undefined | null | false, label: string, timeoutMs = 6000): Promise<T> {
+   const start = Date.now();
+   while (Date.now() - start < timeoutMs) {
+@@ -694,7 +689,7 @@ describe('RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integra
+     });
+     await waitFor(() => g7Conn.invalidations.find((e) => e.resourceId === corrG7), 'T7 guest positive delivery');
+ 
+-    // Case 2: Guest replacement & old approved / provisional handshake race on T7
++    // Case 2: Release, then claim by another phone, against handshakes with the released and with a replaced token on T7
+     const bootRepRes = await fetch(`${baseUrl}/guest/sessions/bootstrap`, {
+       method: 'POST',
+       headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:5175' },
+@@ -705,86 +700,54 @@ describe('RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integra
+     const bootRepBody = (await bootRepRes.json()) as { csrfToken: string };
+     const bootRepCookie = cookiePair(bootRepSc, 'df_guest_bootstrap');
+ 
+-    const repReqRes = await fetch(`${baseUrl}/guest/sessions/replacement-request`, {
+-      method: 'POST',
+-      headers: {
+-        'content-type': 'application/json',
+-        origin: 'http://127.0.0.1:5175',
+-        cookie: bootRepCookie,
+-        'x-csrf-token': bootRepBody.csrfToken,
+-        'idempotency-key': `rt01-repreq-${randomUUID()}`,
+-      },
+-      body: JSON.stringify({ qrId: t7.qrIdentifier, observedSessionId: g7.sessionId }),
+-    });
+-    expect(repReqRes.status).toBe(201);
+-    const repSc = getSetCookies(repReqRes);
+-    const repBody = (await repReqRes.json()) as { credentialId: string; correlationRef: string; version: number };
+-    const repProvCookie = cookiePair(repSc, 'df_guest_session');
+-    const repProvCsrf = cookieVal(repSc, 'df_guest_csrf');
++    const visitG7 = { qrId: t7.qrIdentifier, observedSessionId: g7.sessionId };
++    const claimRep = () => claimTable(baseUrl, visitG7, { cookie: bootRepCookie, csrf: bootRepBody.csrfToken }, 'http://127.0.0.1:5175');
+ 
+-    const repStaffRes = await fetch(`${baseUrl}/staff/sessions/${g7.sessionId}/replace-guest`, {
+-      method: 'POST',
+-      headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
+-      body: JSON.stringify({
+-        credentialId: repBody.credentialId,
+-        correlationRef: repBody.correlationRef,
+-        expectedVersion: repBody.version ?? 1,
+-      }),
+-    });
+-    expect(repStaffRes.status).toBe(200);
+-
+-    // Pause BOTH the prior approved g7 socket handshake AND the stale provisional repProvCookie handshake
+-    // right as promoteGuestCredential commits!
++    // Pause the released g7 socket handshake AND a handshake with the new phone's first token, right as each stops being valid!
+     const oldPaused = deferred<void>();
+-    const provPaused = deferred<void>();
+-    const releasePromRace = deferred<void>();
+-    activeRestores.push(() => releasePromRace.resolve(undefined));
++    const firstPaused = deferred<void>();
++    const releaseRace = deferred<void>();
++    activeRestores.push(() => releaseRace.resolve(undefined));
++    let firstTokenCookie = '';
+     const origGuestAuth2 = gwGuest.authenticateGuestHandshake.bind(gateway);
+-    const promRaceSpy = vi.spyOn(gwGuest, 'authenticateGuestHandshake').mockImplementation(async (ch) => {
++    const raceSpy = vi.spyOn(gwGuest, 'authenticateGuestHandshake').mockImplementation(async (ch) => {
+       const res = await origGuestAuth2(ch);
+       if (ch === g7.approvedCookie && res) {
+         oldPaused.resolve(undefined);
+-        await releasePromRace.promise;
+-      } else if (ch === repProvCookie && res) {
+-        provPaused.resolve(undefined);
+-        await releasePromRace.promise;
++        await releaseRace.promise;
++      } else if (ch === firstTokenCookie && res) {
++        firstPaused.resolve(undefined);
++        await releaseRace.promise;
+       }
+       return res;
+     });
+-    activeRestores.push(() => promRaceSpy.mockRestore());
++    activeRestores.push(() => raceSpy.mockRestore());
+ 
+     const g7OldPending = connectSocket(g7.approvedCookie);
+-    const repProvPending = connectSocket(repProvCookie);
+-    await Promise.all([
+-      g7OldPending.connected.promise,
+-      repProvPending.connected.promise,
+-      oldPaused.promise,
+-      provPaused.promise,
+-    ]);
+-
+-    const repPromRes = await fetch(`${baseUrl}/guest/session/promote`, {
++    await Promise.all([g7OldPending.connected.promise, oldPaused.promise]);
++    const holderG7 = await prisma.guestCredential.findFirstOrThrow({ where: { sessionId: g7.sessionId, status: 'APPROVED' } });
++    const releaseG7 = await fetch(`${baseUrl}/staff/sessions/${g7.sessionId}/revoke-guest`, {
+       method: 'POST',
+-      headers: {
+-        'content-type': 'application/json',
+-        origin: 'http://127.0.0.1:5175',
+-        cookie: `${bootRepCookie}; ${repProvCookie}`,
+-        'x-csrf-token': repProvCsrf,
+-      },
+-      body: JSON.stringify({}),
++      headers: { 'content-type': 'application/json', cookie: waiter.cookie, 'x-csrf-token': waiter.csrf },
++      body: JSON.stringify({ credentialId: holderG7.id, reason: 'Guest changed phone', expectedVersion: holderG7.version }),
+     });
+-    expect(repPromRes.status).toBe(200);
+-    const repPromSc = getSetCookies(repPromRes);
+-    const repApprovedCookie = cookiePair(repPromSc, 'df_guest_session');
++    expect(releaseG7.status).toBe(200);
++
++    firstTokenCookie = (await claimRep()).cookie;
++    const firstTokenPending = connectSocket(firstTokenCookie);
++    await Promise.all([firstTokenPending.connected.promise, firstPaused.promise]);
++    const repApprovedCookie = (await claimRep()).cookie;
++    expect(repApprovedCookie).not.toBe(firstTokenCookie);
+ 
+-    releasePromRace.resolve(undefined);
+-    await Promise.all([g7OldPending.disconnected.promise, repProvPending.disconnected.promise]);
+-    promRaceSpy.mockRestore();
++    releaseRace.resolve(undefined);
++    await Promise.all([g7OldPending.disconnected.promise, firstTokenPending.disconnected.promise]);
++    raceSpy.mockRestore();
+ 
+     expect(g7OldPending.ready).toHaveLength(0);
+     expect(g7OldPending.revokedGuest.length).toBe(1);
+-    expect(repProvPending.ready).toHaveLength(0); // old provisional cookie rejected cleanly!
++    expect(firstTokenPending.ready).toHaveLength(0); // replaced token rejected cleanly!
+ 
+-    // New approved device works as positive control while g7OldPending & repProvPending receive nothing
++    // New approved device works as positive control while g7OldPending & firstTokenPending receive nothing
+     const newG7Conn = connectSocket(repApprovedCookie);
+     await waitFor(() => newG7Conn.ready.length > 0, 'replacement approved guest df:ready');
+ 
+@@ -797,7 +760,7 @@ describe('RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integra
+     });
+     await waitFor(() => newG7Conn.invalidations.find((e) => e.resourceId === corrRepl), 'replacement guest receives event');
+     expect(g7OldPending.invalidations.some((e) => e.resourceId === corrRepl)).toBe(false);
+-    expect(repProvPending.invalidations.some((e) => e.resourceId === corrRepl)).toBe(false);
++    expect(firstTokenPending.invalidations.some((e) => e.resourceId === corrRepl)).toBe(false);
+ 
+     // Case 3: Guest credential expiry mid-handshake
+     const expPaused = deferred<void>();
+@@ -816,8 +779,8 @@ describe('RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integra
+ 
+     const expConn = connectSocket(repApprovedCookie);
+     await Promise.all([expConn.connected.promise, expPaused.promise]);
+-    await prisma.guestCredential.update({
+-      where: { id: repBody.credentialId },
++    await prisma.guestCredential.updateMany({
++      where: { sessionId: g7.sessionId, status: 'APPROVED' },
+       data: { expiresAt: new Date(Date.now() - 5000) },
+     });
+     expRelease.resolve(undefined);
+diff --git a/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx b/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx
+index 26aabc4..9ab6dc3 100644
+--- a/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx
++++ b/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx
+@@ -27,7 +27,6 @@ const api = vi.hoisted(() => ({
+   quoteGuestOrder: vi.fn(),
+   bootstrapGuest: vi.fn(),
+   claimGuest: vi.fn(),
+-  promoteGuest: vi.fn(),
+   setCsrfToken: vi.fn(),
+ }));
+ const socket = vi.hoisted(() => {
+@@ -226,56 +225,75 @@ describe('cart and private data do not survive a lost credential or a turnover',
+   });
+ });
+ 
+-describe('promotion swaps the credential during first-time sign-in', () => {
+-  const awaitingPromotion = { ...guestSession('s1', 'PROVISIONAL'), promotionReady: true };
++describe('Start Ordering swaps the credential of a phone left unverified from before', () => {
++  const unverified = guestSession('s1', 'PROVISIONAL');
+ 
+-  async function promotingGuestWithCart() {
++  async function claimingGuestWithCart() {
+     const orders = deferred<never>();
+-    const promotion = deferred<ReturnType<typeof guestSession>>();
+-    api.getGuestSession.mockResolvedValue(awaitingPromotion);
++    const claim = deferred<ReturnType<typeof guestSession>>();
++    api.getGuestSession.mockResolvedValue(unverified);
+     api.getGuestOrders.mockReturnValueOnce(orders.promise);
+-    api.promoteGuest.mockReturnValue(promotion.promise);
++    api.bootstrapGuest.mockResolvedValue({ observedSessionId: 's1', csrfToken: 'boot-1' });
++    api.claimGuest.mockReturnValue(claim.promise);
+     renderGuest();
+-    await waitFor(() => expect(api.promoteGuest).toHaveBeenCalledTimes(1));
+     await waitFor(() => expect(api.getGuestOrders).toHaveBeenCalledTimes(1));
+     await addRasam();
+-    return { orders, promotion };
++    fireEvent.click(await screen.findByRole('button', { name: /View cart/ }));
++    await startOrdering();
++    return { orders, claim };
+   }
+ 
+-  const finishPromotion = async (promotion: { resolve: (v: ReturnType<typeof guestSession>) => void }) => {
++  const finishClaim = async (claim: { resolve: (v: ReturnType<typeof guestSession>) => void }) => {
+     api.getGuestSession.mockResolvedValue(guestSession('s1'));
+-    await act(async () => promotion.resolve(guestSession('s1')));
++    await act(async () => claim.resolve(guestSession('s1')));
+     await settle();
+   };
+ 
+-  it('keeps the cart when a read with the old cookie fails while promotion is still in flight', async () => {
+-    const { orders, promotion } = await promotingGuestWithCart();
++  it('does nothing by itself, even for a phone staff had verified: no access, no ordering, no verification to complete', async () => {
++    api.getGuestSession.mockResolvedValue({ ...unverified, promotionReady: true });
++    renderGuest();
++    await addRasam();
++    await settle();
++    await returnToTab();
++    expect(api.claimGuest).not.toHaveBeenCalled();
++    expect(api.bootstrapGuest).not.toHaveBeenCalled();
++    expect(screen.getByText(/This phone is not ordering for the table yet/)).toBeInTheDocument();
++    expect(screen.queryByText(/verified table access|waiter verification|REF-1/i)).not.toBeInTheDocument();
++    fireEvent.click(screen.getByRole('button', { name: /^Orders/ }));
++    await settle();
++    expect(screen.getByText(/never approved to order/)).toBeInTheDocument();
++    expect(screen.queryByRole('button', { name: /verif/i })).not.toBeInTheDocument();
++    expect(api.getGuestBill).not.toHaveBeenCalled();
++  });
++
++  it('keeps the cart when a read with the old cookie fails while the claim is still in flight', async () => {
++    const { orders, claim } = await claimingGuestWithCart();
+     await act(async () => orders.reject(expired()));
+     await settle();
+-    await finishPromotion(promotion);
++    await finishClaim(claim);
+     expect(cartNames(SCOPE)).toEqual(['Rasam']);
+   });
+ 
+-  it('keeps the cart when a read with the old cookie fails after promotion finished', async () => {
+-    const { orders, promotion } = await promotingGuestWithCart();
+-    await finishPromotion(promotion);
++  it('keeps the cart when a read with the old cookie fails after the claim finished', async () => {
++    const { orders, claim } = await claimingGuestWithCart();
++    await finishClaim(claim);
+     await act(async () => orders.reject(expired()));
+     await settle();
+     expect(cartNames(SCOPE)).toEqual(['Rasam']);
+   });
+ 
+-  it('still clears the cart when the promoted credential is later revoked', async () => {
+-    const { promotion } = await promotingGuestWithCart();
+-    await finishPromotion(promotion);
++  it('still clears the cart when the claimed credential is later revoked', async () => {
++    const { claim } = await claimingGuestWithCart();
++    await finishClaim(claim);
+     api.getGuestSession.mockRejectedValue(expired());
+     await returnToTab();
+     expect(cartNames(SCOPE)).toEqual([]);
+   });
+ 
+-  it('clears the cart when the promotion itself reports the credential is gone', async () => {
+-    const { promotion } = await promotingGuestWithCart();
++  it('clears the cart when the claim itself reports the credential is gone', async () => {
++    const { claim } = await claimingGuestWithCart();
+     api.getGuestSession.mockRejectedValue(expired());
+-    await act(async () => promotion.reject(expired()));
++    await act(async () => claim.reject(expired()));
+     await settle();
+     await settle();
+     expect(cartNames(SCOPE)).toEqual([]);
+diff --git a/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx b/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
+index 6b2ef1c..759318b 100644
+--- a/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
++++ b/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
+@@ -11,7 +11,6 @@ import {
+   noteGuestCredential,
+   removePrivateGuestQueries,
+   retireEarlierVisits,
+-  rotateGuestCredential,
+   runEpochGuardedGuestQuery,
+ } from '../../../lib/guestPrivacy.ts';
+ import { useGuestRealtime } from '../../../lib/realtime.ts';
+@@ -114,7 +113,6 @@ export function GuestTablePage() {
+   const [sheetItem, setSheetItem] = useState<MenuItemDto | null>(null);
+   const [editingLine, setEditingLine] = useState<CartLineItem | null>(null);
+   const [cartOpen, setCartOpen] = useState(false);
+-  const autoPromoteAttemptedRef = useRef<string | null>(null);
+   const isDemoShell = qrId === 'demo-table-05';
+ 
+   const tableQuery = useQuery({
+@@ -260,20 +258,6 @@ export function GuestTablePage() {
+     };
+   }, [qc, qrId, isDemoShell]);
+ 
+-  // Auto-promote when staff verifies provisional browser
+-  useEffect(() => {
+-    if (
+-      guestSession?.status === 'PROVISIONAL' &&
+-      guestSession.promotionReady &&
+-      autoPromoteAttemptedRef.current !== guestSession.correlationRef
+-    ) {
+-      autoPromoteAttemptedRef.current = guestSession.correlationRef;
+-      void rotateGuestCredential(qc, () => guestApi.promoteGuest(guestSession.csrfToken)).catch(() => {
+-        // User can retry via the button in GuestOrdersView
+-      });
+-    }
+-  }, [guestSession, qc]);
+-
+   // Bounded fallback polling only when realtime socket is disconnected and provisional/pending state exists
+   const hasPendingOrder = (guestOrdersQuery.data?.orders ?? []).some((o) => o.decisionStatus === 'PENDING');
+   const shouldPoll = Boolean(
+@@ -440,7 +424,7 @@ export function GuestTablePage() {
+           ) : guestSession?.status === 'PROVISIONAL' ? (
+             <StateBanner
+               tone="warning"
+-              message={`Waiting for waiter verification · Reference ${guestSession.correlationRef}`}
++              message="This phone is not ordering for the table yet. You can start from your cart, or ask your waiter."
+             />
+           ) : guestSession?.status === 'APPROVED' ? (
+             <StateBanner
+diff --git a/apps/guest/src/features/orders/GuestOrdersView.tsx b/apps/guest/src/features/orders/GuestOrdersView.tsx
+index dc65072..c79d32f 100644
+--- a/apps/guest/src/features/orders/GuestOrdersView.tsx
++++ b/apps/guest/src/features/orders/GuestOrdersView.tsx
+@@ -1,10 +1,8 @@
+ import { useState } from 'react';
+ import { useMutation, useQueryClient } from '@tanstack/react-query';
+-import { DineFlowApiError } from '@dineflow/api-client';
+ import type { GuestSessionStatusDto, OrderDto } from '@dineflow/contracts';
+ import { Button, Panel, StateBanner, StatusPill, type SemanticTone } from '@dineflow/ui';
+ import { guestApi } from '../../lib/api.ts';
+-import { rotateGuestCredential } from '../../lib/guestPrivacy.ts';
+ 
+ function formatMoney(paiseStr: string): string {
+   const p = Number(paiseStr);
+@@ -32,10 +30,6 @@ export function GuestOrdersView({
+   const qc = useQueryClient();
+   const [withdrawError, setWithdrawError] = useState<string | null>(null);
+ 
+-  const promoteMut = useMutation({
+-    mutationFn: () => rotateGuestCredential(qc, () => guestApi.promoteGuest(guestSession?.csrfToken ?? '')),
+-  });
+-
+   const withdrawMut = useMutation({
+     mutationFn: (order: OrderDto) =>
+       guestApi.withdrawGuestOrder(
+@@ -57,41 +51,10 @@ export function GuestOrdersView({
+   return (
+     <div className="space-y-4">
+       {guestSession?.status === 'PROVISIONAL' && (
+-        <Panel>
+-          <div className="space-y-2">
+-            <div className="flex flex-wrap items-center justify-between gap-2">
+-              <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--df-warning-text)' }}>
+-                Awaiting waiter verification
+-              </p>
+-              <StatusPill tone="warning" label="Provisional" />
+-            </div>
+-            <div
+-              className="rounded-xl p-4 text-center"
+-              style={{ backgroundColor: 'var(--df-warning-surface)', color: 'var(--df-warning-text)' }}
+-            >
+-              <p className="text-xs font-medium">Show this reference to your waiter at the table</p>
+-              <p className="mt-1 text-2xl font-extrabold tracking-widest">{guestSession.correlationRef}</p>
+-            </div>
+-            {guestSession.promotionReady && (
+-              <div className="space-y-2 pt-1">
+-                <StateBanner tone="success" message="Your browser was verified by staff. Activate full table access now." />
+-                <Button disabled={promoteMut.isPending} onClick={() => promoteMut.mutate()}>
+-                  {promoteMut.isPending ? 'Activating...' : 'Complete verification'}
+-                </Button>
+-                {promoteMut.isError && (
+-                  <StateBanner
+-                    tone="danger"
+-                    message={
+-                      promoteMut.error instanceof DineFlowApiError
+-                        ? promoteMut.error.message
+-                        : 'Unable to complete verification.'
+-                    }
+-                  />
+-                )}
+-              </div>
+-            )}
+-          </div>
+-        </Panel>
++        <StateBanner
++          tone="warning"
++          message="This phone was never approved to order, so our team cannot confirm an order it sent before. Please ask your waiter."
++        />
+       )}
+ 
+       {guestSession?.status === 'APPROVED' && (
+diff --git a/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.tsx b/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.tsx
+index b620bfe..52931b8 100644
+--- a/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.tsx
++++ b/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.tsx
+@@ -7,7 +7,7 @@ import { opsApi } from '../../lib/api.ts';
+ import { usePendingIds } from '../../lib/usePendingIds.ts';
+ import { UnverifiedOrderNotice } from './UnverifiedOrderNotice.tsx';
+ 
+-/** Refusals that mean the order's phone was never verified and no longer can be. */
++/** Refusals that mean the order's phone was never approved and no longer can be. */
+ const NEVER_VERIFIED = new Set(['APPROVED_CREDENTIAL_EXISTS', 'GUEST_CREDENTIAL_INVALID']);
+ 
+ function formatMoney(paiseStr: string): string {
+@@ -56,25 +56,7 @@ export function WaiterOrderInboxPanel() {
+   }, [qc]);
+ 
+   const acceptMutation = useMutation({
+-    mutationFn: async (order: OrderDto) => {
+-      const needsVerify =
+-        order.source === 'QR' &&
+-        order.submittedByGuestId &&
+-        order.guestCredentialStatus === 'PROVISIONAL';
+-      return opsApi.acceptStaffOrder(
+-        order.id,
+-        {
+-          expectedVersion: order.version,
+-          ...(needsVerify && order.submittedByGuestId
+-            ? {
+-                verifyGuestCredentialId: order.submittedByGuestId,
+-                correlationRef: order.correlationRef ?? undefined,
+-              }
+-            : {}),
+-        },
+-        crypto.randomUUID(),
+-      );
+-    },
++    mutationFn: (order: OrderDto) => opsApi.acceptStaffOrder(order.id, { expectedVersion: order.version }, crypto.randomUUID()),
+     onMutate: async (order) => {
+       pending.start(order.id);
+       await qc.cancelQueries({ queryKey: ['staff', 'orders'] });
+@@ -115,44 +97,6 @@ export function WaiterOrderInboxPanel() {
+     },
+   });
+ 
+-  const verifyBrowserOnlyMutation = useMutation({
+-    mutationFn: async (order: OrderDto) => {
+-      if (!order.submittedByGuestId || !order.correlationRef) {
+-        throw new Error('No provisional guest credential on this order.');
+-      }
+-      const detail = await opsApi.getStaffSessionDetail(order.sessionId);
+-      const cred = detail.guestCredentials.find((c) => c.id === order.submittedByGuestId);
+-      if (!cred) throw new Error('Guest credential not found.');
+-      const payload = {
+-        credentialId: cred.id,
+-        correlationRef: cred.correlationRef,
+-        expectedVersion: cred.version,
+-      };
+-      // Use actual credential version? Let's call approve or replace via session detail
+-      if (cred.isReplacement) {
+-        return opsApi.replaceGuestCredential(order.sessionId, payload, crypto.randomUUID());
+-      }
+-      return opsApi.approveGuestCredential(order.sessionId, payload, crypto.randomUUID());
+-    },
+-    onMutate: (order) => {
+-      pending.start(order.id);
+-    },
+-    onSuccess: () => {
+-      setFeedback({
+-        tone: 'success',
+-        message: 'Guest browser verification authorized independently. Order remains pending.',
+-      });
+-      void qc.invalidateQueries({ queryKey: ['staff', 'orders'] });
+-      void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
+-    },
+-    onError: (err: Error, order) => {
+-      if (!explained(err, order)) setFeedback({ tone: 'danger', message: err.message });
+-    },
+-    onSettled: (_d, _e, order) => {
+-      pending.stop(order.id);
+-    },
+-  });
+-
+   const rejectMutation = useMutation({
+     mutationFn: ({ order, reason }: { order: OrderDto; reason: string }) =>
+       opsApi.rejectStaffOrder(
+@@ -233,11 +177,6 @@ export function WaiterOrderInboxPanel() {
+       ) : (
+         <div className="space-y-3">
+           {orders.map((order) => {
+-            const isProvisionalPending =
+-              order.decisionStatus === 'PENDING' &&
+-              order.source === 'QR' &&
+-              order.guestCredentialStatus === 'PROVISIONAL' &&
+-              order.correlationRef;
+             const isRejecting = rejectingOrderId === order.id;
+             const isOrderBusy = pending.isPendingId(order.id);
+ 
+@@ -259,16 +198,6 @@ export function WaiterOrderInboxPanel() {
+                   </span>
+                 </div>
+ 
+-                {isProvisionalPending && (
+-                  <div
+-                    className="mt-3 rounded-xl p-3 text-center"
+-                    style={{ backgroundColor: 'var(--df-warning-surface)', color: 'var(--df-warning-text)' }}
+-                  >
+-                    <p className="text-xs font-medium">Match the reference on the guest&apos;s phone</p>
+-                    <p className="mt-0.5 text-xl font-extrabold tracking-widest">{order.correlationRef}</p>
+-                  </div>
+-                )}
+-
+                 <div className="mt-3 space-y-2">
+                   {order.items.map((item) => (
+                     <div key={item.id} className="flex items-start justify-between gap-2 text-sm">
+@@ -367,28 +296,10 @@ export function WaiterOrderInboxPanel() {
+                           disabled={isOrderBusy}
+                           onClick={() => acceptMutation.mutate(order)}
+                         >
+-                          {isOrderBusy
+-                            ? 'Confirming...'
+-                            : isProvisionalPending
+-                              ? 'Verify & accept'
+-                              : 'Accept order'}
++                          {isOrderBusy ? 'Confirming...' : 'Accept order'}
+                         </Button>
+                       </div>
+                     )}
+-
+-                    {isProvisionalPending && !isRejecting && (
+-                      <div className="text-center">
+-                        <button
+-                          type="button"
+-                          className="text-xs font-semibold underline"
+-                          style={{ color: 'var(--df-text-secondary)' }}
+-                          disabled={isOrderBusy}
+-                          onClick={() => verifyBrowserOnlyMutation.mutate(order)}
+-                        >
+-                          Verify browser separately
+-                        </button>
+-                      </div>
+-                    )}
+                   </div>
+                 )}
+               </Panel>
+diff --git a/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx b/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx
+index 4f473bf..3f36f0a 100644
+--- a/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx
++++ b/apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx
+@@ -60,15 +60,22 @@ afterEach(() => {
+ describe('an order from a phone that was never verified', () => {
+   it.each(['APPROVED_CREDENTIAL_EXISTS', 'GUEST_CREDENTIAL_INVALID'])('refused with %s: staff are told to reject it first, not to enter it yet', async (code) => {
+     vi.mocked(opsApi.acceptStaffOrder).mockRejectedValue(refusal(code));
+-    await press('Verify & accept');
++    await press('Accept order');
+     expect(screen.getByText(REJECT_FIRST)).toBeInTheDocument();
+     expect(screen.getByText(NOT_IN_POS)).toBeInTheDocument();
+     expect(screen.queryByText(ENTER_IN_POS)).not.toBeInTheDocument();
+     expect(screen.queryByText(/device replacement/i)).not.toBeInTheDocument();
+   });
+ 
++  it('offers no way to verify the phone, and sends nothing about it', async () => {
++    await screen.findByRole('button', { name: 'Accept order' });
++    expect(screen.queryByText(/verify|reference|DF-AAAA/i)).not.toBeInTheDocument();
++    await press('Accept order');
++    expect(opsApi.acceptStaffOrder).toHaveBeenCalledWith('ord-1', { expectedVersion: 1 }, expect.any(String));
++  });
++
+   it('suggests POS only once the rejection is on record', async () => {
+-    await press('Verify & accept');
++    await press('Accept order');
+     await reject();
+     expect(await screen.findByText(ENTER_IN_POS)).toBeInTheDocument();
+     expect(screen.queryByText(NOT_IN_POS)).not.toBeInTheDocument();
+@@ -82,7 +89,7 @@ describe('an order from a phone that was never verified', () => {
+       reachable = false;
+       throw new TypeError('Failed to fetch');
+     });
+-    await press('Verify & accept');
++    await press('Accept order');
+     await reject();
+     expect(screen.queryByText(ENTER_IN_POS)).not.toBeInTheDocument();
+     expect(screen.getByText(NOT_IN_POS)).toBeInTheDocument();
+@@ -92,7 +99,7 @@ describe('an order from a phone that was never verified', () => {
+   });
+ 
+   it('that expired meanwhile: says so, and only then suggests POS', async () => {
+-    await press('Verify & accept');
++    await press('Accept order');
+     truth = 'EXPIRED';
+     vi.mocked(opsApi.rejectStaffOrder).mockRejectedValue(refusal('ORDER_EXPIRED', 'This order has already expired.'));
+     await reject();
+@@ -101,7 +108,7 @@ describe('an order from a phone that was never verified', () => {
+   });
+ 
+   it('that a colleague accepted after all: warns against entering it again', async () => {
+-    await press('Verify & accept');
++    await press('Accept order');
+     truth = 'ACCEPTED';
+     vi.mocked(opsApi.rejectStaffOrder).mockRejectedValue(refusal('ORDER_ALREADY_DECIDED', 'Order is already accepted.'));
+     await reject();
+@@ -111,7 +118,7 @@ describe('an order from a phone that was never verified', () => {
+ 
+   it('is not what an ordinary refusal means', async () => {
+     vi.mocked(opsApi.acceptStaffOrder).mockRejectedValue(refusal('PRICE_CHANGED', 'Price changed.'));
+-    await press('Verify & accept');
++    await press('Accept order');
+     expect(screen.getByText('Price changed.')).toBeInTheDocument();
+     expect(screen.queryByText(REJECT_FIRST)).not.toBeInTheDocument();
+   });
+diff --git a/apps/operations/src/workspaces/waiter/WaiterWorkspace.tsx b/apps/operations/src/workspaces/waiter/WaiterWorkspace.tsx
+index c7cd881..b8366a8 100644
+--- a/apps/operations/src/workspaces/waiter/WaiterWorkspace.tsx
++++ b/apps/operations/src/workspaces/waiter/WaiterWorkspace.tsx
+@@ -60,7 +60,7 @@ export function WaiterWorkspace() {
+         tab === 'FLOOR'
+           ? 'Live restaurant floor and dining-session activation.'
+           : tab === 'ORDERS'
+-            ? 'Verify guest correlation references and confirm or reject incoming QR orders.'
++            ? 'Confirm or reject incoming QR orders.'
+             : tab === 'POS'
+               ? 'Direct table-locked order entry using authoritative restaurant pricing.'
+               : tab === 'SERVING'
+diff --git a/packages/api-client/src/client/api-client.ts b/packages/api-client/src/client/api-client.ts
+index c9521b7..789b29b 100644
+--- a/packages/api-client/src/client/api-client.ts
++++ b/packages/api-client/src/client/api-client.ts
+@@ -38,7 +38,6 @@ import type {
+   GuestQuoteRequestInput,
+   GuestReceiptResponseDto,
+   GuestRecoverInput,
+-  GuestReplacementRequestInput,
+   GuestSessionStatusDto,
+   HealthLiveResponse,
+   HealthReadyResponse,
+@@ -78,7 +77,6 @@ import type {
+   ServiceRequestsResponseDto,
+   ServiceRequestStatusDto,
+   StaffFloorResponseDto,
+-  StaffGuestVerificationInput,
+   StaffLoginInput,
+   StaffMenuResponseDto,
+   StaffOrderAcceptInput,
+@@ -358,33 +356,10 @@ export class DineFlowApiClient {
+     });
+   }
+ 
+-  requestGuestReplacement(
+-    input: GuestReplacementRequestInput,
+-    csrfToken: string,
+-    idempotencyKey?: string,
+-  ): Promise<{ credentialId: string; correlationRef: string; expiresAt: string; observedSessionId: string; csrfToken: string }> {
+-    return this.request('/guest/sessions/replacement-request', {
+-      method: 'POST',
+-      headers: {
+-        'x-csrf-token': csrfToken,
+-        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+-      },
+-      body: JSON.stringify(input),
+-    });
+-  }
+-
+   getGuestSession(): Promise<GuestSessionStatusDto> {
+     return this.request('/guest/session');
+   }
+ 
+-  promoteGuest(csrfToken: string): Promise<{ status: string; expiresAt: string; sessionStatus: string; observedSessionId: string; csrfToken: string }> {
+-    return this.request('/guest/session/promote', {
+-      method: 'POST',
+-      headers: { 'x-csrf-token': csrfToken },
+-      body: JSON.stringify({}),
+-    });
+-  }
+-
+   recoverGuest(
+     input: GuestRecoverInput,
+     csrfToken: string,
+@@ -396,30 +371,6 @@ export class DineFlowApiClient {
+     });
+   }
+ 
+-  approveGuestCredential(
+-    sessionId: string,
+-    input: StaffGuestVerificationInput,
+-    idempotencyKey?: string,
+-  ): Promise<DiningSessionDetailDto> {
+-    return this.request(`/staff/sessions/${encodeURIComponent(sessionId)}/approve-guest`, {
+-      method: 'POST',
+-      headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined,
+-      body: JSON.stringify(input),
+-    });
+-  }
+-
+-  replaceGuestCredential(
+-    sessionId: string,
+-    input: StaffGuestVerificationInput,
+-    idempotencyKey?: string,
+-  ): Promise<DiningSessionDetailDto> {
+-    return this.request(`/staff/sessions/${encodeURIComponent(sessionId)}/replace-guest`, {
+-      method: 'POST',
+-      headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined,
+-      body: JSON.stringify(input),
+-    });
+-  }
+-
+   revokeGuestCredential(sessionId: string, input: StaffRevokeGuestInput): Promise<DiningSessionDetailDto> {
+     return this.request(`/staff/sessions/${encodeURIComponent(sessionId)}/revoke-guest`, {
+       method: 'POST',
+diff --git a/scripts/verification/m3/m3b-registry.mjs b/scripts/verification/m3/m3b-registry.mjs
+index a7c2183..36af040 100644
+--- a/scripts/verification/m3/m3b-registry.mjs
++++ b/scripts/verification/m3/m3b-registry.mjs
+@@ -32,13 +32,14 @@ export const SUITES = Object.freeze([
+       'apps/operations/src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx': 7,
+       'apps/operations/src/features/owner-config/TablesAndAreasPanel.test.tsx': 9,
+       'apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx': 15,
+-      'apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx': 7,
++      'apps/operations/src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx': 8,
+     },
+   },
+   {
+     id: 'api', kind: 'vitest', cwd: 'apps/api', database: true,
+     files: {
+       [`${API}sessions/tests/guest-claim.int.test.ts`]: 28,
++      [`${API}sessions/tests/retired-admission.int.test.ts`]: 18,
+       [`${API}orders/tests/release-pending-orders.int.test.ts`]: 53,
+       [`${API}orders/tests/legacy-first-order.int.test.ts`]: 20,
+       [`${API}orders/tests/order-number.int.test.ts`]: 13,
+diff --git a/tests/e2e/m2c-ordering.spec.ts b/tests/e2e/m2c-ordering.spec.ts
+index 9b3d028..127d61b 100644
+--- a/tests/e2e/m2c-ordering.spec.ts
++++ b/tests/e2e/m2c-ordering.spec.ts
+@@ -88,7 +88,7 @@ test.describe('M2C Ordering Engine, Staff POS, Conflicts & Guest Isolation', ()
+       await expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });
+       await guestPageA.screenshot({ path: `${SHOT_DIR}/m2c-guest-provisional-390.png`, fullPage: true });
+ 
+-      // 4. Waiter sees correlationRef in Order Inbox and verifies & accepts
++      // 4. Waiter sees the order in the Order Inbox and accepts it
+       await waiterPage.getByRole('button', { name: /Orders/ }).click();
+       await expect(waiterPage.getByText(/Match the reference/)).toHaveCount(0);
+       await waiterPage.screenshot({ path: `${SHOT_DIR}/m2c-waiter-inbox-1440.png`, fullPage: true });
+diff --git a/tests/e2e/m3b/guest-claim.spec.ts b/tests/e2e/m3b/guest-claim.spec.ts
+index f321028..ddf4cce 100644
+--- a/tests/e2e/m3b/guest-claim.spec.ts
++++ b/tests/e2e/m3b/guest-claim.spec.ts
+@@ -223,7 +223,7 @@ test('@r04 an unanswered first order is settled before Start Ordering can replac
+   const asked: string[] = [];
+   page.on('request', (r) => r.method() === 'POST' && asked.push(new URL(r.url()).pathname.replace('/api/v1', '')));
+   await startButton(page).click();
+-  await expect(page.getByText(/Waiting for waiter verification/)).toBeVisible();
++  await expect(page.getByText(/This phone is not ordering for the table yet/)).toBeVisible();
+   expect(asked).toEqual(['/guest/orders/initial/reconcile', '/guest/session/recover']);
+   await page.getByRole('button', { name: 'Review order' }).click();
+   await expect(page.getByText(/Your earlier order was received/)).toBeVisible();
+diff --git a/tests/e2e/m3b/legacy-first-order.spec.ts b/tests/e2e/m3b/legacy-first-order.spec.ts
+index 4444308..2a4058d 100644
+--- a/tests/e2e/m3b/legacy-first-order.spec.ts
++++ b/tests/e2e/m3b/legacy-first-order.spec.ts
+@@ -77,7 +77,8 @@ async function inbox(browser: Browser, role = 'waiter') {
+ const REJECT_FIRST = /was never verified, so it cannot be accepted\. Reject it first\. Do not enter it in POS until/;
+ const NOW_POS = /you can now enter it in POS/;
+ async function tryToAccept(staff: Page) {
+-  await staff.getByRole('button', { name: 'Verify & accept' }).click();
++  await expect(staff.getByText(/verify|DF-OLD1/i)).toHaveCount(0);
++  await staff.getByRole('button', { name: 'Accept order' }).click();
+   await expect(staff.getByText(REJECT_FIRST)).toBeVisible();
+   await expect(staff.getByText(NOW_POS)).toHaveCount(0);
+   expect(work()).toBe('QR PENDING | 0 | 0 | 0');
+diff --git a/apps/api/src/modules/sessions/tests/retired-admission.int.test.ts b/apps/api/src/modules/sessions/tests/retired-admission.int.test.ts
+new file mode 100644
+index 0000000..bd2b34e
+--- /dev/null
++++ b/apps/api/src/modules/sessions/tests/retired-admission.int.test.ts
+@@ -0,0 +1,335 @@
++/**
++ * M3C CP06: the four routes of the staff-verified admission are retired, and nothing else reaches it any more. Guests get
++ * access one way only: Start Ordering.
++ */
++import 'reflect-metadata';
++import { randomBytes } from 'node:crypto';
++import type { INestApplication } from '@nestjs/common';
++import { Test } from '@nestjs/testing';
++import pg from 'pg';
++import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
++import { AppModule } from '../../../app.module.js';
++import { GlobalHttpExceptionFilter } from '../../../common/filters/http-exception.filter.js';
++import { requestIdMiddleware } from '../../../common/middleware/request-id.middleware.js';
++import { PrismaService } from '../../../database/prisma.service.js';
++import { runDemoSeed } from '../../../database/seed.js';
++import { assertSafeIntegrationTestDatabase } from '../../../database/test-db-guard.js';
++import { historicalFirstOrder } from '../../../testing/guest-admission.js';
++import { assertSeededMenu } from '../../../testing/menu-fixture.js';
++import { AuthService } from '../../auth/auth.service.js';
++import { OutboxDispatcherService } from '../../outbox/outbox.dispatcher.js';
++import { SessionsService } from '../sessions.service.js';
++
++const PASS = 'DineFlowDemo!2026';
++const ORIGIN = 'http://127.0.0.1:8080';
++/** Written by the outbox dispatcher whenever it delivers an earlier event; proven exact in qr-management.int.test.ts. */
++const DELIVERY_COLUMNS = ['status', 'attempts', 'next_attempt_at', 'lease_until', 'lease_owner', 'published_at', 'last_error', 'updated_at'];
++const TABLES = [
++  'restaurant_tables', 'dining_sessions', 'guest_credentials', 'guest_bootstraps', 'orders', 'order_items', 'order_item_modifiers', 'kitchen_tasks', 'service_requests',
++  'bills', 'bill_items', 'bill_adjustments', 'payments', 'receipts', 'idempotency_records', 'audit_logs', 'operational_events', 'event_outbox',
++];
++const GUEST_RETIRED = [410, 'CLAIM_REQUIRED'] as const;
++const STAFF_RETIRED = [410, 'GUEST_VERIFICATION_RETIRED'] as const;
++
++type Json = Record<string, unknown> & { error?: { code: string; message: string }; id?: string };
++type Answer = { status: number; body: Json; cookies: string[]; cache: string | null };
++type Visit = { table: { id: string; qr: string }; id: string };
++const outcome = (a: Answer) => (a.body.error ? [a.status, a.body.error.code] : [a.status]);
++
++describe('M3C CP06 retired guest verification (PostgreSQL integration)', () => {
++  let app: INestApplication;
++  let prisma: PrismaService;
++  let sessions: SessionsService;
++  let dispatcher: OutboxDispatcherService;
++  let base: string;
++  let watcher: pg.Client;
++  let dish: { id: string };
++  const staff: Record<string, Actor> = {};
++  let nextTable = 0;
++
++  /** Anyone with a cookie jar: a staff member or a phone. */
++  class Actor {
++    readonly jar = new Map<string, string>();
++    async send(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Answer> {
++      const res = await fetch(`${base}${path}`, {
++        method,
++        headers: {
++          'content-type': 'application/json', origin: ORIGIN, 'idempotency-key': randomBytes(12).toString('hex'),
++          ...(this.jar.size ? { cookie: [...this.jar].map(([k, v]) => `${k}=${v}`).join('; ') } : {}),
++          'x-csrf-token': this.jar.get('df_csrf') ?? this.jar.get('df_guest_csrf') ?? '',
++          ...headers,
++        },
++        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
++      });
++      const cookies = res.headers.getSetCookie();
++      for (const c of cookies) {
++        const [name, value] = c.split(';')[0]!.split('=') as [string, string];
++        this.jar.set(name, value);
++      }
++      return { status: res.status, body: (await res.json()) as Json, cookies, cache: res.headers.get('cache-control') };
++    }
++    bootstrap = (v: Visit) => this.send('POST', '/guest/sessions/bootstrap', { qrId: v.table.qr, observedSessionId: v.id });
++    claim = (v: Visit) => this.send('POST', '/guest/sessions/claim', { qrId: v.table.qr, observedSessionId: v.id });
++  }
++
++  beforeAll(async () => {
++    if (!process.env.TEST_DATABASE_URL) throw new Error('TEST_DATABASE_URL must be set to a run-owned disposable database');
++    process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
++    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
++    app = moduleRef.createNestApplication();
++    app.setGlobalPrefix('api/v1');
++    app.use(requestIdMiddleware);
++    app.useGlobalFilters(new GlobalHttpExceptionFilter());
++    await app.listen(0, '127.0.0.1');
++    base = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}/api/v1`;
++    [prisma, sessions, dispatcher] = [moduleRef.get(PrismaService), moduleRef.get(SessionsService), moduleRef.get(OutboxDispatcherService)];
++    await assertSafeIntegrationTestDatabase(prisma);
++    const seedEnabled = process.env.DEMO_SEED_ENABLED;
++    process.env.DEMO_SEED_ENABLED = 'true';
++    try {
++      await runDemoSeed(prisma, PASS);
++    } finally {
++      if (seedEnabled === undefined) delete process.env.DEMO_SEED_ENABLED;
++      else process.env.DEMO_SEED_ENABLED = seedEnabled;
++    }
++    await assertSeededMenu(prisma);
++    moduleRef.get(AuthService).resetRateLimiter();
++    for (const role of ['owner', 'manager', 'waiter', 'cashier', 'kitchen']) {
++      staff[role] = new Actor();
++      expect((await staff[role].send('POST', '/auth/login', { login: `${role}@ramanam.demo`, password: PASS })).status).toBe(200);
++    }
++    dish = await prisma.menuItem.findFirstOrThrow({ where: { externalKey: 'ram-item-rasam' }, select: { id: true } });
++    watcher = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
++    await watcher.connect();
++  }, 180_000);
++  beforeEach(() => sessions.resetRateLimiter());
++  /** Leaves the shared database as this file found it: open visits would get in the way of files that use the first table. */
++  async function removeEverythingMade() {
++    const { id: restaurantId } = await prisma.restaurant.findUniqueOrThrow({ where: { slug: 'ramanam' } });
++    const tables = { restaurantId, tableNumber: { startsWith: 'RV' } };
++    const visit = { table: tables };
++    await prisma.kitchenTask.deleteMany({ where: { orderItem: { order: { session: visit } } } });
++    await prisma.billItem.deleteMany({ where: { bill: { session: visit } } });
++    await prisma.orderItem.deleteMany({ where: { order: { session: visit } } });
++    await prisma.order.deleteMany({ where: { session: visit } });
++    await prisma.bill.deleteMany({ where: { session: visit } });
++    await prisma.guestCredential.deleteMany({ where: { session: visit } });
++    await prisma.guestBootstrap.deleteMany({ where: { session: visit } });
++    await prisma.waiterAssignment.deleteMany({ where: { session: visit } });
++    await prisma.diningSession.deleteMany({ where: visit });
++    await prisma.restaurantTable.deleteMany({ where: tables });
++  }
++  afterAll(async () => {
++    try {
++      if (prisma) await removeEverythingMade();
++    } finally {
++      await watcher?.end();
++      await app?.close();
++    }
++  });
++
++  async function openVisit(): Promise<Visit> {
++    const area = await prisma.diningArea.findFirstOrThrow({ where: { name: 'Main Hall' } });
++    const table = await staff.owner!.send('POST', '/admin/tables', { areaId: area.id, tableNumber: `RV${++nextTable}`, capacity: 4 });
++    const waiter = await prisma.user.findFirstOrThrow({ where: { login: 'waiter@ramanam.demo' } });
++    const visit = await staff.waiter!.send('POST', '/staff/sessions', { tableId: table.body.id, guestCount: 2, primaryWaiterId: waiter.id });
++    expect([table.status, visit.status]).toEqual([201, 201]);
++    return { table: { id: table.body.id!, qr: table.body.qrIdentifier as string }, id: visit.body.id! };
++  }
++  async function claimed(visit: Visit) {
++    const phone = new Actor();
++    expect((await phone.bootstrap(visit)).status).toBe(200);
++    expect((await phone.claim(visit)).status).toBe(200);
++    return phone;
++  }
++  /** A visit whose phone sent a first order under the old policy and is still waiting to be verified. */
++  async function leftBehind(authorized = false) {
++    const visit = await openVisit();
++    const phone = new Actor();
++    expect((await phone.bootstrap(visit)).status).toBe(200);
++    const order = await historicalFirstOrder(prisma, sessions, {
++      bootstrapCookie: `df_guest_bootstrap=${phone.jar.get('df_guest_bootstrap')}`,
++      dishes: [{ menuItemId: dish.id, quantity: 1 }],
++    });
++    phone.jar.set('df_guest_session', order.cookie.split('=')[1]!);
++    phone.jar.set('df_guest_csrf', order.csrf);
++    if (authorized) {
++      // Staff had verified it, and the phone had not yet collected its access when the old policy ended.
++      const now = new Date();
++      await prisma.guestCredential.update({
++        where: { id: order.credentialId }, data: { promotionAuthorizedAt: now, promotionExpiresAt: new Date(now.getTime() + 5 * 60_000) },
++      });
++    }
++    return { visit, phone, order };
++  }
++  type Old = Awaited<ReturnType<typeof leftBehind>>;
++  const verification = (w: Old, change = {}) => ({ credentialId: w.order.credentialId, correlationRef: w.order.correlationRef, expectedVersion: 1, ...change });
++
++  /** The four retired routes, each with a request that was valid until now. */
++  const ROUTES: Record<string, { answer: typeof GUEST_RETIRED | typeof STAFF_RETIRED; authorized: boolean; go: (w: Old) => Promise<() => Promise<Answer>> }> = {
++    'replacement-request': { answer: GUEST_RETIRED, authorized: false, go: async (w: Old) => {
++      const second = new Actor();
++      await second.bootstrap(w.visit);
++      return () => second.send('POST', '/guest/sessions/replacement-request', { qrId: w.visit.table.qr, observedSessionId: w.visit.id });
++    } },
++    'approve-guest': { answer: STAFF_RETIRED, authorized: false, go: async (w: Old) => () => staff.waiter!.send('POST', `/staff/sessions/${w.visit.id}/approve-guest`, verification(w)) },
++    'replace-guest': { answer: STAFF_RETIRED, authorized: false, go: async (w: Old) => () => staff.waiter!.send('POST', `/staff/sessions/${w.visit.id}/replace-guest`, verification(w)) },
++    promote: { answer: GUEST_RETIRED, authorized: true, go: async (w: Old) => () => w.phone.send('POST', '/guest/session/promote', {}) },
++  };
++  const names = Object.keys(ROUTES);
++
++  async function everything() {
++    const { rows } = await watcher.query<{ t: string; h: string }>(
++      TABLES.map((t) => {
++        const row = t === 'event_outbox' ? `(to_jsonb(x) - '{${DELIVERY_COLUMNS.join()}}'::text[])` : 'x';
++        return `SELECT '${t}' AS t, count(*) || ':' || md5(coalesce(string_agg(${row}::text, '|' ORDER BY ${row}::text), '')) AS h FROM ${t} x`;
++      }).join(' UNION ALL '),
++    );
++    return Object.fromEntries(rows.map((r) => [r.t, r.h]));
++  }
++  const changed = (a: Record<string, string>, b: Record<string, string>) => Object.keys(b).filter((k) => a[k] !== b[k]).sort();
++  async function refused(attempt: () => Promise<Answer>, status: number, code: string) {
++    const before = await everything();
++    const answer = await attempt();
++    expect(outcome(answer)).toEqual([status, code]);
++    expect(answer.cookies, 'a refusal sets no cookie').toEqual([]);
++    expect(changed(before, await everything()), 'a refusal writes nothing').toEqual([]);
++    return answer;
++  }
++  const credential = (w: Old) => prisma.guestCredential.findUniqueOrThrow({ where: { id: w.order.credentialId } });
++  /** Every statement the application sends to the database, in no particular order, while `work` runs. */
++  async function statements(work: () => Promise<unknown>) {
++    const seen: string[] = [];
++    const original = pg.Client.prototype.query;
++    const spy = vi.spyOn(pg.Client.prototype, 'query').mockImplementation(function (this: pg.Client, ...args: unknown[]) {
++      const q = args[0] as string | { text: string };
++      if (this !== watcher) seen.push(typeof q === 'string' ? q : q.text);
++      return (original as (...a: unknown[]) => unknown).apply(this, args) as never;
++    });
++    await dispatcher.setPollingPaused(true);
++    try {
++      await work();
++    } finally {
++      await dispatcher.setPollingPaused(false);
++      spy.mockRestore();
++    }
++    return seen.sort(); // the guards read some rows side by side
++  }
++
++  describe('the retired routes', () => {
++    it.each(names)('%s: a request that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind', async (name) => {
++      const { answer: expected, authorized, go: prepare } = ROUTES[name]!;
++      const w = await leftBehind(authorized);
++      const before = await credential(w);
++      const go = await prepare(w);
++      const answer = await refused(go, expected[0], expected[1]);
++      expect(answer.cache).toMatch(/no-store/);
++      expect(answer.body.error!.message).toMatch(/Start Ordering/);
++      await refused(go, expected[0], expected[1]);
++      expect(await credential(w)).toEqual(before);
++    });
++
++    it.each(names)('%s: also while another phone holds the table, and that phone keeps it', async (name) => {
++      const { answer: expected, authorized, go: prepare } = ROUTES[name]!;
++      const w = await leftBehind(authorized);
++      const holder = await claimed(w.visit);
++      await refused(await prepare(w), expected[0], expected[1]);
++      expect((await holder.send('GET', '/guest/session')).body.status).toBe('APPROVED');
++      expect((await credential(w)).status).toBe('PROVISIONAL');
++    });
++
++    it('ask the database nothing: only the guards in front of them do', async () => {
++      const w = await leftBehind(true);
++      const second = new Actor();
++      await second.bootstrap(w.visit);
++      const staffRoute = `/staff/sessions/${w.visit.id}`;
++      // The same guards, and then a request that never reaches the handler or a handler known to read nothing.
++      const staffGuards = await statements(() => staff.waiter!.send('POST', `${staffRoute}/approve-guest`, {}));
++      const guestGuards = await statements(() => w.phone.send('GET', '/guest/session'));
++      expect([staffGuards.length > 0, guestGuards.length > 0], 'the recorder sees the guards').toEqual([true, true]);
++      expect(await statements(() => staff.waiter!.send('POST', `${staffRoute}/approve-guest`, verification(w)))).toEqual(staffGuards);
++      expect(await statements(() => staff.waiter!.send('POST', `${staffRoute}/replace-guest`, verification(w)))).toEqual(staffGuards);
++      expect(await statements(() => w.phone.send('POST', '/guest/session/promote', {}))).toEqual(guestGuards);
++      expect(await statements(() => second.send('POST', '/guest/sessions/replacement-request', { qrId: w.visit.table.qr, observedSessionId: w.visit.id }))).toEqual([]);
++    });
++  });
++
++  describe('what guarded them still does', () => {
++    it.each(['approve-guest', 'replace-guest'])('%s: origin, sign-in, token, role and body, in front of the 410', async (action) => {
++      const w = await leftBehind();
++      const path = `/staff/sessions/${w.visit.id}/${action}`;
++      const body = verification(w);
++      await refused(() => staff.waiter!.send('POST', path, body, { origin: 'https://evil.example' }), 403, 'UNTRUSTED_ORIGIN');
++      expect((await new Actor().send('POST', path, body)).status).toBe(401);
++      expect((await w.phone.send('POST', path, body)).status).toBe(401);
++      await refused(() => staff.waiter!.send('POST', path, body, { 'x-csrf-token': 'wrong' }), 403, 'CSRF_INVALID');
++      for (const role of ['cashier', 'kitchen']) await refused(() => staff[role]!.send('POST', path, body), 403, 'FORBIDDEN');
++      for (const bad of [{}, verification(w, { expectedVersion: 0 }), verification(w, { extra: 1 })]) {
++        expect((await staff.waiter!.send('POST', path, bad)).status).toBe(400);
++      }
++      for (const role of ['manager', 'owner']) await refused(() => staff[role]!.send('POST', path, body), ...STAFF_RETIRED);
++    });
++
++    it('promote: origin, access, token and an approved phone, in front of the 410', async () => {
++      const w = await leftBehind(true);
++      await refused(() => w.phone.send('POST', '/guest/session/promote', {}, { origin: 'https://evil.example' }), 403, 'UNTRUSTED_ORIGIN');
++      expect((await new Actor().send('POST', '/guest/session/promote', {})).status).toBe(401);
++      await refused(() => w.phone.send('POST', '/guest/session/promote', {}, { 'x-csrf-token': 'wrong' }), 403, 'CSRF_INVALID');
++      const approved = await claimed(w.visit);
++      await refused(() => approved.send('POST', '/guest/session/promote', {}), 403, 'FORBIDDEN');
++      await prisma.guestCredential.update({ where: { id: w.order.credentialId }, data: { status: 'REVOKED', revokedAt: new Date() } });
++      await refused(() => w.phone.send('POST', '/guest/session/promote', {}), 401, 'SESSION_EXPIRED');
++    });
++
++    it('replacement-request: origin, body and the limit per address, in front of the 410', async () => {
++      const visit = await openVisit();
++      const phone = new Actor();
++      const path = '/guest/sessions/replacement-request';
++      const body = { qrId: visit.table.qr, observedSessionId: visit.id };
++      await refused(() => phone.send('POST', path, body, { origin: 'https://evil.example' }), 403, 'UNTRUSTED_ORIGIN');
++      for (const bad of [{}, { ...body, observedSessionId: 'none' }, { ...body, extra: 1 }]) expect((await phone.send('POST', path, bad)).status).toBe(400);
++      let answer = await refused(() => phone.send('POST', path, body), ...GUEST_RETIRED);
++      for (let i = 0; i < 100 && answer.status === 410; i += 1) answer = await phone.send('POST', path, body);
++      expect(outcome(answer)).toEqual([429, 'RATE_LIMITED']);
++    });
++  });
++
++  describe('no other way in', () => {
++    it.each([[false, false], [false, true], [true, false], [true, true]])(
++      'an order of a phone nobody approved is never accepted (staff had verified it: %s, sent as verified: %s), and can be rejected',
++      async (authorized, verify) => {
++        const w = await leftBehind(authorized);
++        const accept = () =>
++          staff.waiter!.send('POST', `/staff/orders/${w.order.orderId}/accept`, {
++            expectedVersion: 1, ...(verify ? { verifyGuestCredentialId: w.order.credentialId, correlationRef: w.order.correlationRef } : {}),
++          });
++        const before = await credential(w);
++        const answer = await refused(accept, 409, 'GUEST_CREDENTIAL_INVALID');
++        expect(answer.body.error!.message).toMatch(/never approved.*Reject it/i);
++        expect(await credential(w)).toEqual(before);
++        const rejected = await staff.waiter!.send('POST', `/staff/orders/${w.order.orderId}/reject`, { expectedVersion: 1, reason: 'Phone was never verified' });
++        expect(outcome(rejected)).toEqual([200]);
++        expect(await prisma.kitchenTask.count({ where: { orderItem: { orderId: w.order.orderId } } })).toBe(0);
++        expect((await prisma.bill.findUniqueOrThrow({ where: { sessionId: w.visit.id } })).totalMinor).toBe(0n);
++      },
++    );
++
++    it('a phone from before stays unapproved whatever it asks for, until it presses Start Ordering itself', async () => {
++      const w = await leftBehind(true);
++      const own = (await prisma.guestBootstrap.findFirstOrThrow({ where: { sessionId: w.visit.id } })).id;
++      const items = [{ menuItemId: dish.id, quantity: 1 }];
++      const place = { qrId: w.visit.table.qr, observedSessionId: w.visit.id };
++      for (const [path, body] of [['/guest/session/promote', {}], ['/guest/orders/initial', { ...place, items }], ['/guest/orders', { ...place, items }], ['/guest/service-requests', { requestType: 'WATER' }]] as const) {
++        expect((await w.phone.send('POST', path, body)).status, path).toBeGreaterThanOrEqual(400);
++      }
++      for (const path of ['/guest/bill', '/guest/receipt', '/guest/service-requests']) expect((await w.phone.send('GET', path)).status, path).toBe(403);
++      expect(await credential(w)).toMatchObject({ status: 'PROVISIONAL', approvedAt: null, promotionConsumedAt: null });
++      expect(await prisma.order.count({ where: { sessionId: w.visit.id } })).toBe(1);
++
++      expect((await w.phone.bootstrap(w.visit)).status).toBe(200);
++      expect((await w.phone.claim(w.visit)).status).toBe(200);
++      const all = await prisma.guestCredential.findMany({ where: { sessionId: w.visit.id }, orderBy: { createdAt: 'asc' } });
++      expect(all.map((c) => [c.id === w.order.credentialId, c.status, c.bootstrapId === own])).toEqual([[true, 'PROVISIONAL', true], [false, 'APPROVED', false]]);
++    });
++  });
++});

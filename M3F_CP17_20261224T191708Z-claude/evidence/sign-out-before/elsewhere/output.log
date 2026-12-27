@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\sign-out.spec.ts:56:1 › @elsewhere MF-25 M3-E-SEC-03: ended elsewhere, every tab of every workspace goes to the sign-in page by itself (7.7s)
+
+
+  1) tests\e2e\m3f\sign-out.spec.ts:56:1 › @elsewhere MF-25 M3-E-SEC-03: ended elsewhere, every tab of every workspace goes to the sign-in page by itself 
+
+    Error: owner, Tables & QR
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Sign in' })
+    Expected: visible
+    Timeout: 6000ms
+    Error: element(s) not found
+
+    Call log:
+      - owner, Tables & QR getByRole('button', { name: 'Sign in' }) with timeout 6000ms
+      - waiting for getByRole('button', { name: 'Sign in' })
+
+
+      69 |       const other = await cookieOf(page.context());
+      70 |       expect((await call(other, '/auth/logout', undefined)).status).toBe(204);
+    > 71 |       await expect(page.getByRole('button', { name: 'Sign in' }), `${role}, ${tab}`).toBeVisible({ timeout: 6_000 });
+         |                                                                                      ^
+      72 |       expect(await page.locator('body').innerText()).not.toMatch(/Rahul|Verma|₹/);
+      73 |       expect(await stored(page, NOTE), 'this was not a sign-out of this device').toEqual([]);
+      74 |       seenTabs.push(`${role}: ${tab || 'station'}`);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\sign-out.spec.ts:71:86
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP17_20261224T191708Z-claude\evidence\sign-out-before\elsewhere\artifacts\m3f-sign-out--elsewhere-MF-6b3d1--the-sign-in-page-by-itself\error-context.md
+
+  1 failed
+    tests\e2e\m3f\sign-out.spec.ts:56:1 › @elsewhere MF-25 M3-E-SEC-03: ended elsewhere, every tab of every workspace goes to the sign-in page by itself 

@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-12-18T08:35:19.3232512Z",
+  "head": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+  "branch": "feat/m2f-exceptions-closure",
+  "trackedDiff": [],
+  "containers": [
+    "6f8174dbbb7fc3224304be0c25248a01c00ee8f8364828637af9e5ff1e758d07|dineflow-local-proxy|nginx:alpine|exited|",
+    "123a6f6ee4f4404e7b3372d9e4220bc8b08285339f0a07a46783984540a98622|dineflow-postgres-dev|postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|running|127.0.0.1:5434->5432/tcp",
+    "15152dd35afa238dae115c3e5a2fd0a4300aab427f2d8dc7b4ec0a0557b987be|dineflow-postgres-test|postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|running|127.0.0.1:5435->5432/tcp",
+    "8c6a0d2f5894b4f08f4b8582c8517bc60c760d78949f346db2a77049ef72b66f|dineflow-m1a-postgres|postgres:17-alpine|running|127.0.0.1:5433->5432/tcp"
+  ],
+  "images": [
+    "sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4|node|24.24.0-alpine|sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4",
+    "sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae|nginx|alpine|sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+    "sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|postgres|17-alpine|sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73"
+  ],
+  "volumes": [
+    "2abe75737c62974434ccd4f3199fe0f616fcd92320d4fb5a403a388d39cab7ea|local",
+    "7b7d45fad9f4968371835704af07d653dde25eea783fb498cddfd15a997b9c21|local",
+    "7c08593476553ef27463adf62be8ec4ab753d59bac2d5789fb1904b12bbc7e69|local",
+    "30ce5f680ed10929bae8ab0b64c29be893bfaa0e02cbaa832e49688dab3ca09b|local",
+    "5742601cb67c8a377b1a68f19bc8d38d18db416ffb29080f3113bcd147496247|local",
+    "42610820bc7d98a5980c90c3f33c644efb9f78f435d10e99e7bcc8387a730963|local",
+    "dataobservability_ge-context|local",
+    "dataobservability_postgres-data|local",
+    "dataobservability_redis-data|local",
+    "datavision3_backend_storage|local",
+    "datavision3_postgres_data|local",
+    "dineflow-m1a-spike_dineflow_m1a_pgdata|local",
+    "dineflow-platform_dineflow_pgdata_dev|local",
+    "dineflow-platform_dineflow_pgdata_test|local",
+    "healthlens-ai_pgdata|local",
+    "heart_disease_predictor_healthlens_pgdata|local",
+    "internship_postgres_data|local"
+  ],
+  "networks": [
+    "60335d48a9a50601238673042661eca0e7c1ba0b570d28d4f232376417726318|bridge|bridge|local",
+    "d56ac589b910b2230c73f575ab9e68f5fe75bae9dce110341c6f19736eca2877|dineflow-m1a-spike_default|bridge|local",
+    "751093088d4b16da61d97c68d82c2fea673cd3b00e9e7611795f77e6e4a1e58a|dineflow-platform_default|bridge|local",
+    "9f5b6930bbca8e1b0192eb5ce780c0abfae8ce37253900c8cac9c38a8a09bf3a|dineflow-verify-net-20261213T132527Z-02ea452a|bridge|local",
+    "e78772fd5dc3c5cfe0eeef476b0f1726bc887323f54ceb6e6f6698506bab54f6|host|host|local",
+    "e256c459618696bc7cd6c28b70deb8fcdb9528dd77310fdb52b1f69d7fe706cb|none|null|local"
+  ],
+  "listeners": [
+    {
+      "address": "127.0.0.1",
+      "port": 5435,
+      "pid": 15400,
+      "process": "com.docker.backend"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 5434,
+      "pid": 15400,
+      "process": "com.docker.backend"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 5433,
+      "pid": 15400,
+      "process": "com.docker.backend"
+    }
+  ],
+  "tags": {
+    "m2d-verified": {
+      "type": "tag",
+      "commit": "ca21679b778e5d7c023dc20e9fc489c93efd31b9",
+      "object": "258a4bc5ee040c8563b47a33397cd0a6448c7dfe"
+    },
+    "m2e-verified": {
+      "type": "tag",
+      "commit": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb",
+      "object": "e936ca65b629fc736c5519a75da27e45c9bd8c38"
+    },
+    "m1-foundation-verified": {
+      "type": "tag",
+      "commit": "6fea9d5e71eb1c3b348e765544a32836a7f35d9e",
+      "object": "fc3d8ec935be64ece8761cc64e2f9cdc8a4fabfd"
+    },
+    "m2b-verified": {
+      "type": "tag",
+      "commit": "4814721a135a618fd0ff2e1e2066804fd9c5f3fc",
+      "object": "4c9beb5cbf423d732b9a6f96f1c891fc90574e2c"
+    },
+    "r03-verified": {
+      "type": "tag",
+      "commit": "df56bec5a9f49ccd086b772e6ed2e4e7fff35577",
+      "object": "fd142c8e89901c9c9c7176a872c463094b043ad0"
+    },
+    "m2f-verified": {
+      "type": "tag",
+      "commit": "90210fbeebe683865931c1b26960edf82fb1b00c",
+      "object": "80fb0bbc415fcbbd8fcc9614acc2fa53476b97b7"
+    },
+    "m2c-verified": {
+      "type": "tag",
+      "commit": "b5f3fd73618dd7c5d27e1aee6d29f6cd6d02597c",
+      "object": "d3c10fda2dfca34792c5943b0791afa5257b67d7"
+    }
+  },
+  "files": {
+    "docs/milestones/M2F_FINAL_CONSOLIDATED_ACCEPTANCE/M2F_FOUNDATION_FREEZE.md": null,
+    "docs/milestones/M2G/evidence/pre-run-inventory.json": "CFE21EC9EECDCFBF9EBD9AA35F133B0D8ED4EF89E358778618985E558E482B74",
+    "docs/milestones/M2G/evidence/post-run-inventory.json": "1E8EA89DD8F46BE6AA385937640D5F1D2896645C397EC779C3211326ADCD72EF",
+    "Ramanam_Menu.pdf": "E7AC30E4F87CDC5FAF6BFE4FA7EF4F2438355CA79404CF5B84EA60C584061744",
+    "docs/milestones/M2G/evidence/final-14.log": "D095F8269D532A99675DA0C015B1106DED7EAA3726F4C6C0416F506E50476296",
+    "docs/milestones/M2G/evidence/resource-comparison.json": "F915A02CAEC39CC9CC1AEC7A724D1C18389FEFE3EE8E0DC876A34E4275CF4478",
+    "docs/milestones/M2G/evidence/final-16.log": "5967EB09EFAD98B95E6CE19903789B246B134CD00E8D5DD17698E637B6F26340"
+  }
+}

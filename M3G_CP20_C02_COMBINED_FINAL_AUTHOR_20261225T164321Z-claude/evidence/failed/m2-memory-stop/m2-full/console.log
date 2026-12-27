@@ -1,0 +1,372 @@
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/verify-m2g-ownership.test.mjs scripts/verification/m2g/report-contract.test.mjs scripts/verification/m2g/actor-diagnostics.test.mjs scripts/verification/m2g/verify-m2g-scenario-contract.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/m1-tls.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (4.4854ms)
+✔ test configuration never inherits the persistent development database URL (1.5523ms)
+✔ production configuration is never supplemented from the local env file (1.692ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (61.566ms)
+✔ normalizes /ops to the operations base path (9.9909ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (2.6054ms)
+✔ seed wrapper propagates a child failure exit code (0.2925ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.2449
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (1.1637ms)
+  ✔ missing OpenSSL everywhere throws (0.8294ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.5358ms)
+  ✔ OpenSSL major version below 3 throws (0.6562ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.5668ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.5272ms)
+  ✔ version parser (1.5097ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (7.3379ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (397.7869ms)
+  ✔ the private key never appears in provenance (198.0891ms)
+  ✔ wrong SAN is rejected (129.889ms)
+  ✔ missing localhost SAN is rejected (145.3634ms)
+  ✔ key mismatch is rejected (289.6624ms)
+  ✔ validity longer than 24h is rejected (210.6879ms)
+  ✔ RSA key below 2048 bits is rejected (101.9811ms)
+  ✔ expired (not currently valid) certificate is rejected (182.6887ms)
+  ✔ pin mismatch is rejected (273.9937ms)
+  ✔ a corrupted certificate is rejected (115.4455ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.7393ms)
+✔ M1 offline TLS: generation and independent validation (2047.3758ms)
+(node:10628) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g22\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (2.3245ms)
+✔ report directory is required, owned, canonical and paired with screenshots (50.0734ms)
+✔ valid observed report contracts and post-cleanup finalization (55.4141ms)
+✔ missing, malformed and incomplete reports fail closed (28.306ms)
+✔ console error and missing checkpoint fail closed (24.9639ms)
+✔ cleanup failure cannot finalize PASS (22.5138ms)
+[verify:m2g:scenario] Shared API runtime cleanup: PASS ["dineflow-m2g-apirt-t"]
+[verify:m2g:scenario] Shared API runtime cleanup: FAIL []
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (6.2968ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.2133ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (2574.8029ms)
+✔ 4. container DATABASE_URL is derived only from a validated run-owned 5435 target (1.5601ms)
+✔ 5. API trusted-proxy range must be one private run-network CIDR (/16../30) (0.6611ms)
+✔ 6. only run-owned verification resource names are accepted; protected names are refused (0.4539ms)
+✔ 7. container API environment is an explicit allow-list and never inherits arbitrary host variables (0.2225ms)
+✔ 8. registry removes containers before volumes before networks and reports volume failures (0.6783ms)
+✔ 9. API runtime volume is registered for cleanup before any build step can fail (0.4916ms)
+✔ 10. scenario CLI always removes the shared runtime and fails closed on runtime cleanup failure (1.2245ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-kfyk2S\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (165.592ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (6.9952ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (1.8596ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (1.2305ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (1.9835ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (0.4143ms)
+✔ O01-O08: valid complete synthetic record, finalization, and deterministic index verification (112.1645ms)
+✔ O02: legitimate partial timeout record preserves unknown action timing without inventing cause (0.5175ms)
+✔ OBS-F01: integrity failure, same-size tamper, incomplete PRESENT, and absent/empty index cannot yield PASS (17.2453ms)
+✔ OBS-F02: identity mismatch between metadata, artifactIndex, and entries is rejected (20.5341ms)
+✔ OBS-F03: cleanup fail-closed matrix across all primary and cleanup outcomes (36.462ms)
+✔ OBS-F04: finalization contract, fault injection at boundaries, and collision preservation (167.7454ms)
+✔ OBS-F05: invocation isolation, Windows unsafe segments, and symlink/junction rejection (4.8467ms)
+✔ OBS-F06: privacy contract rejects freeform note/label and secret sentinels without echoing (0.7923ms)
+✔ OBS-F07: timing, real calendar dates, duration hierarchy, and outcome consistency (1.9089ms)
+✔ O04: separate invented HTTP/HTTPS labels maintain independent namespaces without network activity (53.1593ms)
+✔ O03/O07: RESTRICTED and NOT_COLLECTED remain explicit and cannot be promoted to PASS (2.7457ms)
+✔ OBS-R01: stale cached indexVerification is ignored; fresh rootDir verification or blocking INCOMPLETE required (25.379ms)
+✔ OBS-R02: authoritative reader rejects artifact tamper/deletion and contradictory summary, preserves valid FAIL/INCOMPLETE (204.5222ms)
+✔ OBS-R03: case-insensitive reserved constituent names and case-only duplicate paths are rejected (9.1041ms)
+✔ OBS-R04: timing hierarchy enforces all known pairs including action <= stage when test is null (0.8911ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (4.8143ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (11.0078ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (6.0108ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (2436.4687ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (76.347ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (0.9599ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (200.0262ms)
+✔ IC03: distinct valid run/invocation identity and duplicate/mismatched rejection (7.7261ms)
+✔ IC04: invented HTTP/HTTPS labels produce independent namespaces with no cross-invocation artifact reuse (133.8046ms)
+✔ IC05: synthetic complete primary/evidence/cleanup PASS produces finalized authoritative PASS (85.552ms)
+✔ IC06: synthetic primary FAIL/ERROR remains failure even if evidence complete; evidence error does not erase primary (81.0105ms)
+✔ IC07: synthetic TIMEOUT remains failure; unknown action timing null and no invented cause (103.2207ms)
+✔ IC08: required absent/empty/missing evidence cannot PASS under REQUIRE_INDEX (52.6661ms)
+✔ IC09: same-size tampered or deleted synthetic artifact cannot PASS; authoritative read rejects (78.1607ms)
+✔ IC10 & IC11: cleanup FAIL, UNKNOWN, and NOT_RUN block PASS (171.17ms)
+✔ IC12: missing finalization record is rejected; partial package not authoritative (50.3483ms)
+✔ IC13: duplicate invocation/collision rejected and original bytes preserved (63.2448ms)
+✔ IC14: sensitive sentinel is not echoed in shared metadata, summaries, or errors (2.8522ms)
+✔ IC15: unauthorized diagnostic collection request rejected or represented RESTRICTED (59.1484ms)
+✔ IC16: unexecuted invocation accurately represented with null timings and no fabricated PASS (55.9672ms)
+✔ R01-R04: resolveIntegratedOverallStatus enforces fail-closed outcome integration (0.6157ms)
+✔ R05: explicit foreign artifact invocation identity rejected; absent identity assigned (58.7221ms)
+✔ R06-R08: same-size mutation, deletion/resize, and caller descriptor mutation after completion rejected/isolated (67.2356ms)
+✔ R09-R11: duplicate completion, unexecuted-to-completed, early failure, and outside-scope selection (191.9633ms)
+✔ RR13 & RR17: both expected HTTP/HTTPS executed PASS with standard timing reports and cleanup PASS yield overall PASS (152.6395ms)
+✔ RR14 & RR18 & RR19: missing expected invocation, duplicate/wrong ID, or tampered timing-report.json blocks PASS (68.6777ms)
+✔ RR15 & RR16 & RR22: observation exceptions never replace primary error, skip command, or block cleanup; unauthorized detailed collection stays RESTRICTED (39.1965ms)
+✔ RT-F02: clock, start/end, and reporting callback faults isolate primary command, preserve falsy/sentinel errors, and reach caller cleanup (1.6636ms)
+✔ RR05 & RR09 & RR10: genuine command boundary observations yield validated timing-report.json with null test/action (17.7688ms)
+✔ RR06 & RR07: missing, empty, or arbitrary hashed timing-report.json is rejected semantically (8.9464ms)
+✔ RR08: disallowed fields and secret sentinels are rejected without echoing (0.5445ms)
+✔ RR11: invalid UTC calendar dates, negative/nonfinite durations, and contradictory hierarchy rejected (0.8363ms)
+✔ RR12: unexecuted invocation cannot contain fabricated timings or emit PRESENT timing-report.json (1.3822ms)
+✔ RT-F01: terminal completed outcomes require valid endedAtUtc across validator, emitter, and reader (14.31ms)
+ℹ tests 89
+ℹ suites 2
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3075.8104
+
+[verify:m2] >>> Stage "m1_foundation_complete": pnpm verify:m1
+$ node scripts/verification/verify-m1.mjs
+[2026-12-26T04:07:59.761Z] === STAGE 1: PREFLIGHT ===
+[2026-12-26T04:07:59.761Z] $ git rev-parse HEAD
+[2026-12-26T04:07:59.798Z] $ pnpm -v
+[2026-12-26T04:08:00.261Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-26T04:08:00.315Z] $ docker context show
+[2026-12-26T04:08:00.356Z] Run ID: 20261226T040759Z-5dc0a76e | Git SHA: fab3512a01e2af41093aeb7a536a5a948941ca11 | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-26T04:08:00.384Z] TLS toolkit: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026) at C:\Program Files\Git\mingw64\bin\openssl.exe (path) sha256=3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6
+[2026-12-26T04:08:00.384Z] $ docker compose up -d --wait
+[2026-12-26T04:08:00.507Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-26T04:08:00.606Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-26T04:08:00.699Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-26T04:08:00.714Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-26T04:08:00.714Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-26T04:08:00.715Z] $ git ls-files
+[2026-12-26T04:08:06.822Z] $ docker run --rm -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/.verification-cache/clean-src-20261226T040759Z-5dc0a76e:/src:ro" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/.verification-cache/pnpm-store:/pnpm-store" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (555 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 518, reused 6, downloaded 0, added 0
+Progress: resolved 518, reused 17, downloaded 0, added 0
+Progress: resolved 518, reused 28, downloaded 0, added 0
+Progress: resolved 518, reused 30, downloaded 0, added 0
+Progress: resolved 518, reused 61, downloaded 0, added 0
+✓ Lockfile passes supply-chain policies (555 entries in 5.9s)
+Progress: resolved 518, reused 82, downloaded 0, added 0
+Progress: resolved 518, reused 112, downloaded 0, added 0
+Progress: resolved 518, reused 160, downloaded 0, added 0
+Progress: resolved 518, reused 203, downloaded 0, added 0
+Progress: resolved 518, reused 261, downloaded 0, added 0
+Progress: resolved 518, reused 285, downloaded 0, added 0
+Progress: resolved 518, reused 316, downloaded 0, added 0
+Progress: resolved 518, reused 373, downloaded 0, added 0
+Progress: resolved 518, reused 422, downloaded 0, added 0
+Progress: resolved 518, reused 475, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 518, reused 476, downloaded 4, added 4
+Progress: resolved 518, reused 476, downloaded 7, added 4
+Progress: resolved 518, reused 476, downloaded 8, added 4
+Progress: resolved 518, reused 476, downloaded 13, added 4
+Progress: resolved 518, reused 476, downloaded 18, added 4
+Progress: resolved 518, reused 476, downloaded 19, added 4
+Progress: resolved 518, reused 476, downloaded 21, added 4
+Progress: resolved 518, reused 476, downloaded 28, added 4
+Progress: resolved 518, reused 476, downloaded 33, added 4
+Progress: resolved 518, reused 476, downloaded 41, added 4
+Progress: resolved 518, reused 476, downloaded 41, added 5
+Progress: resolved 518, reused 476, downloaded 41, added 6
+Progress: resolved 518, reused 476, downloaded 41, added 7
+Progress: resolved 518, reused 476, downloaded 41, added 8
+Progress: resolved 518, reused 476, downloaded 41, added 9
+Progress: resolved 518, reused 476, downloaded 41, added 11
+Progress: resolved 518, reused 476, downloaded 41, added 12
+Progress: resolved 518, reused 476, downloaded 41, added 14
+Progress: resolved 518, reused 476, downloaded 41, added 16
+Progress: resolved 518, reused 476, downloaded 41, added 17
+Progress: resolved 518, reused 476, downloaded 41, added 18
+Progress: resolved 518, reused 476, downloaded 41, added 19
+Progress: resolved 518, reused 476, downloaded 41, added 21
+Progress: resolved 518, reused 476, downloaded 41, added 22
+Progress: resolved 518, reused 476, downloaded 42, added 23
+Progress: resolved 518, reused 476, downloaded 42, added 24
+Progress: resolved 518, reused 476, downloaded 42, added 25
+Progress: resolved 518, reused 476, downloaded 42, added 27
+Progress: resolved 518, reused 476, downloaded 42, added 28
+Progress: resolved 518, reused 476, downloaded 42, added 29
+Progress: resolved 518, reused 476, downloaded 42, added 30
+Progress: resolved 518, reused 476, downloaded 42, added 33
+Progress: resolved 518, reused 476, downloaded 42, added 36
+Progress: resolved 518, reused 476, downloaded 42, added 37
+Progress: resolved 518, reused 476, downloaded 42, added 42
+Progress: resolved 518, reused 476, downloaded 42, added 46
+Progress: resolved 518, reused 476, downloaded 42, added 47
+Progress: resolved 518, reused 476, downloaded 42, added 48
+Progress: resolved 518, reused 476, downloaded 42, added 49
+Progress: resolved 518, reused 476, downloaded 42, added 59
+Progress: resolved 518, reused 476, downloaded 42, added 65
+Progress: resolved 518, reused 476, downloaded 42, added 68
+Progress: resolved 518, reused 476, downloaded 42, added 69
+Progress: resolved 518, reused 476, downloaded 42, added 78
+Progress: resolved 518, reused 476, downloaded 42, added 83
+Progress: resolved 518, reused 476, downloaded 42, added 84
+Progress: resolved 518, reused 476, downloaded 42, added 86
+Progress: resolved 518, reused 476, downloaded 42, added 91
+Progress: resolved 518, reused 476, downloaded 42, added 95
+Progress: resolved 518, reused 476, downloaded 42, added 98
+Progress: resolved 518, reused 476, downloaded 42, added 100
+Progress: resolved 518, reused 476, downloaded 42, added 105
+Progress: resolved 518, reused 476, downloaded 42, added 106
+Progress: resolved 518, reused 476, downloaded 42, added 107
+Progress: resolved 518, reused 476, downloaded 42, added 108
+Progress: resolved 518, reused 476, downloaded 42, added 109
+Progress: resolved 518, reused 476, downloaded 42, added 111
+Progress: resolved 518, reused 476, downloaded 42, added 112
+Progress: resolved 518, reused 476, downloaded 42, added 113
+Progress: resolved 518, reused 476, downloaded 42, added 114
+Progress: resolved 518, reused 476, downloaded 42, added 117
+Progress: resolved 518, reused 476, downloaded 42, added 125
+Progress: resolved 518, reused 476, downloaded 42, added 134
+Progress: resolved 518, reused 476, downloaded 42, added 137
+Progress: resolved 518, reused 476, downloaded 42, added 142
+Progress: resolved 518, reused 476, downloaded 42, added 149
+Progress: resolved 518, reused 476, downloaded 42, added 151
+Progress: resolved 518, reused 476, downloaded 42, added 154
+Progress: resolved 518, reused 476, downloaded 42, added 160
+Progress: resolved 518, reused 476, downloaded 42, added 162
+Progress: resolved 518, reused 476, downloaded 42, added 168
+Progress: resolved 518, reused 476, downloaded 42, added 172
+Progress: resolved 518, reused 476, downloaded 42, added 179
+Progress: resolved 518, reused 476, downloaded 42, added 185
+Progress: resolved 518, reused 476, downloaded 42, added 187
+Progress: resolved 518, reused 476, downloaded 42, added 188
+Progress: resolved 518, reused 476, downloaded 42, added 189
+Progress: resolved 518, reused 476, downloaded 42, added 192
+Progress: resolved 518, reused 476, downloaded 42, added 195
+Progress: resolved 518, reused 476, downloaded 42, added 196
+Progress: resolved 518, reused 476, downloaded 42, added 197
+Progress: resolved 518, reused 476, downloaded 42, added 202
+Progress: resolved 518, reused 476, downloaded 42, added 203
+Progress: resolved 518, reused 476, downloaded 42, added 208
+Progress: resolved 518, reused 476, downloaded 42, added 219
+Progress: resolved 518, reused 476, downloaded 42, added 228
+Progress: resolved 518, reused 476, downloaded 42, added 233
+Progress: resolved 518, reused 476, downloaded 42, added 242
+Progress: resolved 518, reused 476, downloaded 42, added 257
+Progress: resolved 518, reused 476, downloaded 42, added 260
+Progress: resolved 518, reused 476, downloaded 42, added 262
+Progress: resolved 518, reused 476, downloaded 42, added 264
+Progress: resolved 518, reused 476, downloaded 42, added 266
+Progress: resolved 518, reused 476, downloaded 42, added 269
+Progress: resolved 518, reused 476, downloaded 42, added 272
+Progress: resolved 518, reused 476, downloaded 42, added 275
+Progress: resolved 518, reused 476, downloaded 42, added 276
+Progress: resolved 518, reused 476, downloaded 42, added 280
+Progress: resolved 518, reused 476, downloaded 42, added 284
+Progress: resolved 518, reused 476, downloaded 42, added 285
+Progress: resolved 518, reused 476, downloaded 42, added 286
+Progress: resolved 518, reused 476, downloaded 42, added 287
+Progress: resolved 518, reused 476, downloaded 42, added 288
+Progress: resolved 518, reused 476, downloaded 42, added 290
+Progress: resolved 518, reused 476, downloaded 42, added 291
+Progress: resolved 518, reused 476, downloaded 42, added 293
+Progress: resolved 518, reused 476, downloaded 42, added 298
+Progress: resolved 518, reused 476, downloaded 42, added 301
+Progress: resolved 518, reused 476, downloaded 42, added 304
+Progress: resolved 518, reused 476, downloaded 42, added 309
+Progress: resolved 518, reused 476, downloaded 42, added 310
+Progress: resolved 518, reused 476, downloaded 42, added 314
+Progress: resolved 518, reused 476, downloaded 42, added 324
+Progress: resolved 518, reused 476, downloaded 42, added 332
+Progress: resolved 518, reused 476, downloaded 42, added 347
+Progress: resolved 518, reused 476, downloaded 42, added 361
+Progress: resolved 518, reused 476, downloaded 42, added 369
+Progress: resolved 518, reused 476, downloaded 42, added 376
+Progress: resolved 518, reused 476, downloaded 42, added 380
+Progress: resolved 518, reused 476, downloaded 42, added 385
+Progress: resolved 518, reused 476, downloaded 42, added 386
+Progress: resolved 518, reused 476, downloaded 42, added 388
+Progress: resolved 518, reused 476, downloaded 42, added 389
+Progress: resolved 518, reused 476, downloaded 42, added 394
+Progress: resolved 518, reused 476, downloaded 42, added 399
+Progress: resolved 518, reused 476, downloaded 42, added 400
+Progress: resolved 518, reused 476, downloaded 42, added 402
+Progress: resolved 518, reused 476, downloaded 42, added 405
+Progress: resolved 518, reused 476, downloaded 42, added 412
+Progress: resolved 518, reused 476, downloaded 42, added 416
+Progress: resolved 518, reused 476, downloaded 42, added 420
+Progress: resolved 518, reused 476, downloaded 42, added 421
+Progress: resolved 518, reused 476, downloaded 42, added 422
+Progress: resolved 518, reused 476, downloaded 42, added 425
+Progress: resolved 518, reused 476, downloaded 42, added 436
+Progress: resolved 518, reused 476, downloaded 42, added 438
+Progress: resolved 518, reused 476, downloaded 42, added 443
+Progress: resolved 518, reused 476, downloaded 42, added 444
+Progress: resolved 518, reused 476, downloaded 42, added 445
+Progress: resolved 518, reused 476, downloaded 42, added 446
+Progress: resolved 518, reused 476, downloaded 42, added 448
+Progress: resolved 518, reused 476, downloaded 42, added 449
+Progress: resolved 518, reused 476, downloaded 42, added 454
+Progress: resolved 518, reused 476, downloaded 42, added 456
+Progress: resolved 518, reused 476, downloaded 42, added 465
+Progress: resolved 518, reused 476, downloaded 42, added 472
+Progress: resolved 518, reused 476, downloaded 42, added 481
+Progress: resolved 518, reused 476, downloaded 42, added 482
+Progress: resolved 518, reused 476, downloaded 42, added 491
+Progress: resolved 518, reused 476, downloaded 42, added 493
+Progress: resolved 518, reused 476, downloaded 42, added 496
+Progress: resolved 518, reused 476, downloaded 42, added 508
+Progress: resolved 518, reused 476, downloaded 42, added 515
+Progress: resolved 518, reused 476, downloaded 42, added 516
+Progress: resolved 518, reused 476, downloaded 42, added 517
+Progress: resolved 518, reused 476, downloaded 42, added 518
+Progress: resolved 518, reused 476, downloaded 42, added 518, done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../node_modules/prisma preinstall: Done
+.../argon2@0.45.3/node_modules/argon2 install: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (555 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.31.0.
+Changelog: https://pnpm.io/v/12.31.0
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+✓ Lockfile passes supply-chain policies (555 entries in 3.4s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 4.3s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 329ms
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck$ tsc -b --noEmit

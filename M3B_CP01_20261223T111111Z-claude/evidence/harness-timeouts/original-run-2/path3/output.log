@@ -1,0 +1,30 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens (29.5s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Test timeout of 30000ms exceeded
+
+      122 |   const requests: string[] = [];
+      123 |   page.on('request', (r) => { if (r.method() === 'POST' && r.url().endsWith('/pos-orders')) requests.push(r.url().split('/').at(-2)!); });
+    > 124 |   await expect.poll(reacted, { timeout: 15_000 }).toBe(true);
+          |                                                   ^
+      125 |   const before = database();
+      126 |   const offered = await confirm(page).isEnabled();
+      127 |   const shown = (await page.locator('h2:text-is("New table order") + p').textContent())?.trim();
+        at reactThenPress (F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:124:51)
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:181:23
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\path3\artifacts\m3b-pos-draft-visit--path3-c3c42-ses-and-another-table-opens\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens 

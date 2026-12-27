@@ -1,0 +1,78 @@
+[2026-12-18T06:53:21.480Z] === STAGE 4: DISPOSABLE DB (dineflow_verify_s4_20261218t065320z_1597774c) MIGRATION, SEED, RESTART & 503 ===
+[2026-12-18T06:53:38.094Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s4_20261218t065320z_1597774c -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-18T06:53:39.551Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s4_20261218t065320z_1597774c", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-18T06:54:39.211Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s4_20261218t065320z_1597774c -c "SELECT migration_name, checksum FROM _prisma_migrations ORDER BY started_at;"
+[2026-12-18T06:54:42.062Z] Disposable DB checksums:
+migration_name                     |                             checksum                             
+--------------------------------------------------------+------------------------------------------------------------------
+ 20261212183405_m1b_foundation_init                     | 34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b
+ 20261212184924_m1c_identity_rbac_sessions              | 61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b
+ 20261213121000_m2a_restaurant_menu_tables_f03          | 3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54
+ 20261213140000_m2b_sessions_guest_credentials_bill     | 2a14059efcac36188261207bbdf6e1773d93cab845017fe39dd1fe2d68144c98
+ 20261213153000_m2a_ramanam_pricing_tagline_order       | 8f264cca08a2a0065d387a416585748aa4f729762f51f740bd6fe41b6117d3c9
+ 20261213190000_m2c_ordering_engine                     | 19a466cff30ace594e6d1583c711a48175b4eee52736f33dc378e7576b140a3f
+ 20261214090000_m2d_service_requests                    | 682ae89007957e20fc714b56c4eda347f59cbd6d98979418765adc0db8bca42a
+ 20261215000000_m2e_billing_revisions_payments_receipts | d2fbee346d987b9dd13b633703e68e28d53b86c40fbd932cd1d1d21d12c5f604
+ 20261216000000_m2f_exceptions_and_adjustments          | 97763735ab64fed1b528f55cfd58d16156388c86b03be0afdea3ff8a3367f567
+ 20261216120000_m2f_adjustment_bill_fk                  | b2749a7f27b64b409df46593bdea789659d2ab1bdd6e31cdf8fd6a0349b2a8bc
+(10 rows)
+[2026-12-18T06:54:42.062Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-18T06:54:57.537Z] Seed CLI correctly rejected: missing DEMO_SEED_ENABLED
+[2026-12-18T06:54:57.537Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-18T06:55:07.629Z] Seed CLI correctly rejected: missing DEMO_STAFF_PASSWORD
+[2026-12-18T06:55:07.629Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-18T06:55:19.579Z] Seed CLI correctly rejected: unapproved DB target
+[2026-12-18T06:55:19.579Z] $ pnpm --filter @dineflow/api prisma:seed
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+[2026-12-18T06:56:09.130Z] $ pnpm --filter @dineflow/api prisma:seed
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+[2026-12-18T06:56:42.535Z] API restart session persistence verified (200 OK).
+[2026-12-18T06:56:43.096Z] Untrusted direct connection X-Forwarded-For spoofing rejection verified (429).
+[2026-12-18T06:56:49.803Z] Readiness 503 DATABASE_UNAVAILABLE verified.
+[2026-12-18T06:57:10.566Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261218T065320Z-1597774c | Final Status: PASS

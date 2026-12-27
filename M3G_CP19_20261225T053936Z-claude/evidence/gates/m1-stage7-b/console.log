@@ -1,0 +1,104 @@
+[2026-12-25T05:51:16.308Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-25T05:51:16.308Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 5 of 6 workspace projects
+apps/api-test test$ vitest run src/test-records.unit.test.ts
+apps/guest-test test$ vitest run
+apps/operations-test test$ vitest run
+apps/api-test test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/api-test
+apps/guest-test test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/guest-test
+apps/operations-test test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/operations-test
+apps/api-test test:  Test Files  1 passed (1)
+apps/api-test test:       Tests  2 passed (2)
+apps/api-test test:    Start at  11:21:17
+apps/api-test test:    Duration  1.37s (import 87%, transform 12%, worker 1%, tests 1%)
+apps/api-test test: Done
+apps/operations-test test:  Test Files  1 passed (1)
+apps/operations-test test:       Tests  1 passed (1)
+apps/operations-test test:    Start at  11:21:17
+apps/operations-test test:    Duration  2.95s (import 50%, environment 44%, transform 3%, tests 2%)
+apps/guest-test test:  Test Files  1 passed (1)
+apps/guest-test test:       Tests  1 passed (1)
+apps/guest-test test:    Start at  11:21:17
+apps/guest-test test:    Duration  2.97s (import 51%, environment 44%, transform 3%, tests 1%)
+apps/operations-test test: Done
+apps/guest-test test: Done
+[2026-12-25T05:51:20.993Z] M1A unit/component tests (4/4) passed (note: failed-write suppression in test-records.unit.test.ts is a mock-based unit test).
+[2026-12-25T05:51:21.544Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_verify_m1a_20261225t055116z_c2fada10 -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T05:51:21.643Z] $ pnpm build
+$ pnpm -r --if-present build
+Scope: 5 of 6 workspace projects
+packages/contracts-test build$ tsc -p tsconfig.json
+packages/contracts-test build: Done
+apps/api-test build$ tsc -p tsconfig.build.json
+apps/guest-test build$ tsc -b && vite build
+apps/operations-test build$ tsc -b && vite build
+apps/guest-test build: vite v8.4.2 building client environment for production...
+apps/guest-test build: transforming...
+apps/operations-test build: vite v8.4.2 building client environment for production...
+apps/operations-test build: transforming...
+apps/guest-test build: ✓ 237 modules transformed.
+apps/guest-test build: rendering chunks...
+apps/operations-test build: ✓ 167 modules transformed.
+apps/operations-test build: rendering chunks...
+apps/guest-test build: computing gzip size...
+apps/guest-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/guest-test build: dist/assets/index-B3WYKhx-.css    8.50 kB │ gzip:   2.77 kB
+apps/guest-test build: dist/assets/index-DA4YUEuL.js   375.04 kB │ gzip: 115.35 kB
+apps/guest-test build: ✓ built in 314ms
+apps/guest-test build: Done
+apps/operations-test build: computing gzip size...
+apps/operations-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/operations-test build: dist/assets/index-ChtJF_38.css    8.70 kB │ gzip:   2.83 kB
+apps/operations-test build: dist/assets/index-D8MaT4L9.js   335.25 kB │ gzip: 104.84 kB
+apps/operations-test build: ✓ built in 265ms
+apps/operations-test build: Done
+apps/api-test build: Done
+[2026-12-25T05:51:25.994Z] $ pnpm --filter @dineflow/api-test exec prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m1a_20261225t055116z_c2fada10", schema "public" at "127.0.0.1:63757"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261212180809_init`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.1                       │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212180809_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-25T05:51:28.171Z] $ pnpm --filter @dineflow/api-test test:int
+$ vitest run src/test-records.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/api-test
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:21:29
+   Duration  2.23s (import 63%, tests 32%, transform 5%)
+
+[2026-12-25T05:51:31.452Z] M1A PostgreSQL integration tests (3/3) passed on owned disposable DB dineflow_verify_m1a_20261225t055116z_c2fada10.
+[2026-12-25T05:51:33.619Z] $ pnpm exec playwright test tests/e2e.spec.ts --workers=1 --output="C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\docs\evidence\verification-runs\M1\20261225T055116Z-c2fada10\playwright-artifacts"
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e.spec.ts:3:1 › Guest creates record -> Socket.IO -> Operations refetches -> reload & reconnect persist (753ms)
+
+  1 passed (1.5s)
+[2026-12-25T05:51:38.432Z] M1A realtime browser E2E (Socket.IO, reload, disconnect/reconnect) and API restart persistence (2 records) passed.
+[2026-12-25T05:51:58.868Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261225T055116Z-c2fada10 | Final Status: PASS

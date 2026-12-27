@@ -1,0 +1,2884 @@
+{
+ "schemaVersion": 1,
+ "registryVersion": "m3a-proposal-1",
+ "status": "PROPOSED - awaiting owner review; every test NOT_RUN",
+ "blueprint": {
+  "file": "evidence/owner-input/DineFlow_M3_Blueprint_Reconciliation.md",
+  "status": "owner-supplied reconstruction, not the original wording"
+ },
+ "approvalAreaNote": "Names a subject area used by this registry. For the P01 to P10 mapping see M3A_BLUEPRINT_RECONCILIATION.md. SYNC-01 to SYNC-17 are scenarios; M3-SYNC-nn are requirements.",
+ "evidencePrefixes": {
+  "api:": "apps/api/src/modules/",
+  "gst:": "apps/guest/src/",
+  "ops:": "apps/operations/src/",
+  "mig:": "apps/api/prisma/migrations/",
+  "repo:": "(repository root)"
+ },
+ "sourceCommit": "6f15076bfbf62ee243dd88793ddfbe07f1de7569",
+ "coverage": {
+  "V01": "QR and public access",
+  "V02": "Credential lifecycle",
+  "V03": "Guest cart and ordering",
+  "V04": "POS isolation",
+  "V05": "Notes and station routing",
+  "V06": "Deterministic concurrency",
+  "V07": "Idempotency and recovery",
+  "V08": "Realtime",
+  "V09": "Security",
+  "V10": "Financial integrity",
+  "V11": "Migration and regression",
+  "V12": "Resources and evidence"
+ },
+ "requirements": [
+  {
+   "id": "M3-QR-01",
+   "title": "Each table keeps one permanent opaque QR locator, reused across visits",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "PARTIAL",
+   "gap": "Identifier exists and is unique; the panel shows a URL built from the operations origin",
+   "sourceEvidence": [
+    "api:restaurant/restaurant.service.ts:36",
+    "api:restaurant/restaurant.service.ts:301",
+    "ops:features/owner-config/TablesAndAreasPanel.tsx:248"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/restaurant",
+    "packages/contracts/src/restaurant"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-QR-01",
+    "M3-T01",
+    "M3-PH01"
+   ],
+   "expectedOutcomes": [
+    "M3-I-QR-01: URL is base URL + /guest/table/<qr>; identifier unique",
+    "M3-T01: Scan an owner-generated QR, browse, Start Ordering, order; the same QR URL serves the next visit; no waiter admission step",
+    "M3-PH01: Opens the correct table over HTTPS"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-QR-02",
+   "title": "Owner previews, copies, downloads PNG and SVG, and prints codes singly or in a batch",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "MISSING",
+   "gap": "No QR image, copy, download or print; no QR library in any manifest",
+   "sourceEvidence": [
+    "ops:features/owner-config/TablesAndAreasPanel.tsx:248"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/owner-config"
+   ],
+   "dependsOn": [
+    "M3-QR-01",
+    "M3-QR-03"
+   ],
+   "proposedTestIds": [
+    "M3-E-QR-05",
+    "M3-E-QR-07"
+   ],
+   "expectedOutcomes": [
+    "M3-E-QR-05: Decoded PNG and SVG both equal the copied URL",
+    "M3-E-QR-07: One labelled code per active table; no disabled table; no app chrome"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-QR-03",
+   "title": "A configurable HTTPS guest base address builds every QR URL; no LAN address or domain is written in the code",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "MISSING",
+   "gap": "No setting exists; phones need HTTPS because ordering uses secure-context browser APIs",
+   "sourceEvidence": [
+    "repo:apps/api/src/config/env.ts:40-73"
+   ],
+   "implementationPaths": [
+    "apps/api/src/config/env.ts",
+    "apps/api/src/modules/restaurant"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-U-QR-06",
+    "M3-I-QR-01"
+   ],
+   "expectedOutcomes": [
+    "M3-U-QR-06: Rejects relative, credentialed, query-bearing and non-HTTPS non-loopback values; no address or domain is hardcoded in the source",
+    "M3-I-QR-01: URL is base URL + /guest/table/<qr>; identifier unique"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-QR-04",
+   "title": "Rotation is exceptional, confirmed and audited, and the backend refuses it transactionally during an active visit",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "PARTIAL",
+   "gap": "Rotation has no active-visit check, row lock, reason or warning text; guest orders compare the QR and would start failing",
+   "sourceEvidence": [
+    "api:restaurant/restaurant.service.ts:488-544",
+    "api:orders/orders.service.ts:503",
+    "ops:features/owner-config/TablesAndAreasPanel.tsx:290-306"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/restaurant",
+    "apps/operations/src/features/owner-config"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-QR-02",
+    "M3-I-QR-03"
+   ],
+   "expectedOutcomes": [
+    "M3-I-QR-02: 409 TABLE_HAS_ACTIVE_VISIT from the API itself, for OPEN and CLOSING; identifier, version and audit count unchanged",
+    "M3-I-QR-03: Never an OPEN visit whose QR was silently changed"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-QR-05",
+   "title": "Invalid or disabled tables are blocked; inactive, checkout, paid and cleaning tables are browse-only",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Behaviour exists; wording must follow the claim model",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:488-492",
+    "gst:features/guest-access/pages/GuestTablePage.tsx:363-367"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/guest-access"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-E-QR-08",
+    "M3-PH02"
+   ],
+   "expectedOutcomes": [
+    "M3-E-QR-08: Disabled or invalid blocked; available, checkout and cleaning browse-only",
+    "M3-PH02: Menu visible, ordering not offered"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-QR-06",
+   "title": "Public browsing never reveals private visit data",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "PARTIAL",
+   "gap": "The response holds an opaque visit id and whether a device is approved; both are needed but must be an explicit allow-list",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:500-516"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions",
+    "packages/contracts/src/sessions"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-QR-04"
+   ],
+   "expectedOutcomes": [
+    "M3-I-QR-04: Exact key allow-list; no credential, order or bill data in any table state"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-QR-07",
+   "title": "qrcode.react 4.2.0 is used only after compatibility, licence, dependency and scanning checks",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V01",
+   "approvalArea": "QR",
+   "sourceStatus": "MISSING",
+   "gap": "Approved conditionally; not installed or tried",
+   "sourceEvidence": [
+    "ops:features/owner-config/TablesAndAreasPanel.tsx:248"
+   ],
+   "implementationPaths": [
+    "apps/operations/package.json"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-G-DEP-01",
+    "M3-E-QR-05",
+    "M3-PH01"
+   ],
+   "expectedOutcomes": [
+    "M3-G-DEP-01: Exact version, licence, declared and installed dependencies, React 19 build, known-vulnerability check; any failure stops for the owner",
+    "M3-E-QR-05: Decoded PNG and SVG both equal the copied URL",
+    "M3-PH01: Opens the correct table over HTTPS"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-01",
+   "title": "Start Ordering explicitly claims the visit for one browser, with no waiter admission step",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V02",
+   "approvalArea": "Claim",
+   "sourceStatus": "MISSING",
+   "gap": "Access starts as PROVISIONAL with the first order and needs staff verification",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:664",
+    "api:orders/order-acceptance.service.ts:148-155",
+    "gst:features/guest-access/pages/GuestTablePage.tsx:363-367"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions",
+    "apps/guest/src/features/guest-access",
+    "packages/contracts/src/sessions",
+    "packages/api-client/src/client"
+   ],
+   "dependsOn": [
+    "M3-QR-06"
+   ],
+   "proposedTestIds": [
+    "M3-T01",
+    "M3-PH03",
+    "M3-I-ACC-03"
+   ],
+   "expectedOutcomes": [
+    "M3-T01: Scan an owner-generated QR, browse, Start Ordering, order; the same QR URL serves the next visit; no waiter admission step",
+    "M3-PH03: Start Ordering works without a waiter approval step",
+    "M3-I-ACC-03: 409 and zero row changes for CLOSING, CLOSED, no visit and a wrong observedSessionId"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-02",
+   "title": "At most one authorized browser per active visit, enforced atomically by the database",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V06",
+   "approvalArea": "Claim",
+   "sourceStatus": "PARTIAL",
+   "gap": "The partial unique index exists and is reusable; no claim path uses it yet",
+   "sourceEvidence": [
+    "mig:20261213140000_m2b_sessions_guest_credentials_bill/migration.sql:268-270"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-S03",
+    "M3-I-ACC-01",
+    "M3-PH04"
+   ],
+   "expectedOutcomes": [
+    "M3-S03: Exactly one 200; all others 409 TABLE_ALREADY_CLAIMED; one APPROVED row",
+    "M3-I-ACC-01: A second APPROVED row for a visit is rejected by one_approved_credential_per_session",
+    "M3-PH04: Public menu only"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-03",
+   "title": "The same browser keeps access across refresh, tabs and reopening",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V02",
+   "approvalArea": "Claim",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "HttpOnly cookie, 8 h; two tabs claiming together need a client lock",
+   "sourceEvidence": [
+    "api:sessions/sessions.controller.ts:265-281"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/lib"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-E-ACC-10"
+   ],
+   "expectedOutcomes": [
+    "M3-E-ACC-10: Same credential, no second claim, no lost access"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-04",
+   "title": "A claim whose response is lost can be repeated safely",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V07",
+   "approvalArea": "Claim",
+   "sourceStatus": "PARTIAL",
+   "gap": "Recovery exists for 5 minutes through the bootstrap cookie; a new bootstrap overwrites that cookie",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:1179-1237",
+    "api:sessions/sessions.controller.ts:216-222"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions",
+    "apps/guest/src/lib"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-ACC-02"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-02: Same bootstrap repeats the claim: one credential row, rotated token, earlier token refused"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-05",
+   "title": "Expiry denies access and never reassigns the visit without staff",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V02",
+   "approvalArea": "Claim",
+   "sourceStatus": "PARTIAL",
+   "gap": "Denial works; expiry frees the unique slot, so a claim rule must also see expired unreleased holders",
+   "sourceEvidence": [
+    "repo:apps/api/src/modules/auth/guards/auth.guards.ts:257-265"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-ACC-07"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-07: Access denied; new claim refused until staff release; release then allows it"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-06",
+   "title": "Authorized staff release a device with a reason, audit and immediate revocation",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V02",
+   "approvalArea": "Claim",
+   "sourceStatus": "PARTIAL",
+   "gap": "The API does all of this; no staff screen calls it. M3B adds a minimal control, M3C the full dialog",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:1240-1303",
+    "repo:packages/api-client/src/client/api-client.ts:412"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-floor"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-ACC-08",
+    "M3-T03",
+    "M3-PH05"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-08: Old cookie 401 on every guest route, socket cut, bootstrap revoked, audit has actor and reason",
+    "M3-T03: Release cuts the old browser at once; the new browser claims the same visit and sees the committed orders and bill; the old cart is not transferred",
+    "M3-PH05: Old phone loses access, new phone claims"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-07",
+   "title": "Release or expiry changes no order, kitchen task, service request, bill, payment or reconciliation record, and pending orders stay confirmable",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V02",
+   "approvalArea": "Claim",
+   "sourceStatus": "PARTIAL",
+   "gap": "Rows survive, but acceptance refuses a pending order whose credential was revoked or expired",
+   "sourceEvidence": [
+    "api:orders/order-acceptance.service.ts:137-146"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/orders"
+   ],
+   "dependsOn": [
+    "M3-ACC-06"
+   ],
+   "proposedTestIds": [
+    "M3-I-ACC-09",
+    "M3-S05"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-09: Orders, tasks, requests, bills and payments are identical before and after release; a pending order can still be confirmed once or rejected",
+    "M3-S05: Submission first: order stays and can be confirmed. Release first: 401, no order row"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-08",
+   "title": "Historical provisional credentials are never promoted automatically",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V11",
+   "approvalArea": "Claim",
+   "sourceStatus": "MISSING",
+   "gap": "Rule must be written into the claim transaction and tested",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:1036-1050"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-ACC-05",
+    "M3-I-ACC-06"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-05: Never promoted by the upgrade, by a claim or by a read",
+    "M3-I-ACC-06: New first orders get 409 CLAIM_REQUIRED; a stored key still replays; reconcile still works"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-ACC-09",
+   "title": "No credential resurrection and no cross-visit access",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3C",
+   "coverage": "V09",
+   "approvalArea": "Claim",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Closure revokes credentials and bootstraps; must be re-proved for claims",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:1475-1499"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-SEC-04",
+    "M3-S04",
+    "M3-PH12"
+   ],
+   "expectedOutcomes": [
+    "M3-I-SEC-04: A credential or key from visit A gives nothing in visit B at the same table",
+    "M3-S04: Claim first: closure revokes it. Closure first: claim refused, no credential row",
+    "M3-PH12: First phone shows nothing from either visit"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-01",
+   "title": "Guest has Menu, Orders, Service and Bill with a contextual cart, search, categories, photos and details",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V03",
+   "approvalArea": "Guest",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Tabs, search, categories and details exist",
+   "sourceEvidence": [
+    "gst:features/guest-access/pages/GuestTablePage.tsx:568"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-E-GST-01",
+    "M3-E-GST-04"
+   ],
+   "expectedOutcomes": [
+    "M3-E-GST-01: Seeded photos load and missing ones degrade cleanly; only seeded dietary tags shown; price-required dishes offer staff help and cannot be added",
+    "M3-E-GST-04: Pending shown as awaiting confirmation; Ready not shown as served; notes visible to the guest"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-02",
+   "title": "Cart is bound to QR and visit; only submitted quantities are cleared",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V03",
+   "approvalArea": "Guest",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Implemented in R04; must survive the claim change",
+   "sourceEvidence": [
+    "gst:features/cart/cartStore.ts:35-44"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/cart"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-E-GST-02",
+    "M3-PH16"
+   ],
+   "expectedOutcomes": [
+    "M3-E-GST-02: Cart bound to QR and visit; only submitted quantities removed",
+    "M3-PH16: No resend of sent dishes; no second payment"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-03",
+   "title": "Server pricing is authoritative; unavailable dishes are refused by name, never substituted",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V03",
+   "approvalArea": "Guest",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Quote, submit and accept all re-check",
+   "sourceEvidence": [
+    "api:orders/order-acceptance.service.ts:187-207"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/menu"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-GST-03",
+    "M3-S08",
+    "M3-S09"
+   ],
+   "expectedOutcomes": [
+    "M3-I-GST-03: 422 or 409 naming the dish; no order row",
+    "M3-S08: Change first: refused, names the dish. Order first: order keeps its snapshot",
+    "M3-S09: Change first: price-changed refusal. Order first: accepted price stays historical"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-04",
+   "title": "Price-required dishes offer staff assistance; only verified dietary data is shown",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V03",
+   "approvalArea": "Guest",
+   "sourceStatus": "PARTIAL",
+   "gap": "Server refuses them; guest wording to be confirmed in the browser",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:572-579"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/menu"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-E-GST-01"
+   ],
+   "expectedOutcomes": [
+    "M3-E-GST-01: Seeded photos load and missing ones degrade cleanly; only seeded dietary tags shown; price-required dishes offer staff help and cannot be added"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-05",
+   "title": "Guests follow item-level progress, further rounds, service requests without duplicates, bill and receipt",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V03",
+   "approvalArea": "Guest",
+   "sourceStatus": "PARTIAL",
+   "gap": "Works; the guest order view does not show the guest's own notes",
+   "sourceEvidence": [
+    "gst:features/orders/GuestOrdersView.tsx"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-E-GST-04",
+    "M3-PH07",
+    "M3-PH08",
+    "M3-PH09",
+    "M3-PH10"
+   ],
+   "expectedOutcomes": [
+    "M3-E-GST-04: Pending shown as awaiting confirmation; Ready not shown as served; notes visible to the guest",
+    "M3-PH07: Phone follows pending, preparing, ready, served",
+    "M3-PH08: Waiter sees and completes it",
+    "M3-PH09: Cashier settles; the phone shows the result",
+    "M3-PH10: Receipt shown, then access ends"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-06",
+   "title": "R04 submission safety is kept: immutable attempt, reconcile, no automatic resend",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V07",
+   "approvalArea": "Guest",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Every order becomes an additional order after a claim; in-flight first-order attempts must still settle",
+   "sourceEvidence": [
+    "api:orders/orders.service.ts:632-697",
+    "gst:features/cart/orderSubmission.ts"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/cart"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-T06",
+    "M3-S11",
+    "M3-I-GST-05",
+    "M3-PH14",
+    "M3-PH15",
+    "M3-S18"
+   ],
+   "expectedOutcomes": [
+    "M3-T06: Server commits, the browser never sees the answer; after changed, emptied, reloaded and reopened carts exactly one order exists and the guest is told",
+    "M3-S11: Original first: COMMITTED. Reconcile first: original gets 409 SUBMISSION_VOIDED; never both",
+    "M3-I-GST-05: 409 IDEMPOTENCY_CONFLICT; one order",
+    "M3-PH14: One order only",
+    "M3-PH15: The earlier order is explained before a new send",
+    "M3-S18: Concurrent and repeated sends with one key and payload give one order; a changed payload is refused; a settled attempt is never resent automatically"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-GST-07",
+   "title": "Kitchen can mark its own station's dishes sold out (F-NEW-09)",
+   "priority": "P3",
+   "mandatory": false,
+   "milestone": "M3D",
+   "coverage": "V03",
+   "approvalArea": "Guest",
+   "sourceStatus": "PARTIAL",
+   "gap": "The API exists with station scope; there is no client method or screen. Becomes mandatory only if D-09 is approved",
+   "sourceEvidence": [
+    "api:menu/menu.controller.ts"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/workspaces/kitchen"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-GST-06"
+   ],
+   "expectedOutcomes": [
+    "M3-I-GST-06: Kitchen changes availability only for its own station; other stations 403; open menus learn of it"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-01",
+   "title": "Each POS cart belongs to a visit id, not a table number, and is independent",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V04",
+   "approvalArea": "POS",
+   "sourceStatus": "MISSING",
+   "gap": "One unkeyed cart; changing table empties it",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:59",
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:360-365"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-U-POS-01",
+    "M3-T05"
+   ],
+   "expectedOutcomes": [
+    "M3-U-POS-01: Two visits at one table number never share lines",
+    "M3-T05: Carts for two visits survive switching; each confirmation affects only its own visit"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-02",
+   "title": "The target visit is explicit and can never change under a filled cart",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V04",
+   "approvalArea": "POS",
+   "sourceStatus": "MISSING",
+   "gap": "The panel falls back to the first open table while the cart stays (F-NEW-01)",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:84-86"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [
+    "M3-POS-01",
+    "M3-POS-06"
+   ],
+   "proposedTestIds": [
+    "M3-E-POS-02"
+   ],
+   "expectedOutcomes": [
+    "M3-E-POS-02: Cart stays with its own visit, Confirm disabled with a reason, nothing retargeted (F-NEW-01)"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-03",
+   "title": "A delayed response affects only the visit that sent it",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V04",
+   "approvalArea": "POS",
+   "sourceStatus": "PARTIAL",
+   "gap": "Success handlers trim whatever cart is current (R04I-C-04)",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:145-146",
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:175-177"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [
+    "M3-POS-01"
+   ],
+   "proposedTestIds": [
+    "M3-S16"
+   ],
+   "expectedOutcomes": [
+    "M3-S16: Only the originating visit's cart is trimmed"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-04",
+   "title": "Fast search, category and quantity entry; unresolved-order warning always visible with the reason",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V04",
+   "approvalArea": "POS",
+   "sourceStatus": "PARTIAL",
+   "gap": "Warning can be off screen; disabled Confirm is unexplained (R04I-C-01)",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:88-92"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [
+    "M3-POS-01"
+   ],
+   "proposedTestIds": [
+    "M3-E-POS-03",
+    "M3-E-POS-05"
+   ],
+   "expectedOutcomes": [
+    "M3-E-POS-03: Warning and Check button in view at 320, 390, 768, 1024 and 1440; Confirm says why it is disabled",
+    "M3-E-POS-05: Search, category and quantity reachable by keyboard and at 390 px"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-05",
+   "title": "Authorized POS confirmation goes straight to the kitchen under the same rules as guest orders; no overrides",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V04",
+   "approvalArea": "POS",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Shared quotation, acceptance and bill code; OPEN visits only",
+   "sourceEvidence": [
+    "api:orders/order-acceptance.service.ts:245-367"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-POS-04",
+    "M3-S01"
+   ],
+   "expectedOutcomes": [
+    "M3-I-POS-04: Kitchen and cashier 403; CLOSING and CLOSED 409; price fields in the body rejected",
+    "M3-S01: Both orders persist; bill subtotal is the sum of accepted lines in both commit orders"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-07",
+   "title": "A duplicate POS submission creates one order, also from two tabs",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V07",
+   "approvalArea": "POS",
+   "sourceStatus": "PARTIAL",
+   "gap": "Server idempotency exists; the browser record has no cross-tab lock, unlike the guest app",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/posSubmission.ts:20-26",
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:119-144"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S19"
+   ],
+   "expectedOutcomes": [
+    "M3-S19: Double press, repeat after a lost answer and two tabs of one staff member give one order, one set of tasks and one set of bill lines"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-POS-06",
+   "title": "A filled POS cart can never be sent to a visit it was not built for (F-NEW-01, provisional P1)",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V04",
+   "approvalArea": "POS",
+   "sourceStatus": "MISSING",
+   "gap": "The target falls back to another open table while the cart stays; found by reading, not reproduced",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:84-86",
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:278-287"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-U-POS-07",
+    "M3-E-POS-06"
+   ],
+   "expectedOutcomes": [
+    "M3-U-POS-07: All three paths: target leaves OPEN, earlier table opens, last visit closes and a new one opens; no request is sent",
+    "M3-E-POS-06: Fails against the uncorrected code; afterwards zero orders, tasks or bill lines on any other visit when the target leaves OPEN"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-NOTE-01",
+   "title": "Bounded optional notes are normalized the same way for guest and POS",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V05",
+   "approvalArea": "Notes",
+   "sourceStatus": "PARTIAL",
+   "gap": "The approved 240-character limit (D-18) and trim exist; no control or bidi handling",
+   "sourceEvidence": [
+    "repo:packages/contracts/src/orders/index.ts:26",
+    "api:menu/menu-quotation.service.ts:312"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/menu",
+    "packages/contracts/src/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-U-NOTE-01",
+    "M3-I-NOTE-04"
+   ],
+   "expectedOutcomes": [
+    "M3-U-NOTE-01: Trim, collapse whitespace, strip control and bidi override characters, keep Indic joiners, 240 limit",
+    "M3-I-NOTE-04: Null and old notes unchanged; a retry begun before the upgrade replays, not 409"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-NOTE-02",
+   "title": "POS staff can enter notes",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3E",
+   "coverage": "V05",
+   "approvalArea": "Notes",
+   "sourceStatus": "MISSING",
+   "gap": "Contract accepts them; the panel has no field and its line key omits them",
+   "sourceEvidence": [
+    "ops:features/waiter-pos/WaiterPosPanel.tsx:103-110"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [
+    "M3-NOTE-01",
+    "M3-POS-01"
+   ],
+   "proposedTestIds": [
+    "M3-T04",
+    "M3-T05"
+   ],
+   "expectedOutcomes": [
+    "M3-T04: Two notes on one dish make two lines; each station sees only its own lines and notes; price unchanged",
+    "M3-T05: Carts for two visits survive switching; each confirmation affects only its own visit"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-NOTE-03",
+   "title": "Different notes make different lines and are part of the immutable payload",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V05",
+   "approvalArea": "Notes",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Guest cart key includes the note",
+   "sourceEvidence": [
+    "gst:features/cart/cartStore.ts:39-42"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/cart"
+   ],
+   "dependsOn": [
+    "M3-NOTE-01"
+   ],
+   "proposedTestIds": [
+    "M3-T04",
+    "M3-I-NOTE-02"
+   ],
+   "expectedOutcomes": [
+    "M3-T04: Two notes on one dish make two lines; each station sees only its own lines and notes; price unchanged",
+    "M3-I-NOTE-02: Stored on the line, delivered to the right station, bill amounts unchanged"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-NOTE-04",
+   "title": "Notes reach only the assigned station, render as text and never change price",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V05",
+   "approvalArea": "Notes",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Task payload is station-scoped; React text rendering",
+   "sourceEvidence": [
+    "api:kitchen/kitchen.service.ts:166"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/workspaces/kitchen"
+   ],
+   "dependsOn": [
+    "M3-NOTE-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-NOTE-02",
+    "M3-E-NOTE-03",
+    "M3-S17",
+    "M3-PH06"
+   ],
+   "expectedOutcomes": [
+    "M3-I-NOTE-02: Stored on the line, delivered to the right station, bill amounts unchanged",
+    "M3-E-NOTE-03: Shown as text on every surface; no script runs",
+    "M3-S17: A station user never receives another station's task or note by REST or socket",
+    "M3-PH06: Typed note appears in the kitchen"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-NOTE-05",
+   "title": "Note fields state that a note is a request, not an allergy guarantee",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V05",
+   "approvalArea": "Notes",
+   "sourceStatus": "MISSING",
+   "gap": "The field says only \"Kitchen note (optional)\"",
+   "sourceEvidence": [
+    "gst:features/menu/DishDetailSheet.tsx:258-270"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/features/menu",
+    "apps/operations/src/features/waiter-pos"
+   ],
+   "dependsOn": [
+    "M3-NOTE-01"
+   ],
+   "proposedTestIds": [
+    "M3-E-NOTE-05"
+   ],
+   "expectedOutcomes": [
+    "M3-E-NOTE-05: The guest and POS note fields say a note is a request and not an allergy guarantee; the agreed limit is enforced by screen and server"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-01",
+   "title": "One visit, order engine, kitchen routing, audit and outbox, and bill for guest and POS, with each order showing its source",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V08",
+   "approvalArea": "Sync",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Shared persistence path",
+   "sourceEvidence": [
+    "api:orders/order-acceptance.service.ts:369-470"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S01",
+    "M3-T02"
+   ],
+   "expectedOutcomes": [
+    "M3-S01: Both orders persist; bill subtotal is the sum of accepted lines in both commit orders",
+    "M3-T02: Both orders persist once, one bill, distinct display numbers, tasks at the right stations"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-02",
+   "title": "Menu availability and price changes reach open guest and POS menus",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V08",
+   "approvalArea": "Sync",
+   "sourceStatus": "MISSING",
+   "gap": "No menu mutation writes an outbox event",
+   "sourceEvidence": [
+    "api:menu/menu.service.ts:614-622"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/menu",
+    "apps/api/src/realtime",
+    "apps/guest/src/lib/realtime.ts",
+    "apps/operations/src/lib/realtime.ts"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-SYNC-01",
+    "M3-T08"
+   ],
+   "expectedOutcomes": [
+    "M3-I-SYNC-01: Each committed menu mutation enqueues one event; a rolled-back one enqueues none",
+    "M3-T08: Sold-out and price changes reach open guest and POS menus; a stale order is refused with a named dish; nothing substituted"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-03",
+   "title": "Reconnect restores authoritative state and shows no stale protected data",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V08",
+   "approvalArea": "Sync",
+   "sourceStatus": "PARTIAL",
+   "gap": "Clients refetch on events; a guest waiting for a visit has no socket or poll",
+   "sourceEvidence": [
+    "gst:features/guest-access/pages/GuestTablePage.tsx:275-290"
+   ],
+   "implementationPaths": [
+    "apps/guest/src/lib",
+    "apps/operations/src/lib"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S14",
+    "M3-S15",
+    "M3-T10",
+    "M3-PH13",
+    "M3-S21"
+   ],
+   "expectedOutcomes": [
+    "M3-S14: State after reconnect equals the REST state",
+    "M3-S15: A response from the old visit changes nothing in the new visit's cart, orders or bill",
+    "M3-T10: Missed events are repaired after reconnect by authoritative refetch; no stale protected data",
+    "M3-PH13: State converges without a reload",
+    "M3-S21: A response held back until after release shows no private data, restores no cookie or token and changes no cart"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-04",
+   "title": "Staff screens update when a device is released",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3C",
+   "coverage": "V08",
+   "approvalArea": "Sync",
+   "sourceStatus": "MISSING",
+   "gap": "guest.revoked resolves to no room",
+   "sourceEvidence": [
+    "repo:apps/api/src/realtime/realtime.gateway.ts:491-508"
+   ],
+   "implementationPaths": [
+    "apps/api/src/realtime"
+   ],
+   "dependsOn": [
+    "M3-ACC-06"
+   ],
+   "proposedTestIds": [
+    "M3-I-SYNC-02",
+    "M3-S06"
+   ],
+   "expectedOutcomes": [
+    "M3-I-SYNC-02: Waiter, manager and owner screens refresh; no guest room receives it",
+    "M3-S06: The released credential never rejoins a room; no event after the fence"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-05",
+   "title": "Every race has a defined result in both commit orders",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V06",
+   "approvalArea": "Sync",
+   "sourceStatus": "PARTIAL",
+   "gap": "Order against checkout, closure and decisions is serialized on the visit row; expiry from reads is not",
+   "sourceEvidence": [
+    "api:orders/orders.service.ts:717-720",
+    "api:orders/order-acceptance.service.ts:209-217"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S07",
+    "M3-S10",
+    "M3-I-SYNC-03",
+    "M3-T07",
+    "M3-S20"
+   ],
+   "expectedOutcomes": [
+    "M3-S07: Submission first: order PENDING and finalization blocked. Checkout first: 409 SESSION_NOT_OPEN, no order",
+    "M3-S10: One decision wins; the loser gets 409; no task or bill line for a non-accepted order",
+    "M3-I-SYNC-03: An expired order is never overwritten as accepted",
+    "M3-T07: Submission or confirmation against begin-checkout: both commit orders give a legal state and a correct bill",
+    "M3-S20: POS first: lines are on the bill before finalization. Checkout first: 409 SESSION_NOT_OPEN, no order, task or bill line"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-06",
+   "title": "Concurrent orders for the same dishes cannot deadlock",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V06",
+   "approvalArea": "Sync",
+   "sourceStatus": "MISSING",
+   "gap": "Submission takes foreign-key share locks in cart order while confirmation takes FOR UPDATE in id order (F-NEW-04)",
+   "sourceEvidence": [
+    "api:menu/menu-quotation.service.ts:101-111",
+    "api:orders/orders.service.ts:558-566",
+    "mig:20261213190000_m2c_ordering_engine/migration.sql:197"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/menu",
+    "apps/api/src/modules/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S02"
+   ],
+   "expectedOutcomes": [
+    "M3-S02: Both commit; no deadlock error (F-NEW-04); no lost task or bill line"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SYNC-07",
+   "title": "Order display numbers are allocated uniquely by the database; historical numbers are kept",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V06",
+   "approvalArea": "Numbering",
+   "sourceStatus": "MISSING",
+   "gap": "Random three digits within a second; a collision aborts the order (R04I-C-02)",
+   "sourceEvidence": [
+    "api:orders/order-acceptance.service.ts:32-38"
+   ],
+   "implementationPaths": [
+    "apps/api/prisma",
+    "apps/api/src/modules/orders"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S12",
+    "M3-T11"
+   ],
+   "expectedOutcomes": [
+    "M3-S12: Many creates in one second: unique numbers, no 500, historical numbers unchanged",
+    "M3-T11: All four deferred findings hold their regression assertions together"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SEC-01",
+   "title": "Default deny, role and station scoping hold on every route and room",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V09",
+   "approvalArea": "Security and theme",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Exists; new routes must join the matrix",
+   "sourceEvidence": [
+    "repo:apps/api/src/modules/auth/guards/auth.guards.ts:177-195"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/auth"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-SEC-01",
+    "M3-S17"
+   ],
+   "expectedOutcomes": [
+    "M3-I-SEC-01: Every route against every role and guest state gives the documented status; denied mutations change no rows",
+    "M3-S17: A station user never receives another station's task or note by REST or socket"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SEC-02",
+   "title": "Claim is protected by bootstrap, CSRF, origin check, rate limit and the secure cookie policy",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V09",
+   "approvalArea": "Security and theme",
+   "sourceStatus": "PARTIAL",
+   "gap": "Pieces exist; the limiter is shared by every diner behind one address (40 a minute)",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:78",
+    "api:sessions/sessions.service.ts:101-137"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/sessions"
+   ],
+   "dependsOn": [
+    "M3-ACC-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-ACC-04",
+    "M3-I-ACC-11"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-04: 401 or 403; zero row changes",
+    "M3-I-ACC-11: Limit applies per client; staff POS unaffected; other diners behind one address can still claim within the agreed limit"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SEC-03",
+   "title": "Self sign-out starts no protected request; external revocation still clears the screen",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V09",
+   "approvalArea": "Security and theme",
+   "sourceStatus": "PARTIAL",
+   "gap": "Mounted views refetch during logout (R04F-A13)",
+   "sourceEvidence": [
+    "ops:lib/realtime.ts:68-75",
+    "ops:features/auth/context/AuthContext.tsx:48-55"
+   ],
+   "implementationPaths": [
+    "apps/operations/src/features/auth",
+    "apps/operations/src/lib"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-E-SEC-02",
+    "M3-E-SEC-03",
+    "M3-T11"
+   ],
+   "expectedOutcomes": [
+    "M3-E-SEC-02: No protected request starts after the logout POST, except the login bootstrap",
+    "M3-E-SEC-03: Another-device or admin revoke still clears the workspace and returns to login",
+    "M3-T11: All four deferred findings hold their regression assertions together"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-SEC-04",
+   "title": "The copied-QR risk is recorded as accepted and staff can always recover a table",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V09",
+   "approvalArea": "Claim",
+   "sourceStatus": "PARTIAL",
+   "gap": "Risk accepted in the work order; recovery needs the release control",
+   "sourceEvidence": [
+    "repo:docs/decisions/G03_GUEST_ACCESS.md:13-14"
+   ],
+   "implementationPaths": [
+    "docs/decisions"
+   ],
+   "dependsOn": [
+    "M3-ACC-06"
+   ],
+   "proposedTestIds": [
+    "M3-I-ACC-11",
+    "M3-I-ACC-08"
+   ],
+   "expectedOutcomes": [
+    "M3-I-ACC-11: Limit applies per client; staff POS unaffected; other diners behind one address can still claim within the agreed limit",
+    "M3-I-ACC-08: Old cookie 401 on every guest route, socket cut, bootstrap revoked, audit has actor and reason"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-FIN-01",
+   "title": "Guest and POS lines form one bill in integer paise with component half-up tax",
+   "priority": "P0",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V10",
+   "approvalArea": "Sync",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Unchanged; re-proved by an independent oracle",
+   "sourceEvidence": [
+    "api:menu/menu-quotation.service.ts:64-79"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/billing"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-FIN-01",
+    "M3-T12"
+   ],
+   "expectedOutcomes": [
+    "M3-I-FIN-01: Integer-paise totals from the fixture equal bill, revision and receipt",
+    "M3-T12: Eight tables, two areas, four stations, six roles; independent ledger discrepancy 0"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-FIN-02",
+   "title": "One effective payment and one receipt; duplicates replay or are refused",
+   "priority": "P0",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V10",
+   "approvalArea": "Sync",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Row locks, idempotency and partial unique indexes",
+   "sourceEvidence": [
+    "api:billing/billing.service.ts:955-1043",
+    "mig:20261215000000_m2e_billing_revisions_payments_receipts/migration.sql:86"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/billing"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-S13",
+    "M3-T09",
+    "M3-PH16",
+    "M3-I-FIN-03"
+   ],
+   "expectedOutcomes": [
+    "M3-S13: One EFFECTIVE payment and one receipt; same key replays; other key 409",
+    "M3-T09: One effective payment, one receipt, closure, cleaning, new visit isolated from the old one",
+    "M3-PH16: No resend of sent dishes; no second payment",
+    "M3-I-FIN-03: Both settlements succeed with different receipt numbers; one payment each (F-NEW-08)"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-FIN-03",
+   "title": "Cash tender and change, UPI, card, historical unpaid and NO_CHARGE keep their meaning",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V10",
+   "approvalArea": "Sync",
+   "sourceStatus": "IMPLEMENTED",
+   "gap": "Unchanged",
+   "sourceEvidence": [
+    "api:billing/billing.service.ts:988-1016",
+    "api:sessions/sessions.service.ts:1424-1435"
+   ],
+   "implementationPaths": [
+    "apps/api/src/modules/billing"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-I-FIN-02"
+   ],
+   "expectedOutcomes": [
+    "M3-I-FIN-02: Tender and change exact; no zero-value payment; no double revenue"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-MIG-01",
+   "title": "One additive migration; applied migrations untouched; historical rows unchanged",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V11",
+   "approvalArea": "Migration",
+   "sourceStatus": "MISSING",
+   "gap": "Not written",
+   "sourceEvidence": [
+    "repo:apps/api/prisma/schema.prisma:649",
+    "repo:apps/api/prisma/schema.prisma:670"
+   ],
+   "implementationPaths": [
+    "apps/api/prisma/migrations"
+   ],
+   "dependsOn": [
+    "M3-SYNC-07"
+   ],
+   "proposedTestIds": [
+    "M3-I-MIG-01",
+    "M3-I-MIG-02"
+   ],
+   "expectedOutcomes": [
+    "M3-I-MIG-01: All migrations apply; seed counts 8/2/16/106/104/2/4",
+    "M3-I-MIG-02: Row counts and content of historical orders, bills, payments, receipts unchanged; new orders work"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-MIG-02",
+   "title": "The previous application still works on the new schema, so rollback is possible",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3D",
+   "coverage": "V11",
+   "approvalArea": "Migration",
+   "sourceStatus": "MISSING",
+   "gap": "Not tested",
+   "sourceEvidence": [
+    "api:orders/order-acceptance.service.ts:298-303"
+   ],
+   "implementationPaths": [
+    "apps/api/prisma/migrations"
+   ],
+   "dependsOn": [
+    "M3-MIG-01"
+   ],
+   "proposedTestIds": [
+    "M3-I-MIG-03"
+   ],
+   "expectedOutcomes": [
+    "M3-I-MIG-03: The previous build still creates orders, so an application rollback is possible"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-MIG-03",
+   "title": "The move to direct claim needs zero open visits, checked by a preflight that fails closed",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V11",
+   "approvalArea": "Migration",
+   "sourceStatus": "MISSING",
+   "gap": "No preflight exists",
+   "sourceEvidence": [
+    "api:sessions/sessions.service.ts:43-48"
+   ],
+   "implementationPaths": [
+    "scripts/verification"
+   ],
+   "dependsOn": [
+    "M3-ACC-08"
+   ],
+   "proposedTestIds": [
+    "M3-I-MIG-04"
+   ],
+   "expectedOutcomes": [
+    "M3-I-MIG-04: Exit 0 only with zero OPEN and CLOSING visits; one visit, no database, a timeout or an unexpected answer all give non-zero and change nothing"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-REG-01",
+   "title": "M1, M2 and R04 suites pass; admission tests change only to equal or stronger checks",
+   "priority": "P0",
+   "mandatory": true,
+   "milestone": "M3G",
+   "coverage": "V11",
+   "approvalArea": "Verification",
+   "sourceStatus": "PARTIAL",
+   "gap": "Listed admission tests encode the old model",
+   "sourceEvidence": [
+    "api:sessions/tests/m2b.int.test.ts:176",
+    "api:orders/tests/m2c.int.test.ts:313"
+   ],
+   "implementationPaths": [
+    "scripts/verification",
+    "tests/e2e"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-G-REG-01",
+    "M3-G-REG-02",
+    "M3-G-REG-03"
+   ],
+   "expectedOutcomes": [
+    "M3-G-REG-01: Exit 0",
+    "M3-G-REG-02: Exit 0; master ledger 301500/57000/244500/6113/6113/256726, nine receipts",
+    "M3-G-REG-03: Reconciliation, retry, settlement and lost-answer suites pass; admission changes mapped, none weakened"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-REG-02",
+   "title": "Role accents on shared white and ivory surfaces; semantic colours separate; Manager unchanged",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3F",
+   "coverage": "V11",
+   "approvalArea": "Security and theme",
+   "sourceStatus": "MISSING",
+   "gap": "Approved for M3F as a colour-only change (Q-01). The source has one brick-red accent for every role",
+   "sourceEvidence": [
+    "repo:packages/design-tokens/tokens.css:3-15",
+    "ops:workspaces/owner/OwnerWorkspace.tsx:54"
+   ],
+   "implementationPaths": [
+    "packages/design-tokens",
+    "apps/operations/src/layouts"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-U-THM-01",
+    "M3-E-THM-02"
+   ],
+   "expectedOutcomes": [
+    "M3-U-THM-01: Exact approved values; text contrast at least 4.5:1; semantic tokens unchanged",
+    "M3-E-THM-02: Each role shows its accent; Manager as today; white and ivory surfaces shared"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-REG-03",
+   "title": "The unexplained T3 connection failure RAM-UPG-F01 is re-tested and reported without claiming a cause",
+   "priority": "P2",
+   "mandatory": true,
+   "milestone": "M3G",
+   "coverage": "V11",
+   "approvalArea": "Verification",
+   "sourceStatus": "MISSING",
+   "gap": "Failed once, passed nine repeats; cause not established",
+   "sourceEvidence": [
+    "repo:tests/e2e/m2g/scenarios/scenarios.ts:249"
+   ],
+   "implementationPaths": [
+    "scripts/verification"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-G-REG-04"
+   ],
+   "expectedOutcomes": [
+    "M3-G-REG-04: At least 20 runs on isolated copies with the underlying error captured; any failure explained; no failure is reported as not reproduced, never as resolved"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-RES-01",
+   "title": "Protected databases, files, refs and containers are unchanged by every run",
+   "priority": "P0",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V12",
+   "approvalArea": "Verification",
+   "sourceStatus": "PARTIAL",
+   "gap": "Authoritative 95-table baseline accepted under D-17; must be repeated around every source-changing milestone",
+   "sourceEvidence": [
+    "repo:scripts/verification/m2h/resource-audit.mjs"
+   ],
+   "implementationPaths": [
+    "scripts/verification"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-G-RES-01"
+   ],
+   "expectedOutcomes": [
+    "M3-G-RES-01: No protected database, file, ref, container or volume drift"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-RES-02",
+   "title": "M3 extends the M2 harness; missing, stale or skipped evidence fails the run",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3B",
+   "coverage": "V12",
+   "approvalArea": "Verification",
+   "sourceStatus": "PARTIAL",
+   "gap": "M2 controller is reusable; no M3 registry or controller yet",
+   "sourceEvidence": [
+    "repo:scripts/verification/m2h/requirements-registry.mjs"
+   ],
+   "implementationPaths": [
+    "scripts/verification"
+   ],
+   "dependsOn": [],
+   "proposedTestIds": [
+    "M3-G-RES-02"
+   ],
+   "expectedOutcomes": [
+    "M3-G-RES-02: A missing, skipped or stale mandatory test makes the gate exit non-zero"
+   ],
+   "verificationStatus": "NOT_RUN"
+  },
+  {
+   "id": "M3-MAN-01",
+   "title": "Physical-device checks PH01 to PH16 are run or reported NOT_TESTED, never replaced by desktop results",
+   "priority": "P1",
+   "mandatory": true,
+   "milestone": "M3G",
+   "coverage": "V12",
+   "approvalArea": "Verification",
+   "sourceStatus": "MISSING",
+   "gap": "Classification approved (D-12); no check run",
+   "sourceEvidence": [
+    "repo:docs/milestones/R04/R04_PHYSICAL_VERIFICATION.md"
+   ],
+   "implementationPaths": [
+    "docs/milestones"
+   ],
+   "dependsOn": [
+    "M3-QR-03"
+   ],
+   "proposedTestIds": [
+    "M3-PH01",
+    "M3-PH02",
+    "M3-PH03",
+    "M3-PH04",
+    "M3-PH05",
+    "M3-PH06",
+    "M3-PH07",
+    "M3-PH08",
+    "M3-PH09",
+    "M3-PH10",
+    "M3-PH11",
+    "M3-PH12",
+    "M3-PH13",
+    "M3-PH14",
+    "M3-PH15",
+    "M3-PH16"
+   ],
+   "expectedOutcomes": [
+    "M3-PH01: Opens the correct table over HTTPS",
+    "M3-PH02: Menu visible, ordering not offered",
+    "M3-PH03: Start Ordering works without a waiter approval step",
+    "M3-PH04: Public menu only",
+    "M3-PH05: Old phone loses access, new phone claims",
+    "M3-PH06: Typed note appears in the kitchen",
+    "M3-PH07: Phone follows pending, preparing, ready, served",
+    "M3-PH08: Waiter sees and completes it",
+    "M3-PH09: Cashier settles; the phone shows the result",
+    "M3-PH10: Receipt shown, then access ends",
+    "M3-PH11: New visit starts clean",
+    "M3-PH12: First phone shows nothing from either visit",
+    "M3-PH13: State converges without a reload",
+    "M3-PH14: One order only",
+    "M3-PH15: The earlier order is explained before a new send",
+    "M3-PH16: No resend of sent dishes; no second payment"
+   ],
+   "verificationStatus": "NOT_RUN"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "SYNC-01",
+   "title": "Simultaneous claims",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S03"
+   ]
+  },
+  {
+   "id": "SYNC-02",
+   "title": "Simultaneous guest and POS orders",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S01",
+    "M3-S02",
+    "M3-T02"
+   ]
+  },
+  {
+   "id": "SYNC-03",
+   "title": "Guest duplicate submission",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S18",
+    "M3-S11",
+    "M3-T06"
+   ]
+  },
+  {
+   "id": "SYNC-04",
+   "title": "POS duplicate submission",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S19"
+   ]
+  },
+  {
+   "id": "SYNC-05",
+   "title": "POS table switch mid-submit",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S16"
+   ]
+  },
+  {
+   "id": "SYNC-06",
+   "title": "Availability race",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S08"
+   ]
+  },
+  {
+   "id": "SYNC-07",
+   "title": "Price race",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S09"
+   ]
+  },
+  {
+   "id": "SYNC-08",
+   "title": "Checkout against guest order",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S07"
+   ]
+  },
+  {
+   "id": "SYNC-09",
+   "title": "Checkout against POS order",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S20"
+   ]
+  },
+  {
+   "id": "SYNC-10",
+   "title": "Release against submission",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S05"
+   ]
+  },
+  {
+   "id": "SYNC-11",
+   "title": "Station routing",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S17",
+    "M3-I-NOTE-02"
+   ]
+  },
+  {
+   "id": "SYNC-12",
+   "title": "Reconnect",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S14",
+    "M3-S06"
+   ]
+  },
+  {
+   "id": "SYNC-13",
+   "title": "Old event after turnover",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S15"
+   ]
+  },
+  {
+   "id": "SYNC-14",
+   "title": "Delayed response after revocation",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S21"
+   ]
+  },
+  {
+   "id": "SYNC-15",
+   "title": "Logout",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-E-SEC-02",
+    "M3-E-SEC-03"
+   ]
+  },
+  {
+   "id": "SYNC-16",
+   "title": "Numbering",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S12"
+   ]
+  },
+  {
+   "id": "SYNC-17",
+   "title": "Simultaneous settlement",
+   "wording": "reconstructed, not verbatim",
+   "tests": [
+    "M3-S13"
+   ]
+  }
+ ],
+ "additionalAuditScenarios": [
+  "M3-S04",
+  "M3-S10"
+ ],
+ "tests": [
+  {
+   "id": "M3-T01",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "Permanent QR and direct claim",
+   "expected": "Scan an owner-generated QR, browse, Start Ordering, order; the same QR URL serves the next visit; no waiter admission step",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T02",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Simultaneous guest and POS orders",
+   "expected": "Both orders persist once, one bill, distinct display numbers, tasks at the right stations",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T03",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "Device replacement",
+   "expected": "Release cuts the old browser at once; the new browser claims the same visit and sees the committed orders and bill; the old cart is not transferred",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T04",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Notes and stations",
+   "expected": "Two notes on one dish make two lines; each station sees only its own lines and notes; price unchanged",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T05",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3E",
+   "title": "Independent POS carts",
+   "expected": "Carts for two visits survive switching; each confirmation affects only its own visit",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T06",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Lost response",
+   "expected": "Server commits, the browser never sees the answer; after changed, emptied, reloaded and reopened carts exactly one order exists and the guest is told",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T07",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Checkout races",
+   "expected": "Submission or confirmation against begin-checkout: both commit orders give a legal state and a correct bill",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T08",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Menu changes",
+   "expected": "Sold-out and price changes reach open guest and POS menus; a stale order is refused with a named dish; nothing substituted",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T09",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Settlement and turnover",
+   "expected": "One effective payment, one receipt, closure, cleaning, new visit isolated from the old one",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T10",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Realtime recovery",
+   "expected": "Missed events are repaired after reconnect by authoritative refetch; no stale protected data",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T11",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "R04 debt",
+   "expected": "All four deferred findings hold their regression assertions together",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-T12",
+   "kind": "scenario",
+   "level": "browser",
+   "milestone": "M3G",
+   "title": "Concurrent multi-table master",
+   "expected": "Eight tables, two areas, four stations, six roles; independent ledger discrepancy 0",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S01",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Guest and POS orders at the same time, same visit",
+   "expected": "Both orders persist; bill subtotal is the sum of accepted lines in both commit orders",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S02",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Same menu items ordered concurrently from two visits, lines in opposite order",
+   "expected": "Both commit; no deadlock error (F-NEW-04); no lost task or bill line",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S03",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Claim contention, two and ten browsers",
+   "expected": "Exactly one 200; all others 409 TABLE_ALREADY_CLAIMED; one APPROVED row",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S04",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Claim against visit closure",
+   "expected": "Claim first: closure revokes it. Closure first: claim refused, no credential row",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S05",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Release against submission",
+   "expected": "Submission first: order stays and can be confirmed. Release first: 401, no order row",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S06",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3C",
+   "title": "Release against socket reconnect",
+   "expected": "The released credential never rejoins a room; no event after the fence",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S07",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Guest order against begin-checkout",
+   "expected": "Submission first: order PENDING and finalization blocked. Checkout first: 409 SESSION_NOT_OPEN, no order",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S08",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Availability change against submission and confirmation",
+   "expected": "Change first: refused, names the dish. Order first: order keeps its snapshot",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S09",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Price change against submission and confirmation",
+   "expected": "Change first: price-changed refusal. Order first: accepted price stays historical",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S10",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Confirmation against rejection, withdrawal, expiry and cancellation",
+   "expected": "One decision wins; the loser gets 409; no task or bill line for a non-accepted order",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S11",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Reconcile against the delayed original",
+   "expected": "Original first: COMMITTED. Reconcile first: original gets 409 SUBMISSION_VOIDED; never both",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S12",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Display number contention",
+   "expected": "Many creates in one second: unique numbers, no 500, historical numbers unchanged",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S13",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Duplicate settlement",
+   "expected": "One EFFECTIVE payment and one receipt; same key replays; other key 409",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S14",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Missed events and reconnect",
+   "expected": "State after reconnect equals the REST state",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S15",
+   "kind": "concurrency",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Stale responses across turnover",
+   "expected": "A response from the old visit changes nothing in the new visit's cart, orders or bill",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S16",
+   "kind": "concurrency",
+   "level": "browser",
+   "milestone": "M3E",
+   "title": "POS switch while a response is in flight",
+   "expected": "Only the originating visit's cart is trimmed",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S17",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Station isolation under load",
+   "expected": "A station user never receives another station's task or note by REST or socket",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S18",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Guest duplicate submission",
+   "expected": "Concurrent and repeated sends with one key and payload give one order; a changed payload is refused; a settled attempt is never resent automatically",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S19",
+   "kind": "concurrency",
+   "level": "browser",
+   "milestone": "M3E",
+   "title": "POS duplicate submission",
+   "expected": "Double press, repeat after a lost answer and two tabs of one staff member give one order, one set of tasks and one set of bill lines",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S20",
+   "kind": "concurrency",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "POS order against begin-checkout",
+   "expected": "POS first: lines are on the bill before finalization. Checkout first: 409 SESSION_NOT_OPEN, no order, task or bill line",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-S21",
+   "kind": "concurrency",
+   "level": "browser",
+   "milestone": "M3C",
+   "title": "Delayed response after revocation",
+   "expected": "A response held back until after release shows no private data, restores no cookie or token and changes no cart",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-QR-01",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Generated table has a unique opaque identifier and an absolute QR URL",
+   "expected": "URL is base URL + /guest/table/<qr>; identifier unique",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-QR-02",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Rotation is refused during an active visit",
+   "expected": "409 TABLE_HAS_ACTIVE_VISIT from the API itself, for OPEN and CLOSING; identifier, version and audit count unchanged",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-QR-03",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Rotation against opening a visit, both orders",
+   "expected": "Never an OPEN visit whose QR was silently changed",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-QR-04",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Public table and menu responses disclose no private visit data",
+   "expected": "Exact key allow-list; no credential, order or bill data in any table state",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-QR-05",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "Copy, PNG and SVG",
+   "expected": "Decoded PNG and SVG both equal the copied URL",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-U-QR-06",
+   "kind": "focused",
+   "level": "unit",
+   "milestone": "M3B",
+   "title": "Guest base URL validation",
+   "expected": "Rejects relative, credentialed, query-bearing and non-HTTPS non-loopback values; no address or domain is hardcoded in the source",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-QR-07",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "Individual and batch print layout",
+   "expected": "One labelled code per active table; no disabled table; no app chrome",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-QR-08",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "Table states",
+   "expected": "Disabled or invalid blocked; available, checkout and cleaning browse-only",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-01",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Database uniqueness holds without the service",
+   "expected": "A second APPROVED row for a visit is rejected by one_approved_credential_per_session",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-02",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Lost claim response",
+   "expected": "Same bootstrap repeats the claim: one credential row, rotated token, earlier token refused",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-03",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Claim denied outside OPEN and for a stale visit",
+   "expected": "409 and zero row changes for CLOSING, CLOSED, no visit and a wrong observedSessionId",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-04",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Claim CSRF, origin and bootstrap negatives",
+   "expected": "401 or 403; zero row changes",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-05",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Historical provisional credentials",
+   "expected": "Never promoted by the upgrade, by a claim or by a read",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-06",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "First-order route after direct claim",
+   "expected": "New first orders get 409 CLAIM_REQUIRED; a stored key still replays; reconcile still works",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-07",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Expired holder",
+   "expected": "Access denied; new claim refused until staff release; release then allows it",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-08",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Release revokes at once",
+   "expected": "Old cookie 401 on every guest route, socket cut, bootstrap revoked, audit has actor and reason",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-09",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Records survive release and expiry",
+   "expected": "Orders, tasks, requests, bills and payments are identical before and after release; a pending order can still be confirmed once or rejected",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-ACC-10",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "Refresh, second tab, reopened browser",
+   "expected": "Same credential, no second claim, no lost access",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-ACC-11",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Claim rate limit",
+   "expected": "Limit applies per client; staff POS unaffected; other diners behind one address can still claim within the agreed limit",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-GST-01",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Menu browse, search, categories, photos, details, dietary data",
+   "expected": "Seeded photos load and missing ones degrade cleanly; only seeded dietary tags shown; price-required dishes offer staff help and cannot be added",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-GST-06",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Kitchen availability control",
+   "expected": "Kitchen changes availability only for its own station; other stations 403; open menus learn of it",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-GST-02",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Cart scope and partial clearing",
+   "expected": "Cart bound to QR and visit; only submitted quantities removed",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-GST-03",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Unavailable and price-required refusals",
+   "expected": "422 or 409 naming the dish; no order row",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-GST-04",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Orders, service, bill and receipt views",
+   "expected": "Pending shown as awaiting confirmation; Ready not shown as served; notes visible to the guest",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-GST-05",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Idempotency key mismatch",
+   "expected": "409 IDEMPOTENCY_CONFLICT; one order",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-U-POS-01",
+   "kind": "focused",
+   "level": "unit",
+   "milestone": "M3E",
+   "title": "Cart store keyed by session id",
+   "expected": "Two visits at one table number never share lines",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-POS-02",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3E",
+   "title": "Target visit leaves OPEN",
+   "expected": "Cart stays with its own visit, Confirm disabled with a reason, nothing retargeted (F-NEW-01)",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-POS-03",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3E",
+   "title": "Unresolved-order warning always visible",
+   "expected": "Warning and Check button in view at 320, 390, 768, 1024 and 1440; Confirm says why it is disabled",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-POS-04",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3E",
+   "title": "POS permission and state negatives",
+   "expected": "Kitchen and cashier 403; CLOSING and CLOSED 409; price fields in the body rejected",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-POS-05",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3E",
+   "title": "Fast entry",
+   "expected": "Search, category and quantity reachable by keyboard and at 390 px",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-POS-06",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3B",
+   "title": "F-NEW-01 reproduction, then correction",
+   "expected": "Fails against the uncorrected code; afterwards zero orders, tasks or bill lines on any other visit when the target leaves OPEN",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-U-POS-07",
+   "kind": "focused",
+   "level": "unit",
+   "milestone": "M3B",
+   "title": "A filled POS cart never changes visit",
+   "expected": "All three paths: target leaves OPEN, earlier table opens, last visit closes and a new one opens; no request is sent",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-U-NOTE-01",
+   "kind": "focused",
+   "level": "unit",
+   "milestone": "M3D",
+   "title": "Note normalization",
+   "expected": "Trim, collapse whitespace, strip control and bidi override characters, keep Indic joiners, 240 limit",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-NOTE-02",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Note snapshot and price",
+   "expected": "Stored on the line, delivered to the right station, bill amounts unchanged",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-NOTE-05",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Note wording and limit",
+   "expected": "The guest and POS note fields say a note is a request and not an allergy guarantee; the agreed limit is enforced by screen and server",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-NOTE-03",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3D",
+   "title": "Hostile note text",
+   "expected": "Shown as text on every surface; no script runs",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-NOTE-04",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Historical notes and in-flight retries",
+   "expected": "Null and old notes unchanged; a retry begun before the upgrade replays, not 409",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-SYNC-01",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Menu change events",
+   "expected": "Each committed menu mutation enqueues one event; a rolled-back one enqueues none",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-SYNC-02",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Device release event",
+   "expected": "Waiter, manager and owner screens refresh; no guest room receives it",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-SYNC-03",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Expiry against acceptance",
+   "expected": "An expired order is never overwritten as accepted",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-SEC-01",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Authorization matrix",
+   "expected": "Every route against every role and guest state gives the documented status; denied mutations change no rows",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-SEC-02",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Self sign-out",
+   "expected": "No protected request starts after the logout POST, except the login bootstrap",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-SEC-03",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "External revocation",
+   "expected": "Another-device or admin revoke still clears the workspace and returns to login",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-SEC-04",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3C",
+   "title": "Cross-visit access",
+   "expected": "A credential or key from visit A gives nothing in visit B at the same table",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-FIN-01",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Independent bill oracle",
+   "expected": "Integer-paise totals from the fixture equal bill, revision and receipt",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-FIN-02",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Cash, UPI, card, historical unpaid, NO_CHARGE",
+   "expected": "Tender and change exact; no zero-value payment; no double revenue",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-FIN-03",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3F",
+   "title": "Forced receipt-number collision",
+   "expected": "Both settlements succeed with different receipt numbers; one payment each (F-NEW-08)",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-MIG-01",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "Fresh install",
+   "expected": "All migrations apply; seed counts 8/2/16/106/104/2/4",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-MIG-02",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "R04 to M3 upgrade",
+   "expected": "Row counts and content of historical orders, bills, payments, receipts unchanged; new orders work",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-MIG-03",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3D",
+   "title": "R04 application on the M3 schema",
+   "expected": "The previous build still creates orders, so an application rollback is possible",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-I-MIG-04",
+   "kind": "focused",
+   "level": "integration",
+   "milestone": "M3B",
+   "title": "Claim transition preflight fails closed",
+   "expected": "Exit 0 only with zero OPEN and CLOSING visits; one visit, no database, a timeout or an unexpected answer all give non-zero and change nothing",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-DEP-01",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3B",
+   "title": "QR library verification",
+   "expected": "Exact version, licence, declared and installed dependencies, React 19 build, known-vulnerability check; any failure stops for the owner",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-REG-01",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3G",
+   "title": "M1 gate",
+   "expected": "Exit 0",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-REG-02",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3G",
+   "title": "Full M2 gate",
+   "expected": "Exit 0; master ledger 301500/57000/244500/6113/6113/256726, nine receipts",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-REG-03",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3D",
+   "title": "R04 lost-response suites",
+   "expected": "Reconciliation, retry, settlement and lost-answer suites pass; admission changes mapped, none weakened",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-REG-04",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3G",
+   "title": "RAM-UPG-F01: scenario T3 repeated under load",
+   "expected": "At least 20 runs on isolated copies with the underlying error captured; any failure explained; no failure is reported as not reproduced, never as resolved",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-RES-01",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3B",
+   "title": "Before and after resource reconciliation",
+   "expected": "No protected database, file, ref, container or volume drift",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-G-RES-02",
+   "kind": "gate",
+   "level": "gate",
+   "milestone": "M3B",
+   "title": "Harness negative controls",
+   "expected": "A missing, skipped or stale mandatory test makes the gate exit non-zero",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-U-THM-01",
+   "kind": "focused",
+   "level": "unit",
+   "milestone": "M3F",
+   "title": "Role tokens",
+   "expected": "Exact approved values; text contrast at least 4.5:1; semantic tokens unchanged",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-E-THM-02",
+   "kind": "focused",
+   "level": "browser",
+   "milestone": "M3F",
+   "title": "Role accents applied",
+   "expected": "Each role shows its accent; Manager as today; white and ivory surfaces shared",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH01",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Scan QR with a phone",
+   "expected": "Opens the correct table over HTTPS",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH02",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Browse with no active visit",
+   "expected": "Menu visible, ordering not offered",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH03",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Direct claim",
+   "expected": "Start Ordering works without a waiter approval step",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH04",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Second browser or device",
+   "expected": "Public menu only",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH05",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Release and replacement",
+   "expected": "Old phone loses access, new phone claims",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH06",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Notes",
+   "expected": "Typed note appears in the kitchen",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH07",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Confirmation and kitchen updates",
+   "expected": "Phone follows pending, preparing, ready, served",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH08",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Service request",
+   "expected": "Waiter sees and completes it",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH09",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Payment",
+   "expected": "Cashier settles; the phone shows the result",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH10",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Receipt and closure",
+   "expected": "Receipt shown, then access ends",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH11",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Same QR, new visit",
+   "expected": "New visit starts clean",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH12",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Old credential and cart isolation",
+   "expected": "First phone shows nothing from either visit",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH13",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Reconnect after network loss",
+   "expected": "State converges without a reload",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH14",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Controlled response loss",
+   "expected": "One order only",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH15",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Reopen with an uncertain submission",
+   "expected": "The earlier order is explained before a new send",
+   "status": "NOT_RUN"
+  },
+  {
+   "id": "M3-PH16",
+   "kind": "physical",
+   "level": "physical",
+   "milestone": "M3G",
+   "title": "Residual cart and duplicate settlement",
+   "expected": "No resend of sent dishes; no second payment",
+   "status": "NOT_RUN"
+  }
+ ],
+ "deferred": [
+  {
+   "id": "G05-REQ-11",
+   "title": "Exception workspace UI",
+   "disposition": "DEFERRED",
+   "milestone": "M4",
+   "note": "Out of M3 scope; unchanged from the M2 registry."
+  }
+ ]
+}

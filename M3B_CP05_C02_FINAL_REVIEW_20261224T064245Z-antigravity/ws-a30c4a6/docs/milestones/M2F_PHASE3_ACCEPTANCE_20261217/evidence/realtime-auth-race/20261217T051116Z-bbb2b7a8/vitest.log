@@ -1,0 +1,72 @@
+
+ RUN  v5.1.2 F:/DineFlow
+
+stdout | docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts > captures a staff authentication/revocation interleaving and checks private delivery
+{"level":"info","requestId":"56dea10d-fa6e-4dd6-998d-7baec4cf3f6f","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":193}
+
+stdout | docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts > captures a staff authentication/revocation interleaving and checks private delivery
+{"level":"info","requestId":"37bbfeed-57a4-4615-b837-f07ea548bf4f","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":145}
+
+ ❯ docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts (1 test | 1 failed) 2929ms
+   × captures a staff authentication/revocation interleaving and checks private delivery 374ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:41:29
+   Duration  7.94s (import 49%, tests 39%, transform 13%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --root ../.. --config docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/vitest.audit.config.mjs docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts "--maxWorkers=1" "--testTimeout=60000" "--hookTimeout=120000"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts > captures a staff authentication/revocation interleaving and checks private delivery
+PrismaClientValidationError: 
+Invalid `prisma.user.findUniqueOrThrow()` invocation in
+F:/DineFlow/docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts:110:41
+
+  107 
+  108 const manager = await login('manager@ramanam.demo');
+  109 const waiter = await login('waiter@ramanam.demo');
+→ 110 const managerUser = await prisma.user.findUniqueOrThrow({
+        where: {
+          login: "manager@ramanam.demo",
+      ?   id?: String,
+      ?   id_restaurantId?: UserIdRestaurantIdCompoundUniqueInput,
+      ?   restaurantId_login?: UserRestaurantIdLoginCompoundUniqueInput,
+      ?   AND?: UserWhereInput | UserWhereInput[],
+      ?   OR?: UserWhereInput[],
+      ?   NOT?: UserWhereInput | UserWhereInput[],
+      ?   restaurantId?: StringFilter | String,
+      ?   name?: StringFilter | String,
+      ?   passwordHash?: StringFilter | String,
+      ?   active?: BoolFilter | Boolean,
+      ?   version?: IntFilter | Int,
+      ?   createdAt?: DateTimeFilter | DateTime,
+      ?   updatedAt?: DateTimeFilter | DateTime,
+      ?   restaurant?: RestaurantScalarRelationFilter | RestaurantWhereInput,
+      ?   userRoles?: UserRoleListRelationFilter,
+      ?   stationAssignments?: KitchenStaffAssignmentListRelationFilter,
+      ?   staffSessions?: StaffSessionListRelationFilter,
+      ?   waiterAssignments?: WaiterAssignmentListRelationFilter,
+      ?   submittedPosOrders?: OrderListRelationFilter
+        }
+      })
+
+Argument `where` of type UserWhereUniqueInput needs at least one of `id`, `id_restaurantId` or `restaurantId_login` arguments. Available options are marked with ?.
+ ❯ Fr node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/core/errorRendering/throwValidationException.ts:46:9
+ ❯ throwValidationException node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/RequestHandler.ts:212:7
+ ❯ vn.handleAndLogRequestError node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ docs/milestones/M2F_PHASE3_ACCEPTANCE_20261217/probes/realtime-auth-revocation-race.audit.test.ts:110:23
+    108|   const manager = await login('manager@ramanam.demo');
+    109|   const waiter = await login('waiter@ramanam.demo');
+    110|   const managerUser = await prisma.user.findUniqueOrThrow({ where: { l…
+       |                       ^
+    111|   const restaurant = await prisma.restaurant.findUniqueOrThrow({ where…
+    112|   const managerSession = await prisma.staffSession.findFirstOrThrow({ …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

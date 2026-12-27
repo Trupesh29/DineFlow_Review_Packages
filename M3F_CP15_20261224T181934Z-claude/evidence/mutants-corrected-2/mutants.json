@@ -1,0 +1,33 @@
+[
+ {
+  "name": "MF-14-paid-twice-corrected-again",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-05",
+  "edits": [
+   [
+    "      if (bill.status === 'SETTLED') {\n        throw new ConflictException({\n          error: { code: 'BILL_ALREADY_SETTLED', message: 'This bill has already been settled.' },",
+    "      if (bill.status === ('NEVER' as string)) {\n        throw new ConflictException({\n          error: { code: 'BILL_ALREADY_SETTLED', message: 'This bill has already been settled.' },"
+   ],
+   [
+    "      const existingPay = await tx.payment.findFirst({\n        where: { billId: bill.id, status: { in: ['EFFECTIVE', 'UNCERTAIN'] } },\n        select: { id: true, status: true },\n      });\n      if (existingPay) {\n        throw new ConflictException({\n          error: {\n            code: existingPay.status",
+    "      const existingPay = await tx.payment.findFirst({\n        where: { billId: bill.id, status: 'UNCERTAIN' },\n        select: { id: true, status: true },\n      });\n      if (existingPay) {\n        throw new ConflictException({\n          error: {\n            code: (existingPay.status as string)"
+   ],
+   [
+    "bill.status === 'FINALIZED' || bill.status === 'PAYMENT_REVERSED') {",
+    "bill.status === 'SETTLED' || bill.status === 'FINALIZED' || bill.status === 'PAYMENT_REVERSED') {"
+   ]
+  ],
+  "failed": 2,
+  "passed": 10,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

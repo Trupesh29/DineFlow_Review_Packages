@@ -1,0 +1,30 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens (30.8s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.screenshot: Test timeout of 30000ms exceeded.
+    Call log:
+      - taking page screenshot
+      - waiting for fonts to load...
+      - fonts loaded
+
+
+      163 |   const t2 = await openVisit(waiter, 'T2');
+      164 |   const run = await reactThenPress(page, async () => (await page.locator(`option[value="${t2}"]`).count()) === 1 && (await confirm(page).isEnabled()));
+    > 165 |   await page.screenshot({ path: path.join(REPORT, 'path2.png'), fullPage: true });
+          |              ^
+      166 |   record('path2', { intendedVisit: t5, otherVisit: t2, ...run });
+      167 |   expect(run.requests, 'the order goes to the table it was built for').toEqual([t5]);
+      168 |   expect(run.after.visits[t2], 'the other table is untouched').toEqual(run.before.visits[t2]);
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:165:14
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-corrected\path2\artifacts\m3b-pos-draft-visit--path2-3191e-en-and-an-earlier-one-opens\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens 

@@ -1,0 +1,125 @@
+{
+ "notRun": "Belongs to CP13, CP14 or the final run",
+ "ledger": {
+  "ME-01": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/keep/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-02": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/turnover/output.log",
+   "three runs"
+  ],
+  "ME-03": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/turnover/output.log",
+   "three runs"
+  ],
+  "ME-04": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/turnover/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-05": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-carts-lan/keep/output.log",
+   "three runs"
+  ],
+  "ME-06": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-carts-lan/closing/output.log",
+   "three runs, with reopening"
+  ],
+  "ME-07": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-carts-lan/turnover/output.log; evidence/pos-draft-visit-accepted/path3b/output.log",
+   "three runs"
+  ],
+  "ME-08": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/unknown/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-10": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/late/output.log; evidence/mutants/mutants.json; evidence/red-first/frozen-m3d-visitCarts.log",
+   "ten browser runs; fails on frozen M3D"
+  ],
+  "ME-11": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log",
+   "three runs"
+  ],
+  "ME-12": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log",
+   "the 7 accepted lost-answer checks, unchanged, plus the repeat checks"
+  ],
+  "ME-13": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/account/output.log; evidence/pos-carts-lan/keep/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-32": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/unknown/output.log; evidence/mutants/mutants.json",
+   "three runs (PF-05)"
+  ],
+  "ME-35": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/g0/http-lan.json",
+   ""
+  ]
+ },
+ "extra": [
+  [
+   "G0",
+   "M3-POS-07",
+   "R1",
+   "Two real tabs decide atomically that an order is sent once, on plain HTTP LAN and on secure origins",
+   "Look, then write (control in every run)",
+   "AUTHOR_VERIFIED",
+   "evidence/g0/http-lan.json; evidence/g0/localhost.json; evidence/g0/https-lan.json; evidence/g0/http-lan-edge.json",
+   "26 of 26 on each"
+  ],
+  [
+   "PF-02",
+   "M3-POS-02",
+   "R1",
+   "A floor that cannot be loaded stops sending",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log",
+   ""
+  ],
+  [
+   "PF-03",
+   "M3-POS-02",
+   "R2",
+   "Without live updates the floor is asked again every 15 s",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log",
+   ""
+  ],
+  [
+   "PF-05",
+   "M3-POS-04",
+   "R2",
+   "A dish that sells out is named and stops the order",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log",
+   ""
+  ]
+ ],
+ "handoff": "Where to look first:\n\n1. `posStorage.ts`: one function, `exclusively`. Everything rests on IndexedDB letting only one read-write transaction run at a time across tabs.\n2. `posSubmission.ts`: `beginSubmission` is the only place that decides to send.\n3. `posCarts.ts`: `withoutSent` takes out entries by their own number, never by dish.\n\nTo repeat G0: build `evidence/g0/entry.ts` with `bundle.mjs`, then `node probe.mjs <workspace> http-lan out.json`. The addresses in it are of this computer (host-only adapter).\n\n`tests/e2e/m3e/pos-tabs.spec.ts` is part of this candidate but is first run and counted in CP13.",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3E CP12: every table visit has its own staff order\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **G0: PASS.** Two tabs of one browser place one order, on plain HTTP over the network as well as on HTTPS. 26 of 26 checks on each of: HTTP LAN, localhost, HTTPS LAN, and HTTP LAN in Edge. No flag was used to make the plain address look secure.\n- **The A, B, A loss is gone.** It fails on frozen M3D and passes here, ten times in a real browser.\n- Orders are kept by restaurant, staff member and visit. Reload, another tab and an expired sign-in keep them. Signing out removes them in every tab. Another person never sees them. A sent order without an answer always stays on record.\n- With several open tables nothing is chosen for staff. A closed visit's dishes stay readable until discarded and never move.\n- PF-02, PF-03 and PF-05 are corrected.\n\nResults: operations units 114, guest 100, API units 78, harness 134. New browser tests 6, each at least three times. Accepted POS browser tests 9 of 9, unchanged. Ten deliberate breaks, all caught.\n\nNot run here: two-tab tests in the real application (CP13), notes and price recovery (CP14), full suites and money (final run).",
+  "G0_FEASIBILITY.md": "# G0: can two tabs decide together on plain HTTP?\n\n**Yes.** IndexedDB runs one read-write transaction at a time for the whole origin, and exists on plain HTTP. Nothing on the server changes.\n\n## What each origin offers (measured)\n\n| Origin | Secure | Web Locks | IndexedDB | randomUUID | Result |\n|---|---|---|---|---|---|\n| http://192.168.56.1 (Chromium) | no | no | yes | no | 26 of 26 |\n| http://192.168.56.1 (Edge) | no | no | yes | no | 26 of 26 |\n| http://127.0.0.1 | yes | yes | yes | yes | 26 of 26 |\n| https://192.168.56.1 | yes | yes | yes | yes | 26 of 26 |\n\nThe pages ran in two or more separate browser processes. The control, which looks first and writes afterwards, makes two orders each time, so the probe can see the failure.\n\n## Steps\n\n1. **Confirm pressed.** One transaction checks: same sign-in, same order revision that staff saw, no other order on its way. It writes key and exact content, first the readable copy, then the record. Only after the commit does a request leave.\n2. **Answer: placed.** One transaction, only if the key still matches: the sent entries leave the order, the key is noted as settled, the record goes.\n3. **Answer: refused.** The record goes, the order stays. A refused repeat proves nothing, so then the record stays.\n4. **No answer.** The record stays, without any time limit. Staff repeat it (same key, same content) or ask the server.\n\nNo transaction is open during a request.\n\n## When something ends in the middle\n\n| Moment | Afterwards |\n|---|---|\n| Before the commit | Nothing sent, order unchanged |\n| After the commit, before sending | Record shown in every tab; repeated with its key: one order |\n| After the server stored it, before the answer | The same; the server answers with the first order |\n| Whole browser killed after the commit | Record is there after the restart (tested by killing the process) |\n| localStorage older than IndexedDB after a crash | Sent dishes come back for a moment and are removed again |\n| No storage, full storage, aborted transaction | Nothing is sent; staff are told |\n| Record or order that cannot be read | Blocks; removed only by staff |\n\n## Limits\n\n- **Web Locks are not used.** The order preferred them as an extra where they exist. They would add a second path that plain HTTP never takes, and IndexedDB already does the whole job on both. The server also accepts a key only once.\n- **Old tabs.** A tab still running M3D knows only the localStorage copy and does not take part in the transaction. Its record is honoured, but two such worlds cannot be atomic. At the update every staff page must be reloaded; this belongs to the cutover steps.\n- **Different browsers, devices or profiles** share nothing. Two staff members can each send an order for a table, as before.\n- **Server memory.** Keys carry an expiry of one hour that nothing enforces, and nothing deletes them. A future clean-up job would make an old repeat a new order; it must keep keys of open visits.\n- In production mode the server marks sign-in cookies as secure-only. A browser then does not return them over plain HTTP, so staff could not sign in there at all. The tests use development mode. This is a hosting decision (G03, G06), not changed here.\n",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | Finding | State |\n|---|---|---|\n| CP12-F-01 | My first protocol left dishes in the cart after a repeated order that had been entered again, or came from before M3E. They could have been sent twice. My first G0 check had even accepted it. | Corrected, G0 repeated, two tests and one deliberate break. First run kept in `evidence/g0/first-run-before-repeat-fix` |\n| CP12-F-02 | After a browser crash localStorage can be older than IndexedDB; the first probe stopped there. | Corrected: settled orders are remembered and taken out again |\n| CP12-F-03 | Other staff screens (floor, inbox, cashier) and the guest page call `crypto.randomUUID`, which does not exist on plain HTTP. Those actions fail there. Staff order entry does not use it any more. | Open, outside CP12. For the hosting decision (G03, G06) or M3G |\n| CP12-F-04 | Production cookies are secure-only, so plain HTTP cannot be used in production mode. | Open, the same decision |\n\n## Changed accepted test\n\n`WaiterPosPanel.draftVisit.test.tsx`, 19 checks, still 19. Two changes: the helper also waits for the browser storage, and one line that expected the table list to be locked now expects the dishes to stay blocked with their table, because OD-E1 and OD-E3 allow changing table. No other expectation was changed.\n\n## Decisions taken\n\n- With one open table, an earlier choice that has closed and an empty order, the screen follows to the remaining table and says so.\n- Units that may already be in the kitchen cannot be taken out of the order until the outcome is known.\n- One deliberate break (`old-sign-in-may-write`) was badly built and changed nothing; the corrected one is caught.",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R1. Only the operations app and test files changed. No API code, contract, schema, migration or dependency.\n\nNot covered: Firefox and Safari (not installed; both implement the same IndexedDB rule, untested here), private windows with storage switched off beyond the simulated refusal, tablets.\n\nCarried forward unchanged: M3F R04F-A13, F-NEW-08, C06-F-06; M3G RAM-UPG-F01, M3-G-REG-04, load, M3-PH12, D-C02, C06-F-03; M4 G05-REQ-11; CP03-F-03 and Q01; G03, G06; C08-F-01, C09-F-01.",
+  "REUSE_DECISIONS.md": "# Reuse\n\n| Taken over | How |\n|---|---|\n| Submission record of M3B and its localStorage key | Kept, extended; old records still work |\n| Server idempotency and reconcile | Unchanged |\n| Accepted POS tests | Run unchanged except as listed in the findings |\n| Verification tools of M3D | Copied into `tools`; base commit, known mismatches and address adapted |\n| Guest-side Web Lock code | Not reused: it does not exist on plain HTTP |\n\nNo dependency was added. The Software Engineering Intelligence skill is not installed and was not used."
+ }
+}

@@ -1,0 +1,22 @@
+DineFlow Session 01 — Core Operations Audit
+22 December 2026 | Isolated http://127.0.0.1:8090 | Times UTC
+Result: lifecycle blocked at T1 closure; T1 remains OCCUPIED / CLOSING.
+
+Preflight PASS: landing and readiness reachable; database up (13:22:06–09).
+S1-01 PASS: T1 activated; guest ordered Dosa ₹130 + Butter Milk ₹60, total ₹199.50.
+S1-02 PARTIAL: guest verified and order accepted; both stations saw confirmed items. Only Dosa was checked before acceptance.
+S1-03 PASS: Dosa and Beverages prepared and marked their items ready.
+S1-04 PASS: waiter served both; guest Water request completed.
+S1-05 PASS: bill finalized ₹199.50, simulated cash paid, receipt RCP-20261222-7D8AF4 verified; T1 still occupied.
+S1-06 FAIL/BLOCKED: close rejected twice. CLEANING, AVAILABLE and old-session denial remain untested.
+
+Defect 1: close reports unresolved orders, tasks or requests without identifying the blocker.
+After payment, T1 Bill / Checkout still said “awaiting cashier”; acknowledgment left it open with no waiter completion control.
+Status became ACKNOWLEDGED; it may be the blocker, but the generic error does not prove the cause.
+Defect 2: kitchen logins briefly flashed Denied and “Cannot read properties of null (reading 'id')”, then authorized without retry.
+Guest used a separate private browser; staff roles were sequential in one regular context. No real payment or code changes.
+Order ORD-132225-774; owner view corroborated T1 OCCUPIED. No other tables were changed.
+
+Evidence folder: C:\Users\trupe\OneDrive\图片\Screenshots
+Screenshot 2026-12-22 <time>.png: S1-01 185240; S1-03 185334; S1-05 185423; S1-06 185507.
+S1-02 and S1-04: no external screenshot; observed at 13:23:26 and 13:23:49 UTC respectively.

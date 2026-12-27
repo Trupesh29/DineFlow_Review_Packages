@@ -1,0 +1,93 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2ei_20261215t061331z_d5ce8c12", schema "public" at "127.0.0.1:5435"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+ RUN  v5.1.2 F:/DineFlow/docs/milestones/M2E_INDEPENDENT_ACCEPTANCE/evidence/independent-20261214T1957Z/probes
+
+(node:76152) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | zero-total.int.test.ts > M2E zero-total finalization policy probe (owned disposable PostgreSQL) > allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path
+{"level":"info","requestId":"a22d5eb0-6660-4b9a-a2bb-94401f190a3c","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":176}
+
+stdout | zero-total.int.test.ts > M2E zero-total finalization policy probe (owned disposable PostgreSQL) > allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path
+{"level":"info","requestId":"023ca764-cfd1-41e1-9d38-1fac83363b8d","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":147}
+
+stdout | zero-total.int.test.ts > M2E zero-total finalization policy probe (owned disposable PostgreSQL) > allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path
+{"level":"info","requestId":"4cc4b0cc-1c6c-49fc-bade-0ee537e8b8bb","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":71}
+
+stdout | zero-total.int.test.ts > M2E zero-total finalization policy probe (owned disposable PostgreSQL) > allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path
+{"level":"info","requestId":"43638c74-2298-4858-85a7-bfb326a30ff8","method":"POST","path":"/api/v1/billing/sessions/de8078ac-e534-4178-8982-bd149bbfb381/begin-checkout","statusCode":201,"durationMs":123}
+
+stdout | zero-total.int.test.ts > M2E zero-total finalization policy probe (owned disposable PostgreSQL) > allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path
+{"level":"info","requestId":"29844b22-e04e-4031-b5a6-c22e6f3e073f","method":"POST","path":"/api/v1/billing/bills/7ba4d14b-722f-4326-82f1-39e075b3d7f8/finalize","statusCode":201,"durationMs":108}
+
+ ❯ zero-total.int.test.ts (1 test | 1 failed) 3127ms
+   ❯ M2E zero-total finalization policy probe (owned disposable PostgreSQL) (1)
+     × allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path 672ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  zero-total.int.test.ts > M2E zero-total finalization policy probe (owned disposable PostgreSQL) > allows an empty bill to finalize at zero, then rejects settlement and leaves it FINALIZED without a M2E recovery path
+AssertionError: expected 201 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 201
+
+ ❯ zero-total.int.test.ts:93:38
+     91|       body: JSON.stringify({ expectedVersion: beginDetail.version }),
+     92|     });
+     93|     expect(finalizedResponse.status).toBe(200);
+       |                                      ^
+     94|     const finalized = await finalizedResponse.json() as { status: stri…
+     95|     expect(finalized.status).toBe('FINALIZED');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:43:36
+   Duration  4.64s (tests 70%, import 25%, transform 5%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --globals --no-file-parallelism --root "F:\DineFlow\docs\milestones\M2E_INDEPENDENT_ACCEPTANCE\evidence\independent-20261214T1957Z\probes" zero-total.int.test.ts
+[m2e-int-probe] {"runId":"20261215T061331Z-d5ce8c12","database":"dineflow_verify_m2ei_20261215t061331z_d5ce8c12","suite":"../../docs/milestones/M2E_INDEPENDENT_ACCEPTANCE/evidence/independent-20261214T1957Z/probes/zero-total.int.test.ts","migration":"PASS","tests":"NOT_RUN","cleanup":{"ok":true,"errors":[],"cleaned":{"processes":0,"containers":[],"networks":[],"databases":["dineflow_verify_m2ei_20261215t061331z_d5ce8c12"],"absentDatabases":[]}},"finalStatus":"FAIL","error":"Command failed: pnpm --filter @dineflow/api exec vitest run --globals --no-file-parallelism --root \"F:\\DineFlow\\docs\\milestones\\M2E_INDEPENDENT_ACCEPTANCE\\evidence\\independent-20261214T1957Z\\probes\" zero-total.int.test.ts"}

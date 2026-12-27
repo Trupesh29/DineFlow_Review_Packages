@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DineFlow Review Archive — Dashboard</title>
+<style>
+  :root {
+    --ivory: #FAF8F3;
+    --ivory-card: #FFFFFF;
+    --ivory-muted: #F1ECE1;
+    --forest: #1B4332;
+    --forest-mid: #2D6A4F;
+    --forest-soft: #E8F1EC;
+    --burgundy: #6B1D2F;
+    --burgundy-soft: #F9EAEE;
+    --amber: #8A5A00;
+    --amber-soft: #FDF4E3;
+    --ink: #1F2421;
+    --ink-muted: #555E58;
+    --border: #DDD5C7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--forest);
+    color: #FAF8F3;
+    padding: 24px 32px;
+    border-bottom: 4px solid var(--burgundy);
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+  }
+  .notice-banner {
+    background: var(--burgundy-soft);
+    border: 1px solid #DFB7C1;
+    border-left: 6px solid var(--burgundy);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .notice-banner strong {
+    color: var(--burgundy);
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .stat-card {
+    background: var(--ivory-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .stat-sub {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .controls {
+    background: var(--ivory-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .controls input[type="search"],
+  .controls select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+  .controls input[type="search"] {
+    flex: 1 1 260px;
+  }
+  .controls select {
+    flex: 0 1 230px;
+  }
+  .count-pill {
+    font-size: 0.85rem;
+    color: var(--forest);
+    background: var(--forest-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: var(--ivory-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(27, 67, 50, 0.05);
+  }
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin: 0;
+  }
+  .card-meta {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .badge-burgundy { background: var(--burgundy-soft); color: var(--burgundy); border: 1px solid #E5BAC4; }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #EAD19E; }
+  .badge-forest { background: var(--forest-soft); color: var(--forest); border: 1px solid #B9D8C7; }
+  .purpose {
+    margin: 8px 0 12px;
+    font-size: 0.94rem;
+  }
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.84rem;
+  }
+  .path-label {
+    font-weight: 700;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 2px;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.82rem;
+    word-break: break-all;
+    color: var(--ink);
+  }
+  .actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--forest);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--forest-mid); }
+  .btn-secondary {
+    background: var(--ivory-muted);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover { background: #E7DFD0; }
+  .chronology {
+    margin-top: 30px;
+    background: var(--ivory-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .chronology h2 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    color: var(--forest);
+  }
+  .chronology ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .chronology li {
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+  }
+  .footer-note {
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>DineFlow Review Packages — Archive Dashboard</h1>
+  <p>Offline Index-Only Navigation Catalog &bull; Original Package Paths Preserved Intact</p>
+</header>
+
+<div class="container">
+  <div class="notice-banner">
+    <strong>Publication Gate Notice:</strong> Historical review statuses shown below are point-in-time snapshots, <strong>not</strong> current milestone acceptance or publication authorization. In the latest privacy review (<code>PUB04D3</code>), technical image/QR inspection reached <code>381/381</code> (<code>354</code> CLEAR, <code>27</code> owner decisions, <code>0</code> BLOCKED), but <strong>27 owner decisions/prerequisites (OD-27, F03&ndash;F08, ACL remediation) remain pending &mdash; NOT PUSHED.</strong>
+  </div>
+
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">Original Packages</div>
+      <div class="stat-value">7 Items (6 Dirs + 1 ZIP)</div>
+      <div class="stat-sub">1,445 original files &bull; Untouched</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Latest Review</div>
+      <div class="stat-value">PUB04D3 (2026-12-22)</div>
+      <div class="stat-sub">381/381 PNG &amp; QR Privacy Complete</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Latest Accepted Repo State</div>
+      <div class="stat-value">Not Authorized for Push</div>
+      <div class="stat-sub">27 owner prerequisites pending</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Organization Mode</div>
+      <div class="stat-value">Index-Only + .lnk Shortcuts</div>
+      <div class="stat-sub">Zero broken script/ledger paths</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="searchInput" placeholder="Search by ID, purpose, tool, status, or path...">
+    <select id="categoryFilter">
+      <option value="ALL">All Categories</option>
+      <option value="01 - Source Code Reviews">01 - Source Code Reviews</option>
+      <option value="02 - Pre-Publication Reviews">02 - Pre-Publication Reviews</option>
+      <option value="03 - Independent Verification">03 - Independent Verification</option>
+      <option value="04 - Image and QR Privacy Reviews">04 - Image and QR Privacy Reviews</option>
+      <option value="05 - Compressed Archives">05 - Compressed Archives</option>
+    </select>
+    <select id="statusFilter">
+      <option value="ALL">All Historical Statuses</option>
+      <option value="COMPLETE_PENDING_OWNER">Privacy Complete / Owner Pending</option>
+      <option value="READY_FOR_REVIEW">Ready for Independent Review</option>
+      <option value="CONDITIONAL">Conditional / Blockers Remain</option>
+      <option value="INCOMPLETE">Incomplete / Fail</option>
+      <option value="ARCHIVE">Compressed Archive</option>
+    </select>
+    <span class="count-pill" id="resultCount">Showing 7 of 7</span>
+  </div>
+
+  <div class="cards" id="packageCards"></div>
+
+  <section class="chronology">
+    <h2>Review Chronology</h2>
+    <ol>
+      <li><strong>2026-12-21T09:31:55Z &mdash; FH03_Source_Review:</strong> Read-only source &amp; M2H log snapshot (plus ZIP archive) for investigating the 60s timeout in <code>tests/e2e/foundation.spec.ts</code> (M2H unaccepted at collection).</li>
+      <li><strong>2026-12-22T09:37:34Z &mdash; PrePublication:</strong> Initial pre-publication repository audit (<em>Conditional &mdash; Blockers Remain</em>).</li>
+      <li><strong>2026-12-22T09:46:21Z &mdash; PUB04:</strong> Public repository readiness review for <code>Trupesh29/DineFlow29</code> (<em>Ready for Independent Review &mdash; Not Pushed</em>).</li>
+      <li><strong>2026-12-22T09:53:00Z &mdash; PUB04D (Codex):</strong> Initial independent publication review; scanned 1,926 text blobs, decoded 381 PNGs into 8 contact sheets (<em>Incomplete</em>).</li>
+      <li><strong>2026-12-22T10:18:00Z &mdash; PUB04D2 (Codex):</strong> Closed 36/36 generic credential context hits and reviewed 59/381 PNGs at native resolution (<em>Incomplete</em>; 322 PNGs pending).</li>
+      <li><strong>2026-12-22T10:39:42Z &rarr; 11:50:37Z &mdash; PUB04D3 (Codex + Claude):</strong> Codex completed B01&ndash;B04 (216 PNGs); Claude completed B05&ndash;B06 (106 PNGs) and 7 prior frames. Cumulative: <strong>381/381 PNGs inspected</strong> (354 CLEAR, 27 owner decisions, 0 BLOCKED; <em>Owner prerequisites pending &mdash; Not Pushed</em>).</li>
+    </ol>
+  </section>
+
+  <p class="footer-note">
+    <strong>Offline &amp; Browser Note:</strong> This dashboard is 100% self-contained with zero network requests. Direct relative links (<code>../...</code>) work when opened locally, though some browsers restrict opening <code>.md</code> or directory targets from <code>file://</code>; use the <em>Copy Path</em> buttons as a reliable fallback in Windows Explorer or your editor.
+  </p>
+</div>
+
+<script>
+const PACKAGES = [
+  {
+    order: 6,
+    title: "06 - PUB04D3 - Complete Image and QR Privacy Review",
+    id: "PUB04D3",
+    originalName: "PUB04D3_20261222T103942Z-codex",
+    originalPath: "F:\\DineFlow-Review-Packages\\PUB04D3_20261222T103942Z-codex",
+    shortcutPath: "04 - Image and QR Privacy Reviews\\06 - PUB04D3 - Complete Image and QR Privacy Review.lnk",
+    category: "04 - Image and QR Privacy Reviews",
+    utc: "2026-12-22T10:39:42Z (closed 11:50:37Z)",
+    tool: "codex + claude (claude-opus-5-5)",
+    statusLabel: "PRIVACY TECHNICAL REVIEW COMPLETE — OWNER PREREQUISITES PENDING — NOT PUSHED",
+    statusGroup: "COMPLETE_PENDING_OWNER",
+    badgeClass: "badge-forest",
+    purpose: "Completed native/tiled inspection of all 381 unique reachable PNGs and QR visibility across B01-B06 (Codex B01-B04: 216; Claude B05-B06: 106 + 7 prior frames). Result: 354 CLEAR, 27 owner decisions, 0 BLOCKED.",
+    reportLabel: "CONSOLIDATED_REPORT.md",
+    reportRel: "../PUB04D3_20261222T103942Z-codex/CLAUDE_CONTINUATION_20261222T115037Z/CONSOLIDATED_REPORT.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\PUB04D3_20261222T103942Z-codex\\CLAUDE_CONTINUATION_20261222T115037Z\\CONSOLIDATED_REPORT.md"
+  },
+  {
+    order: 5,
+    title: "05 - PUB04D2 - Credential and Privacy Follow-Up",
+    id: "PUB04D2",
+    originalName: "PUB04D2_20261222T101800Z-codex",
+    originalPath: "F:\\DineFlow-Review-Packages\\PUB04D2_20261222T101800Z-codex",
+    shortcutPath: "03 - Independent Verification\\05 - PUB04D2 - Credential and Privacy Follow-Up.lnk",
+    category: "03 - Independent Verification",
+    utc: "2026-12-22T10:18:00Z",
+    tool: "codex",
+    statusLabel: "INCOMPLETE — NOT PUSHED (322 PNGs pending)",
+    statusGroup: "INCOMPLETE",
+    badgeClass: "badge-burgundy",
+    purpose: "Targeted follow-up that closed all 36 generic credential context hits (18 synthetic fixtures, 18 non-secret refs) and reviewed 59/381 PNGs at native resolution.",
+    reportLabel: "FINAL_TARGETED_REVIEW.md",
+    reportRel: "../PUB04D2_20261222T101800Z-codex/FINAL_TARGETED_REVIEW.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\PUB04D2_20261222T101800Z-codex\\FINAL_TARGETED_REVIEW.md"
+  },
+  {
+    order: 4,
+    title: "04 - PUB04D - Independent Publication Review",
+    id: "PUB04D",
+    originalName: "PUB04D_20261222T095300Z-codex",
+    originalPath: "F:\\DineFlow-Review-Packages\\PUB04D_20261222T095300Z-codex",
+    shortcutPath: "03 - Independent Verification\\04 - PUB04D - Independent Publication Review.lnk",
+    category: "03 - Independent Verification",
+    utc: "2026-12-22T09:53:00Z",
+    tool: "codex",
+    statusLabel: "INCOMPLETE — ESSENTIAL REVIEW NOT PERFORMED — NOT PUSHED",
+    statusGroup: "INCOMPLETE",
+    badgeClass: "badge-burgundy",
+    purpose: "Initial independent publication review: scanned 1,926 text blobs, decoded 381 PNGs into 8 contact sheets, and inspected 20 dish JPGs and 2 demo PDFs.",
+    reportLabel: "INDEPENDENT_PUBLICATION_REVIEW.md",
+    reportRel: "../PUB04D_20261222T095300Z-codex/INDEPENDENT_PUBLICATION_REVIEW.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\PUB04D_20261222T095300Z-codex\\INDEPENDENT_PUBLICATION_REVIEW.md"
+  },
+  {
+    order: 3,
+    title: "03 - PUB04 - Repository Readiness Review",
+    id: "PUB04",
+    originalName: "PUB04_20261222T094621Z",
+    originalPath: "F:\\DineFlow-Review-Packages\\PUB04_20261222T094621Z",
+    shortcutPath: "02 - Pre-Publication Reviews\\03 - PUB04 - Repository Readiness Review.lnk",
+    category: "02 - Pre-Publication Reviews",
+    utc: "2026-12-22T09:46:21Z",
+    tool: "PUB-04B/C readiness audit",
+    statusLabel: "READY FOR INDEPENDENT PUBLICATION REVIEW — NOT PUSHED",
+    statusGroup: "READY_FOR_REVIEW",
+    badgeClass: "badge-amber",
+    purpose: "Public-repo readiness audit for Trupesh29/DineFlow29: aligned remote URL, verified 421 binary blobs, visually sampled 4 assets, and drafted the 1-branch/10-tag push plan.",
+    reportLabel: "FINAL_READINESS_REPORT.md",
+    reportRel: "../PUB04_20261222T094621Z/FINAL_READINESS_REPORT.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\PUB04_20261222T094621Z\\FINAL_READINESS_REPORT.md"
+  },
+  {
+    order: 2,
+    title: "02 - Initial Pre-Publication Audit",
+    id: "PrePublication",
+    originalName: "PrePublication_20261222T093734Z",
+    originalPath: "F:\\DineFlow-Review-Packages\\PrePublication_20261222T093734Z",
+    shortcutPath: "02 - Pre-Publication Reviews\\02 - Initial Pre-Publication Audit.lnk",
+    category: "02 - Pre-Publication Reviews",
+    utc: "2026-12-22T09:37:34Z",
+    tool: "Pre-publication audit",
+    statusLabel: "CONDITIONAL — BLOCKERS REMAIN",
+    statusGroup: "CONDITIONAL",
+    badgeClass: "badge-amber",
+    purpose: "Initial pre-publication repository audit covering Git baseline, acceptance provenance, remote comparison, public exposure, size/hygiene (60.17 MiB), and CI safeguards.",
+    reportLabel: "FINAL_PRE_PUBLICATION_AUDIT.md",
+    reportRel: "../PrePublication_20261222T093734Z/FINAL_PRE_PUBLICATION_AUDIT.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\PrePublication_20261222T093734Z\\FINAL_PRE_PUBLICATION_AUDIT.md"
+  },
+  {
+    order: 1,
+    title: "01 - FH03 - Foundation Timeout Investigation",
+    id: "FH03_Source_Review",
+    originalName: "FH03_Source_Review_20261221T093155Z",
+    originalPath: "F:\\DineFlow-Review-Packages\\FH03_Source_Review_20261221T093155Z",
+    shortcutPath: "01 - Source Code Reviews\\01 - FH03 - Foundation Timeout Investigation.lnk",
+    category: "01 - Source Code Reviews",
+    utc: "2026-12-21T09:31:55Z",
+    tool: "Read-only collection snapshot",
+    statusLabel: "FAIL / INCOMPLETE (M2H unaccepted at collection)",
+    statusGroup: "INCOMPLETE",
+    badgeClass: "badge-burgundy",
+    purpose: "Unmodified snapshot of F:\\DineFlow source, Playwright specs, and M2H logs (512 copied files + 4 metadata files) for investigating the F-H03 60s timeout in foundation.spec.ts.",
+    reportLabel: "README_REVIEW_PACKAGE.md",
+    reportRel: "../FH03_Source_Review_20261221T093155Z/collection-metadata/README_REVIEW_PACKAGE.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\FH03_Source_Review_20261221T093155Z\\collection-metadata\\README_REVIEW_PACKAGE.md"
+  },
+  {
+    order: 7,
+    title: "07 - FH03 - Source Review ZIP Archive",
+    id: "FH03_Source_Review_ZIP",
+    originalName: "FH03_Source_Review_20261221T093155Z.zip",
+    originalPath: "F:\\DineFlow-Review-Packages\\FH03_Source_Review_20261221T093155Z.zip",
+    shortcutPath: "05 - Compressed Archives\\07 - FH03 - Source Review ZIP Archive.lnk",
+    category: "05 - Compressed Archives",
+    utc: "2026-12-21T09:32:25Z",
+    tool: "Read-only collection archive",
+    statusLabel: "ARCHIVE VERIFIED (M2H unaccepted at collection)",
+    statusGroup: "ARCHIVE",
+    badgeClass: "badge-forest",
+    purpose: "Compressed ZIP archive of FH03_Source_Review_20261221T093155Z (516 entries, 2,477,254 bytes, 0 stream errors).",
+    reportLabel: "COLLECTION_REPORT.md",
+    reportRel: "../FH03_Source_Review_20261221T093155Z/collection-metadata/COLLECTION_REPORT.md",
+    reportAbs: "F:\\DineFlow-Review-Packages\\FH03_Source_Review_20261221T093155Z\\collection-metadata\\COLLECTION_REPORT.md"
+  }
+];
+
+const cardsEl = document.getElementById("packageCards");
+const searchEl = document.getElementById("searchInput");
+const catEl = document.getElementById("categoryFilter");
+const statusEl = document.getElementById("statusFilter");
+const countEl = document.getElementById("resultCount");
+
+function copyText(btn, text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    });
+  } else {
+    window.prompt("Copy path:", text);
+  }
+}
+
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+  const cat = catEl.value;
+  const st = statusEl.value;
+
+  const filtered = PACKAGES.filter(p => {
+    if (cat !== "ALL" && p.category !== cat) return false;
+    if (st !== "ALL" && p.statusGroup !== st) return false;
+    if (!q) return true;
+    const hay = [p.title, p.id, p.originalName, p.category, p.utc, p.tool, p.statusLabel, p.purpose, p.originalPath, p.reportLabel].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  countEl.textContent = `Showing ${filtered.length} of ${PACKAGES.length}`;
+  cardsEl.innerHTML = "";
+
+  filtered.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <div>
+          <h3 class="card-title">${p.title}</h3>
+          <div class="card-meta">
+            <strong>Checkpoint ID:</strong> ${p.id} &bull;
+            <strong>UTC:</strong> ${p.utc} &bull;
+            <strong>Tool/Author:</strong> ${p.tool} &bull;
+            <strong>Category:</strong> ${p.category}
+          </div>
+        </div>
+        <span class="badge ${p.badgeClass}">${p.statusLabel}</span>
+      </div>
+      <p class="purpose">${p.purpose}</p>
+      <div class="path-grid">
+        <div>
+          <span class="path-label">Original Package Path (Untouched Physical Location)</span>
+          <code>${p.originalPath}</code>
+        </div>
+        <div>
+          <span class="path-label">Navigation Shortcut (.lnk inside 00 - Archive Index)</span>
+          <code>${p.shortcutPath}</code>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="${p.reportRel}" target="_blank" rel="noopener">Open ${p.reportLabel}</a>
+        <button class="btn btn-secondary" type="button" data-copy="${p.originalPath.replace(/"/g, '&quot;')}">Copy Original Path</button>
+        <button class="btn btn-secondary" type="button" data-copy="${p.reportAbs.replace(/"/g, '&quot;')}">Copy Report Path</button>
+      </div>
+    `;
+    card.querySelectorAll("button[data-copy]").forEach(btn => {
+      btn.addEventListener("click", () => copyText(btn, btn.getAttribute("data-copy")));
+    });
+    cardsEl.appendChild(card);
+  });
+}
+
+searchEl.addEventListener("input", render);
+catEl.addEventListener("change", render);
+statusEl.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

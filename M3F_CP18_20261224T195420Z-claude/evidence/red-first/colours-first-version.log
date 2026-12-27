@@ -1,0 +1,186 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/theme/roleColours.test.ts (12 tests | 12 failed) 49ms
+   ❯ MF-35 M3-U-THM-01: role colours (12)
+     × KITCHEN: the approved values 4ms
+     × CASHIER: the approved values 1ms
+     × WAITER: the approved values 0ms
+     × OWNER: the approved values 0ms
+     × MANAGER: the approved values 0ms
+     × KITCHEN: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms
+     × CASHIER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms
+     × WAITER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms
+     × OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms
+     × MANAGER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms
+     × manager has no block of its own, so it stays as it is; surfaces are shared; status colours belong to no role 4ms
+     × MF-36 F-NEW-11: every colour name in use has a value 36ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > KITCHEN: the approved values
+Error: --df-on-brand has no value for KITCHEN
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:46:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > CASHIER: the approved values
+Error: --df-on-brand has no value for CASHIER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:46:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > WAITER: the approved values
+Error: --df-on-brand has no value for WAITER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:46:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > OWNER: the approved values
+Error: --df-on-brand has no value for OWNER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:46:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > MANAGER: the approved values
+Error: --df-on-brand has no value for MANAGER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:46:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > KITCHEN: text at least 4.5 to 1, edges and focus at least 3 to 1
+Error: --df-surface-muted has no value for KITCHEN
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:51:107
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > CASHIER: text at least 4.5 to 1, edges and focus at least 3 to 1
+Error: --df-surface-muted has no value for CASHIER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:51:107
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > WAITER: text at least 4.5 to 1, edges and focus at least 3 to 1
+Error: --df-surface-muted has no value for WAITER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:51:107
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1
+Error: --df-surface-muted has no value for OWNER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:51:107
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > MANAGER: text at least 4.5 to 1, edges and focus at least 3 to 1
+Error: --df-surface-muted has no value for MANAGER
+ ❯ value src/theme/roleColours.test.ts:19:19
+     17|   const value = (name: string): string => {
+     18|     const v = all[name];
+     19|     if (!v) throw new Error(`${name} has no value for ${role}`);
+       |                   ^
+     20|     const other = /^var\((--df-[a-z0-9-]+)\)$/.exec(v)?.[1];
+     21|     return (other ? value(other) : v).toLowerCase();
+ ❯ src/theme/roleColours.test.ts:51:107
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > manager has no block of its own, so it stays as it is; surfaces are shared; status colours belong to no role
+AssertionError: expected [ '#ffffff', '#f7f5f2', '#f9f5ef' ] to deeply equal [ '#ffffff', '#f9f5ef', '#f9f5ef' ]
+
+- Expected
++ Received
+
+  [
+    "#ffffff",
+-   "#f9f5ef",
++   "#f7f5f2",
+    "#f9f5ef",
+  ]
+
+ ❯ src/theme/roleColours.test.ts:65:100
+     63|   it('manager has no block of its own, so it stays as it is; surfaces …
+     64|     expect(css).not.toContain('[data-role="MANAGER"]');
+     65|     expect([root['--df-surface'], root['--df-canvas-workspace'], root[…
+       |                                                                                                    ^
+     66|     for (const role of Object.keys(APPROVED)) expect(Object.keys(block…
+     67|     const STATUS = { success: '#405b43 #e4ede5', warning: '#805414 #f8…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > MF-36 F-NEW-11: every colour name in use has a value
+AssertionError: expected 1 to be greater than 60
+ ❯ src/theme/roleColours.test.ts:74:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed (12)
+   Start at  01:25:22
+   Duration  1.34s (environment 89%, transform 5%, tests 4%, setup 1%, import 1%, worker 1%)
+

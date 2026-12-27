@@ -1,0 +1,365 @@
+{
+ "finalCandidate": {
+  "M3-U-POS-07": {
+   "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx",
+   "tests": 19,
+   "passed": 19
+  },
+  "M3-E-POS-06": {
+   "file": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+   "tests": 9,
+   "passed": 9,
+   "runs": [
+    {
+     "run": "e2e-corrected",
+     "tag": "path1",
+     "startedAt": "2026-12-23T11:32:10.673Z",
+     "finishedAt": "2026-12-23T11:32:14.923Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "path2",
+     "startedAt": "2026-12-23T11:32:16.812Z",
+     "finishedAt": "2026-12-23T11:32:20.388Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "path3",
+     "startedAt": "2026-12-23T11:32:22.254Z",
+     "finishedAt": "2026-12-23T11:32:26.540Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "path3b",
+     "startedAt": "2026-12-23T11:32:28.396Z",
+     "finishedAt": "2026-12-23T11:32:32.085Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "stale",
+     "startedAt": "2026-12-23T11:32:33.956Z",
+     "finishedAt": "2026-12-23T11:32:38.264Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "lost",
+     "startedAt": "2026-12-23T11:32:40.103Z",
+     "finishedAt": "2026-12-23T11:32:43.882Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "discard",
+     "startedAt": "2026-12-23T11:32:45.755Z",
+     "finishedAt": "2026-12-23T11:32:50.259Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "access",
+     "startedAt": "2026-12-23T11:32:52.158Z",
+     "finishedAt": "2026-12-23T11:32:54.832Z",
+     "exit": 0
+    },
+    {
+     "run": "e2e-corrected",
+     "tag": "widths",
+     "startedAt": "2026-12-23T11:32:56.691Z",
+     "finishedAt": "2026-12-23T11:33:01.494Z",
+     "exit": 0
+    }
+   ]
+  },
+  "existing POS lost-answer tests": {
+   "passed": 7,
+   "of": 7,
+   "changed": false
+  },
+  "operations suite at its run": "31 of 31; one test was added afterwards and passed in the POS run",
+  "API integration suite, unchanged API": "69 of 69",
+  "M2 browser scenarios on the corrected build": [
+   {
+    "id": "T1",
+    "result": "PASS",
+    "seconds": 10,
+    "payments": [
+     "EFFECTIVE CASH 44100"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T2",
+    "result": "PASS",
+    "seconds": 10,
+    "payments": [
+     "EFFECTIVE UPI_EXTERNAL 44100"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T3",
+    "result": "PASS",
+    "seconds": 11,
+    "payments": [
+     "EFFECTIVE CASH 16800"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T4",
+    "result": "PASS",
+    "seconds": 11,
+    "payments": [
+     "FAILED UPI_EXTERNAL 23100",
+     "EFFECTIVE CASH 13650",
+     "EFFECTIVE CARD_EXTERNAL 23100"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T5",
+    "result": "PASS",
+    "seconds": 8,
+    "payments": [
+     "EFFECTIVE CARD_EXTERNAL 65100"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T6",
+    "result": "PASS",
+    "seconds": 12,
+    "payments": [
+     "EFFECTIVE CASH 16800",
+     "EFFECTIVE UPI_EXTERNAL 14176"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T7",
+    "result": "PASS",
+    "seconds": 8,
+    "payments": [
+     "EFFECTIVE CASH 18900"
+    ],
+    "http5xx": 0,
+    "pageErrors": 0
+   },
+   {
+    "id": "T8",
+    "result": "PASS",
+    "seconds": 5,
+    "payments": null,
+    "http5xx": 0,
+    "pageErrors": 0
+   }
+  ],
+  "regressionCommands": [
+   {
+    "name": "ops-unit",
+    "command": "node node_modules/vitest/vitest.mjs run --cache=false",
+    "startedAt": "2026-12-23T11:33:54Z",
+    "finishedAt": "2026-12-23T11:33:59Z",
+    "exit": 0
+   },
+   {
+    "name": "ops-types",
+    "command": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit --incremental false",
+    "startedAt": "2026-12-23T11:34:00Z",
+    "finishedAt": "2026-12-23T11:34:02Z",
+    "exit": 0
+   },
+   {
+    "name": "lint",
+    "command": "node node_modules/eslint/bin/eslint.js apps packages",
+    "startedAt": "2026-12-23T11:34:02Z",
+    "finishedAt": "2026-12-23T11:34:10Z",
+    "exit": 0
+   },
+   {
+    "name": "api-integration",
+    "command": "node scripts/verification/run-int-tests.mjs",
+    "startedAt": "2026-12-23T11:34:10Z",
+    "finishedAt": "2026-12-23T11:35:47Z",
+    "exit": 0
+   }
+  ]
+ },
+ "originalSource": {
+  "M3-U-POS-07": {
+   "before": "16 failed, 2 passed (18 tests at reproduction)",
+   "final": "17 failed, 2 passed (19 tests)",
+   "log": [
+    "evidence/unit-original.log",
+    "evidence/unit-original-final.log"
+   ]
+  },
+  "M3-E-POS-06": [
+   {
+    "run": "e2e-original",
+    "tag": "path1",
+    "startedAt": "2026-12-23T11:33:03.492Z",
+    "finishedAt": "2026-12-23T11:33:07.440Z",
+    "exit": 1
+   },
+   {
+    "run": "e2e-original",
+    "tag": "path2",
+    "startedAt": "2026-12-23T11:33:09.326Z",
+    "finishedAt": "2026-12-23T11:33:13.317Z",
+    "exit": 1
+   },
+   {
+    "run": "e2e-original",
+    "tag": "path3",
+    "startedAt": "2026-12-23T11:33:15.178Z",
+    "finishedAt": "2026-12-23T11:33:19.383Z",
+    "exit": 1
+   },
+   {
+    "run": "e2e-original",
+    "tag": "path3b",
+    "startedAt": "2026-12-23T11:33:21.223Z",
+    "finishedAt": "2026-12-23T11:33:26.032Z",
+    "exit": 1
+   }
+  ]
+ },
+ "notAcceptedRuns": {
+  "fetchFailed": {
+   "runs": [
+    {
+     "tag": "path1",
+     "exit": 1
+    },
+    {
+     "tag": "path2",
+     "exit": 1
+    },
+    {
+     "tag": "path3",
+     "exit": 1
+    },
+    {
+     "tag": "path3b",
+     "exit": 1
+    }
+   ],
+   "reason": "Test gateway closed idle connections after 6 s (ECONNRESET). Shown by a sweep: 25 of 150 before the fix, 0 of 150 after",
+   "evidence": "evidence/harness-fetch"
+  },
+  "overloaded": {
+   "runs": [
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "path1",
+     "startedAt": "2026-12-23T11:25:50.975Z",
+     "finishedAt": "2026-12-23T11:26:44.344Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "path2",
+     "startedAt": "2026-12-23T11:25:50.880Z",
+     "finishedAt": "2026-12-23T11:26:49.565Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "path3",
+     "startedAt": "2026-12-23T11:25:51.006Z",
+     "finishedAt": "2026-12-23T11:27:00.876Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "path3b",
+     "startedAt": "2026-12-23T11:27:10.761Z",
+     "finishedAt": "2026-12-23T11:27:49.987Z",
+     "exit": 0
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "stale",
+     "startedAt": "2026-12-23T11:27:14.928Z",
+     "finishedAt": "2026-12-23T11:27:54.912Z",
+     "exit": 0
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "lost",
+     "startedAt": "2026-12-23T11:27:27.483Z",
+     "finishedAt": "2026-12-23T11:28:34.814Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "access",
+     "startedAt": "2026-12-23T11:28:17.591Z",
+     "finishedAt": "2026-12-23T11:28:37.638Z",
+     "exit": 0
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "discard",
+     "startedAt": "2026-12-23T11:28:12.161Z",
+     "finishedAt": "2026-12-23T11:28:49.804Z",
+     "exit": 0
+    },
+    {
+     "run": "harness-timeouts corrected-run-1",
+     "tag": "widths",
+     "startedAt": "2026-12-23T11:28:48.511Z",
+     "finishedAt": "2026-12-23T11:29:15.931Z",
+     "exit": 0
+    },
+    {
+     "run": "harness-timeouts original-run-2",
+     "tag": "path2",
+     "startedAt": "2026-12-23T11:29:36.648Z",
+     "finishedAt": "2026-12-23T11:30:22.956Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts original-run-2",
+     "tag": "path1",
+     "startedAt": "2026-12-23T11:29:36.629Z",
+     "finishedAt": "2026-12-23T11:30:30.818Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts original-run-2",
+     "tag": "path3",
+     "startedAt": "2026-12-23T11:29:35.786Z",
+     "finishedAt": "2026-12-23T11:30:32.823Z",
+     "exit": 1
+    },
+    {
+     "run": "harness-timeouts original-run-2",
+     "tag": "path3b",
+     "startedAt": "2026-12-23T11:30:37.118Z",
+     "finishedAt": "2026-12-23T11:31:21.715Z",
+     "exit": 1
+    }
+   ],
+   "reason": "Computer at 100% CPU from other programs; tests took 4 to 7 times longer and hit the unchanged 30 s limit",
+   "evidence": "evidence/harness-timeouts"
+  }
+ },
+ "notRun": [
+  "Full M1 and M2 gates",
+  "Physical phone checks",
+  "Every other M3 test"
+ ]
+}

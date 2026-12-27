@@ -1,0 +1,10 @@
+08:0x  First start of the new tests on the frozen copy: wrong variable, then a wrong import path. No test ran. Kind: invocation.
+08:06  Development: guest page got a second Start Ordering button; an accepted test caught it; taken out again. Kind: product change of mine, never in a candidate.
+08:08  Development: "ask the database nothing" compared statements in order although the sign-in guard reads two tables side by side; compared sorted now, content unchanged. Kind: test.
+08:12  Red summary could not read "8 failed" without a passed count; corrected and computed from the same logs. Kind: evidence tool.
+08:25  Cycle 1, candidate ce5bb4e2: static, units, integration 217 and races green; gate 333 of 340. Three causes:
+       a) six staff browser checks: the waiter workspace still said "Verify guest correlation references ...". Kind: PRODUCT, an obsolete text I had missed. Corrected.
+       b) the gate expects exactly 7 checks in WaiterOrderInboxPanel.unverified.test.tsx; there are 8 now. Registry corrected, and the new integration file registered. Kind: registry.
+       c) reconciliation "settles a submit and a check that arrive together" stopped at 5203 ms; 1278 to 1787 ms in five other runs. In those seconds the disk queue was 64 with 75,000 page swaps per second, followed by a foreign Chrome and Node load at 100 % CPU; every test of the file was 2 to 6 times slower. No deadlock in the database log. Kind: environment.
+       New candidate; every step starts again.
+08:54  Cycle 2, candidate 51971536: static, units, integration, races and gate green. Step money did not start: the units step had left the script in another folder (module not found, 8 times). Folder fixed; continued at that step, candidate unchanged, no test repeated. Kind: runner.

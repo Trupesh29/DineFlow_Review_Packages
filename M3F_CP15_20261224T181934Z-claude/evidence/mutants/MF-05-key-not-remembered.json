@@ -1,0 +1,41 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t183436z_0c149eb6",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 10,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/receipt-number.int.test.ts",
+   "startedAt": "2026-12-24T18:34:39.587Z",
+   "seconds": 32,
+   "exit": 1,
+   "passed": 10,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+     "message": "AssertionError: expected [ 201, 409 ] to deeply equal [ 201, 201 ]",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once",
+     "message": "AssertionError: expected { error: { …(3) } } to deeply equal { bill: { …(52) }, …(2) }",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

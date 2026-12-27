@@ -1,0 +1,41 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t131623z_d6dc85f9",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 16,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-24T13:16:26.536Z",
+   "seconds": 14,
+   "exit": 1,
+   "passed": 16,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) another day changes nothing: the numbers go on, and an order numbered the old way stays as it is and is listed beside the new ones",
+     "message": "TypeError: Cannot read properties of undefined (reading 'filter')",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) a refused request takes no number and stores nothing",
+     "message": "AssertionError: expected [ [ 409, 'PRICE_CHANGED' ], …(5) ] to deeply equal [ [ 409, 'PRICE_CHANGED' ], …(5) ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

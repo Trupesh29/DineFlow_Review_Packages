@@ -1,0 +1,57 @@
+condition_id,checkpoint,risk,requirement_or_decision,status,disposition,evidence
+C06-01,CP06,R1,M3B freeze baseline,PASS,FRESH_INDEPENDENT,CANDIDATE_MANIFEST.json (HEAD ca2027e; 32 pkgs; 5797 entries)
+C06-02,CP06,R1,D-C01; M3-ACC-08 (4 routes -> 410),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C06-03,CP06,R1,D-C01 (guards/origin/body/rate limit),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C06-04,CP06,R1,D-C01 (handlers send zero DB statements),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C06-05,CP06,R1,D-C01 (18 tables unchanged),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C06-06,CP06,R1,D-C01; M3-ACC-01/02/08 (fifth pathway closed),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C06-07,CP06,R1,M3-I-ACC-06 (initial -> 410 CLAIM_REQUIRED),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (legacy-first-order 20/20)
+C06-08,CP06,R1,M3-ACC-01/02 (direct claim single device),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (guest-claim 28/28)
+C06-09,CP06,R1,D-C05; M3-ACC-04 (recover intact),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (guest-claim 28/28)
+C06-10,CP06,R1,D-C02 (reconcile COMMITTED),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (legacy-first-order 20/20)
+C06-11,CP06,R1,D-C02 (reconcile NOT_COMMITTED + void),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (legacy-first-order 20/20)
+C06-12,CP06,R1,D-C02/09 (reconcile fail closed),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (legacy-first-order 20/20)
+C06-13,CP06,R1,D-C02 (no new order or credential),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (legacy-first-order 20/20)
+C06-14,CP06,R2,D-C06 (no obsolete UI/client calls),PASS,AUTHOR_VERIFIED,CP06 operations 64/64 + guest 92/92
+C06-15,CP06,R1,D-C06; M3-ACC-08 (unverified fails closed),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C06-16,CP06,R1,CP03-F-01 (UnverifiedOrderNotice),PASS,AUTHOR_VERIFIED,CP06 browser legacy-first-order 6/6
+C06-17,CP06,R1,M3-ACC-07 (approved pending orders eligible),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (release-pending-orders 53/53)
+C06-18,CP06,R1,D-C07; M3-ACC-06 (ReleasePhoneForm safe),PASS,FRESH_INDEPENDENT,evidence/release-phone-ind3/stale/output.log
+C06-19,CP06,R2,M3B test isolation parity,PASS,AUTHOR_VERIFIED,CP06 ASSERTION_PARITY.csv
+C06-20,CP06,R1,M3B registry gate,PASS,AUTHOR_VERIFIED,CP06 gate 358/358; CP07 gate 377/377
+C06-21,CP06,R1,M3-ACC-07 (T1-T8 financial parity),PASS,AUTHOR_VERIFIED,CP07 evidence/essential-logs/financial.json (256726 paise; 9 receipts)
+C06-22,CP06,R1,M3-G-RES-01 (protected resources),PASS,FRESH_INDEPENDENT,evidence/db-before.json vs db-after.json (95 tables; diffs=[])
+C06-23,CP06,R2,D-C10 (scope & manifest),PASS,FRESH_INDEPENDENT,CANDIDATE_MANIFEST.json
+C06-24,CP06,R2,CP07 handoff boundary,PASS,AUTHOR_VERIFIED,M3C_CP06_20261224T075919Z-claude/CP07_HANDOFF.md
+C7-01,CP07,P1,CP06 baseline verified,PASS,FRESH_INDEPENDENT,CANDIDATE_MANIFEST.json
+C7-02,CP07,P1,D-C04 (new event stores literal released),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16) + mutants.json
+C7-03,CP07,P1,D-C04; M3-ACC-06 (raw reason restricted),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-04,CP07,P1,D-C04 (strict 8-key allowlist),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16) + mutants.json
+C7-05,CP07,P1,D-C04 (old poisoned event projected clean),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-06,CP07,P1,M3-SYNC-04 (WAITER told once),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-07,CP07,P1,M3-SYNC-04 (CASHIER told once),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16) + mutants.json
+C7-08,CP07,P1,M3-SYNC-04 (MANAGER told once),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-09,CP07,P1,M3-SYNC-04 (OWNER told once),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-10,CP07,P1,M3-SYNC-04; D-C03 (kitchen/guests excluded),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16) + mutants.json
+C7-11,CP07,P1,M3-SYNC-04 (other restaurant excluded),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-12,CP07,P1,M2D (kitchen station isolation),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (realtime-auth-revocation 10/10)
+C7-13,CP07,P1,M3-ACC-06 (released phone cut directly),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-14,CP07,P1,M3-ACC-09 (paused handshake vs release),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-15,CP07,P1,M3-SYNC-04 (signed-out/disabled excluded),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-16,CP07,P1,D-C03 (unknown events & spoofed rooms),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-17,CP07,P1,D-C04 (rolled-back release emits nothing),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-18,CP07,P1,M3-SYNC-04 (late/duplicate events safe),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-19,CP07,P2,M3-SYNC-04; M3-S06 (two waiter screens live),PASS,FRESH_INDEPENDENT,evidence/staff-sync-ind2/sync/output.log
+C7-20,CP07,P1,D-C07 (open form keeps snapshot),PASS,FRESH_INDEPENDENT,evidence/staff-sync-ind2/snapshot/output.log
+C7-21,CP07,P1,D-C07; M3-ACC-06 (stale release safe),PASS,FRESH_INDEPENDENT,evidence/staff-sync-ind2/snapshot/output.log + release-phone @stale
+C7-22,CP07,P1,M3-ACC-09 (post-close 401),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-23,CP07,P1,M3-ACC-09 (old socket excluded from new visit),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16)
+C7-24,CP07,P1,M3-ACC-09 (next party sees nothing),PASS,FRESH_INDEPENDENT,evidence/staff-sync-ind2/visits/output.log
+C7-25,CP07,P1,M3-ACC-08; D-C01 (4 routes + 5th closed),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C7-26,CP07,P1,M3-ACC-07 (once-approved orders eligible),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (release-pending-orders 53/53)
+C7-27,CP07,P1,D-C02/05; M3-ACC-04 (reconcile & recover),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (legacy-first-order 20/20; guest-claim 28/28)
+C7-28,CP07,P1,D-C01 (replacement-request qualification),PASS,FRESH_INDEPENDENT,evidence/int-r1.json (retired-admission 18/18)
+C7-29,CP07,P1,M3-ACC-07 (money & workflows),PASS,AUTHOR_VERIFIED,CP07 financial.json (256726 paise; 9 receipts)
+C7-30,CP07,P1,M3-SYNC-04; M3-ACC-09 (traceability),PASS,FRESH_INDEPENDENT,evidence/int-grs-rerun.json (16/16) + int-r1.json
+C7-31,CP07,P3,G06 wording corrections,PASS,FRESH_INDEPENDENT,M3C_CP07_G06/evidence/G06.diff (lines 42 & 47 only)
+C7-32,CP07,P1,M3-G-RES-01 (protected resources/cleanup),PASS,FRESH_INDEPENDENT,evidence/db-before.json vs db-after.json + cleanup.json

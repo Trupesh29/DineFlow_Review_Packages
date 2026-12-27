@@ -1,0 +1,2270 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/c2f/apps/operations[39m
+
+ [31m❯[39m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx [2m([22m[2m8 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[33m 8150[2mms[22m[39m
+   [31m❯[39m an order from a phone that was never verified [2m(8)[22m
+[31m     [31m×[31m refused with APPROVED_CREDENTIAL_EXISTS: staff are told to reject it first, not to enter it yet[39m[33m 1078[2mms[22m[39m
+[31m     [31m×[31m refused with GUEST_CREDENTIAL_INVALID: staff are told to reject it first, not to enter it yet[39m[33m 1009[2mms[22m[39m
+[31m     [31m×[31m offers no way to verify the phone, and sends nothing about it[39m[33m 1007[2mms[22m[39m
+[31m     [31m×[31m suggests POS only once the rejection is on record[39m[33m 1012[2mms[22m[39m
+[31m     [31m×[31m whose rejection got no answer: waits for the server before suggesting anything[39m[33m 1009[2mms[22m[39m
+[31m     [31m×[31m that expired meanwhile: says so, and only then suggests POS[39m[33m 1016[2mms[22m[39m
+[31m     [31m×[31m that a colleague accepted after all: warns against entering it again[39m[33m 1009[2mms[22m[39m
+[31m     [31m×[31m is not what an ordinary refusal means[39m[33m 1007[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22mrefused with APPROVED_CREDENTIAL_EXISTS: staff are told to reject it first, not to enter it yet
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22mrefused with GUEST_CREDENTIAL_INVALID: staff are told to reject it first, not to enter it yet
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m press src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m28:32[22m[39m
+    [90m 26|[39m const settle = () => act(async () => void (await new Promise((r) => se…
+    [90m 27|[39m [35mconst[39m press [33m=[39m [35masync[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 28|[39m   fireEvent[33m.[39m[34mclick[39m([35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name }))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 29|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 30|[39m }[33m;[39m
+[90m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m63:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22moffers no way to verify the phone, and sends nothing about it
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m71:18[22m[39m
+    [90m 69|[39m
+    [90m 70|[39m   it('offers no way to verify the phone, and sends nothing about it', …
+    [90m 71|[39m     [35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name[33m:[39m [32m'Accept order'[39m })[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m 72|[39m     expect(screen.queryByText(/verify|reference|DF-AAAA/i)).not.toBeIn…
+    [90m 73|[39m     [35mawait[39m [34mpress[39m([32m'Accept order'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22msuggests POS only once the rejection is on record
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m press src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m28:32[22m[39m
+    [90m 26|[39m const settle = () => act(async () => void (await new Promise((r) => se…
+    [90m 27|[39m [35mconst[39m press [33m=[39m [35masync[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 28|[39m   fireEvent[33m.[39m[34mclick[39m([35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name }))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 29|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 30|[39m }[33m;[39m
+[90m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m78:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22mwhose rejection got no answer: waits for the server before suggesting anything
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m press src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m28:32[22m[39m
+    [90m 26|[39m const settle = () => act(async () => void (await new Promise((r) => se…
+    [90m 27|[39m [35mconst[39m press [33m=[39m [35masync[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 28|[39m   fireEvent[33m.[39m[34mclick[39m([35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name }))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 29|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 30|[39m }[33m;[39m
+[90m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m92:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22mthat expired meanwhile: says so, and only then suggests POS
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m press src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m28:32[22m[39m
+    [90m 26|[39m const settle = () => act(async () => void (await new Promise((r) => se…
+    [90m 27|[39m [35mconst[39m press [33m=[39m [35masync[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 28|[39m   fireEvent[33m.[39m[34mclick[39m([35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name }))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 29|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 30|[39m }[33m;[39m
+[90m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m102:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22mthat a colleague accepted after all: warns against entering it again
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m press src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m28:32[22m[39m
+    [90m 26|[39m const settle = () => act(async () => void (await new Promise((r) => se…
+    [90m 27|[39m [35mconst[39m press [33m=[39m [35masync[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 28|[39m   fireEvent[33m.[39m[34mclick[39m([35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name }))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 29|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 30|[39m }[33m;[39m
+[90m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m111:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx[2m > [22man order from a phone that was never verified[2m > [22mis not what an ordinary refusal means
+[31m[1mTestingLibraryElementError[22m[39m: Unable to find role="button" and name "Accept order"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+[90m [2m❯[22m waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:[2m163:27[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:[2m86:33[22m[39m
+[36m [2m❯[22m press src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m28:32[22m[39m
+    [90m 26|[39m const settle = () => act(async () => void (await new Promise((r) => se…
+    [90m 27|[39m [35mconst[39m press [33m=[39m [35masync[39m (name[33m:[39m string) [33m=>[39m {
+    [90m 28|[39m   fireEvent[33m.[39m[34mclick[39m([35mawait[39m screen[33m.[39m[34mfindByRole[39m([32m'button'[39m[33m,[39m { name }))[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m 29|[39m   [35mawait[39m [34msettle[39m()[33m;[39m
+    [90m 30|[39m }[33m;[39m
+[90m [2m❯[22m src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:[2m121:11[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 13:42:55
+[2m   Duration [22m 10.63s[2m (tests 78%, environment 11%, import 9%, transform 1%)[22m
+
+exit 1

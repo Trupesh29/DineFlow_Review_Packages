@@ -1,0 +1,38 @@
+{
+  "runType": "RESPONSIVE_QA",
+  "runId": "20261222T175439Z-0e30cebe",
+  "database": "dineflow_verify_m2g_resp_20261222t175439z_0e30ce",
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [
+        "dineflow-m2g-api-20261222t175439z_0e30cebe",
+        "dineflow-m2g-resp-20261222t175439z_0e30cebe"
+      ],
+      "volumes": [
+        "dineflow-m2g-apirt-20261222t175439z_0e30cebe"
+      ],
+      "networks": [
+        "dineflow-m2g-net-20261222t175439z_0e30cebe"
+      ],
+      "databases": [
+        "dineflow_verify_m2g_resp_20261222t175439z_0e30ce"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "finalStatus": "PASS",
+  "topology": {
+    "kind": "container-api",
+    "network": "dineflow-m2g-net-20261222t175439z_0e30cebe",
+    "subnet": "172.18.0.0/16",
+    "apiContainer": "dineflow-m2g-api-20261222t175439z_0e30cebe",
+    "apiUpstream": "api:3000",
+    "databaseHost": "dineflow-postgres-test:5432",
+    "runtimeVolume": "dineflow-m2g-apirt-20261222t175439z_0e30cebe",
+    "runtimeImage": "node:24.24.0-alpine",
+    "runtimeSourceSha": "72d1af49202b814451f3815f0b3b934964ded3cd"
+  }
+}

@@ -1,0 +1,270 @@
+[
+ {
+  "name": "MF-26-login-page-although-not-confirmed",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-26",
+  "edits": [
+   [
+    "      if (!confirmed) {\n        setWaiting(false);\n        return;\n      }\n",
+    ""
+   ]
+  ],
+  "failed": 14,
+  "by": [
+   "MF-26: no network: hidden and said so, kept over a reload, and done with Try again 1049ms",
+   "MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 1056ms",
+   "MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 1059ms",
+   "MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 1061ms",
+   "MF-26: the network comes back: it is finished without anybody pressing 1044ms",
+   "MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1062ms",
+   "MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1058ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the network comes back: it is finished without anybody pressing",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-26-any-401-counts",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "a 401 that is not the server",
+  "edits": [
+   [
+    " && (err.code === 'SESSION_EXPIRED' || err.code === 'UNAUTHENTICATED')",
+    ""
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 1036ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-26-note-only-in-the-page",
+  "file": "apps/operations/src/features/auth/signOutLock.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "kept over a reload",
+  "edits": [
+   [
+    "    localStorage.setItem(KEY, note);\n    own = null;\n  } catch {\n    visible = false;",
+    "    void KEY;\n  } catch {\n    visible = false;"
+   ],
+   [
+    "exclusively([KEY], (state) => state.set(KEY, note))",
+    "Promise.resolve()"
+   ]
+  ],
+  "failed": 10,
+  "by": [
+   "MF-26: no network: hidden and said so, kept over a reload, and done with Try again 60ms",
+   "MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 61ms",
+   "MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 60ms",
+   "MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 63ms",
+   "MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1063ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-26-note-on-disk-not-asked",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "as after a crash",
+  "edits": [
+   [
+    "    void recoverLock().finally(() => setLooked(true));",
+    "    void Promise.resolve().then(() => setLooked(true));\n    void recoverLock;"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1097ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-27-token-dropped-too-early",
+  "file": "packages/api-client/dist/client/api-client.js",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-27",
+  "edits": [
+   [
+    "        await this.request('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });\n        this.csrfToken = null;",
+    "        try {\n            await this.request('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });\n        }\n        finally {\n            this.csrfToken = null;\n        }"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-27: a failed sign-out keeps its security token (M3F-N-03) 6ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-27: a failed sign-out keeps its security token (M3F-N-03)"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-28-stopped-request-kept-as-unanswered",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-28",
+  "edits": [
+   [
+    "(refused(err) || err instanceof RequestNotSentError) && !repeated",
+    "refused(err) && !repeated"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-28: stopped by a sign-out before it left: nothing is on record, unless it is a repeat of an order that did leave 1142ms",
+   "src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx > what the browser kept > MF-28: stopped by a sign-out before it left: nothing is on record, unless it is a repeat of an order that did leave"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-29-waiting-payment-wakes-up",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-29",
+  "edits": [
+   [
+    "      queryClient.getMutationCache().clear(); // Those that wait for a network must not wake up for the next person.\n",
+    ""
+   ],
+   [
+    "    queryClient.getMutationCache().clear();\n    queryClient.removeQueries",
+    "    queryClient.removeQueries"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-29: a payment that waited for the network is not sent after a sign-out, for nobody 107ms",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-29: a payment that waited for the network is not sent after a sign-out, for nobody"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-30-late-answer-counts",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "brings nobody back",
+  "edits": [
+   [
+    "    if (era !== this.era) throw new DOMException('An answer from before.', 'AbortError');\n",
+    "    void era;\n"
+   ]
+  ],
+  "failed": 0,
+  "by": [],
+  "ran": true,
+  "caught": false,
+  "restored": true
+ },
+ {
+  "name": "MF-30-earlier-attempt-goes-on",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "an earlier attempt is given up",
+  "edits": [
+   [
+    "      attempt.current?.abort(); // An older answer could still take the cookies of the next person away.\n",
+    ""
+   ],
+   [
+    "    attempt.current?.abort();\n    attempt.current = null;",
+    "    attempt.current = null;"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away 145ms",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "CP16-MF-23-epoch-check-dropped",
+  "file": "apps/guest/src/lib/guestPrivacy.ts",
+  "cwd": "apps/guest",
+  "unit": [
+   "src"
+  ],
+  "expect": "does not put the CSRF token back",
+  "edits": [
+   [
+    "    if (getGuestPrivacyEpoch() !== startEpoch) {\n      queueMicrotask(() => removePrivateGuestQueries(qc));\n      return options.onStale();\n    }\n",
+    ""
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "does not put the CSRF token back after revocation 239ms",
+   "src/features/guest-access/pages/GuestCartPrivacy.test.tsx > a late answer cannot restore a revoked credential > does not put the CSRF token back after revocation"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

@@ -1,0 +1,125 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t133224z_a4d5921c", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/sessions/tests/guest-claim.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/w3/apps/api
+
+(node:13180) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"de2bc54c-4688-4084-820d-bb02c64f042b","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":163}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"95f022b8-5fc2-44fa-b6b8-eb28ba04b868","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":540}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"9d5a67d4-57ff-4299-b0fc-730c1c1b38aa","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":61}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"24574e01-b232-4329-a818-23ab63299447","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":260}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"8a370813-b248-425e-a553-78367f7cebaa","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":37}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"7faf8923-d395-4b74-992c-bb43a9536257","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":28}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"b9333959-1363-4728-9659-d061b168209c","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":174}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"f93ac139-8074-4da0-be67-71de88994a18","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":662}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"b8fa1fff-f13b-4ce0-831e-2e7d608f08a1","method":"GET","path":"/api/v1/guest/tables/tbl_yvA7ICqXWVTQT--c","statusCode":200,"durationMs":39}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"0c9e8f6d-4578-46ac-b54f-11619499658a","method":"POST","path":"/api/v1/staff/sessions/af883b9e-81df-4f4c-96bd-6506f60f4066/revoke-guest","statusCode":200,"durationMs":489}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"f27e4dc5-9101-446f-b734-feb48e097d83","method":"GET","path":"/api/v1/guest/tables/tbl_yvA7ICqXWVTQT--c","statusCode":200,"durationMs":48}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"86c4388c-4074-4eba-b41e-a3a465fcfbea","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":401,"durationMs":1213}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"7114945d-1754-42ee-aed2-fc0d523e9b4b","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":241}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"1613f6dd-0df2-4e2e-a433-2cecb4084bff","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":202}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"57b4eea0-0ad3-4cb3-b95d-8d9fd68682c1","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":170}
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts (28 tests | 1 failed) 55151ms
+   ❯ M3B CP03 direct guest claim (PostgreSQL integration) (28)
+     ❯ M3-I-ACC-07: an expired device keeps its place until staff release it (2)
+       × refuses everyone, the same browser included (expiry noticed) 5453ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:515:44
+    513|
+    514|   describe('M3-I-ACC-07: an expired device keeps its place until staff…
+    515|     it.each(['noticed', 'not yet noticed'])('refuses everyone, the sam…
+       |                                            ^
+    516|       const { table, visit } = await openTable();
+    517|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  19:02:38
+   Duration  58.30s (tests 95%, import 4%, transform 1%)
+
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\w3\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/sessions/tests/guest-claim.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

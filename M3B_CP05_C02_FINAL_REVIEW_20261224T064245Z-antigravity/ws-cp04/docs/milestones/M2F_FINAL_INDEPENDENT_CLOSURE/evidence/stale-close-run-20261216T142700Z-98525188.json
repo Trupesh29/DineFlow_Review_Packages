@@ -1,0 +1,37 @@
+{
+  "runId": "20261216T142700Z-98525188",
+  "gitSha": "efed3255781a48756105a2f8714785ba6f578c63",
+  "dataset": "ramanam",
+  "database": "dineflow_verify_m2fr_20261216t142700z_98525188",
+  "target": "run-owned disposable M2F reproduction database on test server port 5435",
+  "browserTestStatus": "FAIL_1",
+  "browserResult": {
+    "reproduction": "NOT_REACHED"
+  },
+  "testOutput": [
+    "[1/1] docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:32:1 › holds a committed old close response until a newer T1 session is visible",
+    "  1) docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:32:1 › holds a committed old close response until a newer T1 session is visible ",
+    "    Error: expect(received).toBe(expected) // Object.is equality",
+    "        at F:\\DineFlow\\docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:102:32",
+    "    Error Context: docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\evidence\\stale-close-playwright-20261216T142700Z-98525188\\stale-close-mutation-holds-97bd7-newer-T1-session-is-visible\\error-context.md",
+    "  1 failed",
+    "    docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:32:1 › holds a committed old close response until a newer T1 session is visible "
+  ],
+  "actualDatabaseProof": null,
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 2,
+      "containers": [
+        "dineflow-m2f-stale-20261216t142700z_98525188"
+      ],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fr_20261216t142700z_98525188"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "stageError": "Command failed: pnpm.cmd exec playwright test --config \"F:\\DineFlow\\docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\playwright.stale-close.config.mjs\" --workers=1 --output=\"F:\\DineFlow\\docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\evidence\\stale-close-playwright-20261216T142700Z-98525188\"\n(node:79272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+}

@@ -1,0 +1,76 @@
+{
+  "milestone": "M1-FC",
+  "auditedCommit": "f2f5fb04832e34ea2f4fdad368dc9b764641a611",
+  "date": "2026-12-13",
+  "verdict": "M1-FC PASS — Targeted corrections implemented and locally verified; ready for independent Codex re-verification.",
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "HIGH",
+      "status": "RESOLVED BY IMPLEMENTATION — REVERIFICATION PENDING",
+      "reverificationRequired": true,
+      "filesChanged": [
+        "apps/api/src/modules/auth/auth.service.ts",
+        "apps/api/src/modules/auth/security/login-rate-limiter.ts",
+        "apps/api/src/config/env.ts",
+        "apps/api/src/main.ts",
+        "infrastructure/nginx.conf"
+      ],
+      "tests": [
+        "apps/api/src/modules/auth/tests/auth.unit.test.ts",
+        "apps/api/src/modules/auth/tests/auth.int.test.ts"
+      ]
+    },
+    {
+      "id": "F-02",
+      "severity": "MEDIUM",
+      "status": "RESOLVED BY IMPLEMENTATION — REVERIFICATION PENDING",
+      "reverificationRequired": true,
+      "filesChanged": [
+        "apps/api/src/modules/auth/decorators/decorators.ts",
+        "apps/api/src/modules/auth/guards/auth.guards.ts",
+        "apps/api/src/modules/auth/auth.controller.ts"
+      ],
+      "tests": [
+        "apps/api/src/modules/auth/tests/auth.unit.test.ts"
+      ]
+    },
+    {
+      "id": "F-03",
+      "severity": "MEDIUM",
+      "status": "DEFERRED BY APPROVED SCOPE",
+      "reverificationRequired": true,
+      "filesChanged": [],
+      "notes": "No station-assignment write endpoints exist in M1; seed.ts verified same-restaurant only. Transactional + DB-level validation mandatory in M2."
+    },
+    {
+      "id": "F-04",
+      "severity": "HIGH",
+      "status": "RESOLVED BY IMPLEMENTATION — REVERIFICATION PENDING",
+      "reverificationRequired": true,
+      "filesChanged": [
+        "scripts/verify-m1fc-codex.mjs",
+        "tests/e2e/https-m1fc.spec.ts",
+        "tests/e2e/foundation.spec.ts"
+      ],
+      "tests": [
+        "pnpm test",
+        "pnpm test:int",
+        "tests/e2e/auth-m1c.spec.ts",
+        "tests/e2e/responsive-m1d.spec.ts",
+        "tests/e2e/foundation.spec.ts",
+        "tests/e2e/https-m1fc.spec.ts"
+      ]
+    },
+    {
+      "id": "F-05",
+      "severity": "LOW",
+      "status": "RESOLVED BY IMPLEMENTATION — REVERIFICATION PENDING",
+      "reverificationRequired": true,
+      "filesChanged": [
+        ".gitignore",
+        "compose.yaml"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3d\guest-visit.spec.ts:248:1 › @menu menu, photos, service, bill and receipt of one visit (5.3s)
+
+
+  1) tests\e2e\m3d\guest-visit.spec.ts:248:1 › @menu menu, photos, service, bill and receipt of one visit 
+
+    Error: page errors, console errors and server errors
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+      44 |   expect(opened.status).toBe(201);
+      45 | });
+    > 46 | test.afterEach(() => expect(problems, 'page errors, console errors and server errors').toEqual([]));
+         |                                                                                        ^
+      47 |
+      48 | async function newPage(browser: Browser, width: number) {
+      49 |   const context = await browser.newContext({ viewport: { width, height: 900 } });
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:46:88
+
+    Error Context: F:\DineFlow-Review-Packages\M3D_CP10_20261224T133258Z-claude\evidence\guest-visit-green\menu\artifacts\m3d-guest-visit--menu-menu-b1bae-ll-and-receipt-of-one-visit\error-context.md
+
+  1 failed
+    tests\e2e\m3d\guest-visit.spec.ts:248:1 › @menu menu, photos, service, bill and receipt of one visit 

@@ -1,0 +1,288 @@
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/verify-m2g-ownership.test.mjs scripts/verification/m2g/report-contract.test.mjs scripts/verification/m2g/actor-diagnostics.test.mjs scripts/verification/m2g/verify-m2g-scenario-contract.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/m1-tls.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (6.0012ms)
+✔ test configuration never inherits the persistent development database URL (1.9431ms)
+✔ production configuration is never supplemented from the local env file (2.0484ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (45.506ms)
+✔ normalizes /ops to the operations base path (9.1829ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (2.9207ms)
+✔ seed wrapper propagates a child failure exit code (0.1732ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.8445
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.9159ms)
+  ✔ missing OpenSSL everywhere throws (0.6561ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.5141ms)
+  ✔ OpenSSL major version below 3 throws (0.5371ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.34ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.3486ms)
+  ✔ version parser (0.8904ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (5.2497ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (433.8079ms)
+  ✔ the private key never appears in provenance (186.5955ms)
+  ✔ wrong SAN is rejected (192.9614ms)
+  ✔ missing localhost SAN is rejected (138.9042ms)
+  ✔ key mismatch is rejected (366.2004ms)
+  ✔ validity longer than 24h is rejected (147.4752ms)
+  ✔ RSA key below 2048 bits is rejected (89.934ms)
+  ✔ expired (not currently valid) certificate is rejected (123.4908ms)
+  ✔ pin mismatch is rejected (205.4382ms)
+  ✔ a corrupted certificate is rejected (128.5625ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.7682ms)
+✔ M1 offline TLS: generation and independent validation (2014.9194ms)
+(node:75476) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (1.4086ms)
+✔ report directory is required, owned, canonical and paired with screenshots (50.3749ms)
+✔ valid observed report contracts and post-cleanup finalization (66.0987ms)
+✔ missing, malformed and incomplete reports fail closed (17.7932ms)
+✔ console error and missing checkpoint fail closed (26.8348ms)
+✔ cleanup failure cannot finalize PASS (33.264ms)
+[verify:m2g:scenario] Shared API runtime cleanup: PASS ["dineflow-m2g-apirt-t"]
+[verify:m2g:scenario] Shared API runtime cleanup: FAIL []
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (5.1848ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.2669ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (2295.6841ms)
+✔ 4. container DATABASE_URL is derived only from a validated run-owned 5435 target (5.417ms)
+✔ 5. API trusted-proxy range must be one private run-network CIDR (/16../30) (0.7413ms)
+✔ 6. only run-owned verification resource names are accepted; protected names are refused (0.4702ms)
+✔ 7. container API environment is an explicit allow-list and never inherits arbitrary host variables (0.2019ms)
+✔ 8. registry removes containers before volumes before networks and reports volume failures (0.8053ms)
+✔ 9. API runtime volume is registered for cleanup before any build step can fail (0.496ms)
+✔ 10. scenario CLI always removes the shared runtime and fails closed on runtime cleanup failure (1.207ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-MeSzGB\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (169.3744ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (3.5291ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (2.7644ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (1.3706ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (5.7614ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (1.2104ms)
+✔ O01-O08: valid complete synthetic record, finalization, and deterministic index verification (77.7415ms)
+✔ O02: legitimate partial timeout record preserves unknown action timing without inventing cause (0.5072ms)
+✔ OBS-F01: integrity failure, same-size tamper, incomplete PRESENT, and absent/empty index cannot yield PASS (18.06ms)
+✔ OBS-F02: identity mismatch between metadata, artifactIndex, and entries is rejected (21.8675ms)
+✔ OBS-F03: cleanup fail-closed matrix across all primary and cleanup outcomes (26.4647ms)
+✔ OBS-F04: finalization contract, fault injection at boundaries, and collision preservation (149.1617ms)
+✔ OBS-F05: invocation isolation, Windows unsafe segments, and symlink/junction rejection (4.4939ms)
+✔ OBS-F06: privacy contract rejects freeform note/label and secret sentinels without echoing (0.6976ms)
+✔ OBS-F07: timing, real calendar dates, duration hierarchy, and outcome consistency (1.8037ms)
+✔ O04: separate invented HTTP/HTTPS labels maintain independent namespaces without network activity (47.6581ms)
+✔ O03/O07: RESTRICTED and NOT_COLLECTED remain explicit and cannot be promoted to PASS (3.4112ms)
+✔ OBS-R01: stale cached indexVerification is ignored; fresh rootDir verification or blocking INCOMPLETE required (15.8501ms)
+✔ OBS-R02: authoritative reader rejects artifact tamper/deletion and contradictory summary, preserves valid FAIL/INCOMPLETE (182.8786ms)
+✔ OBS-R03: case-insensitive reserved constituent names and case-only duplicate paths are rejected (9.4159ms)
+✔ OBS-R04: timing hierarchy enforces all known pairs including action <= stage when test is null (0.8272ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (6.9378ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (12.1867ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (5.6382ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (2130.9451ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (94.053ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (1.0242ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (231.6994ms)
+✔ IC03: distinct valid run/invocation identity and duplicate/mismatched rejection (13.6652ms)
+✔ IC04: invented HTTP/HTTPS labels produce independent namespaces with no cross-invocation artifact reuse (146.4838ms)
+✔ IC05: synthetic complete primary/evidence/cleanup PASS produces finalized authoritative PASS (76.5832ms)
+✔ IC06: synthetic primary FAIL/ERROR remains failure even if evidence complete; evidence error does not erase primary (73.2646ms)
+✔ IC07: synthetic TIMEOUT remains failure; unknown action timing null and no invented cause (79.1053ms)
+✔ IC08: required absent/empty/missing evidence cannot PASS under REQUIRE_INDEX (49.2427ms)
+✔ IC09: same-size tampered or deleted synthetic artifact cannot PASS; authoritative read rejects (78.2994ms)
+✔ IC10 & IC11: cleanup FAIL, UNKNOWN, and NOT_RUN block PASS (182.4076ms)
+✔ IC12: missing finalization record is rejected; partial package not authoritative (57.1225ms)
+✔ IC13: duplicate invocation/collision rejected and original bytes preserved (57.1157ms)
+✔ IC14: sensitive sentinel is not echoed in shared metadata, summaries, or errors (1.3038ms)
+✔ IC15: unauthorized diagnostic collection request rejected or represented RESTRICTED (47.0934ms)
+✔ IC16: unexecuted invocation accurately represented with null timings and no fabricated PASS (46.413ms)
+✔ R01-R04: resolveIntegratedOverallStatus enforces fail-closed outcome integration (0.3715ms)
+✔ R05: explicit foreign artifact invocation identity rejected; absent identity assigned (49.8366ms)
+✔ R06-R08: same-size mutation, deletion/resize, and caller descriptor mutation after completion rejected/isolated (73.4518ms)
+✔ R09-R11: duplicate completion, unexecuted-to-completed, early failure, and outside-scope selection (170.3348ms)
+✔ RR13 & RR17: both expected HTTP/HTTPS executed PASS with standard timing reports and cleanup PASS yield overall PASS (144.7642ms)
+✔ RR14 & RR18 & RR19: missing expected invocation, duplicate/wrong ID, or tampered timing-report.json blocks PASS (68.308ms)
+✔ RR15 & RR16 & RR22: observation exceptions never replace primary error, skip command, or block cleanup; unauthorized detailed collection stays RESTRICTED (42.2622ms)
+✔ RT-F02: clock, start/end, and reporting callback faults isolate primary command, preserve falsy/sentinel errors, and reach caller cleanup (1.6651ms)
+✔ RR05 & RR09 & RR10: genuine command boundary observations yield validated timing-report.json with null test/action (28.8463ms)
+✔ RR06 & RR07: missing, empty, or arbitrary hashed timing-report.json is rejected semantically (10.4085ms)
+✔ RR08: disallowed fields and secret sentinels are rejected without echoing (0.5935ms)
+✔ RR11: invalid UTC calendar dates, negative/nonfinite durations, and contradictory hierarchy rejected (1.1622ms)
+✔ RR12: unexecuted invocation cannot contain fabricated timings or emit PRESENT timing-report.json (1.4049ms)
+✔ RT-F01: terminal completed outcomes require valid endedAtUtc across validator, emitter, and reader (21.9856ms)
+ℹ tests 89
+ℹ suites 2
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2742.351
+
+[verify:m2] >>> Stage "m1_foundation_complete": pnpm verify:m1
+$ node scripts/verification/verify-m1.mjs
+[2026-12-25T06:20:17.822Z] === STAGE 1: PREFLIGHT ===
+[2026-12-25T06:20:17.823Z] $ git rev-parse HEAD
+[2026-12-25T06:20:17.859Z] $ pnpm -v
+[2026-12-25T06:20:18.354Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-25T06:20:18.422Z] $ docker context show
+[2026-12-25T06:20:18.478Z] Run ID: 20261225T062017Z-0bbd7db2 | Git SHA: 74c0753fde932b77abf9ebde396745a9d883c6dc | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-25T06:20:18.508Z] TLS toolkit: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026) at C:\Program Files\Git\mingw64\bin\openssl.exe (path) sha256=3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6
+[2026-12-25T06:20:18.508Z] $ docker compose up -d --wait
+[2026-12-25T06:20:18.640Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T06:20:18.759Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T06:20:18.884Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-25T06:20:18.899Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-25T06:20:18.900Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-25T06:20:18.900Z] $ git ls-files
+[2026-12-25T06:20:26.325Z] $ docker run --rm -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/clean-src-20261225T062017Z-0bbd7db2:/src:ro" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/pnpm-store:/pnpm-store" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+✓ Lockfile passes supply-chain policies (verified 27m ago)
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 518, reused 22, downloaded 0, added 0
+Progress: resolved 518, reused 79, downloaded 0, added 0
+Progress: resolved 518, reused 142, downloaded 0, added 0
+Progress: resolved 518, reused 218, downloaded 0, added 0
+Progress: resolved 518, reused 302, downloaded 0, added 0
+Progress: resolved 518, reused 353, downloaded 0, added 0
+Progress: resolved 518, reused 450, downloaded 0, added 0
+Progress: resolved 518, reused 510, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 518, reused 514, downloaded 0, added 16
+Progress: resolved 518, reused 515, downloaded 0, added 21
+Progress: resolved 518, reused 515, downloaded 0, added 46
+Progress: resolved 518, reused 515, downloaded 0, added 61
+Progress: resolved 518, reused 517, downloaded 0, added 72
+Progress: resolved 518, reused 517, downloaded 0, added 92
+Progress: resolved 518, reused 517, downloaded 0, added 132
+Progress: resolved 518, reused 517, downloaded 0, added 139
+Progress: resolved 518, reused 517, downloaded 0, added 154
+Progress: resolved 518, reused 517, downloaded 0, added 156
+Progress: resolved 518, reused 517, downloaded 0, added 170
+Progress: resolved 518, reused 517, downloaded 0, added 183
+Progress: resolved 518, reused 517, downloaded 0, added 187
+Progress: resolved 518, reused 517, downloaded 0, added 197
+Progress: resolved 518, reused 517, downloaded 0, added 201
+Progress: resolved 518, reused 517, downloaded 0, added 205
+Progress: resolved 518, reused 517, downloaded 0, added 206
+Progress: resolved 518, reused 517, downloaded 0, added 207
+Progress: resolved 518, reused 517, downloaded 0, added 212
+Progress: resolved 518, reused 517, downloaded 0, added 222
+Progress: resolved 518, reused 517, downloaded 0, added 235
+Progress: resolved 518, reused 517, downloaded 0, added 254
+Progress: resolved 518, reused 517, downloaded 0, added 276
+Progress: resolved 518, reused 517, downloaded 0, added 279
+Progress: resolved 518, reused 517, downloaded 0, added 285
+Progress: resolved 518, reused 517, downloaded 0, added 292
+Progress: resolved 518, reused 517, downloaded 0, added 295
+Progress: resolved 518, reused 517, downloaded 0, added 299
+Progress: resolved 518, reused 517, downloaded 0, added 302
+Progress: resolved 518, reused 517, downloaded 0, added 303
+Progress: resolved 518, reused 517, downloaded 0, added 309
+Progress: resolved 518, reused 517, downloaded 0, added 317
+Progress: resolved 518, reused 517, downloaded 0, added 323
+Progress: resolved 518, reused 517, downloaded 0, added 326
+Progress: resolved 518, reused 517, downloaded 0, added 329
+Progress: resolved 518, reused 517, downloaded 0, added 332
+Progress: resolved 518, reused 517, downloaded 0, added 336
+Progress: resolved 518, reused 517, downloaded 0, added 340
+Progress: resolved 518, reused 517, downloaded 0, added 342
+Progress: resolved 518, reused 517, downloaded 0, added 349
+Progress: resolved 518, reused 517, downloaded 0, added 355
+Progress: resolved 518, reused 517, downloaded 0, added 368
+Progress: resolved 518, reused 517, downloaded 0, added 389
+Progress: resolved 518, reused 517, downloaded 0, added 402
+Progress: resolved 518, reused 517, downloaded 0, added 416
+Progress: resolved 518, reused 517, downloaded 0, added 431
+Progress: resolved 518, reused 517, downloaded 0, added 446
+Progress: resolved 518, reused 517, downloaded 0, added 453
+Progress: resolved 518, reused 517, downloaded 0, added 457
+Progress: resolved 518, reused 517, downloaded 0, added 466
+Progress: resolved 518, reused 517, downloaded 0, added 475
+Progress: resolved 518, reused 517, downloaded 0, added 478
+Progress: resolved 518, reused 517, downloaded 0, added 479
+Progress: resolved 518, reused 517, downloaded 0, added 480
+Progress: resolved 518, reused 517, downloaded 0, added 481
+Progress: resolved 518, reused 517, downloaded 0, added 483
+Progress: resolved 518, reused 517, downloaded 0, added 486
+Progress: resolved 518, reused 517, downloaded 0, added 490
+Progress: resolved 518, reused 517, downloaded 0, added 495
+Progress: resolved 518, reused 517, downloaded 0, added 497
+Progress: resolved 518, reused 517, downloaded 0, added 500
+Progress: resolved 518, reused 517, downloaded 0, added 503
+Progress: resolved 518, reused 517, downloaded 0, added 507
+Progress: resolved 518, reused 517, downloaded 0, added 508
+Progress: resolved 518, reused 517, downloaded 0, added 510
+Progress: resolved 518, reused 517, downloaded 0, added 511
+Progress: resolved 518, reused 517, downloaded 0, added 512
+Progress: resolved 518, reused 517, downloaded 0, added 513
+Progress: resolved 518, reused 517, downloaded 0, added 514
+Progress: resolved 518, reused 517, downloaded 0, added 515
+Progress: resolved 518, reused 517, downloaded 1, added 515
+Progress: resolved 518, reused 517, downloaded 1, added 516
+Progress: resolved 518, reused 517, downloaded 1, added 517
+Progress: resolved 518, reused 517, downloaded 1, added 518
+Progress: resolved 518, reused 517, downloaded 1, added 518, done
+.../node_modules/@prisma/engines postinstall$ node scripts/postinstall.js
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../argon2@0.45.3/node_modules/argon2 install: Done
+.../node_modules/@prisma/engines postinstall: Done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../node_modules/prisma preinstall: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (555 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.30.1.
+Changelog: https://pnpm.io/v/12.30.1
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+✓ Lockfile passes supply-chain policies (555 entries in 4.3s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 5.2s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 336ms
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+$ eslint apps packages

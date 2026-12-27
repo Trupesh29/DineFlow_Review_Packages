@@ -1,0 +1,116 @@
+{
+ "workspace": "mw",
+ "database": "dineflow_verify_int_20261224t163113z_ef3e3d38",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 1,
+  "failed": 17,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/pos-orders.int.test.ts",
+   "startedAt": "2026-12-24T16:31:16.206Z",
+   "seconds": 19,
+   "exit": 1,
+   "passed": 1,
+   "failed": 17,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: waiter: one complete order",
+     "message": "AssertionError: expected 403 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: manager: one complete order",
+     "message": "AssertionError: expected 403 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: owner: one complete order",
+     "message": "AssertionError: expected 403 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: kitchen, cashier, guest, nobody and another restaurant are refused and write nothing",
+     "message": "AssertionError: expected [ 403 ] to deeply equal [ 401 ]",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) for which visit M3-I-POS-04: in checkout, paid and closed: refused, and nothing is written",
+     "message": "AssertionError: expected 403 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) for which visit ME-09: checkout against the order, both ways round, ten times each: all of it or nothing",
+     "message": "Error: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) for which visit ME-09: closing the visit against the order, both ways round, ten times each: all of it or nothing",
+     "message": "Error: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a price in the request is refused, not used",
+     "message": "AssertionError: expected [ 403, 'AUTHORIZATION_POLICY_INVALID' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a line amount in the request is refused, not used",
+     "message": "AssertionError: expected [ 403, 'AUTHORIZATION_POLICY_INVALID' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a total in the request is refused, not used",
+     "message": "AssertionError: expected [ 403, 'AUTHORIZATION_POLICY_INVALID' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a tax in the request is refused, not used",
+     "message": "AssertionError: expected [ 403, 'AUTHORIZATION_POLICY_INVALID' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: another table in the request is refused, not used",
+     "message": "AssertionError: expected [ 403, 'AUTHORIZATION_POLICY_INVALID' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) at which price ME-20: a guest order being accepted and a staff order, both ways round, five times each: the bill is their sum",
+     "message": "Error: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) once for each key M3-S19: the same request twenty times at once is one order; nobody is told of a second",
+     "message": "AssertionError: expected { orders: +0, tasks: +0, …(5) } to deeply equal { orders: 1, tasks: 1, …(5) }",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) once for each key M3-S19: the same key with other dishes is refused; another key is another order; another visit has its own keys",
+     "message": "AssertionError: expected 403 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) once for each key a key whose record is long past its hour still finds its order, also after the visit has closed for ordering",
+     "message": "AssertionError: expected 409 to be less than 300",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) once for each key once a check has said \"not received\", the late request cannot place it any more",
+     "message": "AssertionError: expected 403 to be 409 // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

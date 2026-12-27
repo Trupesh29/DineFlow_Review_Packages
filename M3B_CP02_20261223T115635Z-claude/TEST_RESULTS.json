@@ -1,0 +1,368 @@
+{
+ "original": {
+  "QR integration tests": "7 failed, 6 passed of 13",
+  "log": "evidence/int-original.log",
+  "seatedGuest": {
+   "label": "original",
+   "before": {
+    "version": 2,
+    "locatorHash": "b55ffce17f5065b32d7ea531fb701797",
+    "visit": "OPEN",
+    "audit": 3,
+    "outbox": 1,
+    "orders": 0
+   },
+   "rotation": {
+    "status": 200
+   },
+   "after": {
+    "version": 3,
+    "locatorHash": "877c6443053f13364313ae97b90787b1",
+    "visit": "OPEN",
+    "audit": 4,
+    "outbox": 1,
+    "orders": 0
+   },
+   "guestOrder": {
+    "status": 409,
+    "code": "STALE_VISIT_CONTEXT"
+   },
+   "guestReload": 404,
+   "final": {
+    "version": 3,
+    "locatorHash": "877c6443053f13364313ae97b90787b1",
+    "visit": "OPEN",
+    "audit": 4,
+    "outbox": 1,
+    "orders": 0
+   }
+  }
+ },
+ "candidate": {
+  "seatedGuest": {
+   "label": "corrected",
+   "before": {
+    "version": 2,
+    "locatorHash": "b55ffce17f5065b32d7ea531fb701797",
+    "visit": "OPEN",
+    "audit": 3,
+    "outbox": 1,
+    "orders": 0
+   },
+   "rotation": {
+    "status": 409,
+    "code": "TABLE_HAS_ACTIVE_VISIT"
+   },
+   "after": {
+    "version": 2,
+    "locatorHash": "b55ffce17f5065b32d7ea531fb701797",
+    "visit": "OPEN",
+    "audit": 3,
+    "outbox": 1,
+    "orders": 0
+   },
+   "guestOrder": {
+    "status": 201
+   },
+   "guestReload": 200,
+   "final": {
+    "version": 2,
+    "locatorHash": "b55ffce17f5065b32d7ea531fb701797",
+    "visit": "OPEN",
+    "audit": 5,
+    "outbox": 2,
+    "orders": 1
+   }
+  },
+  "API unit": "51 of 51 (17 new)",
+  "API integration, full suite": "82 of 82 (13 new)",
+  "operations components": "41 of 41 (10 new, 26 CP01)",
+  "guest components": "69 of 69",
+  "types and lint": "clean",
+  "verification harness tests": "109 of 109 in a complete copy",
+  "QR browser tests": [
+   {
+    "tag": "test",
+    "startedAt": "2026-12-23T12:12:13.194Z",
+    "finishedAt": "2026-12-23T12:12:51.841Z",
+    "exit": 0
+   },
+   {
+    "tag": "permanent",
+    "startedAt": "2026-12-23T12:13:12.524Z",
+    "finishedAt": "2026-12-23T12:13:43.154Z",
+    "exit": 0
+   },
+   {
+    "tag": "print",
+    "startedAt": "2026-12-23T12:14:00.999Z",
+    "finishedAt": "2026-12-23T12:14:48.647Z",
+    "exit": 0
+   },
+   {
+    "tag": "rotate",
+    "startedAt": "2026-12-23T12:15:06.963Z",
+    "finishedAt": "2026-12-23T12:15:48.700Z",
+    "exit": 0
+   },
+   {
+    "tag": "states",
+    "startedAt": "2026-12-23T12:16:02.152Z",
+    "finishedAt": "2026-12-23T12:17:04.041Z",
+    "exit": 0
+   },
+   {
+    "tag": "missing",
+    "startedAt": "2026-12-23T12:17:16.653Z",
+    "finishedAt": "2026-12-23T12:17:47.478Z",
+    "exit": 0
+   },
+   {
+    "tag": "reach",
+    "startedAt": "2026-12-23T12:18:02.645Z",
+    "finishedAt": "2026-12-23T12:18:35.667Z",
+    "exit": 0
+   },
+   {
+    "tag": "states",
+    "startedAt": "2026-12-23T12:19:16.504Z",
+    "finishedAt": "2026-12-23T12:19:47.990Z",
+    "exit": 0
+   }
+  ],
+  "CP01 and older browser specs": [
+   {
+    "name": "m2a",
+    "spec": "tests/e2e/m2a-owner-config.spec.ts",
+    "startedAt": "2026-12-23T12:27:26.659Z",
+    "finishedAt": "2026-12-23T12:27:34.854Z",
+    "exit": 0,
+    "passed": 2
+   },
+   {
+    "name": "m2b",
+    "spec": "tests/e2e/m2b-sessions-guest.spec.ts",
+    "startedAt": "2026-12-23T12:27:38.660Z",
+    "finishedAt": "2026-12-23T12:27:43.896Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "path1",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "path1",
+    "startedAt": "2026-12-23T12:26:11.713Z",
+    "finishedAt": "2026-12-23T12:26:16.937Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "path2",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "path2",
+    "startedAt": "2026-12-23T12:26:20.664Z",
+    "finishedAt": "2026-12-23T12:26:24.545Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "path3",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "path3",
+    "startedAt": "2026-12-23T12:26:28.129Z",
+    "finishedAt": "2026-12-23T12:26:33.145Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "path3b",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "path3b",
+    "startedAt": "2026-12-23T12:26:36.548Z",
+    "finishedAt": "2026-12-23T12:26:41.539Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "stale",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "stale",
+    "startedAt": "2026-12-23T12:26:44.933Z",
+    "finishedAt": "2026-12-23T12:26:49.840Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "lost",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "lost",
+    "startedAt": "2026-12-23T12:26:52.652Z",
+    "finishedAt": "2026-12-23T12:26:58.596Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "discard",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "discard",
+    "startedAt": "2026-12-23T12:27:01.944Z",
+    "finishedAt": "2026-12-23T12:27:07.279Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "access",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "access",
+    "startedAt": "2026-12-23T12:27:10.521Z",
+    "finishedAt": "2026-12-23T12:27:14.647Z",
+    "exit": 0,
+    "passed": 1
+   },
+   {
+    "name": "widths",
+    "spec": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+    "tag": "widths",
+    "startedAt": "2026-12-23T12:27:17.420Z",
+    "finishedAt": "2026-12-23T12:27:22.788Z",
+    "exit": 0,
+    "passed": 1
+   }
+  ],
+  "M2 scenarios": [
+   {
+    "id": "T1",
+    "result": "PASS",
+    "payments": [
+     "EFFECTIVE CASH 44100"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T2",
+    "result": "PASS",
+    "payments": [
+     "EFFECTIVE UPI_EXTERNAL 44100"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T3",
+    "result": "PASS",
+    "payments": [
+     "EFFECTIVE CASH 16800"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T4",
+    "result": "PASS",
+    "payments": [
+     "FAILED UPI_EXTERNAL 23100",
+     "EFFECTIVE CASH 13650",
+     "EFFECTIVE CARD_EXTERNAL 23100"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T5",
+    "result": "PASS",
+    "payments": [
+     "EFFECTIVE CARD_EXTERNAL 65100"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T6",
+    "result": "PASS",
+    "payments": [
+     "EFFECTIVE CASH 16800",
+     "EFFECTIVE UPI_EXTERNAL 14176"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T7",
+    "result": "PASS",
+    "payments": [
+     "EFFECTIVE CASH 18900"
+    ],
+    "http5xx": 0
+   },
+   {
+    "id": "T8",
+    "result": "PASS",
+    "payments": null,
+    "http5xx": 0
+   }
+  ],
+  "commands": [
+   {
+    "name": "api-unit",
+    "command": "pnpm run test",
+    "startedAt": "2026-12-23T12:20:02Z",
+    "finishedAt": "2026-12-23T12:20:13Z",
+    "exit": 0
+   },
+   {
+    "name": "guest-unit",
+    "command": "node node_modules/vitest/vitest.mjs run",
+    "startedAt": "2026-12-23T12:20:13Z",
+    "finishedAt": "2026-12-23T12:20:36Z",
+    "exit": 0
+   },
+   {
+    "name": "guest-types",
+    "command": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit --incremental false",
+    "startedAt": "2026-12-23T12:20:37Z",
+    "finishedAt": "2026-12-23T12:20:43Z",
+    "exit": 0
+   },
+   {
+    "name": "ops-unit",
+    "command": "node node_modules/vitest/vitest.mjs run",
+    "startedAt": "2026-12-23T12:20:43Z",
+    "finishedAt": "2026-12-23T12:20:56Z",
+    "exit": 0
+   },
+   {
+    "name": "ops-types",
+    "command": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit --incremental false",
+    "startedAt": "2026-12-23T12:20:56Z",
+    "finishedAt": "2026-12-23T12:21:05Z",
+    "exit": 0
+   },
+   {
+    "name": "lint",
+    "command": "node node_modules/eslint/bin/eslint.js apps packages",
+    "startedAt": "2026-12-23T12:21:05Z",
+    "finishedAt": "2026-12-23T12:21:24Z",
+    "exit": 0
+   },
+   {
+    "name": "api-integration-full",
+    "command": "bash F:/DineFlow-Review-Packages/M3B_CP02_20261223T115635Z-claude/tools/int.sh C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/ws F:/DineFlow-Review-Packages/M3B_CP02_20261223T115635Z-claude/evidence/regression/api-integration-output.log",
+    "startedAt": "2026-12-23T12:21:24Z",
+    "finishedAt": "2026-12-23T12:25:26Z",
+    "exit": 0
+   }
+  ]
+ },
+ "notAccepted": [
+  {
+   "run": "Harness tests in an incomplete copy",
+   "result": "5 of 105 failed",
+   "cause": "The scratch copy had no .git, .verification-cache or docs. The same tests pass, 109 of 109, once those are present",
+   "evidence": [
+    "evidence/regression/harness-tests.log",
+    "evidence/regression/harness-tests-complete-copy.log"
+   ]
+  }
+ ],
+ "notRun": [
+  "Phone scan of a code (M3-PH01)",
+  "Printing on paper and the real print dialog",
+  "Full M1 and M2 gates",
+  "M3-T01 (needs CP03)"
+ ]
+}

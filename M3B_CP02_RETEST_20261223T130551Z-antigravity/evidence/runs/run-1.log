@@ -1,0 +1,353 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t130718z_9e521163", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/restaurant/tests/qr-management.int.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mF:/DineFlow-Review-Packages/M3B_CP02_RETEST_20261223T130551Z-antigravity/ws/apps/api[39m
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"9a1f9d91-aa38-4a02-a6d4-13f5f4885814","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":250}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"ab22176e-1bce-401b-b8be-d98bb55c35bd","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":233}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is OPEN and changes nothing
+[22m[39m{"level":"info","requestId":"ab80f1ce-12e4-4c26-bc88-b57aac069a28","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":49}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is OPEN and changes nothing
+[22m[39m{"level":"info","requestId":"9e6d1230-8bec-4e75-acfb-d2eee3121d7d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":65}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is OPEN and changes nothing
+[22m[39m{"level":"info","requestId":"88d00778-6ab7-4e1b-8e30-4055fee02223","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":52}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is OPEN and changes nothing
+[22m[39m{"level":"info","requestId":"904d9db3-54c7-46e2-986f-0b8ceec523db","method":"POST","path":"/api/v1/admin/tables/36af6b30-ebd0-4347-805b-ab58cbf4d57f/rotate-qr","statusCode":409,"durationMs":35}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is OPEN and changes nothing
+[22m[39m{"level":"info","requestId":"3276496d-fc1f-457c-934a-29271cd7fa36","method":"GET","path":"/api/v1/guest/tables/tbl__kyKmTNPh9u5OJHF","statusCode":200,"durationMs":13}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is CLOSING and changes nothing
+[22m[39m{"level":"info","requestId":"e7f1c1a6-bc03-470d-a3e7-29fd54df2679","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":33}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is CLOSING and changes nothing
+[22m[39m{"level":"info","requestId":"2abc77be-29ba-4a1f-a96d-f30424568874","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":52}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is CLOSING and changes nothing
+[22m[39m{"level":"info","requestId":"aaee09bf-2f5a-4266-b31c-ced42b430355","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":36}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is CLOSING and changes nothing
+[22m[39m{"level":"info","requestId":"c36d0078-ef73-4ce8-9bda-6881ea024c4a","method":"POST","path":"/api/v1/admin/tables/2628e255-a476-4ec5-9abc-88459e2c5785/rotate-qr","statusCode":409,"durationMs":28}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses while the visit is CLOSING and changes nothing
+[22m[39m{"level":"info","requestId":"2135a857-fe01-4905-8e03-6041cc4edb30","method":"GET","path":"/api/v1/guest/tables/tbl_5SGifoxBLS-7V_Vw","statusCode":200,"durationMs":10}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses even when the guest device of the visit has expired
+[22m[39m{"level":"info","requestId":"3a1343eb-96c5-46ba-9598-52f8e14dcadc","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":31}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses even when the guest device of the visit has expired
+[22m[39m{"level":"info","requestId":"c29d2c2a-3a82-48e6-8440-563e7b8857f6","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":50}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses even when the guest device of the visit has expired
+[22m[39m{"level":"info","requestId":"34518224-3fc4-40ca-bcce-f97adfae6472","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-02: rotation during an active visit (F-NEW-05)[2m > [22m[2mrefuses even when the guest device of the visit has expired
+[22m[39m{"level":"info","requestId":"81ead58a-dda5-4174-a3e4-58ef80859f37","method":"POST","path":"/api/v1/admin/tables/e671efa5-f282-4515-8dbf-d088906695ee/rotate-qr","statusCode":409,"durationMs":24}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2ma refused rotation is unchanged even when the dispatcher delivers an earlier event in between
+[22m[39m{"level":"info","requestId":"39b41d2e-2655-4c58-b816-64c62c8b5edf","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":46}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2ma refused rotation is unchanged even when the dispatcher delivers an earlier event in between
+[22m[39m{"level":"info","requestId":"21dab216-a2ee-4561-a57c-d51fa390ed15","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":70}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2ma refused rotation is unchanged even when the dispatcher delivers an earlier event in between
+[22m[39m{"level":"info","requestId":"0b776a27-695d-4514-8290-127b830a61df","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2ma refused rotation is unchanged even when the dispatcher delivers an earlier event in between
+[22m[39m{"level":"info","requestId":"961bb526-10c7-46e4-85e1-4ae93fa841ee","method":"POST","path":"/api/v1/admin/tables/f77f7c0a-702f-4d1e-a972-aa3589f0e81e/rotate-qr","statusCode":409,"durationMs":25}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2mignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+[22m[39m{"level":"info","requestId":"0c85edb5-9ac0-48d6-82d5-1a9fe3ad0544","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":30}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2mignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+[22m[39m{"level":"info","requestId":"cc5a4d7e-1950-426f-9117-0f1d06f06594","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":45}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2mignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+[22m[39m{"level":"info","requestId":"02435d7f-3e9b-4d70-8a4a-a9364baea32e","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":28}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2mignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+[22m[39m{"level":"info","requestId":"8869be88-dbd7-4881-87c4-15cb279d33d1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2mnotices every kind of real change
+[22m[39m{"level":"info","requestId":"a46134f9-7508-4938-98fe-f493db42585d","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":27}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01: what the before and after comparison can see[2m > [22m[2mnotices every kind of real change
+[22m[39m{"level":"info","requestId":"74217080-f4fe-47cb-afeb-3c2c1221695c","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":36}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mvisit first: rotation is refused and the visit keeps its locator
+[22m[39m{"level":"info","requestId":"b7c1e886-20e6-4a68-a29a-b1cdd361f642","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":21}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mvisit first: rotation is refused and the visit keeps its locator
+[22m[39m{"level":"info","requestId":"e7949ec6-f17c-48e8-baf8-991f1719704e","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":98}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mvisit first: rotation is refused and the visit keeps its locator
+[22m[39m{"level":"info","requestId":"fd2a201e-49ad-4f38-8e52-0edfdd779dd4","method":"POST","path":"/api/v1/admin/tables/c111b1fe-a9c2-4eef-a58f-103bae425f1f/rotate-qr","statusCode":409,"durationMs":59}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mvisit first: rotation is refused and the visit keeps its locator
+[22m[39m{"level":"info","requestId":"9436171e-6684-4641-986a-7e4056391f70","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":19}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mvisit first: rotation is refused and the visit keeps its locator
+[22m[39m{"level":"info","requestId":"a0c84d1f-dc30-40d1-9817-08b22aa09d00","method":"GET","path":"/api/v1/guest/tables/tbl_HYstA-fUZY3CwKmN","statusCode":200,"durationMs":9}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"414d1114-2c41-4aeb-9790-63dd5a695009","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"21d0fc6d-d9dc-456e-a10a-576e3568764e","method":"POST","path":"/api/v1/admin/tables/ffb81af4-b8cf-42e3-95ea-8b643dc46730/rotate-qr","statusCode":200,"durationMs":72}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"4c2e43d8-66cb-48b5-b37d-fc813c68121a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"e2961201-1af6-4518-b8ce-99b5e5de1f11","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":21}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"4d4e66d1-a9b9-4b7c-a453-d52b5c68ef16","method":"GET","path":"/api/v1/guest/tables/tbl_KGMSZ2n7F67PSkU0","statusCode":404,"durationMs":2}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"23d07762-ca8d-466c-a95b-2b53bb6afa24","method":"GET","path":"/api/v1/guest/tables/tbl_JtFJJV5OYdPODY85","statusCode":200,"durationMs":11}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"5c29b758-17db-4188-a5ea-7dd86e97fe8c","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":404,"durationMs":5}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mrotation first: the visit opens on the new locator and the old one is dead
+[22m[39m{"level":"info","requestId":"1b17e9d9-2ef7-43fd-852c-b5996fda2f53","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":11}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mtwo rotations from the same page: one succeeds, with one audit record
+[22m[39m{"level":"info","requestId":"8eaa1c89-4024-49b1-808d-ecc6c705e739","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":26}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mtwo rotations from the same page: one succeeds, with one audit record
+[22m[39m{"level":"info","requestId":"807712c5-7bf7-43ad-b1ed-58b2a0ca5d3e","method":"POST","path":"/api/v1/admin/tables/2e7af066-b0d6-4c8f-8647-ee0d14ac87a8/rotate-qr","statusCode":200,"durationMs":78}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mtwo rotations from the same page: one succeeds, with one audit record
+[22m[39m{"level":"info","requestId":"ed50f094-c849-4506-b483-650db44a417d","method":"POST","path":"/api/v1/admin/tables/2e7af066-b0d6-4c8f-8647-ee0d14ac87a8/rotate-qr","statusCode":409,"durationMs":46}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-03: rotation against opening a visit, both orders[2m > [22m[2mtwo rotations from the same page: one succeeds, with one audit record
+[22m[39m{"level":"info","requestId":"e9bfc2c4-4295-475d-a4d8-7bf2b79e632f","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":17}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mgives a new locator, retires the old one and records who and why, but never the locator
+[22m[39m{"level":"info","requestId":"1ebb3973-14e5-4593-a427-db620a5dd7ef","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":22}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mgives a new locator, retires the old one and records who and why, but never the locator
+[22m[39m{"level":"info","requestId":"45e52313-4b92-4258-9c13-c289ac85330d","method":"POST","path":"/api/v1/admin/tables/7f1ad3ef-4890-4946-9c17-37d9921f65b9/rotate-qr","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mgives a new locator, retires the old one and records who and why, but never the locator
+[22m[39m{"level":"info","requestId":"c2fa866d-9b82-4fe4-85f4-8e787b9340af","method":"GET","path":"/api/v1/guest/tables/tbl_bXbL2k_v4ID__jBY","statusCode":404,"durationMs":2}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mgives a new locator, retires the old one and records who and why, but never the locator
+[22m[39m{"level":"info","requestId":"bdbbcb8e-caeb-4235-b5ca-248a4c082196","method":"GET","path":"/api/v1/guest/tables/tbl_IYOb5PzJoNgoMDsE","statusCode":200,"durationMs":7}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"74f3950f-a4ab-4ff2-92a5-27d0b57d0e26","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"c03f4eea-4b60-46d1-8518-c7d1a98ff862","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":225}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"71184003-04bf-4fc9-96af-15430f1d0ff6","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":228}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"5a7d6784-1fd5-41dd-a41f-d7ed84196cbd","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":234}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"3b2dc0cc-e80e-40a9-a35e-f7f1101fa160","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":403,"durationMs":13}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"61231739-67f9-4468-916e-3ff654e00ea7","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":403,"durationMs":12}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"90e42ad3-6e0f-4ffb-877b-35dc3cc3ae02","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":403,"durationMs":13}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"93f371d2-bf0f-4911-abee-511c8c45e334","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":403,"durationMs":13}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"dbf9d80c-b1f9-4d54-97ba-930da3f1a105","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":401,"durationMs":1}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"af177833-6fee-4ac9-ac19-12963507f968","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":401,"durationMs":1}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"2a807235-332c-4cc2-8dc1-f44ac25e782e","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":403,"durationMs":15}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"0668e6b9-d2f0-4499-a851-90bbc4fc1689","method":"POST","path":"/api/v1/admin/tables/00000000-0000-4000-8000-000000000000/rotate-qr","statusCode":404,"durationMs":17}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"61f7263e-26e2-4401-a955-71f85679508a","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":400,"durationMs":14}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mrotation when no visit is active[2m > [22m[2mis refused for everyone but the owner, and without the CSRF token
+[22m[39m{"level":"info","requestId":"6ef47d2a-e951-4e09-b2e4-130dbe542b02","method":"POST","path":"/api/v1/admin/tables/ec839214-97d1-4e58-8676-4ca7d012e616/rotate-qr","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mgives each new table its own opaque locator and an address on the guest site
+[22m[39m{"level":"info","requestId":"b22a45c9-824f-46d7-bca0-c10fb57fa4b6","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mgives each new table its own opaque locator and an address on the guest site
+[22m[39m{"level":"info","requestId":"2bf590b3-eff3-412e-9856-de3a2f4d17e9","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":26}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mgives each new table its own opaque locator and an address on the guest site
+[22m[39m{"level":"info","requestId":"a82ef2a0-778b-4079-a3fc-147f8aa9153e","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":21}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mgives each new table its own opaque locator and an address on the guest site
+[22m[39m{"level":"info","requestId":"57c6bd06-0a08-4bf7-a0f7-4acfff9ad7df","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mgives no address, rather than a guessed one, when none is configured
+[22m[39m{"level":"info","requestId":"d177f930-9076-43dd-a6ca-a86c913ee4d6","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":28}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mgives no address, rather than a guessed one, when none is configured
+[22m[39m{"level":"info","requestId":"1f1693a0-4ce0-454f-8247-af9fedd6a945","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":16}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"a7a181bf-f0bb-49db-9ba2-13dd2bdaf508","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"926cee45-8736-4cce-b3d4-502d2e7ed589","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":43}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"183b3886-af0b-40e9-b62d-942c04634071","method":"GET","path":"/api/v1/guest/tables/tbl_Gup6lih1kFSZ5hnd","statusCode":200,"durationMs":9}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"c4b9d2a8-1ee8-47e5-b46f-7d65d6d93444","method":"GET","path":"/api/v1/guest/tables/tbl_Gup6lih1kFSZ5hnd","statusCode":200,"durationMs":8}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"ebdecd79-cf4d-416c-b5ee-32ab3bf54106","method":"POST","path":"/api/v1/staff/sessions/959f939c-2537-4650-a455-155ecf156a43/close","statusCode":200,"durationMs":83}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"0f404393-5442-4b36-9beb-5ffc457ce61c","method":"GET","path":"/api/v1/guest/tables/tbl_Gup6lih1kFSZ5hnd","statusCode":200,"durationMs":8}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"365e6e5a-1ef8-4bf5-96a7-a4fd18d6b567","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"b2897d22-3f77-4f74-9ff0-4801302badee","method":"POST","path":"/api/v1/staff/tables/620a21a7-fabb-43cf-966c-92bd8fcc93d5/mark-clean","statusCode":200,"durationMs":34}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"5861f3d5-79fb-4b99-8c5f-e1d60532b6a1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":38}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"814d49d0-1074-48de-b5a1-1dca9d338e7c","method":"GET","path":"/api/v1/guest/tables/tbl_Gup6lih1kFSZ5hnd","statusCode":200,"durationMs":11}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"e5b5cf83-7306-4c82-9c0b-a9673503c215","method":"GET","path":"/api/v1/guest/tables/tbl_Gup6lih1kFSZ5hnd","statusCode":200,"durationMs":6}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"94d61ac3-7d38-4a39-beae-0f959933cf53","method":"POST","path":"/api/v1/staff/sessions/e39b1ba6-cf98-454f-9eb4-4047ce1559b1/close","statusCode":200,"durationMs":64}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"e2a8edb9-c3da-403d-b4dd-b77fde37714f","method":"GET","path":"/api/v1/guest/tables/tbl_Gup6lih1kFSZ5hnd","statusCode":200,"durationMs":7}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"c45446ac-73a9-4532-be6d-0a58cd82a47e","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":21}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"0fb36b5a-31b6-4f55-b051-636a550e5103","method":"POST","path":"/api/v1/staff/tables/620a21a7-fabb-43cf-966c-92bd8fcc93d5/mark-clean","statusCode":200,"durationMs":30}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mkeeps the same locator through a visit, checkout, closure, cleaning and the next visit
+[22m[39m{"level":"info","requestId":"67682b39-8d3f-4be2-bb93-86f9a800bb61","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mblocks a disabled table and restores the same locator when it is enabled again
+[22m[39m{"level":"info","requestId":"9d398843-cc28-4461-86c6-7c4bc8e8d0d3","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":29}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mblocks a disabled table and restores the same locator when it is enabled again
+[22m[39m{"level":"info","requestId":"31721083-28b7-41ae-b68e-80e3eb8cd259","method":"PATCH","path":"/api/v1/admin/tables/fd9f22bb-a1bd-4b55-bfc4-e4e50f4165a8","statusCode":200,"durationMs":41}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mblocks a disabled table and restores the same locator when it is enabled again
+[22m[39m{"level":"info","requestId":"786116ed-925b-4859-82c2-32e08b002a6a","method":"GET","path":"/api/v1/guest/tables/tbl_RXZsqFtk9Ue39lTl","statusCode":404,"durationMs":6}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mblocks a disabled table and restores the same locator when it is enabled again
+[22m[39m{"level":"info","requestId":"a861ddd4-6822-4dd4-9c22-ea3f75f8c257","method":"PATCH","path":"/api/v1/admin/tables/fd9f22bb-a1bd-4b55-bfc4-e4e50f4165a8","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-01: locators and guest addresses[2m > [22m[2mblocks a disabled table and restores the same locator when it is enabled again
+[22m[39m{"level":"info","requestId":"143e36f6-de6b-4224-a3a9-70181b3ac13e","method":"GET","path":"/api/v1/guest/tables/tbl_RXZsqFtk9Ue39lTl","statusCode":200,"durationMs":6}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"eddc4d5a-7172-4a02-b98e-e82507e33c02","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":27}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"0b0876c5-7b58-40c5-99bc-387c9179a0b4","method":"GET","path":"/api/v1/guest/tables/tbl_H8PS2Gc5Y5ZH6Ywk","statusCode":200,"durationMs":7}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"867a1f37-885d-4a9d-9d47-20a6fabbc004","method":"GET","path":"/api/v1/guest/menu?qrId=tbl_H8PS2Gc5Y5ZH6Ywk","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"da826714-0501-4c60-8e46-efd01f8d77ca","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":40}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"59e6b399-2dd1-4b81-8491-9301edbdf0be","method":"GET","path":"/api/v1/guest/tables/tbl_H8PS2Gc5Y5ZH6Ywk","statusCode":200,"durationMs":8}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"ea15d0bb-07de-4231-9efb-0264f7078abb","method":"GET","path":"/api/v1/guest/menu?qrId=tbl_H8PS2Gc5Y5ZH6Ywk","statusCode":200,"durationMs":20}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"126c7ff7-b5eb-475a-bda1-b2dd3cd326f0","method":"GET","path":"/api/v1/guest/tables/tbl_H8PS2Gc5Y5ZH6Ywk","statusCode":200,"durationMs":6}
+
+[90mstdout[2m | src/modules/restaurant/tests/qr-management.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mM3-I-QR-04: what a scan may reveal[2m > [22m[2mreturns exactly the agreed public fields in every table state, and nothing private
+[22m[39m{"level":"info","requestId":"bb7bf2cb-ae05-4fa3-9b72-20de5b0074c1","method":"GET","path":"/api/v1/guest/menu?qrId=tbl_H8PS2Gc5Y5ZH6Ywk","statusCode":200,"durationMs":18}
+
+ [32m✓[39m src/modules/restaurant/tests/qr-management.int.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 7193[2mms[22m[39m
+   [32m✓[39m M3B CP02 table QR management (PostgreSQL integration) [2m(16)[22m
+     [32m✓[39m M3-I-QR-02: rotation during an active visit (F-NEW-05) [2m(3)[22m
+       [33m[2m✓[22m[39m refuses while the visit is OPEN and changes nothing[33m 304[2mms[22m[39m
+     [32m✓[39m CP02-R-01: what the before and after comparison can see [2m(3)[22m
+       [33m[2m✓[22m[39m ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up[33m 385[2mms[22m[39m
+       [33m[2m✓[22m[39m notices every kind of real change[33m 373[2mms[22m[39m
+     [32m✓[39m rotation when no visit is active [2m(2)[22m
+       [33m[2m✓[22m[39m is refused for everyone but the owner, and without the CSRF token[33m 426[2mms[22m[39m
+     [32m✓[39m M3-I-QR-01: locators and guest addresses [2m(4)[22m
+       [33m[2m✓[22m[39m keeps the same locator through a visit, checkout, closure, cleaning and the next visit[33m 485[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 18:37:24
+[2m   Duration [22m 9.95s[2m (tests 74%, import 17%, transform 9%)[22m
+

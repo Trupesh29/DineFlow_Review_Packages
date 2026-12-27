@@ -1,0 +1,254 @@
+{
+  "candidate": "469ebadd5271a622ea0c83f8c7517f015b1380f7",
+  "startedAt": "2026-12-23T06:12:13.352Z",
+  "checks": [
+    {
+      "name": "owned visit opened on T1",
+      "passed": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "name": "initial Plain Dosa accepted",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "displayNumber": "ORD-061214-670"
+      }
+    },
+    {
+      "name": "second order committed but its answer was lost",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "displayNumber": "ORD-061215-549"
+      }
+    },
+    {
+      "name": "staff accepted the unanswered order",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "edited cart: Submit absent, Check earlier order shown, warning in role=status",
+      "passed": true,
+      "detail": {
+        "submitButtons": 0,
+        "warnText": "We could not confirm your earlier order (1 × Plain Dosa). It may already have reached the kitchen. Your cart has changed since, so we check that order before sending anything else."
+      }
+    },
+    {
+      "name": "before confirmation: 2 orders, 2 Dosas, 26000 paise",
+      "passed": true,
+      "detail": {
+        "orders": 2,
+        "perOrderQty": "1,1",
+        "dosas": 2,
+        "tasks": 2,
+        "billQty": 2,
+        "subtotalMinor": 26000,
+        "payments": 0,
+        "voidedKeys": 0
+      }
+    },
+    {
+      "name": "check reports COMMITTED with the original order number and lines",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "outcome": "COMMITTED",
+        "sameOrder": true,
+        "notice": "Your earlier order was received: ORD-061215-549, 1 × Plain Dosa. What is still in your cart has not been sent. Do you want to order it as well?"
+      }
+    },
+    {
+      "name": "check made no mutation anywhere in the database",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "name": "cart now holds only the 1 unsent Dosa; Submit still absent; explicit question shown",
+      "passed": true,
+      "detail": {
+        "cartQty": [
+          1
+        ],
+        "submitButtons": 0
+      }
+    },
+    {
+      "name": "explicit extra order: new key, one line of quantity 1",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "sameKeyAsLost": false,
+        "items": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "after confirmation: 3 orders, 3 Dosas, 3 tasks, 39000 paise, no payment",
+      "passed": true,
+      "detail": {
+        "orders": 3,
+        "perOrderQty": "1,1,1",
+        "dosas": 3,
+        "tasks": 3,
+        "billQty": 3,
+        "subtotalMinor": 39000,
+        "payments": 0,
+        "voidedKeys": 0
+      }
+    },
+    {
+      "name": "no fourth Dosa and no 52000 subtotal",
+      "passed": true,
+      "detail": {
+        "dosas": 3,
+        "subtotal": 39000
+      }
+    },
+    {
+      "name": "global delta of the confirmed extra is exactly one order, line, task and bill line",
+      "passed": true,
+      "detail": {
+        "orders": 1,
+        "order_items": 1,
+        "kitchen_tasks": 1,
+        "bill_items": 1,
+        "audit_logs": 2,
+        "operational_events": 2,
+        "event_outbox": 2,
+        "idempotency_records": 1
+      }
+    },
+    {
+      "name": "order POSTs: initial, lost, extra only (no silent resend)",
+      "passed": true,
+      "detail": [
+        "/api/v1/guest/orders/quote",
+        "/api/v1/guest/orders/initial",
+        "/api/v1/guest/orders/quote",
+        "/api/v1/guest/orders",
+        "/api/v1/guest/orders/quote",
+        "/api/v1/guest/orders/reconcile",
+        "/api/v1/guest/orders/quote",
+        "/api/v1/guest/orders"
+      ]
+    },
+    {
+      "name": "no page exceptions or console errors",
+      "passed": true,
+      "detail": {
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "Failed to load resource: net::ERR_FAILED"
+        ]
+      }
+    }
+  ],
+  "snapshots": {
+    "beforeCheck": {
+      "global": {
+        "orders": 2,
+        "order_items": 2,
+        "kitchen_tasks": 2,
+        "bills": 1,
+        "bill_items": 2,
+        "bill_revisions": 0,
+        "payments": 0,
+        "receipts": 0,
+        "audit_logs": 9,
+        "operational_events": 7,
+        "event_outbox": 7,
+        "idempotency_records": 3,
+        "guest_credentials": 1,
+        "dining_sessions": 1
+      },
+      "visit": {
+        "orders": 2,
+        "perOrderQty": "1,1",
+        "dosas": 2,
+        "tasks": 2,
+        "billQty": 2,
+        "subtotalMinor": 26000,
+        "payments": 0,
+        "voidedKeys": 0
+      }
+    },
+    "afterCheck": {
+      "global": {
+        "orders": 2,
+        "order_items": 2,
+        "kitchen_tasks": 2,
+        "bills": 1,
+        "bill_items": 2,
+        "bill_revisions": 0,
+        "payments": 0,
+        "receipts": 0,
+        "audit_logs": 9,
+        "operational_events": 7,
+        "event_outbox": 7,
+        "idempotency_records": 3,
+        "guest_credentials": 1,
+        "dining_sessions": 1
+      },
+      "visit": {
+        "orders": 2,
+        "perOrderQty": "1,1",
+        "dosas": 2,
+        "tasks": 2,
+        "billQty": 2,
+        "subtotalMinor": 26000,
+        "payments": 0,
+        "voidedKeys": 0
+      },
+      "delta": {}
+    },
+    "final": {
+      "global": {
+        "orders": 3,
+        "order_items": 3,
+        "kitchen_tasks": 3,
+        "bills": 1,
+        "bill_items": 3,
+        "bill_revisions": 0,
+        "payments": 0,
+        "receipts": 0,
+        "audit_logs": 11,
+        "operational_events": 9,
+        "event_outbox": 9,
+        "idempotency_records": 4,
+        "guest_credentials": 1,
+        "dining_sessions": 1
+      },
+      "visit": {
+        "orders": 3,
+        "perOrderQty": "1,1,1",
+        "dosas": 3,
+        "tasks": 3,
+        "billQty": 3,
+        "subtotalMinor": 39000,
+        "payments": 0,
+        "voidedKeys": 0
+      },
+      "deltaFromBeforeCheck": {
+        "orders": 1,
+        "order_items": 1,
+        "kitchen_tasks": 1,
+        "bill_items": 1,
+        "audit_logs": 2,
+        "operational_events": 2,
+        "event_outbox": 2,
+        "idempotency_records": 1
+      }
+    }
+  },
+  "completedAt": "2026-12-23T06:12:22.381Z",
+  "acceptance": "PASS_DECISIVE_PATH"
+}

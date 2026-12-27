@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\checkout-payment.spec.ts:70:1 › @late MF-12: a guest order that reaches the server after checkout began is refused and stays in the cart (3.3s)
+
+
+  1) tests\e2e\m3f\checkout-payment.spec.ts:70:1 › @late MF-12: a guest order that reaches the server after checkout began is refused and stays in the cart 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "ACCEPTED"
+    Received: "ACCEPTED,PENDING"
+
+      80 |   await expect.poll(async () => (await guest.locator('body').innerText()).match(/checkout|not open|no longer|closed|bill/i)?.[0] ?? '').not.toBe('');
+      81 |   await picture(guest, 'late-guest-order');
+    > 82 |   expect(decisions(visit)).toBe('ACCEPTED');
+         |                            ^
+      83 |   expect(written(visit)).toMatchObject({ orders: 1, billTotalMinor: '16800' });
+      84 |   expectNoProblems();
+      85 | });
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\checkout-payment.spec.ts:82:28
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP15_20261224T181934Z-claude\evidence\checkout-payment-control-open\late\artifacts\m3f-checkout-payment--late-a028f-fused-and-stays-in-the-cart\error-context.md
+
+  1 failed
+    tests\e2e\m3f\checkout-payment.spec.ts:70:1 › @late MF-12: a guest order that reaches the server after checkout began is refused and stays in the cart 

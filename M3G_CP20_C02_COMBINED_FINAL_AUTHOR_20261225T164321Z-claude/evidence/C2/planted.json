@@ -1,0 +1,23 @@
+[
+ {
+  "name": "hanging up frees the place at once",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "connection does not free the place while the work goes on; the end of the work does, once | AssertionError: expected 'let in' to deeply equal [ 429, 'TOO_MANY_IN_FLIGHT_REQUESTS' ]",
+   "n) hanging up is no way around it: the place is free when the work is over, and not before | AssertionError: expected [ [ 503, 'VISIT_BUSY' ], …(2) ] to deeply equal [ [ 429, …(1) ], [ 429, …(1) ], …(1) ]"
+  ],
+  "restored": true
+ },
+ {
+  "name": "no limit for phones",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "wait for the busy visit, the others are refused at once; reading and everybody else go on | Error: expected +0 to be 57 // Object.is equality",
+   "reSQL integration) the refusal needs no database: it comes while every connection is taken | AssertionError: phone: expected [ 503, 'SERVICE_BUSY' ] to deeply equal [ 429, 'TOO_MANY_IN_FLIGHT_REQUESTS' ]",
+   "n) hanging up is no way around it: the place is free when the work is over, and not before | AssertionError: expected [ [ 503, 'VISIT_BUSY' ], …(2) ] to deeply equal [ [ 429, …(1) ], [ 429, …(1) ], …(1) ]"
+  ],
+  "restored": true
+ }
+]

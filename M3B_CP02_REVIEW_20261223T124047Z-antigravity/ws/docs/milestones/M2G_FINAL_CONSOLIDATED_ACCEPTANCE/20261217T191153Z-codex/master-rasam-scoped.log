@@ -1,0 +1,105 @@
+$ node scripts/verification/m2g/verify-m2g-ramanam.mjs
+[verify:m2g:ramanam] Stage 1/2: Running M2G ownership & cleanup negative tests...
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (7.2669ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.1407ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (1789.9858ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1924.9438
+[verify:m2g:ramanam] Stage 2/2: Provisioning shared owned Ramanam environment for Concurrent Master Simulation...
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_master_20261218t080942z_e514", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.45                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:16996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy (1.9m)
+
+
+  1) tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy 
+
+    Error: Console errors: [Master-Waiter] /api/v1/staff/floor Failed to load resource: the server responded with a status of 504 (Gateway Time-out)
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  ["[Master-Waiter] /api/v1/staff/floor Failed to load resource: the server responded with a status of 504 (Gateway Time-out)"]
+
+      719 |
+      720 |       expect(diagnostics.pageErrors, `Page errors: ${diagnostics.pageErrors.join(' | ')}`).toHaveLength(0);
+    > 721 |       expect(diagnostics.consoleErrors, `Console errors: ${diagnostics.consoleErrors.join(' | ')}`).toHaveLength(0);
+          |                                                                                                     ^
+      722 |       expect(diagnostics.http5xx, `HTTP 5xx errors: ${diagnostics.http5xx.join(' | ')}`).toHaveLength(0);
+      723 |       recordCp('CP09', 'Exact minor-unit financial reconciliation & diagnostics', cpStart, `Payable=${masterLedger.actual.payableMinor}, discrepancy=0`);
+      724 |
+        at F:\DineFlow\tests\e2e\m2g\m2g-master.spec.ts:721:101
+
+    Error Context: docs\evidence\verification-runs\M2G_RAMANAM\20261218T080942Z-e514a621\playwright-artifacts\m2g-m2g-master-M2G-Ramanam-ae66c--Zero-Financial-Discrepancy\error-context.md
+
+  1 failed
+    tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy 
+[verify:m2g:ramanam] MASTER FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-master.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261218T080942Z-e514a621\playwright-artifacts"
+[verify:m2g:ramanam] Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261218T080942Z-e514a621 | Final Status: FAIL
+[verify:m2g:ramanam] FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-master.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261218T080942Z-e514a621\playwright-artifacts"
+[ELIFECYCLE] Command failed with exit code 1.

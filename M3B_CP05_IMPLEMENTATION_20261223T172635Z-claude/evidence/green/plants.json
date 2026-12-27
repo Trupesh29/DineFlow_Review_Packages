@@ -1,0 +1,93 @@
+{
+ "ok": true,
+ "results": [
+  {
+   "name": "failure",
+   "expected": "the planted test fails; the menu is restored; release 53, guest-claim 28 and r04h 4 are green with their fixed totals",
+   "ok": true,
+   "order": [
+    {
+     "file": "m2c-planted-failure.int.test.ts",
+     "exit": 1,
+     "passed": 4,
+     "failed": 1
+    },
+    {
+     "file": "release-pending-orders.int.test.ts",
+     "exit": 0,
+     "passed": 53,
+     "failed": 0
+    },
+    {
+     "file": "guest-claim.int.test.ts",
+     "exit": 0,
+     "passed": 28,
+     "failed": 0
+    },
+    {
+     "file": "r04h.int.test.ts",
+     "exit": 0,
+     "passed": 4,
+     "failed": 0
+    }
+   ]
+  },
+  {
+   "name": "leftover",
+   "expected": "each following money file stops at once and names Rasam with both prices; no test of it runs",
+   "ok": true,
+   "order": [
+    {
+     "file": "m2c-planted-leftover.int.test.ts",
+     "exit": 0,
+     "passed": 5,
+     "failed": 0
+    },
+    {
+     "file": "release-pending-orders.int.test.ts",
+     "exit": 1,
+     "passed": 0,
+     "failed": 0
+    },
+    {
+     "file": "guest-claim.int.test.ts",
+     "exit": 1,
+     "passed": 0,
+     "failed": 0
+    },
+    {
+     "file": "r04h.int.test.ts",
+     "exit": 1,
+     "passed": 0,
+     "failed": 0
+    }
+   ]
+  },
+  {
+   "name": "cleanup",
+   "expected": "all five tests pass, but the menu cannot be restored, and that alone fails the file",
+   "ok": true,
+   "order": [
+    {
+     "file": "m2c-planted-cleanup.int.test.ts",
+     "exit": 1,
+     "passed": 5,
+     "failed": 0
+    }
+   ]
+  },
+  {
+   "name": "no-change",
+   "expected": "the m2e check notices that the price change was refused",
+   "ok": true,
+   "order": [
+    {
+     "file": "m2e-planted-no-change.int.test.ts",
+     "exit": 1,
+     "passed": 4,
+     "failed": 1
+    }
+   ]
+  }
+ ]
+}

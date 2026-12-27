@@ -1,0 +1,520 @@
+{
+ "red": {
+  "command": "bash tools/int.sh <copy of 397f6091> ... release-pending-orders.int.test.ts",
+  "log": "evidence/red/int-baseline.log",
+  "exit": 1,
+  "result": "22 failed | 31 passed (53)",
+  "duration": "143.23s",
+  "timeouts": 0
+ },
+ "green": {
+  "log": "evidence/int-cp04-1.log",
+  "exit": 0,
+  "result": "53 passed (53)",
+  "duration": "85.13s"
+ },
+ "integrationWhole": {
+  "log": "evidence/int-full-1/int-full.log",
+  "exit": "exit 0",
+  "result": "166 passed (166)",
+  "duration": "127.49s"
+ },
+ "races": {
+  "log": "evidence/int-races-20x.log",
+  "exit": 0,
+  "result": "53 passed (53)",
+  "checksRunTwentyTimes": 23,
+  "runs": 460
+ },
+ "other": [
+  "16:11:01 typecheck exit 0",
+  "16:11:09 lint exit 0",
+  "16:11:27 build exit 0",
+  "16:11:31 api-unit exit 0 Tests 58 passed (58)",
+  "16:11:44 guest-components exit 0 Tests 90 passed (90)",
+  "16:11:50 operations-components exit 0 Tests 56 passed (56)",
+  "16:11:59 preflight exit 0 ℹ pass 5 ℹ fail 0",
+  "16:12:20 harness exit 0 ℹ pass 109 ℹ fail 0",
+  "16:12:21 dev-config exit 0 ℹ pass 7 ℹ fail 0"
+ ],
+ "browser": [
+  {
+   "suite": "release-final",
+   "name": "swap",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:14:05.319Z",
+   "finishedAt": "2026-12-23T16:14:26.914Z"
+  },
+  {
+   "suite": "release-final",
+   "name": "decide",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:14:31.946Z",
+   "finishedAt": "2026-12-23T16:15:02.163Z"
+  },
+  {
+   "suite": "release-final",
+   "name": "expired",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:15:08.316Z",
+   "finishedAt": "2026-12-23T16:15:31.238Z"
+  },
+  {
+   "suite": "release-final",
+   "name": "stale",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:15:36.715Z",
+   "finishedAt": "2026-12-23T16:16:04.812Z"
+  },
+  {
+   "suite": "release-final",
+   "name": "checkout",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:16:10.363Z",
+   "finishedAt": "2026-12-23T16:16:53.596Z"
+  },
+  {
+   "suite": "release-final",
+   "name": "keyboard",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:16:59.136Z",
+   "finishedAt": "2026-12-23T16:17:28.790Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "claim",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:17:34.161Z",
+   "finishedAt": "2026-12-23T16:17:57.525Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "race",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:18:02.676Z",
+   "finishedAt": "2026-12-23T16:18:26.677Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "tabs",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:18:33.621Z",
+   "finishedAt": "2026-12-23T16:18:55.185Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "nolocks",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:00.381Z",
+   "finishedAt": "2026-12-23T16:19:13.581Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "lost",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:19.724Z",
+   "finishedAt": "2026-12-23T16:19:26.041Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "r04",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:28.075Z",
+   "finishedAt": "2026-12-23T16:19:32.118Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "turnover",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:34.375Z",
+   "finishedAt": "2026-12-23T16:19:39.072Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "expired",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:41.034Z",
+   "finishedAt": "2026-12-23T16:19:45.692Z"
+  },
+  {
+   "suite": "claim-final",
+   "name": "widths",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:48.217Z",
+   "finishedAt": "2026-12-23T16:19:52.699Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "test",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:20:58.354Z",
+   "finishedAt": "2026-12-23T16:21:02.076Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "permanent",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:04.004Z",
+   "finishedAt": "2026-12-23T16:21:07.714Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "missing",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:09.654Z",
+   "finishedAt": "2026-12-23T16:21:12.471Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "print",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:14.673Z",
+   "finishedAt": "2026-12-23T16:21:19.578Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "rotate",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:21.475Z",
+   "finishedAt": "2026-12-23T16:21:26.201Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "states",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:28.149Z",
+   "finishedAt": "2026-12-23T16:21:35.950Z"
+  },
+  {
+   "suite": "qr-final",
+   "name": "reach",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:37.862Z",
+   "finishedAt": "2026-12-23T16:21:45.496Z"
+  },
+  {
+   "suite": "spec-unchanged",
+   "name": "m2a",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:19:55.541Z",
+   "finishedAt": "2026-12-23T16:20:03.967Z"
+  },
+  {
+   "suite": "spec-unchanged",
+   "name": "m2b",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:20:05.977Z",
+   "finishedAt": "2026-12-23T16:20:11.136Z"
+  },
+  {
+   "suite": "spec-adapted",
+   "name": "m2c",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:14:05.372Z",
+   "finishedAt": "2026-12-23T16:14:39.491Z"
+  },
+  {
+   "suite": "spec-adapted",
+   "name": "m2cr",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:14:46.273Z",
+   "finishedAt": "2026-12-23T16:15:24.637Z"
+  },
+  {
+   "suite": "spec-adapted",
+   "name": "m2d",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:15:30.561Z",
+   "finishedAt": "2026-12-23T16:16:20.721Z"
+  },
+  {
+   "suite": "spec-adapted",
+   "name": "m2e",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:16:25.890Z",
+   "finishedAt": "2026-12-23T16:17:31.017Z"
+  },
+  {
+   "suite": "spec-adapted",
+   "name": "m2f",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:17:36.917Z",
+   "finishedAt": "2026-12-23T16:19:04.098Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_path1",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:20:58.354Z",
+   "finishedAt": "2026-12-23T16:21:02.626Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_path2",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:04.527Z",
+   "finishedAt": "2026-12-23T16:21:08.402Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_path3",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:10.302Z",
+   "finishedAt": "2026-12-23T16:21:14.541Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_path3b",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:16.432Z",
+   "finishedAt": "2026-12-23T16:21:20.686Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_stale",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:22.579Z",
+   "finishedAt": "2026-12-23T16:21:26.962Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_lost",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:28.833Z",
+   "finishedAt": "2026-12-23T16:21:33.282Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_discard",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:35.498Z",
+   "finishedAt": "2026-12-23T16:21:40.078Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_widths",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:41.947Z",
+   "finishedAt": "2026-12-23T16:21:46.520Z"
+  },
+  {
+   "suite": "spec-pos",
+   "name": "cp01_access",
+   "exit": 0,
+   "startedAt": "2026-12-23T16:21:48.116Z",
+   "finishedAt": "2026-12-23T16:21:50.676Z"
+  }
+ ],
+ "financial": [
+  {
+   "id": "T1",
+   "result": "PASS",
+   "seconds": 22,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CASH 44100"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T2",
+   "result": "PASS",
+   "seconds": 12,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE UPI_EXTERNAL 44100"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T3",
+   "result": "PASS",
+   "seconds": 13,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CASH 16800"
+    ],
+    "receipts": 1,
+    "exceptions": [
+     "POST_PREP_CANCELLATION RESOLVED",
+     "BLOCKED_PREPARATION RESOLVED",
+     "BLOCKED_PREPARATION RESOLVED",
+     "SERVED_WAIVER RESOLVED"
+    ],
+    "adjustments": [
+     "PRE_PREP_CANCEL 13000",
+     "POST_PREP_WAIVER 28000",
+     "SERVED_WAIVER 16000"
+    ],
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T4",
+   "result": "PASS",
+   "seconds": 14,
+   "database": {
+    "visits": {
+     "CLOSED/UNPAID_EXCEPTION": 1,
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 2
+    },
+    "payments": [
+     "FAILED UPI_EXTERNAL 23100",
+     "EFFECTIVE CASH 13650",
+     "EFFECTIVE CARD_EXTERNAL 23100"
+    ],
+    "receipts": 2,
+    "exceptions": [
+     "PAYMENT_UNCERTAINTY RESOLVED",
+     "UNPAID_DEPARTURE OPEN"
+    ],
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T5",
+   "result": "PASS",
+   "seconds": 9,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CARD_EXTERNAL 65100"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T6",
+   "result": "PASS",
+   "seconds": 11,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 2
+    },
+    "bills": {
+     "SETTLED": 2
+    },
+    "payments": [
+     "EFFECTIVE CASH 16800",
+     "EFFECTIVE UPI_EXTERNAL 14176"
+    ],
+    "receipts": 2,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T7",
+   "result": "PASS",
+   "seconds": 7,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CASH 18900"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T8",
+   "result": "PASS",
+   "seconds": 5,
+   "database": {
+    "visits": null,
+    "bills": null,
+    "payments": null,
+    "receipts": 0,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  }
+ ],
+ "keptFailures": [
+  "checkout-test-skipped-cashier-confirmation",
+  "red-run-two-more-timeouts-under-load.log",
+  "red-run-two-timeouts-under-load.log",
+  "red-run-with-slow-tests.log",
+  "setup-wrong-import.log"
+ ],
+ "environmentCommandsFailed": 0
+}

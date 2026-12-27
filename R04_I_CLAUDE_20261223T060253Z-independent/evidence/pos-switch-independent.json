@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "T7 POS order committed, answer lost",
+      "passed": true,
+      "detail": {
+        "lost": 201,
+        "t7": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        }
+      }
+    },
+    {
+      "name": "T8 is not blocked by T7 and orders normally",
+      "passed": true,
+      "detail": {
+        "warnOnB": false,
+        "bEnabled": true,
+        "t8": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        },
+        "t7": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        }
+      }
+    },
+    {
+      "name": "back on T7: warning shown, re-entered larger order cannot be sent",
+      "passed": true,
+      "detail": {
+        "warnBack": true,
+        "disabled": true,
+        "t7": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        }
+      }
+    },
+    {
+      "name": "check reports T7 order received and asks about the remainder, no mutation",
+      "passed": true,
+      "detail": {
+        "leftover": true,
+        "t7": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        }
+      }
+    },
+    {
+      "name": "Remove them leaves T7 with exactly the one order (13000) and T8 with one (13000)",
+      "passed": true,
+      "detail": {
+        "t7": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        },
+        "t8": {
+          "orders": 1,
+          "qty": 1,
+          "subtotal": 13000
+        },
+        "errors": []
+      }
+    }
+  ],
+  "failed": 0
+}

@@ -1,0 +1,73 @@
+{
+  "runId": "20261215T105741Z-c56ccb9a",
+  "database": "dineflow_verify_m2e_20261215t105741z_c56ccb9a",
+  "dataset": "ramanam",
+  "sequence": [
+    {
+      "step": "waiter activated T1 with zero accepted food orders",
+      "status": 201,
+      "sessionId": "7aaf5548-9b73-4cb2-b2bf-96a771730883"
+    },
+    {
+      "step": "guest submitted first order; it remained PENDING and bill stayed empty",
+      "status": 201,
+      "decisionStatus": "PENDING"
+    },
+    {
+      "step": "waiter used the UI-supported separate browser verification action; order was not accepted",
+      "status": 200
+    },
+    {
+      "step": "waiter rejected the pending first order; approved guest credential remained valid",
+      "status": 200,
+      "decisionStatus": "REJECTED"
+    },
+    {
+      "step": "approved guest requested BILL on zero-value bill",
+      "status": 201,
+      "requestStatus": "OPEN"
+    }
+  ],
+  "result": {
+    "sessionId": "7aaf5548-9b73-4cb2-b2bf-96a771730883",
+    "billId": "09a38563-dd40-4ea1-b516-db3209bbfb07",
+    "orderId": "64aa5b16-cb20-402f-9072-b45081a92e29",
+    "item": "Rasam",
+    "initialOrderStatus": "PENDING",
+    "rejectedOrderStatus": "REJECTED",
+    "guestBillRequestHttpStatus": 201,
+    "guestBillRequestStatus": "OPEN",
+    "cashierBeginCheckoutHttpStatus": 409,
+    "cashierBeginCheckoutErrorCode": "EMPTY_OR_ZERO_TOTAL_BILL",
+    "databaseState": {
+      "sessionStatus": "CLOSING",
+      "checkoutStarted": true,
+      "billStatus": "DRAFT",
+      "totalMinor": "0",
+      "billItemCount": 0,
+      "orderStatus": "REJECTED",
+      "credentialStatus": "APPROVED",
+      "billRequestStatus": "OPEN",
+      "currentRevisionCount": 0,
+      "paymentCount": 0,
+      "receiptCount": 0,
+      "sessionClosingOutboxCount": 1,
+      "billFinalizedOutboxCount": 0
+    },
+    "defectReproduced": true
+  },
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2e_20261215t105741z_c56ccb9a"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "disposableDatabaseAfterCleanup": false
+}

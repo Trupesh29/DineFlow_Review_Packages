@@ -1,0 +1,242 @@
+{
+ "ok": true,
+ "summary": "8 of 8 scenarios passed unadapted; 8 of 8 equal CP03 and 8 of 8 equal CP04 in visits, bills, payments, receipts, exceptions, adjustments, tables; effective payments 256726 paise, 9 receipts; no page error, no HTTP 5xx",
+ "effectivePaymentsMinor": 256726,
+ "receipts": 9,
+ "rows": [
+  {
+   "id": "T1",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 44100,
+   "expectedPayableMinor": "44100",
+   "receipts": 1,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CASH 44100"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T2",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 44100,
+   "expectedPayableMinor": "44100",
+   "receipts": 1,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE UPI_EXTERNAL 44100"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T3",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 16800,
+   "expectedPayableMinor": "16800",
+   "receipts": 1,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CASH 16800"
+    ],
+    "receipts": 1,
+    "exceptions": [
+     "POST_PREP_CANCELLATION RESOLVED",
+     "BLOCKED_PREPARATION RESOLVED",
+     "BLOCKED_PREPARATION RESOLVED",
+     "SERVED_WAIVER RESOLVED"
+    ],
+    "adjustments": [
+     "PRE_PREP_CANCEL 13000",
+     "POST_PREP_WAIVER 28000",
+     "SERVED_WAIVER 16000"
+    ],
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T4",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 36750,
+   "expectedPayableMinor": null,
+   "receipts": 2,
+   "database": {
+    "visits": {
+     "CLOSED/UNPAID_EXCEPTION": 1,
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 2
+    },
+    "payments": [
+     "FAILED UPI_EXTERNAL 23100",
+     "EFFECTIVE CASH 13650",
+     "EFFECTIVE CARD_EXTERNAL 23100"
+    ],
+    "receipts": 2,
+    "exceptions": [
+     "PAYMENT_UNCERTAINTY RESOLVED",
+     "UNPAID_DEPARTURE OPEN"
+    ],
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T5",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 65100,
+   "expectedPayableMinor": "65100",
+   "receipts": 1,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CARD_EXTERNAL 65100"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T6",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 30976,
+   "expectedPayableMinor": null,
+   "receipts": 2,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 2
+    },
+    "bills": {
+     "SETTLED": 2
+    },
+    "payments": [
+     "EFFECTIVE CASH 16800",
+     "EFFECTIVE UPI_EXTERNAL 14176"
+    ],
+    "receipts": 2,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T7",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 18900,
+   "expectedPayableMinor": "18900",
+   "receipts": 1,
+   "database": {
+    "visits": {
+     "CLOSED/SETTLED": 1
+    },
+    "bills": {
+     "SETTLED": 1
+    },
+    "payments": [
+     "EFFECTIVE CASH 18900"
+    ],
+    "receipts": 1,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  },
+  {
+   "id": "T8",
+   "result": "PASS",
+   "equalToCP03": true,
+   "equalToCP04": true,
+   "effectivePaymentsMinor": 0,
+   "expectedPayableMinor": "0",
+   "receipts": 0,
+   "database": {
+    "visits": null,
+    "bills": null,
+    "payments": null,
+    "receipts": 0,
+    "exceptions": null,
+    "adjustments": null,
+    "tables": {
+     "AVAILABLE": 8
+    }
+   },
+   "pageErrors": 0,
+   "http5xx": 0
+  }
+ ]
+}

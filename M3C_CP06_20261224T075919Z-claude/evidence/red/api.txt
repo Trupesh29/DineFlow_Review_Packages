@@ -1,0 +1,24 @@
+1. retired-admission.int.test.ts exit 1 passed 1 failed 17 notRun 0 10s
+    x quest that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind | AssertionError: expected [ 409, 'NO_APPROVED_CREDENTIAL' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]
+    x quest that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind | AssertionError: expected [ 200 ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]
+    x quest that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind | AssertionError: expected [ 409, 'NO_APPROVED_CREDENTIAL' ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]
+    x quest that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind | AssertionError: expected [ 200 ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]
+    x tes replacement-request: also while another phone holds the table, and that phone keeps it | AssertionError: expected [ 201 ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]
+    x ed routes approve-guest: also while another phone holds the table, and that phone keeps it | AssertionError: expected [ 409, 'APPROVED_CREDENTIAL_EXISTS' ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]
+    x ed routes replace-guest: also while another phone holds the table, and that phone keeps it | AssertionError: expected [ 200 ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]
+    x  retired routes promote: also while another phone holds the table, and that phone keeps it | AssertionError: expected [ 409, 'APPROVED_CREDENTIAL_EXISTS' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]
+    x egration) the retired routes ask the database nothing: only the guards in front of them do | AssertionError: expected [ 'BEGIN', 'ROLLBACK', …(15) ] to deeply equal [ …(10) ]
+    x  them still does approve-guest: origin, sign-in, token, role and body, in front of the 410 | AssertionError: expected [ 200 ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]
+    x  them still does replace-guest: origin, sign-in, token, role and body, in front of the 410 | AssertionError: expected [ 409, 'NO_APPROVED_CREDENTIAL' ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]
+    x till does replacement-request: origin, body and the limit per address, in front of the 410 | AssertionError: expected [ 401, 'BOOTSTRAP_REQUIRED' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]
+    x ever accepted (staff had verified it: false, sent as verified: false), and can be rejected | AssertionError: expected [ 409, 'GUEST_VERIFICATION_REQUIRED' ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x never accepted (staff had verified it: false, sent as verified: true), and can be rejected | AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x never accepted (staff had verified it: true, sent as verified: false), and can be rejected | AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x  never accepted (staff had verified it: true, sent as verified: true), and can be rejected | AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x  from before stays unapproved whatever it asks for, until it presses Start Ordering itself | AssertionError: /guest/session/promote: expected 200 to be greater than or equal to 400
+2. legacy-first-order.int.test.ts exit 1 passed 16 failed 4 notRun 0 11s
+    x ne holds the table: cannot be accepted unverified, can be rejected, and then costs nothing | AssertionError: expected [ 409, 'APPROVED_CREDENTIAL_EXISTS' ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x d and was released: cannot be accepted unverified, can be rejected, and then costs nothing | AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x d cannot be verified and accepted by staff any more, even while no phone was ever approved | AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]
+    x order from a phone nobody verified rejection against acceptance, accept first: one outcome | AssertionError: expected [ [ 200 ], …(1) ] to deeply equal [ [ 409, …(1) ], [ 200 ] ]
+NOT OK {"files":2,"passed":17,"failed":21,"notRun":0,"timeouts":0}  

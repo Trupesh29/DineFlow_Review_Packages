@@ -1,0 +1,149 @@
+{
+ "workspace": "c2f",
+ "database": "dineflow_verify_int_20261224t081222z_65946c50",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 17,
+  "failed": 21,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/sessions/tests/retired-admission.int.test.ts",
+   "startedAt": "2026-12-24T08:12:26.094Z",
+   "seconds": 10,
+   "exit": 1,
+   "passed": 1,
+   "failed": 17,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes replacement-request: a request that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind",
+     "message": "AssertionError: expected [ 409, 'NO_APPROVED_CREDENTIAL' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes approve-guest: a request that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes replace-guest: a request that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind",
+     "message": "AssertionError: expected [ 409, 'NO_APPROVED_CREDENTIAL' ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes promote: a request that used to be valid gets 410, a fixed code and no-store, and leaves nothing behind",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes replacement-request: also while another phone holds the table, and that phone keeps it",
+     "message": "AssertionError: expected [ 201 ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes approve-guest: also while another phone holds the table, and that phone keeps it",
+     "message": "AssertionError: expected [ 409, 'APPROVED_CREDENTIAL_EXISTS' ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes replace-guest: also while another phone holds the table, and that phone keeps it",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes promote: also while another phone holds the table, and that phone keeps it",
+     "message": "AssertionError: expected [ 409, 'APPROVED_CREDENTIAL_EXISTS' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) the retired routes ask the database nothing: only the guards in front of them do",
+     "message": "AssertionError: expected [ 'BEGIN', 'ROLLBACK', …(15) ] to deeply equal [ …(10) ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) what guarded them still does approve-guest: origin, sign-in, token, role and body, in front of the 410",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) what guarded them still does replace-guest: origin, sign-in, token, role and body, in front of the 410",
+     "message": "AssertionError: expected [ 409, 'NO_APPROVED_CREDENTIAL' ] to deeply equal [ 410, 'GUEST_VERIFICATION_RETIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) what guarded them still does replacement-request: origin, body and the limit per address, in front of the 410",
+     "message": "AssertionError: expected [ 401, 'BOOTSTRAP_REQUIRED' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) no other way in an order of a phone nobody approved is never accepted (staff had verified it: false, sent as verified: false), and can be rejected",
+     "message": "AssertionError: expected [ 409, 'GUEST_VERIFICATION_REQUIRED' ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) no other way in an order of a phone nobody approved is never accepted (staff had verified it: false, sent as verified: true), and can be rejected",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) no other way in an order of a phone nobody approved is never accepted (staff had verified it: true, sent as verified: false), and can be rejected",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) no other way in an order of a phone nobody approved is never accepted (staff had verified it: true, sent as verified: true), and can be rejected",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP06 retired guest verification (PostgreSQL integration) no other way in a phone from before stays unapproved whatever it asks for, until it presses Start Ordering itself",
+     "message": "AssertionError: /guest/session/promote: expected 200 to be greater than or equal to 400",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/orders/tests/legacy-first-order.int.test.ts",
+   "startedAt": "2026-12-24T08:12:36.047Z",
+   "seconds": 11,
+   "exit": 1,
+   "passed": 16,
+   "failed": 4,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) CP03-F-01: an order from a phone nobody verified another phone holds the table: cannot be accepted unverified, can be rejected, and then costs nothing",
+     "message": "AssertionError: expected [ 409, 'APPROVED_CREDENTIAL_EXISTS' ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) CP03-F-01: an order from a phone nobody verified another phone claimed and was released: cannot be accepted unverified, can be rejected, and then costs nothing",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) CP03-F-01: an order from a phone nobody verified cannot be verified and accepted by staff any more, even while no phone was ever approved",
+     "message": "AssertionError: expected [ 200 ] to deeply equal [ 409, 'GUEST_CREDENTIAL_INVALID' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) CP03-F-01: an order from a phone nobody verified rejection against acceptance, accept first: one outcome",
+     "message": "AssertionError: expected [ [ 200 ], …(1) ] to deeply equal [ [ 409, …(1) ], [ 200 ] ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

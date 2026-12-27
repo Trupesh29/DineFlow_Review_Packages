@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\guest-claim.spec.ts:155:3 › @nolocks two tabs of one phone pressing together end with one working device (without Web Locks) (30.1s)
+
+
+  1) tests\e2e\m3b\guest-claim.spec.ts:155:3 › @nolocks two tabs of one phone pressing together end with one working device (without Web Locks) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: /Submit order · ₹/ })
+
+
+      172 |       await signedIn(tab);
+      173 |       await addDish(tab);
+    > 174 |       await tab.getByRole('button', { name: /Submit order · ₹/ }).click();
+          |                                                                   ^
+      175 |       await expect.poll(() => orders(visit)).toBe(i + 1);
+      176 |     }
+      177 |   });
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\guest-claim.spec.ts:174:67
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP03_20261223T131701Z-claude\evidence\claim-again21\nolocks\artifacts\m3b-guest-claim--nolocks-t-efaaf-g-device-without-Web-Locks-\error-context.md
+
+  1 failed
+    tests\e2e\m3b\guest-claim.spec.ts:155:3 › @nolocks two tabs of one phone pressing together end with one working device (without Web Locks) 

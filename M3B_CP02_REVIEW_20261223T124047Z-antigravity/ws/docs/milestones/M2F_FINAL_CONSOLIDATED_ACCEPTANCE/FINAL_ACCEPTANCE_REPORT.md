@@ -1,0 +1,11 @@
+# Final acceptance report
+
+**M2F VERIFIED AND FROZEN — READY FOR M2G PLANNING.**
+
+The accepted source is `90210fbeebe683865931c1b26960edf82fb1b00c`. The implementation handoff was `ba85b20f44a11c9459f063eb93875ac9baf1edd8`, followed by docs-only `5866b4aa430d6ae58779f9ce03b97ecbc94c609d`. This review produced application/test commits `c526671dfbb1d8b685d740d8b3219fd683ab01f5` and `90210fbeebe683865931c1b26960edf82fb1b00c`. No migrations, dependencies, dataset, theme, or prior verified tags changed.
+
+The previous station-scope finding was reproduced on the handed-off candidate by pausing its callback after PostgreSQL commit: assignment B was committed, but an admitted Kitchen socket received an A-only outbox event. The correction fences delivery and admission from before the transaction through awaited room reconciliation, disconnects affected sockets on post-commit synchronization failure, and prevents a delayed notification from rejoining a deactivated station. A permanent real PostgreSQL/Socket.IO suite now has 10/10 cases, including the four original RT-01 cases. The final integration suites pass 56/56 in standard and alternate order.
+
+The prior M2E browser failure was traced to a stale selected-bill detail after list refresh. Explicitly selecting the bill now invalidates its detail query. A focused M2E browser run and the final M2E gate both passed with three settled bills and the expected T1/T2 collections. One final-candidate M2D browser attempt failed while a serving mutation remained pending; the API recorded two completed serves, then the diagnostic and ordinary reruns passed on new disposable databases. The failed run and cleanup remain in `evidence/` and are disclosed as a residual intermittent UI/test risk. No serving API error or data-integrity failure was observed.
+
+All 13 mandated commands passed on the final source SHA, including Node 24.24.0 Alpine and the M1 HTTP/HTTPS and M1A stages. Protected database fingerprints, Docker resources, 120 historical files, six prior tag objects, and verification listeners matched the pre-run baseline. The local freeze tag was created only after these gates. The accepted conditional F03 deferral remains: the held waiter orders GET path passes, while broader kitchen-task-version and all-role projection coverage remains deferred.

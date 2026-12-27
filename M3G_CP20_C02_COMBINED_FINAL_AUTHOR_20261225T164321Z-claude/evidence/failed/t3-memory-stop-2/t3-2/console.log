@@ -1,0 +1,525 @@
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+$ tsc -p tsconfig.build.json
+[m2g-api-runtime] Prepared dineflow-m2g-apirt-20261226t044719z_c2aa6653 from fab3512a01e2af41093aeb7a536a5a948941ca11 in 45592ms
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t044805z_54d7a104", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (7.9s)
+
+  1 passed (9.1s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T044805Z-54d7a104 | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t044829z_f121efd4", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (9.8s)
+
+  1 passed (11.1s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T044829Z-f121efd4 | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t044854z_d793e0e4", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (11.1s)
+
+  1 passed (12.3s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T044854Z-d793e0e4 | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t044919z_fe5a99ce", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (8.7s)
+
+  1 passed (10.0s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T044919Z-fe5a99ce | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t044944z_ff55a865", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (8.5s)
+
+  1 passed (9.7s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T044944Z-ff55a865 | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t045008z_9c6c9dcc", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (8.8s)
+
+  1 passed (10.1s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T045008Z-9c6c9dcc | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t045033z_6ce9dd85", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (9.1s)
+
+  1 passed (10.3s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T045033Z-6ce9dd85 | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t045057z_ecfbf7fd", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T3 (8.5s)
+
+  1 passed (9.8s)
+[verify:m2g:scenario] T3 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261226T045057Z-ecfbf7fd | Final Status: PASS
+[verify:m2g:scenario] Provisioning fresh owned environment for T3...
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t3_20261226t045121z_bbf0c09c", schema "public" at "127.0.0.1:61560"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+

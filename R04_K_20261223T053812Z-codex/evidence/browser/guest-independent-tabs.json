@@ -1,0 +1,67 @@
+{
+  "label": "independent-tabs",
+  "failed": 0,
+  "results": {
+    "tabs": [
+      {
+        "name": "second tab cannot send a changed cart while the first is sending",
+        "ok": true,
+        "detail": [
+          {
+            "state": "PENDING",
+            "kind": "ADDITIONAL",
+            "sessionId": "9d9e59d9-f8a5-40f9-b3f2-e12ea2a5c418",
+            "key": "1dc8aec0-569d-42b6-95a2-8a8e19469507",
+            "bootstrapCsrf": null,
+            "payload": "[{\"menuItemId\":\"e36700f8-92cd-4060-a957-b59bd9f9e02f\",\"variantId\":null,\"modifierOptionIds\":[],\"quantity\":1,\"instructions\":null,\"expectedPricingVersion\":1}]",
+            "lines": [
+              {
+                "lineKey": "e36700f8-92cd-4060-a957-b59bd9f9e02f::BASE::::",
+                "name": "Plain Dosa",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "second tab cannot settle an order that is still being sent",
+        "ok": true,
+        "detail": {
+          "busy": true
+        }
+      },
+      {
+        "name": "both tabs end with one extra order and only the unsent Dosa",
+        "ok": true,
+        "detail": {
+          "c": {
+            "orders": 2,
+            "lines": 2,
+            "qty": 2,
+            "tasks": 1,
+            "billQty": 1,
+            "subtotal": 13000,
+            "audit": 2,
+            "outbox": 2
+          },
+          "cart": "1"
+        }
+      },
+      {
+        "name": "simultaneous submits create exactly one order",
+        "ok": true,
+        "detail": {
+          "orders": 3,
+          "lines": 3,
+          "qty": 3,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 3,
+          "outbox": 3
+        }
+      }
+    ]
+  }
+}

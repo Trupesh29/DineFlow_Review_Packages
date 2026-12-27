@@ -1,0 +1,98 @@
+{
+ "ok": [
+  {
+   "n": "1"
+  }
+ ],
+ "exhausted": {
+  "name": "PrismaClientKnownRequestError",
+  "code": "P2010",
+  "meta": {
+   "driverAdapterError": {
+    "name": "DriverAdapterError",
+    "cause": {
+     "originalCode": "2200H",
+     "originalMessage": "nextval: reached maximum value of sequence \"order_display_number_seq\" (2)",
+     "kind": "postgres",
+     "code": "2200H",
+     "severity": "ERROR",
+     "message": "nextval: reached maximum value of sequence \"order_display_number_seq\" (2)"
+    }
+   }
+  },
+  "message": "\nInvalid `prisma.$queryRaw()` invocation:\n\n\nRaw query failed. Code: `2200H`. Message: `nextval: reached maximum value of sequence \"order_display_number_seq\" (2)`"
+ },
+ "missing": {
+  "name": "PrismaClientKnownRequestError",
+  "code": "P2010",
+  "meta": {
+   "driverAdapterError": {
+    "name": "DriverAdapterError",
+    "cause": {
+     "originalCode": "42P01",
+     "originalMessage": "relation \"public.order_display_number_seq\" does not exist",
+     "kind": "TableDoesNotExist",
+     "table": "public.order_display_number_seq"
+    }
+   }
+  },
+  "message": "\nInvalid `prisma.$queryRaw()` invocation:\n\n\nRaw query failed. Code: `42P01`. Message: `relation \"public.order_display_number_seq\" does not exist`"
+ },
+ "not a sequence": {
+  "name": "PrismaClientKnownRequestError",
+  "code": "P2010",
+  "meta": {
+   "driverAdapterError": {
+    "name": "DriverAdapterError",
+    "cause": {
+     "originalCode": "42809",
+     "originalMessage": "cannot open relation \"order_display_number_seq\"",
+     "kind": "postgres",
+     "code": "42809",
+     "severity": "ERROR",
+     "message": "cannot open relation \"order_display_number_seq\"",
+     "detail": "This operation is not supported for tables."
+    }
+   }
+  },
+  "message": "\nInvalid `prisma.$queryRaw()` invocation:\n\n\nRaw query failed. Code: `42809`. Message: `cannot open relation \"order_display_number_seq\"`"
+ },
+ "denied": {
+  "name": "PrismaClientKnownRequestError",
+  "code": "P2010",
+  "meta": {
+   "driverAdapterError": {
+    "name": "DriverAdapterError",
+    "cause": {
+     "originalCode": "42501",
+     "originalMessage": "permission denied for sequence order_display_number_seq",
+     "kind": "postgres",
+     "code": "42501",
+     "severity": "ERROR",
+     "message": "permission denied for sequence order_display_number_seq"
+    }
+   }
+  },
+  "message": "\nInvalid `prisma.$queryRaw()` invocation:\n\n\nRaw query failed. Code: `42501`. Message: `permission denied for sequence order_display_number_seq`"
+ },
+ "duplicate": {
+  "name": "PrismaClientKnownRequestError",
+  "code": "P2002",
+  "meta": {
+   "driverAdapterError": {
+    "name": "DriverAdapterError",
+    "cause": {
+     "originalCode": "23505",
+     "originalMessage": "duplicate key value violates unique constraint \"orders_restaurant_id_display_number_key\"",
+     "kind": "UniqueConstraintViolation",
+     "constraint": {
+      "index": "orders_restaurant_id_display_number_key"
+     },
+     "table": "orders"
+    }
+   },
+   "modelName": "Order"
+  },
+  "message": "\nInvalid `prisma.order.create()` invocation:\n\n\nUnique constraint failed on the constraint: `orders_restaurant_id_display_number_key`"
+ }
+}

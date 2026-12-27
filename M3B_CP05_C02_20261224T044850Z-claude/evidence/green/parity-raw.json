@@ -1,0 +1,1875 @@
+{
+ "rows": [
+  {
+   "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "from": 304,
+   "toLine": 286,
+   "disposition": "MIGRATE_SETUP",
+   "title": "executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 53,
+    "helpers": 9
+   },
+   "after": {
+    "own": 55,
+    "helpers": 8
+   },
+   "kept": 59,
+   "removed": [
+    "expect(promT1.status).toBe(200);",
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(priceChange.status).toBe(200);",
+    "expect(masalaDosa.basePriceMinor).toBe(17000n);",
+    "expect((await prisma.menuItem.findUniqueOrThrow({ where: { id: masalaDosa.id } })).basePriceMinor).toBe(25000n);",
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "from": 755,
+   "toLine": 730,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 19,
+    "helpers": 9
+   },
+   "after": {
+    "own": 19,
+    "helpers": 8
+   },
+   "kept": 23,
+   "removed": [
+    "expect((await fetch(`${baseUrl}/guest/bill`, { headers: { cookie: setup.provCookie } })).status).toBe(401);",
+    "expect(provT7Res.status).toBe(201);",
+    "expect((await fetch(`${baseUrl}/guest/receipt`, { headers: { cookie: setup.approvedCookie } })).status).toBe(401);",
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect((await fetch(`${baseUrl}/guest/bill`, { headers: { cookie: renewed.cookie } })).status).toBe(200);",
+    "expect((await fetch(`${baseUrl}/guest/bill`, { headers: { cookie: renewed.cookie } })).status).toBe(401);",
+    "expect((await fetch(`${baseUrl}/guest/receipt`, { headers: { cookie: renewed.cookie } })).status).toBe(401);",
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "from": 936,
+   "toLine": 901,
+   "disposition": "MIGRATE_SETUP",
+   "title": "enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 20,
+    "helpers": 9
+   },
+   "after": {
+    "own": 20,
+    "helpers": 8
+   },
+   "kept": 27,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "from": 1174,
+   "toLine": 1139,
+   "disposition": "MIGRATE_SETUP",
+   "title": "M2E-F01 & V04: rejects empty/zero-total begin-checkout and finalization with zero side effects, and clears blockers after finalization/settlement",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 27,
+    "helpers": 9
+   },
+   "after": {
+    "own": 27,
+    "helpers": 8
+   },
+   "kept": 34,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "from": 1311,
+   "toLine": 1276,
+   "disposition": "MIGRATE_SETUP",
+   "title": "M2E-F01: rejects empty guest BILL requests without side effects and safely continues through positive checkout",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 87,
+    "helpers": 4
+   },
+   "after": {
+    "own": 86,
+    "helpers": 4
+   },
+   "kept": 85,
+   "removed": [
+    "expect((await prisma.order.findUniqueOrThrow({ where: { id: firstOrderBody.order.id } })).decisionStatus).toBe('PENDING');",
+    "expect(verified.status).toBe(200);",
+    "expect(promoted.status).toBe(200);",
+    "expect( await prisma.idempotencyRecord.findUnique({ where: { actorScope_operation_idempotencyKey: { actorScope: `guest:${firstOrderBody.credentialId}`, operation: 'guest.service.request', idempotencyKey, }, }, }), ).toBeNull();",
+    "expect((await prisma.order.findUniqueOrThrow({ where: { id: firstOrderBody.order.id } })).decisionStatus).toBe('REJECTED');",
+    "expect((await prisma.guestCredential.findUniqueOrThrow({ where: { id: firstOrderBody.credentialId } })).status).toBe('APPROVED');"
+   ],
+   "added": [
+    "expect(credential.status).toBe('APPROVED');",
+    "expect((await prisma.order.findUniqueOrThrow({ where: { id: firstOrder.id } })).decisionStatus).toBe('PENDING');",
+    "expect( await prisma.idempotencyRecord.findUnique({ where: { actorScope_operation_idempotencyKey: { actorScope: `guest:${credential.id}`, operation: 'guest.service.request', idempotencyKey, }, }, }), ).toBeNull();",
+    "expect((await prisma.order.findUniqueOrThrow({ where: { id: firstOrder.id } })).decisionStatus).toBe('REJECTED');",
+    "expect((await prisma.guestCredential.findUniqueOrThrow({ where: { id: credential.id } })).status).toBe('APPROVED');"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+   "from": 761,
+   "toLine": 764,
+   "disposition": "MIGRATE_SETUP",
+   "title": "A04, A05, A09, A10: closure invariants, no-charge empty/zero-after-checkout, connected guest socket revocation, Family B isolation, and rollback",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 20,
+    "helpers": 1
+   },
+   "after": {
+    "own": 19,
+    "helpers": 1
+   },
+   "kept": 20,
+   "removed": [
+    "expect(promA.status).toBe(200);"
+   ],
+   "added": []
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+   "from": 1012,
+   "toLine": 1001,
+   "disposition": "MIGRATE_SETUP",
+   "title": "F01 & F02: UNPAID_EXCEPTION rejects OPEN/ACKNOWLEDGED service requests and concurrent request/closure race",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 50,
+    "helpers": 1
+   },
+   "after": {
+    "own": 53,
+    "helpers": 1
+   },
+   "kept": 51,
+   "removed": [],
+   "added": [
+    "expect(accepted.status).toBe(200);",
+    "expect(gOrd4.status).toBe(201);",
+    "expect(accepted4.status).toBe(200);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+   "from": 278,
+   "toLine": 265,
+   "disposition": "MIGRATE_SETUP",
+   "title": "L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 54,
+    "helpers": 12
+   },
+   "after": {
+    "own": 54,
+    "helpers": 11
+   },
+   "kept": 64,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+   "from": 416,
+   "toLine": 403,
+   "disposition": "MIGRATE_SETUP",
+   "title": "L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 9,
+    "helpers": 12
+   },
+   "after": {
+    "own": 9,
+    "helpers": 11
+   },
+   "kept": 19,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+   "from": 445,
+   "toLine": 432,
+   "disposition": "MIGRATE_SETUP",
+   "title": "L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 7,
+    "helpers": 12
+   },
+   "after": {
+    "own": 7,
+    "helpers": 11
+   },
+   "kept": 17,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+   "from": 474,
+   "toLine": 461,
+   "disposition": "MIGRATE_SETUP",
+   "title": "FIN-01: zero-value visit (13000 cancellation + 6000 waiver) closes as NO_CHARGE with zero tax, no payment, turnover and guest revocation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 25,
+    "helpers": 12
+   },
+   "after": {
+    "own": 25,
+    "helpers": 11
+   },
+   "kept": 35,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+   "from": 243,
+   "toLine": 223,
+   "disposition": "MIGRATE_SETUP",
+   "title": "enforces station-scoped kitchen authorization, state machine transitions, serving separation, and concurrency locks",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 21,
+    "helpers": 6
+   },
+   "after": {
+    "own": 21,
+    "helpers": 5
+   },
+   "kept": 25,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+   "from": 372,
+   "toLine": 352,
+   "disposition": "MIGRATE_SETUP",
+   "title": "enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 50,
+    "helpers": 6
+   },
+   "after": {
+    "own": 50,
+    "helpers": 5
+   },
+   "kept": 54,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+   "from": 672,
+   "toLine": 652,
+   "disposition": "MIGRATE_SETUP",
+   "title": "enforces live Socket.IO authentication, room isolation, and connected-socket revocation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 14,
+    "helpers": 6
+   },
+   "after": {
+    "own": 14,
+    "helpers": 5
+   },
+   "kept": 18,
+   "removed": [
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+   "from": 892,
+   "toLine": 872,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 9,
+    "helpers": 6
+   },
+   "after": {
+    "own": 8,
+    "helpers": 5
+   },
+   "kept": 12,
+   "removed": [
+    "expect(provT6Res.status).toBe(201);",
+    "expect(initRes.status).toBe(201);",
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(orderRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+   "from": 239,
+   "toLine": 238,
+   "disposition": "REPLACE_ADMISSION_ASSERTION",
+   "title": "treats concurrent same-key requests as one request across the whole visit",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 8,
+    "helpers": 15
+   },
+   "after": {
+    "own": 9,
+    "helpers": 14
+   },
+   "kept": 21,
+   "removed": [
+    "expect((await post('/guest/orders/initial', initialBody, boot.headers, `idem-after-close-${crypto.randomUUID()}`)).status).toBeGreaterThanOrEqual(400);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect(await prisma.guestCredential.count()).toBe(1);",
+    "expect((await post('/guest/sessions/claim', { qrId: t1.qrIdentifier, observedSessionId: boot.observedSessionId }, boot.headers)).status).toBeGreaterThanOrEqual(400);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+   "from": 368,
+   "toLine": 365,
+   "disposition": "MIGRATE_SETUP",
+   "title": "records one replacement request and one service request for concurrent same-key submissions",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 6,
+    "helpers": 12
+   },
+   "after": {
+    "own": 6,
+    "helpers": 11
+   },
+   "kept": 16,
+   "removed": [
+    "expect((await post(`/staff/orders/${initial.body.order.id}/accept`, { expectedVersion: 1, verifyGuestCredentialId: initial.body.credentialId, correlationRef: initial.body.correlationRef, }, as(waiter), `idem-acc-${crypto.randomUUID()}`)).status).toBe(200);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect((await post(`/staff/orders/${(initial.body as unknown as { id: string }).id}/accept`, { expectedVersion: 1 }, as(waiter), `idem-acc-${crypto.randomUUID()}`)).status).toBe(200);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+   "from": 404,
+   "toLine": 399,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "lets a browser that lost the first answer repeat it and recover its credential, with one order",
+   "newTitle": "lets a browser that lost both first answers repeat them and keep its access, with one order",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 11,
+    "helpers": 3
+   },
+   "after": {
+    "own": 15,
+    "helpers": 3
+   },
+   "kept": 12,
+   "removed": [
+    "expect(repeat.body.order.id).toBe(lost.body.order.id);",
+    "expect(repeat.body.csrfToken).toBe('');"
+   ],
+   "added": [
+    "expect(guest.cookie).not.toBe(lostClaim.cookie);",
+    "expect(await prisma.guestCredential.count()).toBe(1);",
+    "expect((repeat.body as unknown as { id: string }).id).toBe((lost.body as unknown as { id: string }).id);",
+    "expect((await post('/staff/sessions', { tableId: t4.id, guestCount: 2, primaryWaiterId: waiter.id }, as(waiter), `idem-open-${crypto.randomUUID()}`)).status).toBe(201);",
+    "expect(((await oldOrders.json()) as { orders: unknown[] }).orders).toHaveLength(1);",
+    "expect((await fetch(`${baseUrl}/guest/orders`, { headers: { cookie: old.cookie } })).status).toBe(401);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+   "from": 313,
+   "toLine": 318,
+   "disposition": "REPLACE_ADMISSION_ASSERTION",
+   "title": "enforces G03 first-order guest security, recovery, isolation, and promotion",
+   "newTitle": "enforces G06 first-order guest security, recovery, isolation, and claim",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 19,
+    "helpers": 3
+   },
+   "after": {
+    "own": 27,
+    "helpers": 3
+   },
+   "kept": 18,
+   "removed": [
+    "expect(noBootRes.status).toBe(401);",
+    "expect(staleRes.status).toBe(409);",
+    "expect(initBody.order.decisionStatus).toBe('PENDING');",
+    "expect(recoverRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(noAccessRes.status).toBe(401);",
+    "expect((await claimWith({})).status).toBe(401);",
+    "expect((await claimWith(bootA, crypto.randomUUID())).status).toBe(409);",
+    "expect((await claimWith({ ...bootA, 'x-csrf-token': 'wrong' })).status).toBe(403);",
+    "expect(await prisma.guestCredential.count({ where: { sessionId: session.id } })).toBe(0);",
+    "expect(initBody.decisionStatus).toBe('PENDING');",
+    "expect(((await retryRes.json()) as { id: string }).id).toBe(initBody.id);",
+    "expect(await prisma.guestCredential.count({ where: { sessionId: session.id } })).toBe(1);",
+    "expect((await fetch(`${baseUrl}/guest/orders`, { headers: { cookie: guestSessCookieA } })).status).toBe(401);",
+    "expect((await claimWith({ cookie: bootCookieB, 'x-csrf-token': bootBodyB.csrfToken })).status).toBe(409);",
+    "expect((await fetch(`${baseUrl}/guest/orders`, { headers: { cookie: recoveredSessCookieA } })).status).toBe(200);",
+    "expect(openT2.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+   "from": 498,
+   "toLine": 507,
+   "disposition": "MIGRATE_SETUP",
+   "title": "executes full QR accept, additional guest order, Staff POS, consolidated bill, and rejects menu-edit snapshot mutation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 15,
+    "helpers": 3
+   },
+   "after": {
+    "own": 15,
+    "helpers": 3
+   },
+   "kept": 16,
+   "removed": [
+    "expect(noVerifyAccept.status).toBe(409);",
+    "expect(promoteRes.status).toBe(200);"
+   ],
+   "added": [
+    "expect(initRes.status).toBe(201);",
+    "expect(await prisma.kitchenTask.count()).toBe(0);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+   "from": 655,
+   "toLine": 636,
+   "disposition": "MIGRATE_SETUP",
+   "title": "rolls back cleanly on failure injection and prevents duplicate acceptance under concurrency",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 8,
+    "helpers": 3
+   },
+   "after": {
+    "own": 9,
+    "helpers": 3
+   },
+   "kept": 11,
+   "removed": [],
+   "added": [
+    "expect(initRes.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+   "from": 757,
+   "toLine": 728,
+   "disposition": "MIGRATE_SETUP",
+   "title": "rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 10,
+    "helpers": 3
+   },
+   "after": {
+    "own": 12,
+    "helpers": 3
+   },
+   "kept": 13,
+   "removed": [],
+   "added": [
+    "expect(initA.status).toBe(201);",
+    "expect(acceptA.status).toBe(200);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "from": 186,
+   "toLine": 178,
+   "disposition": "MIGRATE_SETUP",
+   "title": "reports a committed additional order as it now stands and writes nothing",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 7,
+    "helpers": 7
+   },
+   "after": {
+    "own": 7,
+    "helpers": 6
+   },
+   "kept": 12,
+   "removed": [
+    "expect(initial.status).toBe(201);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect(first.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "from": 205,
+   "toLine": 197,
+   "disposition": "MIGRATE_SETUP",
+   "title": "voids an unused key so the late original can never create an order",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 7,
+    "helpers": 7
+   },
+   "after": {
+    "own": 7,
+    "helpers": 6
+   },
+   "kept": 12,
+   "removed": [
+    "expect(initial.status).toBe(201);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect(first.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "from": 221,
+   "toLine": 213,
+   "disposition": "MIGRATE_SETUP",
+   "title": "settles a submit and a check that arrive together one way only",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 1,
+    "helpers": 7
+   },
+   "after": {
+    "own": 1,
+    "helpers": 6
+   },
+   "kept": 6,
+   "removed": [
+    "expect(initial.status).toBe(201);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect(first.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "from": 240,
+   "toLine": 232,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "does the same for the first order, on the browser bootstrap, without issuing a credential",
+   "newTitle": "does the same for a first order from before Start Ordering, on the browser bootstrap, without issuing a credential",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 8,
+    "helpers": 3
+   },
+   "after": {
+    "own": 8,
+    "helpers": 3
+   },
+   "kept": 8,
+   "removed": [
+    "expect([late.status, late.body.error?.code]).toEqual([409, 'SUBMISSION_VOIDED']);",
+    "expect(sent.status).toBe(201);",
+    "expect([answer.status, outcomeOf(answer).outcome, outcomeOf(answer).order?.id]).toEqual([200, 'COMMITTED', sent.body.order.id]);"
+   ],
+   "added": [
+    "expect([spent.operation, JSON.stringify(spent.responseBody)]).toEqual(['guest.orders.initial', expect.not.stringContaining('\"order\"')]);",
+    "expect(outcomeOf(await reconcileInitial(boot.headers, boot.observedSessionId, voided)).outcome).toBe('NOT_COMMITTED');",
+    "expect([answer.status, outcomeOf(answer).outcome, outcomeOf(answer).order?.id]).toEqual([200, 'COMMITTED', sent.orderId]);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "from": 264,
+   "toLine": 256,
+   "disposition": "MIGRATE_SETUP",
+   "title": "answers only the credential that sent it, and nothing after the table turns over",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 9,
+    "helpers": 7
+   },
+   "after": {
+    "own": 9,
+    "helpers": 6
+   },
+   "kept": 14,
+   "removed": [
+    "expect(initial.status).toBe(201);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect(first.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "from": 286,
+   "toLine": 278,
+   "disposition": "MIGRATE_SETUP",
+   "title": "settles a staff POS order the same way, per staff member",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 9,
+    "helpers": 7
+   },
+   "after": {
+    "own": 9,
+    "helpers": 6
+   },
+   "kept": 14,
+   "removed": [
+    "expect(initial.status).toBe(201);",
+    "expect(res.status).toBe(200);"
+   ],
+   "added": [
+    "expect(first.status).toBe(201);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "from": 393,
+   "toLine": 396,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "an order of a phone nobody ever approved gains nothing when that phone is %s",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 1,
+    "helpers": 4
+   },
+   "after": {
+    "own": 1,
+    "helpers": 4
+   },
+   "kept": 5,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "from": 551,
+   "toLine": 554,
+   "disposition": "REPLACE_ADMISSION_ASSERTION",
+   "title": "is closed for a visit that was ever claimed, also after expiry and release",
+   "newTitle": "is closed for every visit, claimed or not, also after expiry and release",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 0,
+    "helpers": 5
+   },
+   "after": {
+    "own": 0,
+    "helpers": 5
+   },
+   "kept": 5,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "from": 564,
+   "toLine": 568,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "never turns an unverified credential into access, and its stored answer and check still work after a claim",
+   "newTitle": "never turns an unverified credential into access, repeats no stored answer, and its check still works after a claim",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 9,
+    "helpers": 2
+   },
+   "after": {
+    "own": 7,
+    "helpers": 5
+   },
+   "kept": 8,
+   "removed": [
+    "expect(first.status).toBe(201);",
+    "expect([replay.status, (replay.body.order as { id: string }).id]).toEqual([201, (first.body.order as { id: string }).id]);",
+    "expect(check.body.outcome).toBe('COMMITTED');"
+   ],
+   "added": [
+    "expect([check.body.outcome, (check.body.order as { id: string }).id]).toEqual(['COMMITTED', first.orderId]);",
+    "expect([res.status, res.body.error?.code]).toEqual([status, code]);",
+    "expect(res.cookies, 'a refusal sets no cookie').toEqual([]);",
+    "expect(changed(before, await everything()), 'a refusal writes nothing').toEqual([]);"
+   ]
+  },
+  {
+   "path": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "from": 654,
+   "toLine": 663,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "notices the changes these checks rely on noticing",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 2,
+    "helpers": 2
+   },
+   "after": {
+    "own": 2,
+    "helpers": 2
+   },
+   "kept": 4,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+   "from": 176,
+   "toLine": 176,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 23,
+    "helpers": 0
+   },
+   "after": {
+    "own": 23,
+    "helpers": 0
+   },
+   "kept": 23,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+   "from": 565,
+   "toLine": 565,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "enforces atomic session activation rollback, idempotency conflict, and guest security negative cases",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 11,
+    "helpers": 0
+   },
+   "after": {
+    "own": 11,
+    "helpers": 0
+   },
+   "kept": 11,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts",
+   "from": 482,
+   "toLine": 483,
+   "disposition": "MIGRATE_SETUP",
+   "title": "closes guest RT-01 paths: session closure mid-handshake, credential expiry mid-handshake, and promotion/replacement mid-handshake",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 25,
+    "helpers": 1
+   },
+   "after": {
+    "own": 24,
+    "helpers": 1
+   },
+   "kept": 25,
+   "removed": [
+    "expect(promRes.status).toBe(200);"
+   ],
+   "added": []
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "from": 94,
+   "toLine": 98,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "reuses the key and bootstrap, then recovers the credential the lost answer carried",
+   "newTitle": "reuses the key, the items and the access, and empties the cart once",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 3,
+    "helpers": 5
+   },
+   "after": {
+    "own": 3,
+    "helpers": 6
+   },
+   "kept": 3,
+   "removed": [
+    "expect(api.recoverGuest).toHaveBeenCalledWith({ observedSessionId: 's1' }, 'boot-1');",
+    "expect(api.setCsrfToken).toHaveBeenCalledWith('recovered');",
+    "expect(second![2]).toBe(first![2]);",
+    "expect(second![1]).toBe('boot-1');",
+    "expect(api.bootstrapGuest).toHaveBeenCalledTimes(1);"
+   ],
+   "added": [
+    "expect(api.recoverGuest).not.toHaveBeenCalled();",
+    "expect(api.setCsrfToken).not.toHaveBeenCalledWith('');",
+    "expect(sends()).toHaveLength(2);",
+    "expect(second).toEqual(first);",
+    "expect(second![1]).toBe('csrf-1');",
+    "expect(api.bootstrapGuest).not.toHaveBeenCalled();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "from": 103,
+   "toLine": 107,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "does so after the cart was closed and reopened",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 0,
+    "helpers": 5
+   },
+   "after": {
+    "own": 0,
+    "helpers": 6
+   },
+   "kept": 2,
+   "removed": [
+    "expect(second![2]).toBe(first![2]);",
+    "expect(second![1]).toBe('boot-1');",
+    "expect(api.bootstrapGuest).toHaveBeenCalledTimes(1);"
+   ],
+   "added": [
+    "expect(sends()).toHaveLength(2);",
+    "expect(second).toEqual(first);",
+    "expect(second![1]).toBe('csrf-1');",
+    "expect(api.bootstrapGuest).not.toHaveBeenCalled();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "from": 110,
+   "toLine": 114,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "does so after a page reload",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 0,
+    "helpers": 5
+   },
+   "after": {
+    "own": 0,
+    "helpers": 6
+   },
+   "kept": 2,
+   "removed": [
+    "expect(second![2]).toBe(first![2]);",
+    "expect(second![1]).toBe('boot-1');",
+    "expect(api.bootstrapGuest).toHaveBeenCalledTimes(1);"
+   ],
+   "added": [
+    "expect(sends()).toHaveLength(2);",
+    "expect(second).toEqual(first);",
+    "expect(second![1]).toBe('csrf-1');",
+    "expect(api.bootstrapGuest).not.toHaveBeenCalled();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "from": 119,
+   "toLine": 123,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "ignores a 401 from the replaced credential while recovering",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 3,
+    "helpers": 2
+   },
+   "after": {
+    "own": 6,
+    "helpers": 0
+   },
+   "kept": 3,
+   "removed": [
+    "expect(screen.getByText('Failed to fetch')).toBeInTheDocument();",
+    "expect(cartNames(SCOPE)).toEqual(['Rasam']);"
+   ],
+   "added": [
+    "expect(api.recoverGuest).toHaveBeenCalledWith({ observedSessionId: 's1' }, 'boot-1');",
+    "expect(api.setCsrfToken).toHaveBeenCalledWith('recovered');",
+    "expect(sends()).toHaveLength(0);"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "from": 139,
+   "toLine": 156,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "uses a new key for the next order after one succeeded",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 1,
+    "helpers": 0
+   },
+   "after": {
+    "own": 2,
+    "helpers": 0
+   },
+   "kept": 1,
+   "removed": [],
+   "added": [
+    "expect(sends()).toHaveLength(2);"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 241,
+   "toLine": 250,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "is checked on its bootstrap, signs the guest back in and asks about extras",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 4,
+    "helpers": 0
+   },
+   "after": {
+    "own": 5,
+    "helpers": 2
+   },
+   "kept": 2,
+   "removed": [
+    "expect(api.reconcileInitialGuestOrder).toHaveBeenCalledWith({ observedSessionId: 's1' }, 'boot-1', key);",
+    "expect(api.submitInitialGuestOrder).toHaveBeenCalledTimes(1);"
+   ],
+   "added": [
+    "expect(api.reconcileInitialGuestOrder).toHaveBeenCalledWith({ observedSessionId: 's1' }, 'boot-1', 'key-1');",
+    "expect(screen.getByRole('button', { name: 'Yes, order these too' })).toBeInTheDocument();",
+    "expect(api.reconcileInitialGuestOrder).toHaveBeenCalledTimes(1);",
+    "expect(sendButton()).not.toBeInTheDocument();",
+    "expect(startButton()).not.toBeInTheDocument();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 252,
+   "toLine": 261,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "takes over the credential of the unanswered order even when an older one still works",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 2,
+    "helpers": 0
+   },
+   "after": {
+    "own": 3,
+    "helpers": 2
+   },
+   "kept": 2,
+   "removed": [],
+   "added": [
+    "expect(api.getGuestOrders).toHaveBeenCalled();",
+    "expect(sendButton()).not.toBeInTheDocument();",
+    "expect(startButton()).not.toBeInTheDocument();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 266,
+   "toLine": 269,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "still confirms the order when the phone can no longer be signed back in",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 4,
+    "helpers": 0
+   },
+   "after": {
+    "own": 3,
+    "helpers": 2
+   },
+   "kept": 3,
+   "removed": [
+    "expect(sendButton()).toBeInTheDocument();"
+   ],
+   "added": [
+    "expect(sendButton()).not.toBeInTheDocument();",
+    "expect(startButton()).not.toBeInTheDocument();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 285,
+   "toLine": 278,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "asks the guest to see staff when the bootstrap has expired, and never resends by itself",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 5,
+    "helpers": 0
+   },
+   "after": {
+    "own": 5,
+    "helpers": 2
+   },
+   "kept": 3,
+   "removed": [
+    "expect(api.submitInitialGuestOrder).toHaveBeenCalledTimes(2);",
+    "expect(sendButton()).toBeInTheDocument();"
+   ],
+   "added": [
+    "expect(api.reconcileInitialGuestOrder).toHaveBeenCalledTimes(1);",
+    "expect(startButton()).toBeInTheDocument();",
+    "expect(sendButton()).not.toBeInTheDocument();",
+    "expect(startButton()).not.toBeInTheDocument();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 320,
+   "toLine": 311,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "has the order on record before anything is awaited",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 1,
+    "helpers": 0
+   },
+   "after": {
+    "own": 2,
+    "helpers": 0
+   },
+   "kept": 0,
+   "removed": [
+    "expect(record()).toMatchObject({ state: 'PENDING', bootstrapCsrf: null });"
+   ],
+   "added": [
+    "expect(record()).toMatchObject({ state: 'PENDING', kind: 'ADDITIONAL', key: sends()[0]![2] });",
+    "expect(record()).toBeNull();"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 326,
+   "toLine": 318,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "leaves no doubt when the set-up fails, since nothing was sent",
+   "newTitle": "leaves no doubt when Start Ordering fails, since nothing was sent",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 2,
+    "helpers": 0
+   },
+   "after": {
+    "own": 5,
+    "helpers": 0
+   },
+   "kept": 1,
+   "removed": [
+    "expect(sendButton()).toBeInTheDocument();"
+   ],
+   "added": [
+    "expect(record()).toBeNull();",
+    "expect(quantities()).toEqual(['1 Rasam']);",
+    "expect(startButton()).toBeEnabled();",
+    "expect(sends()).toHaveLength(0);"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 334,
+   "toLine": 335,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "does not send if another tab has taken the order over meanwhile",
+   "newTitle": "leaves alone what another tab has put on record meanwhile",
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 2,
+    "helpers": 0
+   },
+   "after": {
+    "own": 3,
+    "helpers": 0
+   },
+   "kept": 0,
+   "removed": [
+    "expect(api.submitInitialGuestOrder).not.toHaveBeenCalled();",
+    "expect(record()).toMatchObject({ bootstrapCsrf: 'boot-other-tab' });"
+   ],
+   "added": [
+    "expect(sends()).toHaveLength(1);",
+    "expect(record()).toMatchObject({ state: 'PENDING', key: 'other-tab' });",
+    "expect(quantities()).toEqual(['1 Rasam']);"
+   ]
+  },
+  {
+   "path": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "from": 346,
+   "toLine": 344,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "after the browser closed there, a check needs no server: nothing had been sent",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 4,
+    "helpers": 0
+   },
+   "after": {
+    "own": 3,
+    "helpers": 0
+   },
+   "kept": 2,
+   "removed": [
+    "expect(localStorage.getItem(`dineflow-guest-submission-v1:${SCOPE}`)).toBe(left);",
+    "expect(api.submitInitialGuestOrder).not.toHaveBeenCalled();"
+   ],
+   "added": [
+    "expect(sends()).toHaveLength(0);"
+   ]
+  },
+  {
+   "path": "apps/guest/src/lib/startOrdering.test.tsx",
+   "from": 85,
+   "toLine": 84,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "signs this browser in, keeps the cart and sends nothing by itself",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 7,
+    "helpers": 0
+   },
+   "after": {
+    "own": 7,
+    "helpers": 0
+   },
+   "kept": 6,
+   "removed": [
+    "expect(api.submitInitialGuestOrder).not.toHaveBeenCalled();"
+   ],
+   "added": [
+    "expect(DineFlowApiClient.prototype).not.toHaveProperty('submitInitialGuestOrder');"
+   ]
+  },
+  {
+   "path": "apps/guest/src/lib/startOrdering.test.tsx",
+   "from": 98,
+   "toLine": 97,
+   "disposition": "PORT_CLIENT_BEHAVIOUR",
+   "title": "comes before Submit order in the cart, and the order then uses the ordinary route",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 4,
+    "helpers": 0
+   },
+   "after": {
+    "own": 4,
+    "helpers": 0
+   },
+   "kept": 3,
+   "removed": [
+    "expect(api.submitInitialGuestOrder).not.toHaveBeenCalled();"
+   ],
+   "added": [
+    "expect(DineFlowApiClient.prototype).not.toHaveProperty('submitInitialGuestOrder');"
+   ]
+  },
+  {
+   "path": "apps/guest/src/lib/startOrdering.test.tsx",
+   "from": 297,
+   "toLine": 311,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "is checked on its own bootstrap before a new one replaces it",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 4,
+    "helpers": 0
+   },
+   "after": {
+    "own": 4,
+    "helpers": 0
+   },
+   "kept": 4,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/guest/src/lib/startOrdering.test.tsx",
+   "from": 309,
+   "toLine": 323,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "stops there when that order exists: its own access is used and nothing is claimed",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 3,
+    "helpers": 0
+   },
+   "after": {
+    "own": 3,
+    "helpers": 0
+   },
+   "kept": 3,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/guest/src/lib/startOrdering.test.tsx",
+   "from": 322,
+   "toLine": 336,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "is neither dropped nor skipped when it cannot be checked now",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 3,
+    "helpers": 0
+   },
+   "after": {
+    "own": 3,
+    "helpers": 0
+   },
+   "kept": 3,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx",
+   "from": 152,
+   "toLine": 152,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "has nothing to release when the phone is already gone",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 2,
+    "helpers": 0
+   },
+   "after": {
+    "own": 2,
+    "helpers": 0
+   },
+   "kept": 2,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "tests/e2e/m2c-ordering.spec.ts",
+   "from": 9,
+   "toLine": 17,
+   "disposition": "MIGRATE_SETUP",
+   "title": "Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and browser isolation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 29,
+    "helpers": 0
+   },
+   "after": {
+    "own": 29,
+    "helpers": 1
+   },
+   "kept": 26,
+   "removed": [
+    "expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+    "expect(refMatch).toBeTruthy();",
+    "expect(waiterPage.getByText(refCode)).toBeVisible({ timeout: 10000 });"
+   ],
+   "added": [
+    "expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(waiterPage.getByText(/Match the reference/)).toHaveCount(0);",
+    "expect(guestPageA.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(start.or(guest.getByRole('button', { name: /Submit order/ })).first()).toBeVisible({ timeout: 10_000 });"
+   ]
+  },
+  {
+   "path": "tests/e2e/m2c-ramanam-acceptance.spec.ts",
+   "from": 14,
+   "toLine": 22,
+   "disposition": "MIGRATE_SETUP",
+   "title": "Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, withdrawal, MRP check & browser isolation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 43,
+    "helpers": 1
+   },
+   "after": {
+    "own": 44,
+    "helpers": 2
+   },
+   "kept": 42,
+   "removed": [
+    "expect(guestPage.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+    "expect(waiterPage.getByText(refCode)).toBeVisible({ timeout: 10000 });"
+   ],
+   "added": [
+    "expect(guestPage.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(waiterPage.getByText(/Match the reference/)).toHaveCount(0);",
+    "expect(guestPage.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(start.or(guest.getByRole('button', { name: /Submit order/ })).first()).toBeVisible({ timeout: 10_000 });"
+   ]
+  },
+  {
+   "path": "tests/e2e/m2d-operations.spec.ts",
+   "from": 9,
+   "toLine": 17,
+   "disposition": "MIGRATE_SETUP",
+   "title": "Full Ramanam M2D lifecycle: M2C ₹745.50 setup, station KDS, live Socket.IO updates, serving, water request, BILL -> CLOSING, and responsive checks",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 63,
+    "helpers": 0
+   },
+   "after": {
+    "own": 65,
+    "helpers": 1
+   },
+   "kept": 61,
+   "removed": [
+    "expect(guestPage.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+    "expect(guestT2Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });"
+   ],
+   "added": [
+    "expect(guestPage.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(guestPage.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(guestT2Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(guestT2Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(start.or(guest.getByRole('button', { name: /Submit order/ })).first()).toBeVisible({ timeout: 10_000 });"
+   ]
+  },
+  {
+   "path": "tests/e2e/m2e-billing-settlement.spec.ts",
+   "from": 32,
+   "toLine": 40,
+   "disposition": "MIGRATE_SETUP",
+   "title": "Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 65,
+    "helpers": 0
+   },
+   "after": {
+    "own": 68,
+    "helpers": 1
+   },
+   "kept": 60,
+   "removed": [
+    "expect(guest1Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+    "expect(guest2Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+    "expect(guest3Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+    "expect(waiterPage.getByRole('button', { name: 'Verify & accept' })).toHaveCount(3, { timeout: 10000 });",
+    "expect(waiterPage.getByRole('button', { name: 'Verify & accept' })).toHaveCount(2 - i, { timeout: 10000 });"
+   ],
+   "added": [
+    "expect(guest1Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(guest2Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(guest2Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(guest3Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(guest3Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });",
+    "expect(waiterPage.getByRole('button', { name: 'Accept order' })).toHaveCount(3, { timeout: 10000 });",
+    "expect(waiterPage.getByRole('button', { name: 'Accept order' })).toHaveCount(2 - i, { timeout: 10000 });",
+    "expect(guest1Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+    "expect(start.or(guest.getByRole('button', { name: /Submit order/ })).first()).toBeVisible({ timeout: 10_000 });"
+   ]
+  },
+  {
+   "path": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+   "from": 493,
+   "toLine": 501,
+   "disposition": "MIGRATE_SETUP",
+   "title": "A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, and Family B activation",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 17,
+    "helpers": 0
+   },
+   "after": {
+    "own": 18,
+    "helpers": 1
+   },
+   "kept": 16,
+   "removed": [
+    "expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10_000 });"
+   ],
+   "added": [
+    "expect(guestPageA.getByText('PENDING').first()).toBeVisible({ timeout: 10_000 });",
+    "expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10_000 });",
+    "expect(start.or(guest.getByRole('button', { name: /Submit order/ })).first()).toBeVisible({ timeout: 10_000 });"
+   ]
+  },
+  {
+   "path": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+   "from": 586,
+   "toLine": 596,
+   "disposition": "MIGRATE_SETUP",
+   "title": "A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 56,
+    "helpers": 0
+   },
+   "after": {
+    "own": 57,
+    "helpers": 1
+   },
+   "kept": 55,
+   "removed": [
+    "expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10_000 });"
+   ],
+   "added": [
+    "expect(guestPageA.getByText('PENDING').first()).toBeVisible({ timeout: 10_000 });",
+    "expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10_000 });",
+    "expect(start.or(guest.getByRole('button', { name: /Submit order/ })).first()).toBeVisible({ timeout: 10_000 });"
+   ]
+  },
+  {
+   "path": "tests/e2e/m3b/guest-claim.spec.ts",
+   "from": 99,
+   "toLine": 100,
+   "disposition": "KEEP_UNCHANGED",
+   "title": "@claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 17,
+    "helpers": 4
+   },
+   "after": {
+    "own": 17,
+    "helpers": 4
+   },
+   "kept": 21,
+   "removed": [],
+   "added": []
+  },
+  {
+   "path": "tests/e2e/m3b/guest-claim.spec.ts",
+   "from": 203,
+   "toLine": 204,
+   "disposition": "MIGRATE_TO_HISTORICAL_FIXTURE",
+   "title": "@r04 an unanswered first order is settled before Start Ordering can replace its bootstrap",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": false,
+   "before": {
+    "own": 5,
+    "helpers": 3
+   },
+   "after": {
+    "own": 5,
+    "helpers": 3
+   },
+   "kept": 7,
+   "removed": [
+    "expect(sent.order.decisionStatus).toBe('PENDING');"
+   ],
+   "added": [
+    "expect((await context.cookies()).map((c) => c.name)).not.toContain('df_guest_session');"
+   ]
+  },
+  {
+   "path": "tests/e2e/m2g/m2g-master.spec.ts",
+   "from": 32,
+   "toLine": 32,
+   "disposition": "MIGRATE_SETUP",
+   "title": "CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy",
+   "newTitle": null,
+   "skipped": false,
+   "identicalCode": true,
+   "before": {
+    "own": 71,
+    "helpers": 0
+   },
+   "after": {
+    "own": 71,
+    "helpers": 0
+   },
+   "kept": 71,
+   "removed": [],
+   "added": []
+  }
+ ],
+ "titles": [
+  {
+   "file": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "before": 5,
+   "after": 5,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+   "before": 5,
+   "after": 5,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+   "before": 4,
+   "after": 4,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+   "before": 4,
+   "after": 4,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+   "before": 3,
+   "after": 3,
+   "gone": [
+    "lets a browser that lost the first answer repeat it and recover its credential, with one order"
+   ],
+   "born": [
+    "lets a browser that lost both first answers repeat them and keep its access, with one order"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+   "before": 5,
+   "after": 5,
+   "gone": [
+    "enforces G03 first-order guest security, recovery, isolation, and promotion"
+   ],
+   "born": [
+    "enforces G06 first-order guest security, recovery, isolation, and claim"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "before": 6,
+   "after": 6,
+   "gone": [
+    "does the same for the first order, on the browser bootstrap, without issuing a credential"
+   ],
+   "born": [
+    "does the same for a first order from before Start Ordering, on the browser bootstrap, without issuing a credential"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "before": 30,
+   "after": 30,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "before": 27,
+   "after": 27,
+   "gone": [
+    "is closed for a visit that was ever claimed, also after expiry and release",
+    "never turns an unverified credential into access, and its stored answer and check still work after a claim"
+   ],
+   "born": [
+    "is closed for every visit, claimed or not, also after expiry and release",
+    "never turns an unverified credential into access, repeats no stored answer, and its check still works after a claim"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+   "before": 6,
+   "after": 6,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts",
+   "before": 10,
+   "after": 10,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "before": 6,
+   "after": 6,
+   "gone": [
+    "reuses the key and bootstrap, then recovers the credential the lost answer carried"
+   ],
+   "born": [
+    "reuses the key, the items and the access, and empties the cart once"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "before": 22,
+   "after": 22,
+   "gone": [
+    "leaves no doubt when the set-up fails, since nothing was sent",
+    "does not send if another tab has taken the order over meanwhile"
+   ],
+   "born": [
+    "leaves no doubt when Start Ordering fails, since nothing was sent",
+    "leaves alone what another tab has put on record meanwhile"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/guest/src/lib/startOrdering.test.tsx",
+   "before": 20,
+   "after": 21,
+   "gone": [],
+   "born": [
+    "gets its access by pressing Start Ordering in the cart, and only then can order"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx",
+   "before": 15,
+   "after": 15,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2c-ordering.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2c-ramanam-acceptance.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2d-operations.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2e-billing-settlement.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+   "before": 4,
+   "after": 4,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m3b/guest-claim.spec.ts",
+   "before": 8,
+   "after": 8,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2g/m2g-master.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  }
+ ]
+}

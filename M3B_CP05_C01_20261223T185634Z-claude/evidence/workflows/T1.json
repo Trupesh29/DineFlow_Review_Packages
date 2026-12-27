@@ -1,0 +1,119 @@
+{
+ "id": "T1",
+ "result": "PASS",
+ "seconds": 11,
+ "redirectedReads": 2,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 1
+  },
+  "payments": [
+   "EFFECTIVE CASH 44100"
+  ],
+  "receipts": 1,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 10,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T1",
+  "name": "Standard QR Dining & Service Assistance",
+  "tableNumber": "T1",
+  "status": "PASS",
+  "durationMs": 5241,
+  "positiveControls": [
+   "QR order confirm",
+   "Water ack/complete",
+   "Dosa+Beverages prep/serve",
+   "Cash ₹500->₹59 change",
+   "Clean turnover"
+  ],
+  "negativeControls": [
+   "Guest staff endpoints 401/403",
+   "Post-closure guest REST 401 & WS denied"
+  ],
+  "invariantsVerified": [
+   "INV-01",
+   "INV-02",
+   "INV-04",
+   "INV-05",
+   "INV-07",
+   "INV-08",
+   "INV-09"
+  ],
+  "expectedFinancial": {
+   "key": "T1",
+   "tableNumber": "T1",
+   "partyLabel": "T1 Standard QR Dining",
+   "lines": [
+    {
+     "itemId": "ram-item-masala-dosa",
+     "name": "Masala Dosa",
+     "station": "Dosa",
+     "quantity": 2,
+     "unitPriceMinor": "17000",
+     "source": "QR"
+    },
+    {
+     "itemId": "ram-item-fresh-lime-soda",
+     "name": "Fresh Lime Soda (Ginger/Sweet/Salty)",
+     "station": "Beverages",
+     "quantity": 1,
+     "unitPriceMinor": "8000",
+     "source": "QR"
+    }
+   ],
+   "adjustments": [],
+   "grossAcceptedMinor": "42000",
+   "adjustmentMinor": "0",
+   "adjustedSubtotalMinor": "42000",
+   "cgstMinor": "1050",
+   "sgstMinor": "1050",
+   "payableMinor": "44100",
+   "paymentMethod": "CASH",
+   "cashTenderMinor": "50000",
+   "changeMinor": "5900",
+   "closureOutcome": "SETTLED",
+   "settledHistorical": false,
+   "effectiveReceiptCount": 1
+  },
+  "observedFinancial": {
+   "session_id": "401c925f-4d0c-4626-a888-d26260fdb05f",
+   "session_status": "CLOSED",
+   "closure_outcome": "SETTLED",
+   "opened_at": "2026-12-23T20:10:23.972",
+   "bill_id": "5eaea9aa-f4f7-4f29-b712-f783bd615e3c",
+   "bill_status": "SETTLED",
+   "subtotal_minor": "42000",
+   "adjustment_minor": "0",
+   "cgst_minor": "1050",
+   "sgst_minor": "1050",
+   "total_minor": "44100",
+   "current_revision_id": "f689e1f9-6636-4437-bcbd-455f6e98b7fa",
+   "current_revisions": 1,
+   "effective_payments": 1,
+   "effective_paid_minor": "44100",
+   "effective_method": "CASH",
+   "effective_tender_minor": "50000",
+   "effective_change_minor": "5900",
+   "effective_receipts": 1,
+   "unresolved_requests": 0,
+   "unserved_tasks": 0
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3B_CP05_C01_20261223T185634Z-claude/evidence/workflows/T1/t1-guest-settled-390.png"
+  ]
+ }
+}

@@ -1,0 +1,228 @@
+{
+  "runId": "20261221T060351Z-8713a088",
+  "startedAt": "2026-12-21T06:03:57.025Z",
+  "good": {
+    "status": 200,
+    "requestId": "c35971cc59472bc5f99eef91bbd99fcc"
+  },
+  "notModified": {
+    "status": 304,
+    "requestId": "9e6f936c33a8133dce55871f2d47fb24"
+  },
+  "failed": {
+    "status": 502,
+    "requestId": "50e11301515d707783ee02283ff7987a"
+  },
+  "backendEvents": [
+    {
+      "event": "verify.listener.start",
+      "time": "2026-12-21T06:03:51.405Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "address": "57147"
+    },
+    {
+      "event": "verify.socket.open",
+      "time": "2026-12-21T06:03:56.297Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "socketId": 1
+    },
+    {
+      "event": "verify.http.arrival",
+      "time": "2026-12-21T06:03:56.331Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "c35971cc59472bc5f99eef91bbd99fcc",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 1
+    },
+    {
+      "event": "verify.http.finish",
+      "time": "2026-12-21T06:03:56.334Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "c35971cc59472bc5f99eef91bbd99fcc",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 1,
+      "statusCode": 200,
+      "elapsedMs": 3
+    },
+    {
+      "event": "verify.socket.open",
+      "time": "2026-12-21T06:03:56.358Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "socketId": 2
+    },
+    {
+      "event": "verify.http.arrival",
+      "time": "2026-12-21T06:03:56.371Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "9e6f936c33a8133dce55871f2d47fb24",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 2
+    },
+    {
+      "event": "verify.http.finish",
+      "time": "2026-12-21T06:03:56.372Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "9e6f936c33a8133dce55871f2d47fb24",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 2,
+      "statusCode": 304,
+      "elapsedMs": 1
+    },
+    {
+      "event": "verify.http.arrival",
+      "time": "2026-12-21T06:03:56.382Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "8a896fcad80db451095f8ea6d3fb36f4",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 1
+    },
+    {
+      "event": "verify.event-loop",
+      "time": "2026-12-21T06:03:56.405Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "meanMs": 30,
+      "maxMs": 36
+    },
+    {
+      "event": "verify.http.request-aborted",
+      "time": "2026-12-21T06:03:56.655Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "8a896fcad80db451095f8ea6d3fb36f4",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 1,
+      "elapsedMs": 273
+    },
+    {
+      "event": "verify.socket.close",
+      "time": "2026-12-21T06:03:56.655Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "socketId": 1,
+      "requests": 2,
+      "elapsedMs": 359
+    },
+    {
+      "event": "verify.http.premature-close",
+      "time": "2026-12-21T06:03:56.655Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "requestId": "8a896fcad80db451095f8ea6d3fb36f4",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "socketId": 1,
+      "statusCode": 200,
+      "elapsedMs": 273
+    },
+    {
+      "event": "verify.listener.stop",
+      "time": "2026-12-21T06:03:57.007Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088"
+    },
+    {
+      "event": "verify.socket.close",
+      "time": "2026-12-21T06:03:57.008Z",
+      "pid": 83040,
+      "runId": "20261221T060351Z-8713a088",
+      "socketId": 2,
+      "requests": 1,
+      "elapsedMs": 650
+    }
+  ],
+  "proxyEvents": [
+    {
+      "time": "2026-12-21T06:03:56+00:00",
+      "requestId": "c35971cc59472bc5f99eef91bbd99fcc",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "status": "200",
+      "upstreamAddr": "192.168.65.254:57147",
+      "upstreamStatus": "200",
+      "upstreamConnect": "0.025",
+      "upstreamHeader": "0.050",
+      "upstreamResponse": "0.050",
+      "requestTime": "0.050",
+      "connection": "1",
+      "connectionRequests": "1"
+    },
+    {
+      "time": "2026-12-21T06:03:56+00:00",
+      "requestId": "9e6f936c33a8133dce55871f2d47fb24",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "status": "304",
+      "upstreamAddr": "192.168.65.254:57147",
+      "upstreamStatus": "304",
+      "upstreamConnect": "0.006",
+      "upstreamHeader": "0.019",
+      "upstreamResponse": "0.019",
+      "requestTime": "0.019",
+      "connection": "3",
+      "connectionRequests": "1"
+    },
+    {
+      "time": "2026-12-21T06:03:56+00:00",
+      "requestId": "8a896fcad80db451095f8ea6d3fb36f4",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "status": "499",
+      "upstreamAddr": "192.168.65.254:57147",
+      "upstreamStatus": "-",
+      "upstreamConnect": "0.000",
+      "upstreamHeader": "-",
+      "upstreamResponse": "0.272",
+      "requestTime": "0.272",
+      "connection": "1",
+      "connectionRequests": "2"
+    },
+    {
+      "time": "2026-12-21T06:03:57+00:00",
+      "requestId": "50e11301515d707783ee02283ff7987a",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "status": "502",
+      "upstreamAddr": "192.168.65.254:57147",
+      "upstreamStatus": "502",
+      "upstreamConnect": "-",
+      "upstreamHeader": "-",
+      "upstreamResponse": "0.009",
+      "requestTime": "0.009",
+      "connection": "5",
+      "connectionRequests": "1"
+    }
+  ],
+  "capture": {
+    "closed": true,
+    "error": null
+  },
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [
+        "dineflow-m2h-proxy-20261221t060351z8713a088"
+      ],
+      "networks": [],
+      "databases": [],
+      "absentDatabases": []
+    }
+  },
+  "finishedAt": "2026-12-21T06:03:58.042Z"
+}

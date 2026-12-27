@@ -1,0 +1,91 @@
+$ node scripts/verification/verify-m2e-ramanam.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2er_20261216t103751z_46e62897", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:54968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness (57.9s)
+
+
+  1) tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: 'Verify & accept' })
+    Expected: 2
+    Received: 3
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('button', { name: 'Verify & accept' }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Verify & accept' })
+        - locator resolved to 3 elements
+        - unexpected value "3"
+        10 × locator resolved to 0 elements
+           - unexpected value "0"
+        12 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      118 |     for (let i = 0; i < 3; i++) {
+      119 |       await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();
+    > 120 |       await expect(waiterPage.getByRole('button', { name: 'Verify & accept' })).toHaveCount(2 - i, { timeout: 10000 });
+          |                                                                                 ^
+      121 |     }
+      122 |     await expect(guest1Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 15000 });
+      123 |     await expect(guest2Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 15000 });
+        at F:\DineFlow\tests\e2e\m2e-billing-settlement.spec.ts:120:81
+
+    Error Context: docs\evidence\verification-runs\M2E_RAMANAM\20261216T103751Z-46e62897\playwright-artifacts\m2e-billing-settlement-M2E-fe631-d-7-viewport-responsiveness\error-context.md
+
+  1 failed
+    tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness
+[verify:m2e:ramanam] FAILED: Command failed: pnpm exec playwright test tests/e2e/m2e-billing-settlement.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2E_RAMANAM\20261216T103751Z-46e62897\playwright-artifacts"
+[verify:m2e:ramanam] Evidence: docs\evidence\verification-runs\M2E_RAMANAM\20261216T103751Z-46e62897 | Final Status: FAIL
+[ELIFECYCLE] Command failed with exit code 1.

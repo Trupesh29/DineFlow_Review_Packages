@@ -1,0 +1,41 @@
+name: dineflow-platform
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    container_name: dineflow-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dineflow_dev
+      POSTGRES_USER: dineflow
+      POSTGRES_PASSWORD: dineflow_local_dev
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - dineflow_pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dineflow -d dineflow_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  postgres-test:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    container_name: dineflow-postgres-test
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dineflow_test
+      POSTGRES_USER: dineflow_test
+      POSTGRES_PASSWORD: dineflow_local_test
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - dineflow_pgdata_test:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dineflow_test -d dineflow_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  dineflow_pgdata_dev:
+  dineflow_pgdata_test:

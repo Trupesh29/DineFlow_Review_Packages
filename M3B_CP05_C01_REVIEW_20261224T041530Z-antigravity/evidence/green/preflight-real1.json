@@ -1,0 +1,196 @@
+{
+ "cases": 19,
+ "ok": true,
+ "results": [
+  {
+   "name": "ready",
+   "expectedExit": 0,
+   "exit": 0,
+   "output": "READY: nothing in progress, all migrations and database rules in place, nothing else connected",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 161,
+   "ok": true
+  },
+  {
+   "name": "finished_visit",
+   "expectedExit": 0,
+   "exit": 0,
+   "output": "READY: nothing in progress, all migrations and database rules in place, nothing else connected",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 166,
+   "ok": true
+  },
+  {
+   "name": "open_visit",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: 1 visit(s) are still open or in checkout; finish them normally first",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 147,
+   "ok": true
+  },
+  {
+   "name": "checkout",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: 1 visit(s) are still open or in checkout; finish them normally first",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 148,
+   "ok": true
+  },
+  {
+   "name": "waiting_order",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: 1 order(s) still wait for a decision; accept, reject or let them expire first",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 143,
+   "ok": true
+  },
+  {
+   "name": "live_unverified",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: 1 guest phone(s) still have access; release them or close their visits first",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 146,
+   "ok": true
+  },
+  {
+   "name": "live_approved",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: 1 guest phone(s) still have access; release them or close their visits first",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 144,
+   "ok": true
+  },
+  {
+   "name": "mig_missing",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: migration 20261213140000_m2b_sessions_guest_credentials_bill has not been applied",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 159,
+   "ok": true
+  },
+  {
+   "name": "mig_failed",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: migration 20261213140000_m2b_sessions_guest_credentials_bill did not finish",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 144,
+   "ok": true
+  },
+  {
+   "name": "mig_altered",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: migration 20261213140000_m2b_sessions_guest_credentials_bill was applied with different content",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 141,
+   "ok": true
+  },
+  {
+   "name": "mig_none",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the check could not be completed (migrations: 42P01)",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 131,
+   "ok": true
+  },
+  {
+   "name": "rule_missing",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the database rule one_approved_credential_per_session is missing",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 144,
+   "ok": true
+  },
+  {
+   "name": "rule_other",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the database rule one_approved_credential_per_session is not the expected one",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 149,
+   "ok": true
+  },
+  {
+   "name": "rule_plain",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the database rule one_approved_credential_per_session is not the expected one",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 169,
+   "ok": true
+  },
+  {
+   "name": "rule_visit",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the database rule one_active_visit_per_table is missing",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 160,
+   "ok": true
+  },
+  {
+   "name": "connected",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: 1 other connection(s) to this database; stop the application first",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 144,
+   "ok": true
+  },
+  {
+   "name": "locked",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the check could not be completed (open visits: 57014)",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 5117,
+   "ok": true
+  },
+  {
+   "name": "wrong_login",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the check could not be completed (connection: 28P01)",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 110,
+   "ok": true
+  },
+  {
+   "name": "no_database",
+   "expectedExit": 1,
+   "exit": 1,
+   "output": "REFUSED: the check could not be completed (connection: 3D000)",
+   "databaseUnchanged": true,
+   "secretPrinted": false,
+   "ms": 121,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+[
+ {
+  "name": "MF-28-records-cleared-too",
+  "app": "operations",
+  "spec": "sign-out",
+  "tag": "orders",
+  "expect": "record|toBe",
+  "edits": [
+   [
+    "apps/operations/src/features/waiter-pos/posCarts.ts",
+    "  const clear = () => keysWith(PREFIX).forEach((key) => localStorage.removeItem(key));\n  try {\n    await exclusively([OWNER, ...needs], (state) => {\n      if (!may(state)) return;",
+    "  const clear = () => [...keysWith(PREFIX), ...keysWith('dineflow-pos-submission-v1:')].forEach((key) => localStorage.removeItem(key));\n  try {\n    await exclusively([OWNER, ...needs], (state) => {\n      if (!may(state)) return;"
+   ]
+  ]
+ },
+ {
+  "name": "MF-25-owner-only-on-billing",
+  "app": "operations",
+  "spec": "sign-out",
+  "tag": "elsewhere",
+  "expect": "owner, Tables",
+  "edits": [
+   [
+    "apps/operations/src/workspaces/owner/OwnerWorkspace.tsx",
+    "useOpsRealtime(Boolean(user));",
+    "useOpsRealtime(Boolean(user) && activeTab === 'billing');"
+   ]
+  ]
+ },
+ {
+  "name": "MF-24-screens-stay-while-signing-out",
+  "app": "operations",
+  "spec": "sign-out",
+  "tag": "quiet",
+  "expect": "not.toMatch|toEqual",
+  "edits": [
+   [
+    "apps/operations/src/features/auth/context/AuthContext.tsx",
+    "{note === null ? children : <SignOutPage",
+    "{note === null || waiting ? children : <SignOutPage"
+   ],
+   [
+    "apps/operations/src/features/auth/context/AuthContext.tsx",
+    "opsApi.stopWhile(() => readLock() !== null);",
+    "opsApi.stopWhile(() => false);"
+   ]
+  ]
+ }
+]

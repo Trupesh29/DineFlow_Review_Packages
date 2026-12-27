@@ -1,0 +1,41 @@
+{
+ "workspace": "mw",
+ "database": "dineflow_verify_int_20261224t163136z_a8a27df3",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 16,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/pos-orders.int.test.ts",
+   "startedAt": "2026-12-24T16:31:38.680Z",
+   "seconds": 19,
+   "exit": 1,
+   "passed": 16,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3E staff orders (PostgreSQL integration) once for each key M3-S19: the same request twenty times at once is one order; nobody is told of a second",
+     "message": "AssertionError: expected { orders: 20, tasks: 20, …(5) } to deeply equal { orders: 1, tasks: 1, …(5) }",
+     "diff": []
+    },
+    {
+     "test": "M3E staff orders (PostgreSQL integration) once for each key a key whose record is long past its hour still finds its order, also after the visit has closed for ordering",
+     "message": "AssertionError: expected [ 409, undefined ] to deeply equal [ 201, …(1) ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

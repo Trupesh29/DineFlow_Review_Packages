@@ -1,0 +1,100 @@
+[
+ {
+  "name": "MF-18-no-event",
+  "app": "api",
+  "spec": "menu-live",
+  "tag": "price",
+  "expect": "₹160 → ₹187",
+  "edits": [
+   [
+    "apps/api/src/modules/menu/menu.service.ts",
+    "    await this.outbox.enqueueInTx(tx, {\n      restaurantId: staff.restaurantId,\n      eventType: what.type",
+    "    if (what.id) return;\n    await this.outbox.enqueueInTx(tx, {\n      restaurantId: staff.restaurantId,\n      eventType: what.type"
+   ]
+  ]
+ },
+ {
+  "name": "MF-19-old-price-accepted",
+  "app": "api",
+  "spec": "menu-live",
+  "tag": "stale",
+  "expect": "changed",
+  "edits": [
+   [
+    "apps/api/src/modules/menu/menu-quotation.service.ts",
+    "        options?.checkExpectedPricingVersion &&",
+    "        options?.checkExpectedPricingVersion === (null as never) &&"
+   ]
+  ]
+ },
+ {
+  "name": "MF-20-price-taken-from-the-event",
+  "app": "guest",
+  "spec": "menu-live",
+  "tag": "order",
+  "expect": "round",
+  "edits": [
+   [
+    "apps/guest/src/lib/realtime.ts",
+    "        void refetchAfterChange(qc, ['guest', 'menu']);\n        void refetchAfterChange(qc, ['guest', 'quote']); // an open cart",
+    "        qc.setQueriesData<{ items: Array<{ id: string; basePriceMinor: string }> }>({ queryKey: ['guest', 'menu'] }, (m) => m && { ...m, items: m.items.map((i) => (i.id === ev.resourceId ? { ...i, basePriceMinor: String(ev.version * 100) } : i)) });"
+   ]
+  ]
+ },
+ {
+  "name": "MF-21-nothing-read-on-reconnect",
+  "app": "guest",
+  "spec": "menu-live",
+  "tag": "reconnect",
+  "expect": "guest",
+  "edits": [
+   [
+    "apps/guest/src/lib/realtime.ts",
+    "      void refetchAfterChange(qc, ['guest', 'orders', observedSessionId]);\n      void refetchAfterChange(qc, ['guest', 'service-requests', observedSessionId]);\n      void refetchAfterChange(qc, ['guest', 'bill']);",
+    "      void refetchAfterChange(qc, ['guest', 'service-requests', observedSessionId]);\n      void refetchAfterChange(qc, ['guest', 'bill']);"
+   ]
+  ]
+ },
+ {
+  "name": "MF-21-nothing-read-on-reconnect-staff",
+  "app": "operations",
+  "spec": "menu-live",
+  "tag": "reconnect",
+  "expect": "waiter",
+  "edits": [
+   [
+    "apps/operations/src/lib/realtime.ts",
+    "      void qc.invalidateQueries({ queryKey: ['staff'] });\n      void qc.invalidateQueries({ queryKey: ['billing'] });\n    };",
+    "      void qc.invalidateQueries({ queryKey: ['billing'] });\n    };"
+   ]
+  ]
+ },
+ {
+  "name": "MF-22-never-asks-again",
+  "app": "guest",
+  "spec": "menu-live",
+  "tag": "waiting",
+  "expect": "Start Ordering",
+  "edits": [
+   [
+    "apps/guest/src/features/guest-access/pages/GuestTablePage.tsx",
+    "!query.state.data.observedSessionId ? 20_000 : false",
+    "!query.state.data.observedSessionId ? false : false"
+   ]
+  ]
+ },
+ {
+  "name": "MF-23-no-check-of-the-visit",
+  "app": "guest",
+  "spec": "menu-live",
+  "tag": "old",
+  "expect": "Error|expect|FAIL",
+  "edits": [
+   [
+    "apps/guest/src/lib/guestPrivacy.ts",
+    "    if (getGuestPrivacyEpoch() !== startEpoch) {\n      queueMicrotask(() => removePrivateGuestQueries(qc));\n      return options.onStale();\n    }\n",
+    ""
+   ]
+  ]
+ }
+]

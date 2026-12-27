@@ -1,0 +1,170 @@
+{
+ "id": "T4",
+ "result": "PASS",
+ "seconds": 12,
+ "redirectedReads": 4,
+ "database": {
+  "visits": {
+   "CLOSED/UNPAID_EXCEPTION": 1,
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 2
+  },
+  "payments": [
+   "FAILED UPI_EXTERNAL 23100",
+   "EFFECTIVE CASH 13650",
+   "EFFECTIVE CARD_EXTERNAL 23100"
+  ],
+  "receipts": 2,
+  "exceptions": [
+   "PAYMENT_UNCERTAINTY RESOLVED",
+   "UNPAID_DEPARTURE OPEN"
+  ],
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 10,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T4",
+  "name": "Financial Exception (Uncertainty, Unpaid Departure, Party B Independence, Manager Recovery)",
+  "tableNumber": "T4",
+  "status": "PASS",
+  "durationMs": 7358,
+  "positiveControls": [
+   "Uncertainty -> FAILED",
+   "UNPAID_EXCEPTION close + clean",
+   "Party B settled ₹136.50",
+   "Historical Card ₹231.00"
+  ],
+  "negativeControls": [
+   "Cashier 403 on UNPAID_EXCEPTION close",
+   "Cashier blocked on historical settle",
+   "Old Party A guest revoked 401"
+  ],
+  "invariantsVerified": [
+   "INV-01",
+   "INV-04",
+   "INV-05",
+   "INV-07",
+   "INV-09"
+  ],
+  "expectedFinancial": {
+   "t4a": {
+    "key": "T4-A",
+    "tableNumber": "T4",
+    "partyLabel": "T4 Party A Unpaid Exception & Historical Recovery",
+    "lines": [
+     {
+      "itemId": "ram-item-rava-masala-dosa",
+      "name": "Rava Masala Dosa",
+      "station": "Dosa",
+      "quantity": 1,
+      "unitPriceMinor": "22000",
+      "source": "QR"
+     }
+    ],
+    "adjustments": [],
+    "grossAcceptedMinor": "22000",
+    "adjustmentMinor": "0",
+    "adjustedSubtotalMinor": "22000",
+    "cgstMinor": "550",
+    "sgstMinor": "550",
+    "payableMinor": "23100",
+    "paymentMethod": "CARD_EXTERNAL",
+    "cashTenderMinor": null,
+    "changeMinor": null,
+    "closureOutcome": "UNPAID_EXCEPTION",
+    "settledHistorical": true,
+    "effectiveReceiptCount": 1
+   },
+   "t4b": {
+    "key": "T4-B",
+    "tableNumber": "T4",
+    "partyLabel": "T4 Party B Independent Visit",
+    "lines": [
+     {
+      "itemId": "ram-item-plain-dosa",
+      "name": "Plain Dosa",
+      "station": "Dosa",
+      "quantity": 1,
+      "unitPriceMinor": "13000",
+      "source": "POS"
+     }
+    ],
+    "adjustments": [],
+    "grossAcceptedMinor": "13000",
+    "adjustmentMinor": "0",
+    "adjustedSubtotalMinor": "13000",
+    "cgstMinor": "325",
+    "sgstMinor": "325",
+    "payableMinor": "13650",
+    "paymentMethod": "CASH",
+    "cashTenderMinor": "15000",
+    "changeMinor": "1350",
+    "closureOutcome": "SETTLED",
+    "settledHistorical": false,
+    "effectiveReceiptCount": 1
+   }
+  },
+  "observedFinancial": {
+   "t4a": {
+    "session_id": "8b669326-e7a7-4b09-8a34-76d95dbcce3d",
+    "session_status": "CLOSED",
+    "closure_outcome": "UNPAID_EXCEPTION",
+    "opened_at": "2026-12-23T16:44:34.327",
+    "bill_id": "5e4eab8e-2173-4ca2-8ce2-0c88955d909e",
+    "bill_status": "SETTLED",
+    "subtotal_minor": "22000",
+    "adjustment_minor": "0",
+    "cgst_minor": "550",
+    "sgst_minor": "550",
+    "total_minor": "23100",
+    "current_revision_id": "0836c60c-f31f-4394-a574-55850e6c7a44",
+    "current_revisions": 1,
+    "effective_payments": 1,
+    "effective_paid_minor": "23100",
+    "effective_method": "CARD_EXTERNAL",
+    "effective_tender_minor": null,
+    "effective_change_minor": null,
+    "effective_receipts": 1,
+    "unresolved_requests": 0,
+    "unserved_tasks": 0
+   },
+   "t4b": {
+    "session_id": "e040c7c9-9f6f-42f2-9df6-fba0df5c54ae",
+    "session_status": "CLOSED",
+    "closure_outcome": "SETTLED",
+    "opened_at": "2026-12-23T16:44:38.448",
+    "bill_id": "155a8c6c-286e-45f8-b517-a424c5221ac1",
+    "bill_status": "SETTLED",
+    "subtotal_minor": "13000",
+    "adjustment_minor": "0",
+    "cgst_minor": "325",
+    "sgst_minor": "325",
+    "total_minor": "13650",
+    "current_revision_id": "da141f23-f2fc-4451-bc9e-ef587fea8aa6",
+    "current_revisions": 1,
+    "effective_payments": 1,
+    "effective_paid_minor": "13650",
+    "effective_method": "CASH",
+    "effective_tender_minor": "15000",
+    "effective_change_minor": "1350",
+    "effective_receipts": 1,
+    "unresolved_requests": 0,
+    "unserved_tasks": 0
+   }
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3B_CP04_REVIEW_20261223T163157Z-antigravity/evidence/workflows/T4/t4-manager-historical-recovery-1440.png"
+  ]
+ }
+}

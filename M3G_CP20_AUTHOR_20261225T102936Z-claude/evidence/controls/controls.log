@@ -1,0 +1,79 @@
+NOT OK dev-ng12-W1-r1 {"hardFailed":["noOtherVisit","nothingUnexpected"],"stop":null,"clients":102,"perMinute":2892,"reads":{"n":2761,"p50":720.9,"p95":1018.2,"p99":1263.6,"max":1503.1},"writes":{"n":146,"p50":658,"p95few":824.2,"max":1263.8},"screen":{"n":1352,"p50":1457.4,"p95":1706.4,"p99":1908.1,"max":2168,"note":"from sending the change"},"pool":10,"waiting":82,"rss":[209,456],"free":1.7,"cpu":30,"targets":{"N02reads":false,"N02writes":false,"N03":true,"enoughSamples":false},"answeredAfter":7231}
+watchdog {"status":"ENDED","exit":1,"signal":null,"seconds":158,"minBytes":1807261696,"minGiB":1.683,"readings":600,"longestGapMs":266,"leftBehind":[]}
+hard {"booksRight":true,"noOtherVisit":false,"noDeadlock":true,"no5xx":true,"nothingUnexpected":false,"notStopped":true,"cameToRest":true,"everyScreenRight":true,"nothingStuck":true}
+books not empty {}
+unexpected 3 [{"t":1798196907551.7842,"ms":3368.8,"role":"cashier","who":"cashier","action":"settle","method":"POST","status":0,"code":"ECONNRESET","poll":false,"expected":false},{"t":1798196907551.6997,"ms":3369,"role":"cashier","who":"cashier","action":"settle","method":"POST","status":0,"code":"ECONNRESET","poll":false,"expected":false},{"t":1798196910920.733,"ms":16.3,"role":"waiter","who":"waiter2","action":"floor.look","method":"GET","status":0,"code":"ECONNRESET","poll":false,"expected":false}]
+leaks [
+  'T5 settle 0 ECONNRESET',
+  'T5 settle 0 ECONNRESET',
+  "clock Cannot read properties of null (reading 'tables')"
+] screens [] refused { 'old.look 401 SESSION_EXPIRED': 2 }
+counts {
+  orders: 13,
+  accepted: 13,
+  visits: 10,
+  closed: 2,
+  payments: 3,
+  receipts: 3,
+  paid: '469350'
+} noTable 0
+NOT OK dev-ng13-W1-r1 {"hardFailed":["no5xx","nothingUnexpected","notStopped"],"stop":"five answers of 5xx","clients":100,"perMinute":0,"reads":{"n":0,"p50":null,"p95few":null,"max":null},"writes":{"n":0,"p50":null,"p95few":null,"max":null},"screen":{"n":0,"p50":null,"p95few":null,"max":null,"note":"from sending the change"},"pool":null,"waiting":null,"rss":[null,null],"free":1.87,"cpu":19,"targets":{"N02reads":false,"N02writes":false,"N03":false,"enoughSamples":false},"answeredAfter":0}
+watchdog {"status":"ENDED","exit":1,"signal":null,"seconds":38,"minBytes":1931894784,"minGiB":1.799,"readings":144,"longestGapMs":266,"leftBehind":[]}
+hard {"booksRight":true,"everyAnsweredOrderIsThere":true,"noOtherVisit":true,"noDeadlock":true,"no5xx":false,"nothingUnexpected":false,"notStopped":false,"cameToRest":true,"everyScreenRight":true,"nothingStuck":true}
+books not empty {}
+unexpected 10 [{"t":1798196918360.793,"ms":210.9,"role":"waiter","who":"waiter1","action":"ready","method":"GET","status":500,"code":"PLANTED","poll":false},{"t":1798196919391.2405,"ms":2.4,"role":"guest","who":"phone-T3-1","action":"session","method":"GET","status":500,"code":"PLANTED","poll":false},{"t":1798196919543.6548,"ms":245.4,"role":"waiter","who":"waiter1","action":"orders.pending","method":"GET","status":500,"code":"PLANTED","poll":false},{"t":1798196920431.3743,"ms":1.4,"role":"waiter","who":"waiter1","action":"orders.pending","method":"GET","status":500,"code":"PLANTED","poll":true},{"t":1798196921546.5203,"ms":0.3,"role":"guest","who":"waiting-2","action":"menu","method":"GET","status":500,"code":"PLANTED","poll":false}]
+leaks [] screens [] refused {}
+counts {
+  orders: 2,
+  accepted: 2,
+  visits: 8,
+  closed: 0,
+  payments: 0,
+  receipts: 0,
+  paid: '0'
+} noTable 0
+OK     dev-ng14-SHARED {"hardFailed":[],"stop":null,"clients":49,"perMinute":18747,"reads":{"n":207,"p50":519.7,"p95few":711.3,"max":735.7},"writes":{"n":80,"p50":106.8,"p95few":315.7,"max":353.8},"screen":{"n":0,"p50":null,"p95few":null,"max":null,"note":"from sending the change"},"pool":10,"waiting":340,"rss":[338,338],"free":1.78,"cpu":36,"targets":null,"answeredAfter":1561}
+watchdog {"status":"ENDED","exit":0,"signal":null,"seconds":21,"minBytes":1844785152,"minGiB":1.718,"readings":78,"longestGapMs":265,"leftBehind":[]}
+hard {"booksRight":true,"everyAnsweredOrderIsThere":true,"noOtherVisit":true,"noDeadlock":true,"no5xx":true,"nothingUnexpected":true,"notStopped":true,"cameToRest":true,"everyScreenRight":true,"fortyMayStart":true,"refusalsAreNotSuccesses":true,"nothingStuck":true}
+books not empty {}
+unexpected 0 []
+leaks [] screens [] refused { 'bootstrap 429 RATE_LIMITED': 5 }
+counts {
+  orders: 0,
+  accepted: 0,
+  visits: 45,
+  closed: 0,
+  payments: 0,
+  receipts: 0,
+  paid: '0'
+} noTable 0
+NOT OK dev-ng15-W3-r1 {"hardFailed":["everyScreenRight","newPriceOnEveryPhone"],"stop":null,"clients":100,"perMinute":1336,"reads":{"n":490,"p50":97.2,"p95":237.3,"max":305.2},"writes":{"n":65,"p50":44.2,"p95few":101,"max":139.1},"screen":{"n":223,"p50":205.5,"p95few":323.9,"max":407.1,"note":"from sending the change"},"pool":10,"waiting":15,"rss":[187,209],"free":1.87,"cpu":16,"targets":{"backIn10s":true},"answeredAfter":771}
+watchdog {"status":"ENDED","exit":1,"signal":null,"seconds":59,"minBytes":1901309952,"minGiB":1.771,"readings":224,"longestGapMs":266,"leftBehind":[]}
+hard {"booksRight":true,"everyAnsweredOrderIsThere":true,"noOtherVisit":true,"noDeadlock":true,"no5xx":true,"nothingUnexpected":true,"notStopped":true,"cameToRest":true,"everyScreenRight":false,"everybodyCameBack":true,"somethingMissed":true,"newPriceOnEveryPhone":false,"nothingStuck":true}
+books not empty {}
+unexpected 0 []
+leaks [] screens [ 'phone-T3-1: 0 orders, database 1', 'phone-T3-1: menu Spring Dosa' ] refused {}
+counts {
+  orders: 10,
+  accepted: 10,
+  visits: 8,
+  closed: 0,
+  payments: 0,
+  receipts: 0,
+  paid: '0'
+} noTable 0
+OK     dev-k8-W8-r1 {"hardFailed":[],"stop":"five answers of 5xx","clients":20,"perMinute":2144,"reads":{"n":210,"p50":462.4,"p95few":1281.3,"max":5040.5},"writes":{"n":10,"p50":5280.6,"p95few":5753.6,"max":5753.6},"screen":{"n":0,"p50":null,"p95few":null,"max":null,"note":"from sending the change"},"pool":10,"waiting":79,"rss":[276,160],"free":1.77,"cpu":31,"targets":null,"answeredAfter":2247}
+watchdog {"status":"ENDED","exit":0,"signal":null,"seconds":34,"minBytes":1846063104,"minGiB":1.719,"readings":127,"longestGapMs":266,"leftBehind":[]}
+hard {"booksRight":true,"everyAnsweredOrderIsThere":true,"noOtherVisit":true,"noDeadlock":true,"nothingUnexpected":true,"cameToRest":true,"everyScreenRight":true,"asManyOrdersAsAnswers":true,"repeatedSafely":true,"normalInTen":true,"nothingStuck":true}
+books not empty {}
+unexpected 0 []
+leaks [] screens [] refused { 'pos.order 500 INTERNAL_ERROR': 2 }
+counts {
+  orders: 12,
+  accepted: 12,
+  visits: 8,
+  closed: 0,
+  payments: 0,
+  receipts: 0,
+  paid: '0'
+} noTable 0

@@ -1,0 +1,44 @@
+[
+ {
+  "name": "MF-15-told-before-the-commit",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "tests": [
+   "menu-events"
+  ],
+  "expect": "MF-15",
+  "edits": [
+   [
+    "    await this.outbox.enqueueInTx(tx, {\n      restaurantId: staff.restaurantId,\n      eventType: what.type",
+    "    await this.outbox.enqueueInTx(this.prisma as never, {\n      restaurantId: staff.restaurantId,\n      eventType: what.type"
+   ]
+  ]
+ },
+ {
+  "name": "MF-16-told-to-every-room",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "menu-events"
+  ],
+  "expect": "MF-16",
+  "edits": [
+   [
+    "      for (const sid of stationIds) rooms.push(`station:${sid}`);\n      rooms.push(\n",
+    "      rooms.push(\n        `restaurant:${ev.restaurantId}:staff`,\n"
+   ]
+  ]
+ },
+ {
+  "name": "MF-17-only-the-new-station",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "tests": [
+   "menu-events"
+  ],
+  "expect": "moves to another station",
+  "edits": [
+   [
+    "stationIds: [existing.stationId, updated.stationId]",
+    "stationIds: [updated.stationId]"
+   ]
+  ]
+ }
+]

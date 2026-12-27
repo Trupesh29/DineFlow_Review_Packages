@@ -1,0 +1,454 @@
+{
+ "routes": 60,
+ "permissionByRoute": [
+  {
+   "method": "GET",
+   "path": "/billing/bills",
+   "permissions": [
+    "billing:read"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "billing:read"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/sessions/00000000-0000-4000-8000-000000000000/begin-checkout",
+   "permissions": [
+    "billing:settle"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/finalize",
+   "permissions": [
+    "billing:settle"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/settle",
+   "permissions": [
+    "billing:settle"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/adjustments",
+   "permissions": [
+    "billing:adjust"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/reopen",
+   "permissions": [
+    "billing:reopen_checkout"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/resolve-uncertainty",
+   "permissions": [
+    "billing:settle"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/reverse-settlement",
+   "permissions": [
+    "billing:reverse_settlement"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/billing/bills/00000000-0000-4000-8000-000000000000/correct-payment-method",
+   "permissions": [
+    "billing:reverse_settlement"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/billing/receipts/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "billing:read"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/kitchen/stations",
+   "permissions": [
+    "kitchen:read"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/kitchen/stations/00000000-0000-4000-8000-000000000000/tasks",
+   "permissions": [
+    "kitchen:read"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/kitchen/tasks/00000000-0000-4000-8000-000000000000/start",
+   "permissions": [
+    "kitchen:operate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/kitchen/tasks/00000000-0000-4000-8000-000000000000/ready",
+   "permissions": [
+    "kitchen:operate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/kitchen/tasks/00000000-0000-4000-8000-000000000000/block",
+   "permissions": [
+    "kitchen:operate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/kitchen/tasks/00000000-0000-4000-8000-000000000000/unblock",
+   "permissions": [
+    "kitchen:operate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/service/ready-items",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/service/ready-items/00000000-0000-4000-8000-000000000000/serve",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/service/requests",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/service/requests/00000000-0000-4000-8000-000000000000/acknowledge",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/service/requests/00000000-0000-4000-8000-000000000000/complete",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/service/requests/00000000-0000-4000-8000-000000000000/dismiss",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/admin/config",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/settings/tax",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/dining-areas",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/dining-areas/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/tables",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/tables/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/tables/00000000-0000-4000-8000-000000000000/rotate-qr",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/stations",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/stations/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/admin/users/00000000-0000-4000-8000-000000000000/stations",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/admin/menu",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/menu/categories",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/menu/categories/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/menu/items",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/menu/items/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/menu/items/00000000-0000-4000-8000-000000000000/variants",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/admin/menu/variants/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/menu/items/00000000-0000-4000-8000-000000000000/modifier-groups",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/admin/menu/items/00000000-0000-4000-8000-000000000000/availability",
+   "permissions": [
+    "admin:manage"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/kitchen/menu/items/00000000-0000-4000-8000-000000000000/availability",
+   "permissions": [
+    "kitchen:operate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/staff/floor",
+   "permissions": [
+    "sessions:open"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions",
+   "permissions": [
+    "sessions:open"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "sessions:open"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/approve-guest",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/replace-guest",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/revoke-guest",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/close",
+   "permissions": [
+    "sessions:close"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/tables/00000000-0000-4000-8000-000000000000/mark-clean",
+   "permissions": [
+    "tables:mark_clean"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/staff/menu",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/pos-quote",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/staff/orders",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/staff/orders/00000000-0000-4000-8000-000000000000",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/orders/00000000-0000-4000-8000-000000000000/accept",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/orders/00000000-0000-4000-8000-000000000000/reject",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/pos-orders",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/sessions/00000000-0000-4000-8000-000000000000/pos-orders/reconcile",
+   "permissions": [
+    "orders:confirm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/staff/order-items/00000000-0000-4000-8000-000000000000/cancel",
+   "permissions": [
+    "orders:cancel_queued"
+   ]
+  }
+ ],
+ "guestOrPublicRoutesExcluded": [
+  "/guest/tables/00000000-0000-4000-8000-000000000000",
+  "/guest/menu",
+  "/guest/sessions/bootstrap",
+  "/guest/sessions/replacement-request",
+  "/guest/session",
+  "/guest/session/promote",
+  "/guest/session/recover",
+  "/guest/orders/quote",
+  "/guest/orders/initial",
+  "/guest/orders/initial/reconcile",
+  "/guest/orders/reconcile",
+  "/guest/orders",
+  "/guest/orders",
+  "/guest/orders/00000000-0000-4000-8000-000000000000/withdraw"
+ ],
+ "result": {
+  "checks": 300,
+  "mismatches": [],
+  "http5xx": [],
+  "logins": {
+   "WAITER": 200,
+   "KITCHEN": 200,
+   "CASHIER": 200,
+   "MANAGER": 200,
+   "OWNER": 200
+  },
+  "unauthenticated": 60
+ }
+}

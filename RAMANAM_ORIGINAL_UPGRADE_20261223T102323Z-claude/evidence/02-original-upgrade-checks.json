@@ -1,0 +1,153 @@
+[
+ {
+  "at": "2026-12-23T10:25:25.494Z",
+  "check": "target is exactly 127.0.0.1:5434/dineflow_ramanam",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:25.663Z",
+  "check": "branch and commit",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:25.819Z",
+  "check": "before migrations: no application port open and no other connection",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:29.562Z",
+  "check": "original unchanged since the backup",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:29.566Z",
+  "check": "both backups intact",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:29.708Z",
+  "check": "no visits, orders or bills",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:31.046Z",
+  "check": "exactly the three rehearsed migrations are pending",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:33.198Z",
+  "check": "migrate deploy exit 0, three applied",
+  "pass": true,
+  "detail": {
+   "exit": 0,
+   "started": "2026-12-23T10:25:31.046Z"
+  }
+ },
+ {
+  "at": "2026-12-23T10:25:36.989Z",
+  "check": "only the expected changes from migrations",
+  "pass": true,
+  "detail": [
+   "table changed public._prisma_migrations: 7 -> 10 rows",
+   "table added public.bill_adjustments (0 rows)",
+   "table added public.bill_revisions (0 rows)",
+   "table added public.exception_records (0 rows)",
+   "table added public.payment_method_corrections (0 rows)",
+   "table added public.payments (0 rows)",
+   "table added public.receipts (0 rows)",
+   "catalog columns: 347:15a52d7c8e6f577d657b22e3a4863255 -> 421:ac9153be1dfc44c76396d5da837a168d",
+   "catalog indexes: 109:cc41dc1c05c56b51e9a66228c1e5d91f -> 142:6ee13a047bc041d3aac96f3e44b437ac",
+   "catalog constraints: 106:8222bf5493b2db2296f999842d91c376 -> 140:6265bee4782027f51e58cf972df6f3e9",
+   "catalog relationAcl: 142:fbcb82c5fa4643c32b66034e49a71d81 -> 181:d4217475ee2a3640091ff9b15aae44b6",
+   "catalog enums: 54:788b867d15e9b3f2ca9db4b7dd5900e2 -> 77:141a2b4c85a94f23463dd6563a27be86"
+  ]
+ },
+ {
+  "at": "2026-12-23T10:25:36.990Z",
+  "check": "schema and access catalogs equal the accepted rehearsal",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "at": "2026-12-23T10:25:36.991Z",
+  "check": "database ownership and access unchanged",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:37.381Z",
+  "check": "10 migrations, checksums match files, 7 older records unchanged",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:37.382Z",
+  "check": "39 tables",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:37.525Z",
+  "check": "before seed: no application port open and no other connection",
+  "pass": true
+ },
+ {
+  "at": "2026-12-23T10:25:39.097Z",
+  "check": "seed exit 0",
+  "pass": true,
+  "detail": {
+   "exit": 0
+  }
+ },
+ {
+  "at": "2026-12-23T10:25:43.014Z",
+  "check": "seed changed only permissions and grants",
+  "pass": true,
+  "detail": [
+   "table changed public.permissions: 9 -> 19 rows",
+   "table changed public.role_permissions: 21 -> 45 rows"
+  ]
+ },
+ {
+  "at": "2026-12-23T10:25:43.015Z",
+  "check": "equals the accepted rehearsal except generated ids and timestamps",
+  "pass": true,
+  "detail": [
+   "table changed public._prisma_migrations: 10 -> 10 rows",
+   "table changed public.permissions: 19 -> 19 rows",
+   "table changed public.role_permissions: 45 -> 45 rows"
+  ]
+ },
+ {
+  "at": "2026-12-23T10:25:43.015Z",
+  "check": "all 14 protected properties unchanged",
+  "pass": true,
+  "detail": [
+   "passwordHashes",
+   "staffAccounts",
+   "staffRoles",
+   "stationAssignments",
+   "qrLocators",
+   "tableConfiguration",
+   "menuPrices",
+   "menuAvailability",
+   "modifierPrices",
+   "modifierGroups",
+   "categories",
+   "areas",
+   "stations",
+   "restaurantConfiguration"
+  ]
+ },
+ {
+  "at": "2026-12-23T10:25:43.689Z",
+  "check": "19 permissions and 45 grants equal the code",
+  "pass": true,
+  "detail": {
+   "permissions": 19,
+   "grants": 45
+  }
+ },
+ {
+  "at": "2026-12-23T10:25:43.831Z",
+  "check": "after upgrade: no application port open and no other connection",
+  "pass": true
+ }
+]

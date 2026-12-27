@@ -1,0 +1,36 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t131852z_9f034778",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 17,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-24T13:18:55.257Z",
+   "seconds": 14,
+   "exit": 1,
+   "passed": 17,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) grows past six digits and past what a JavaScript number can hold, without losing a digit",
+     "message": "AssertionError: expected 'ORD-9007199254740992' to be 'ORD-9007199254740993' // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

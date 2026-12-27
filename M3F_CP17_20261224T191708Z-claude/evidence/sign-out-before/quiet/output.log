@@ -1,0 +1,129 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\sign-out.spec.ts:28:1 › @quiet MF-24 M3-E-SEC-02: after the sign-out request no workspace asks for anything, connected or polling (6.7s)
+
+
+  1) tests\e2e\m3f\sign-out.spec.ts:28:1 › @quiet MF-24 M3-E-SEC-02: after the sign-out request no workspace asks for anything, connected or polling 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /Rahul|Verma|Ramanam|Table T|Live floor|Billing|₹/
+    Received string:      "D
+    DineFlow
+    
+    WAITER WORKSPACE
+    
+    Live floor
+    Orders
+    M2C
+    POS
+    M2C
+    Serving
+    M2D
+    Requests
+    M2D
+    
+    Ramanam
+    
+    Authentic South Indian
+    
+    Rahul Verma · WAITER
+    
+    RAMANAM · WAITER WORKSPACE
+    
+    Service workspace
+    Rahul Verma
+    Sign out
+    
+    Live restaurant floor and dining-session activation.
+    
+    Authorized
+    Authenticated waiter workspace · Actor verified by server
+    
+    Available
+    
+    7
+    
+    Occupied
+    
+    1
+    
+    Cleaning
+    
+    0
+    
+    Disabled
+    
+    0
+    
+    Live floor
+    
+    Restaurant tables and active visits
+    
+    Refresh
+    Main Hall
+    T1
+    AVAILABLE
+    
+    4 seats
+    
+    T2
+    OCCUPIED
+    
+    2 guests
+    
+    T3
+    AVAILABLE
+    
+    4 seats
+    
+    T4
+    AVAILABLE
+    
+    4 seats
+    
+    T5
+    AVAILABLE
+    
+    6 seats
+    
+    Courtyard
+    T6
+    AVAILABLE
+    
+    4 seats
+    
+    T7
+    AVAILABLE
+    
+    4 seats
+    
+    T8
+    AVAILABLE
+    
+    2 seats
+    
+    Table T1
+    
+    Main Hall · Capacity 4 seats
+    
+    Number of guests
+    Primary waiter
+    Rahul Verma
+    Activate table
+    Only staff opens a visit. Permanent QR scans do not create a session."
+
+      41 |   for (const p of pages) {
+      42 |     await signOut(p.page).click();
+    > 43 |     expect(await p.page.locator('body').innerText()).not.toMatch(WORK);
+         |                                                          ^
+      44 |   }
+      45 |   await pages[0]!.page.waitForTimeout(17_000); // longer than any screen waits before it asks again
+      46 |   for (const p of pages) expect(p.log, p.name).toEqual(['POST /api/v1/auth/logout']);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\sign-out.spec.ts:43:58
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP17_20261224T191708Z-claude\evidence\sign-out-before\quiet\artifacts\m3f-sign-out--quiet-MF-24--ce7c1-ything-connected-or-polling\error-context.md
+
+  1 failed
+    tests\e2e\m3f\sign-out.spec.ts:28:1 › @quiet MF-24 M3-E-SEC-02: after the sign-out request no workspace asks for anything, connected or polling 

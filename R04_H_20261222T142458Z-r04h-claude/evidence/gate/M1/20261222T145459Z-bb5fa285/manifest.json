@@ -1,0 +1,89 @@
+{
+  "runId": "20261222T145459Z-bb5fa285",
+  "startedAt": "2026-12-22T14:54:59.824Z",
+  "gitSha": "4aba0bea00b9cffb08670365a6abebf7e5e4f831",
+  "hostNode": "v24.13.1",
+  "patchedNode": "v24.24.0 (node:24.24.0-alpine)",
+  "pnpmVersion": "11.29.1",
+  "dockerVersion": "29.10.2",
+  "evidenceDir": "docs/evidence/verification-runs/M1/20261222T145459Z-bb5fa285",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Preflight",
+      "status": "PASS",
+      "durationMs": 1810
+    },
+    {
+      "stage": 2,
+      "name": "Node 24.24.0 Alpine",
+      "status": "PASS",
+      "durationMs": 340973
+    },
+    {
+      "stage": 3,
+      "name": "Host Regression",
+      "status": "PASS",
+      "durationMs": 156826
+    },
+    {
+      "stage": 4,
+      "name": "Disposable DB",
+      "status": "PASS",
+      "durationMs": 18182
+    },
+    {
+      "stage": 5,
+      "name": "HTTP/HTTPS Proxy & Browser",
+      "status": "FAIL",
+      "durationMs": 608117,
+      "error": "Command failed: docker run --rm -v \"F:/DineFlow/.verification-cache/runtime/tls:/tls\" nginx:alpine sh -lc \"apk add --no-cache openssl >/dev/null 2>&1 && openssl req -x509 -newkey rsa:2048 -nodes -keyout /tls/key.pem -out /tls/cert.pem -days 1 -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' >/dev/null 2>&1 && openssl x509 -in /tls/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl base64\""
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 7,
+      "containers": [],
+      "volumes": [],
+      "networks": [
+        "dineflow-verify-net-20261222T145459Z-bb5fa285"
+      ],
+      "databases": [
+        "dineflow_verify_s3_20261222t145459z_bb5fa285",
+        "dineflow_verify_s4_20261222t145459z_bb5fa285",
+        "dineflow_verify_s5_20261222t145459z_bb5fa285"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "finalStatus": "FAIL",
+  "observability": {
+    "runId": "20261222T145459Z-bb5fa285",
+    "cleanupOutcome": "PASS",
+    "finalized": true,
+    "results": [
+      {
+        "invocationId": "20261222T145459Z-bb5fa285-http-stage5",
+        "namespaceLabel": "http-stage5",
+        "executed": true,
+        "overallStatus": "PASS",
+        "blocking": false,
+        "cleanupOutcome": "PASS"
+      },
+      {
+        "invocationId": "20261222T145459Z-bb5fa285-https-stage6",
+        "namespaceLabel": "https-stage6",
+        "executed": false,
+        "overallStatus": "INCOMPLETE",
+        "blocking": true,
+        "cleanupOutcome": "PASS"
+      }
+    ],
+    "evidenceErrors": [],
+    "observationErrors": []
+  },
+  "baseFinalStatus": "FAIL",
+  "finishedAt": "2026-12-22T15:14:17.660Z"
+}

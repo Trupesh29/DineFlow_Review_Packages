@@ -1,0 +1,46 @@
+{
+  "runId": "20261216T100442Z-2df4ee1a",
+  "startedAt": "2026-12-16T10:04:42.724Z",
+  "gitSha": "775a525402915b85fab1b1454509f747c7dbfbf2",
+  "hostNode": "v24.13.1",
+  "patchedNode": null,
+  "pnpmVersion": "11.29.1",
+  "dockerVersion": "29.5.3",
+  "evidenceDir": "docs/evidence/verification-runs/M1/20261216T100442Z-2df4ee1a",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Preflight",
+      "status": "PASS",
+      "durationMs": 8559
+    },
+    {
+      "stage": 2,
+      "name": "Node 24.24.0 Alpine",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "stage": 3,
+      "name": "Host Regression",
+      "status": "FAIL",
+      "durationMs": 793194,
+      "error": "Command failed: pnpm test:int"
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_s3_20261216t100442z_2df4ee1a"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "finalStatus": "FAIL",
+  "finishedAt": "2026-12-16T10:18:10.499Z"
+}

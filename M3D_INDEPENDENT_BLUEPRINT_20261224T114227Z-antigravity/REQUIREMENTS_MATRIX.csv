@@ -1,0 +1,17 @@
+req_id,priority,mandatory,source_status,title,proposed_checkpoint,disposition
+M3-FIN-01,P0,true,IMPLEMENTED,"Guest and POS lines form one bill in integer paise with component half-up tax",M3D CP09,RE_PROVE_UNCHANGED
+M3-SYNC-07,P1,true,MISSING,"Order display numbers are allocated uniquely by the database; historical numbers are kept",M3D CP08+CP09,PLANNED_PENDING_OD1
+M3-MIG-01,P1,true,MISSING,"One additive migration; applied migrations untouched; historical rows unchanged",M3D CP08,PLANNED_PENDING_OD1
+M3-MIG-02,P1,true,MISSING,"The previous application still works on the new schema, so rollback is possible",M3D CP08,PLANNED_PENDING_OD1
+M3-SYNC-06,P2,true,MISSING,"Concurrent orders for the same dishes cannot deadlock (F-NEW-04)",M3D CP09,UNPLACED_RECOMMEND_CP09
+M3-GST-01,P2,true,IMPLEMENTED,"Guest has Menu, Orders, Service and Bill with contextual cart, search, categories, photos, details",M3D CP10,UNPLACED_VERIFY
+M3-GST-02,P1,true,IMPLEMENTED,"Cart is bound to QR and visit; only submitted quantities are cleared",M3D CP10,UNPLACED_VERIFY
+M3-GST-03,P1,true,IMPLEMENTED,"Server pricing is authoritative; unavailable dishes refused by name, never substituted",M3D CP10,UNPLACED_VERIFY
+M3-GST-04,P2,true,PARTIAL,"Price-required dishes offer staff assistance; only verified dietary data shown",M3D CP10,UNPLACED_COMPLETE
+M3-GST-05,P1,true,PARTIAL,"Guests follow item-level progress, further rounds, service requests, bill and receipt (show own notes)",M3D CP10,UNPLACED_COMPLETE
+M3-GST-06,P1,true,IMPLEMENTED,"R04 submission safety kept: immutable attempt, reconcile, no automatic resend",M3D CP10,UNPLACED_VERIFY
+M3-GST-07,P3,false,PARTIAL,"Kitchen can mark its own station's dishes sold out (F-NEW-09; mandatory only if D-09 approved)",M3D CP11,OPTIONAL_PENDING_D09
+M3-NOTE-01,P1,true,PARTIAL,"Bounded optional notes (240 chars) normalized identically for guest and POS (control/bidi)",M3D CP10,UNPLACED_COMPLETE
+M3-NOTE-03,P1,true,IMPLEMENTED,"Different notes make different lines and are part of the immutable payload",M3D CP10,UNPLACED_VERIFY
+M3-NOTE-04,P1,true,IMPLEMENTED,"Notes reach only the assigned station, render as text and never change price",M3D CP10,UNPLACED_VERIFY
+M3-NOTE-05,P2,true,MISSING,"Note fields state that a note is a request, not an allergy guarantee",M3D CP10,UNPLACED_IMPLEMENT

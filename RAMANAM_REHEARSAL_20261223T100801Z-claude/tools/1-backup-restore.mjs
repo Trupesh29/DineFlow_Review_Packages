@@ -1,0 +1,20 @@
+import { openSync, closeSync, readFileSync, statSync } from 'node:fs'; import net from 'node:net';
+import { IMAGE, LABEL, PKG, assertOwned, diff, psql, psqlOriginal, run, save, saveState, sha, snapshot, state } from './lib.mjs';
+const original = snapshot(psqlOriginal); save('01-original.json', original);
+const dump = `${PKG}/backup/dineflow_ramanam.dump`; const fd = openSync(dump, 'wx');
+run('back up original (pg_dump, read-only)', 'docker', ['exec', '-e', 'PGOPTIONS=-c default_transaction_read_only=on', 'dineflow-postgres-dev', 'pg_dump', '-U', 'dineflow', '-d', 'dineflow_ramanam', '-Fc'], { stdio: ['ignore', fd, 'pipe'] }); closeSync(fd);
+const bytes = readFileSync(dump); const afterDump = snapshot(psqlOriginal); const moved = diff(original, afterDump); if (moved.length) throw new Error('original changed during backup: ' + moved);
+state.port = await new Promise((ok) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); }); saveState();
+const lab = ['--label', `${LABEL}=${state.runLabel}`];
+run('create owned network', 'docker', ['network', 'create', ...lab, state.network]); run('create owned volume', 'docker', ['volume', 'create', ...lab, state.volume]);
+run('start isolated PostgreSQL', 'docker', ['run', '-d', '--name', state.container, ...lab, '--network', state.network, '--restart', 'no', '-p', `127.0.0.1:${state.port}:5432`, '-v', `${state.volume}:/var/lib/postgresql/data`, '-e', 'POSTGRES_USER=dineflow', '-e', 'POSTGRES_DB=postgres', '-e', 'POSTGRES_PASSWORD', IMAGE], { env: { POSTGRES_PASSWORD: state.pgPass } });
+let up = 0; for (let i = 0; i < 90 && up < 2; i++) { const r = run('wait', 'docker', ['exec', state.container, 'psql', '-h', '127.0.0.1', '-U', 'dineflow', '-d', 'postgres', '-Atc', 'select 1'], { quiet: true, allowFail: true, env: {} }); const l = run('wait', 'docker', ['logs', state.container], { quiet: true, allowFail: true }); up = /init process complete/.test(l.stdout + l.stderr) && r.status === 0 ? 2 : 0; if (!up) await new Promise((r2) => setTimeout(r2, 500)); }
+if (!up) throw new Error('isolated PostgreSQL not ready'); assertOwned();
+const list = run('verify backup is readable (pg_restore --list)', 'docker', ['exec', '-i', state.container, 'pg_restore', '--list'], { input: bytes, binary: true }).stdout.toString();
+psql('postgres', `CREATE DATABASE "${state.db}" OWNER dineflow;`, { write: true, purpose: 'create copy database' });
+run('restore backup into copy', 'docker', ['exec', '-i', state.container, 'pg_restore', '-U', 'dineflow', '-d', state.db, '--exit-on-error', '--single-transaction'], { input: bytes, binary: true });
+const copy = snapshot((s) => psql(state.db, s)); save('02-copy-restored.json', copy); const d = diff(original, copy);
+const acl = `SELECT pg_get_userbyid(datdba)||'|'||coalesce(datacl::text,'default')||'|'||pg_encoding_to_char(encoding)||'|'||datcollate FROM pg_database WHERE datname=current_database();`;
+const names = { original: psqlOriginal(acl), copy: psql(state.db, acl) }; const unexplained = d.filter((x) => !(x.startsWith('catalog databaseAcl') && names.original === names.copy));
+const res = { backup: { file: 'backup/dineflow_ramanam.dump', bytes: statSync(dump).size, sha256: sha(bytes), tocEntries: list.split('\n').filter((l) => /^\d+;/.test(l)).length }, copy: { container: state.container, database: state.db, volume: state.volume, network: state.network, port: state.port }, tables: Object.keys(copy.tables).length, rawDifferences: d, databaseAclIgnoringName: names, unexplainedDifferences: unexplained, originalUnchangedDuringBackup: moved.length === 0 };
+save('02-restore-comparison.json', res); console.log(JSON.stringify(res, null, 1)); process.exit(unexplained.length ? 3 : 0);

@@ -1,0 +1,113 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t135529z_a34eeebf", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/sessions/tests/guest-claim.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/ws/apps/api
+
+(node:23264) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"b28d3f10-3b86-462e-bee9-783216e93b6c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":103}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"2d32a2c6-3abf-442d-8783-479bedd7268c","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":177}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"6727ae1c-3a2e-4d9e-baae-5a0acf0a3c3f","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":27}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"6c38cb7b-acec-4d6f-91be-5866ecd45d7a","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":76}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"af58608f-17c0-4d2e-843c-19dea8eb3433","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":22}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"11522e61-9329-41bc-a3cd-13e391a35d89","method":"POST","path":"/api/v1/guest/orders","statusCode":403,"durationMs":10}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"9ebb9524-503b-40fc-83e0-8f1e702ab946","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":79}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"1e6d9bf8-0e3f-4899-b16b-0a4a5b30141b","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":424}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"c4e8b136-31c2-4d0c-8992-a1fdf379533d","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":387}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"dfde345c-dcc2-48b6-8371-72908ef7ac56","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":362}
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts (28 tests | 1 failed) 50407ms
+   ❯ M3B CP03 direct guest claim (PostgreSQL integration) (28)
+     ❯ the same browser (5)
+       × gets working access back when another tab replaced its bootstrap, by showing the credential it holds 557ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+AssertionError: expected '<redacted>' to be '<redacted>' // Object.is equality
+
+Expected: "<redacted>"
+Received: "<redacted>"
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:407:49
+    405|       expect(rows.map((c) => c.id)).toEqual([before!.id]);
+    406|       // The first tab may have reads under way with this token: they …
+    407|       expect(guest.jar.get('df_guest_session')).toBe(token);
+       |                                                 ^
+    408|       expect(rows[0]!.csrfTokenHash).not.toBe(before!.csrfTokenHash);
+    409|       expect((await order(guest, table, visit)).status).toBe(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  19:25:36
+   Duration  53.90s (tests 94%, import 5%, transform 1%)
+
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/sessions/tests/guest-claim.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

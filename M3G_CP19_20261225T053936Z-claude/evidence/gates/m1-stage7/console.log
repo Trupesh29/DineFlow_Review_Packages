@@ -1,0 +1,36 @@
+[2026-12-25T05:49:04.568Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-25T05:49:04.569Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 5 of 6 workspace projects
+apps/api-test test$ vitest run src/test-records.unit.test.ts
+apps/operations-test test$ vitest run
+apps/guest-test test$ vitest run
+apps/api-test test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/api-test
+apps/operations-test test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/operations-test
+apps/guest-test test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/guest-test
+apps/api-test test:  ❯ src/test-records.unit.test.ts (0 test)
+apps/api-test test: ⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+apps/api-test test:  FAIL  src/test-records.unit.test.ts [ src/test-records.unit.test.ts ]
+apps/api-test test: Error: Cannot find module './generated/prisma/client.js' imported from C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/engineering/spikes/m1a/apps/api-test/src/prisma.service.ts
+apps/api-test test:  ❯ src/prisma.service.ts:4:1
+apps/api-test test:       2| import { PrismaPg } from '@prisma/adapter-pg';
+apps/api-test test:       3| import pg from 'pg';
+apps/api-test test:       4| import { PrismaClient } from './generated/prisma/client.js';
+apps/api-test test:        | ^
+apps/api-test test:       5|
+apps/api-test test:       6| @Injectable()
+apps/api-test test:  ❯ src/test-records.service.ts:2:1
+apps/api-test test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+apps/api-test test:  Test Files  1 failed (1)
+apps/api-test test:       Tests  no tests
+apps/api-test test:    Start at  11:19:06
+apps/api-test test:    Duration  1.59s (worker 97%, environment 3%)
+apps/api-test test: Failed
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\engineering\spikes\m1a\apps\api-test:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api-test@0.0.1 test: `vitest run src/test-records.unit.test.ts`
+Exit status 1
+apps/operations-test test: Failed
+apps/guest-test test: Failed
+[ELIFECYCLE] Test failed. See above for more details.
+[2026-12-25T05:49:08.436Z] VERIFICATION FAILED: Command failed: pnpm test
+[2026-12-25T05:49:08.438Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261225T054904Z-22f91041 | Final Status: FAIL

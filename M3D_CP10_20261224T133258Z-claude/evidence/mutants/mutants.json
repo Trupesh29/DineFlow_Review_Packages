@@ -1,0 +1,167 @@
+[
+ {
+  "name": "note-only-trimmed",
+  "file": "apps/api/src/modules/menu/menu-quotation.service.ts",
+  "edits": [
+   [
+    "instructions: normalizeNote(line.instructions),",
+    "instructions: line.instructions?.trim() || normalizeNote(null),"
+   ]
+  ],
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "a note is stored clean",
+  "failed": 2,
+  "passed": 7,
+  "by": [
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-NOTE-01: guest: a note is stored clean, the same way for both; an empty one is none",
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-NOTE-01: POS: a note is stored clean, the same way for both; an empty one is none"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "staff-notes-to-guests",
+  "file": "apps/api/src/modules/orders/orders.service.ts",
+  "edits": [
+   [
+    "o.source === 'POS' ?",
+    "o.source === ('NONE' as string) ?"
+   ]
+  ],
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "never what staff wrote",
+  "failed": 1,
+  "passed": 8,
+  "by": [
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-GST-05: guests read the notes of the orders sent from the table, never what staff wrote for the kitchen; other visits and stale phones read nothing"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "other-stations-readable",
+  "file": "apps/api/src/modules/kitchen/kitchen.service.ts",
+  "edits": [
+   [
+    "        stationId: station.id,\n        status: whereStatus",
+    "        status: whereStatus"
+   ]
+  ],
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "neither task nor note of another station",
+  "failed": 1,
+  "passed": 8,
+  "by": [
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-S17, M3-NOTE-04: a cook gets neither task nor note of another station, by request or by socket"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "hash-of-clean-note",
+  "file": "apps/api/src/modules/orders/orders.service.ts",
+  "edits": [
+   [
+    "  return createHash('sha256').update(JSON.stringify(value)).digest('hex');",
+    "  return createHash('sha256').update(JSON.stringify(value).replace(/ +/g, ' ')).digest('hex');"
+   ]
+  ],
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "is recognised when it is repeated",
+  "failed": 2,
+  "passed": 7,
+  "by": [
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-I-NOTE-04: guest: a request first sent to the version before M3D is recognised when it is repeated, not refused",
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-I-NOTE-04: POS: a request first sent to the version before M3D is recognised when it is repeated, not refused"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "notes-hidden-on-phone",
+  "cwd": "apps/guest",
+  "unit": [
+   "src/features/orders"
+  ],
+  "file": "apps/guest/src/features/orders/GuestOrdersView.tsx",
+  "edits": [
+   [
+    "{item.instructions && (",
+    "{item.instructions && order.decisionStatus === 'NONE' && ("
+   ]
+  ],
+  "expect": "own notes as plain text",
+  "failed": 2,
+  "by": [
+   "M3-GST-05: the orders show the guest’s own notes as plain text, whatever became of the order 1045ms",
+   "src/features/orders/GuestNotes.test.tsx > M3D CP10 notes on the phone > M3-GST-05: the orders show the guest’s own notes as plain text, whatever became of the order"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "notice-not-linked",
+  "cwd": "apps/guest",
+  "unit": [
+   "src/features/orders"
+  ],
+  "file": "apps/guest/src/features/menu/DishDetailSheet.tsx",
+  "edits": [
+   [
+    "aria-describedby=\"dish-note-notice\"",
+    ""
+   ]
+  ],
+  "expect": "also to a screen reader",
+  "failed": 2,
+  "by": [
+   "M3-NOTE-05: the field says that a note is no allergy guarantee, also to a screen reader, and is limited to 240 162ms",
+   "src/features/orders/GuestNotes.test.tsx > M3D CP10 notes on the phone > M3-NOTE-05: the field says that a note is no allergy guarantee, also to a screen reader, and is limited to 240"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "line-key-without-note",
+  "cwd": "apps/guest",
+  "unit": [
+   "src/features/orders"
+  ],
+  "file": "apps/guest/src/features/cart/cartStore.ts",
+  "edits": [
+   [
+    "::${normInstr}`",
+    "`"
+   ],
+   [
+    "  const normInstr = normalizeNote(input.instructions) ?? '';\n",
+    "  void normalizeNote;\n"
+   ]
+  ],
+  "expect": "other words make another line",
+  "failed": 4,
+  "by": [
+   "M3-NOTE-05: the cart says it again when a note is about to be sent, and only then 181ms",
+   "M3-NOTE-01, M3-NOTE-03: the cart holds the note as it will be sent; other words make another line, the same words do not 226ms",
+   "src/features/orders/GuestNotes.test.tsx > M3D CP10 notes on the phone > M3-NOTE-05: the cart says it again when a note is about to be sent, and only then",
+   "src/features/orders/GuestNotes.test.tsx > M3D CP10 notes on the phone > M3-NOTE-01, M3-NOTE-03: the cart holds the note as it will be sent; other words make another line, the same words do not"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

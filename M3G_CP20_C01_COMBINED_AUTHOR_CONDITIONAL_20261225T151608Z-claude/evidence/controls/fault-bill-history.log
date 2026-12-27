@@ -1,0 +1,2348 @@
+
+##### 1. src/modules/billing/tests/bill-history.int.test.ts exit 1
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g21/apps/api[39m
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"b7cbe9bd-6a37-4326-8a4f-b88a2616b467","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":189}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"5bdeaade-dc60-4c9f-a483-12a0deec3591","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":158}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"1c9bf0a1-6a2d-4558-b1b7-f51aa23945ed","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":163}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"92984c2a-af07-49c4-92c7-2e32dd2f5374","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":151}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"c95f045f-994d-4df6-a1c2-7b122c30da46","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":151}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"1dc19cf4-3b7a-4e5b-9f52-de7faaea97f2","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":36}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"4e8c7fa5-131a-4c6c-be9e-06160fe4a88e","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"2820e133-64ad-4865-9d3c-ce33dc107a12","method":"POST","path":"/api/v1/staff/sessions/fdd9f73a-046a-4058-b410-45d1a7d739ed/pos-orders","statusCode":201,"durationMs":117}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"7e7c81fb-0b4a-4b07-9b18-a07a17e14492","method":"POST","path":"/api/v1/billing/sessions/fdd9f73a-046a-4058-b410-45d1a7d739ed/begin-checkout","statusCode":201,"durationMs":112}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"0ccd4240-6990-4a1c-97ee-03c00f0cd77f","method":"POST","path":"/api/v1/billing/bills/55ef8892-7c4c-4bd2-94a3-3fe4801b89c3/finalize","statusCode":201,"durationMs":138}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man empty history is one empty page
+[22m[39m{"level":"info","requestId":"309e5430-af94-4707-9971-74c89fa45234","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":54}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 1 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"4e5bf47d-2aed-4bc2-a276-55898ac4d826","method":"POST","path":"/api/v1/billing/bills/55ef8892-7c4c-4bd2-94a3-3fe4801b89c3/settle","statusCode":201,"durationMs":86}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 1 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"00d01893-b5c7-4646-befd-2b9b39801813","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 1 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"b55692ca-7ddb-42cf-bcb9-28264d175dec","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":43}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"e626b39b-b29f-4bc7-a230-f0796767bc26","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":36}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"e5fdae03-4901-43f4-8db2-e8ab2f699f6d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":30}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"986b183d-4cbb-4990-a7c2-2c820d636468","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1Mi40NzBafGUzYTYxYzk2LTg0NzgtNGMyZi1iNDVmLTNiY2FhMWQ5ZGViNQ","statusCode":200,"durationMs":33}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"57097d91-ccbc-4f51-9e6e-bce22f95b01e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1MC40NzBafDRhOTUzMDg2LTQwNGItNDE3MC1hZDI2LTVlOGE0YTZlYzlmMA","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"f205074f-1831-41f9-8f02-932a4f76891c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDZiNTM5ZjZmLTBkYjYtNDgxNy1hOGJlLWEzMzQwMjBhODdmMA","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"4be75ba9-9881-48a7-a1ee-704ce1ad924c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0NS40NzBafGE5MTU0NzMxLTgxMTgtNDEzNC1hNmExLTYwYjI2NWVmOTE2Mg","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"777e391f-7e05-43dc-8682-fb73bea54f1a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0My40NzBafDkwZDNmNzc0LTA4MWEtNGY0Mi1hNGNmLWIzMTkxNGU3OTJkZg","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"3766654c-bad8-422b-a353-d848c4106aa6","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MS40NzBafDE0M2YxNjdlLTIyNjMtNDZhMC1iZDkxLTUyZmU0MDkzYWZjOQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"8c3d88a8-4483-4f06-87f1-341af52f8a6f","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0NjozOC40NzBafDY0YmI5MGJiLTY5MmYtNDBlNy04ZDBlLWE3MTFiMTg5OTM2Nw","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"e91c17ca-d53d-48f8-b29d-e98e271da3c3","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":33}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"9066a748-82b3-493d-a921-143e6f4b0464","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0NjozOC40NzBafDY0YmI5MGJiLTY5MmYtNDBlNy04ZDBlLWE3MTFiMTg5OTM2Nw","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"473cc631-58b7-4660-979d-6773f6e2ff53","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"725fcbae-a41f-4be8-9603-5c35a07d6897","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1My40NzBafDUxZDAyMDQ5LTJkMDMtNDEzYy04ZTBkLTQ1YmVjOWJhM2RhMQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ce1d6353-ec3c-4482-8f37-856120e94fd1","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1MC40NzBafGIyZDAzMGM2LWFkOWUtNDFmYS1hODA4LTBkZmQwY2Y2OTdiNQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d5b5ae06-d896-4ae7-89fc-d091c06d803d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDgwNWM2ZDljLWNmM2QtNDMxZC1iNGVjLWI3NzRkYmM0ZWE5Nw","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"6f0affab-491a-4a14-8365-6ead64e91496","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ni40NzBafGExMGJhYjJiLTc1ZWMtNGQ5OS1iNTQwLTc5Y2JhMjUyZTIyOA","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"a6c2bc31-41e6-4ad9-a984-ccbaf3627383","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0My40NzBafGFjMjM2ZDZkLTZmMDgtNDllYi05MzRmLTI1MTlmYjc3MWZkOA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"a92815ac-4d7d-4a25-8d10-bb6f606e2305","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MS40NzBafDFmZGUwODQxLTUyM2UtNDM0MC1iZDY2LTUwNmVjYTFmZGE2MQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"31de7d73-bc05-4da3-854d-a696a93d86d2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0NjozOS40NzBafDNjZjc4YTc5LTAxMGYtNDNlOC05NDg2LTkyZTY3OGFlYzM5Mw","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"0d8b06a1-5d87-476f-8e61-0fc81cad90dd","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"e01fe8d7-ad5c-42c8-945b-e9b7115c6fd9","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ny4xMTZafDM0YmQzYjM0LTg1OGMtNDFmOS1iN2QwLTQ2NmM5YTU1NThjMg","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d503ac5a-1350-46d9-9eeb-df5ba168e72e","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0NjozOC40NzBafDY0YmI5MGJiLTY5MmYtNDBlNy04ZDBlLWE3MTFiMTg5OTM2Nw","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"e1f2c829-ec22-43ae-b52a-b8157d88c65e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d0882681-ebdf-4d02-b11b-80a092b6878b","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1NC4xMTZafGJhN2M5OTEzLWRkYzUtNDQ3ZS1iNWIyLWQ1MWE3Yzg2MjBiYw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"b9e6360f-5544-4eda-916f-4ed7310e5d85","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1My4xMTZafDZhYjIyMDk5LWNmZjgtNDY2NS1hNTJhLTIwNDViMjMzY2M4Nw","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"db35d436-2ccd-4b91-a499-038778feb62c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1Mi4xMTZafDJhZWNmODNhLWU3OWUtNDM3MS05ZTFkLWFjNTZkNTRlYWFhMw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"34dcb357-db1c-4add-b2cc-852cfaedc7ef","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo1MC40NzBafGIyZDAzMGM2LWFkOWUtNDFmYS1hODA4LTBkZmQwY2Y2OTdiNQ","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"2760eb59-c68a-419b-be87-87a8aaa234a8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OS40NzBafDM2MWIzZWI1LTk1NDYtNGUzMi04NjAwLTBhMjEwYjIxNmE2Ng","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"58d3fd14-c813-4360-813a-4c9634a505b8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDZiNTM5ZjZmLTBkYjYtNDgxNy1hOGJlLWEzMzQwMjBhODdmMA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"fc41450d-cc50-47a0-a6e7-74cccba207f2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ny4xMTZafGM3Y2QwMWIyLWQ0Y2QtNDhkMy1iZDkxLWRkMmE0YzdlMGI4Yw","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d7b3df0e-96be-458a-92fe-bded63ffaeda","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ni4xMTZafDgyZDcyNTkwLWE2MzctNGI4OS05OGY0LTQ4YjkwYWQ2NGZkYg","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"94f1a0e0-b436-46bf-b801-aae13a1366f0","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0NS4xMTZafDJiN2E2ODA3LTJlMGItNGU2Mi04ZmQ5LWQwOTAxMzYyZDc0Mw","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"9f7bb448-38d4-4a1d-ac8a-1073ed1f6e2d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0My40NzBafGFjMjM2ZDZkLTZmMDgtNDllYi05MzRmLTI1MTlmYjc3MWZkOA","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"46cd0ca4-26d9-4ce6-a3ef-1ad39a345b6a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Mi40NzBafDc4MTYwZmMwLTJkMDEtNDk5My1hYjBjLWY1ZGNjZDQ3ZWNlMw","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"286243d9-37db-405f-a9ef-016fd3a158d2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MS40NzBafDE0M2YxNjdlLTIyNjMtNDZhMC1iZDkxLTUyZmU0MDkzYWZjOQ","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"f43714f9-b109-40b0-9039-54e565c4e0a1","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MC4xMTZafGQ2MWEyODg0LWY3ZTQtNDU3My04ZTAwLWJlOWQzZjk5NGZiNw","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"e9582035-cf20-48e7-beb3-c8fa32b42411","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0NjozOS4xMTZafDk2ZGM5OGNkLWU2MjAtNGZmZC05N2Q1LTNiMmNkMDBmYzJkNA","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"7e788690-d585-4ca6-a72b-67e35b31365c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0NjozNy4xMTZafGRkZmE4OTFlLTk0NWYtNGM3Ny04ZDk2LTA4ZjRmNDliNDgxMw","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"76c3c863-e520-4e93-a5af-ec8eec848d56","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0NjozNS4xMTZafDkwZmVmODU0LWE4NTktNGJiYy1hY2IxLWY2MmM2ZGNhNTlmNg","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"dc032487-de64-4cd8-9d89-bb9dfd6bb095","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0NjozMy4xMTZafDQ1MjY1NjczLTRiYmUtNDIyNS05MDZkLWFkZDIwYjM2NWI0NQ","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"066b8aa3-1cbe-4371-9fe0-3936675ba0aa","method":"GET","path":"/api/v1/billing/bills","statusCode":409,"durationMs":20}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"74eb0a9b-687e-43c0-8b53-6632c700566c","method":"GET","path":"/api/v1/billing/bills?status=SETTLED","statusCode":409,"durationMs":15}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"2de5fc33-7d03-4ceb-abde-068826a97315","method":"GET","path":"/api/v1/billing/bills?status=DRAFT","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"165a86fa-1eea-4db5-bc31-c76157502dc8","method":"GET","path":"/api/v1/billing/bills","statusCode":200,"durationMs":53}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"2844a65d-394d-4ae6-832c-c91e35bc7e46","method":"GET","path":"/api/v1/billing/bills?status=SETTLED","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"ac7a67e7-74f8-438f-9ab0-fe54e113704d","method":"GET","path":"/api/v1/billing/bills?status=","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"ca63c89a-e2b6-4da3-bd75-19d63fb02f7c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"8ba6158d-223d-43f5-ba97-8c7e179610ff","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":49}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"9dee0919-2006-4f3d-bca2-0ade78443853","method":"POST","path":"/api/v1/staff/sessions/75d4db1f-51dc-42fc-995d-37a5775087ee/pos-orders","statusCode":201,"durationMs":74}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"ad7f8b33-c81b-40a7-8d40-71b1d7a72f2f","method":"POST","path":"/api/v1/billing/sessions/75d4db1f-51dc-42fc-995d-37a5775087ee/begin-checkout","statusCode":201,"durationMs":83}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"910a2ac4-3d50-4d91-a96b-7f4e7f51743d","method":"POST","path":"/api/v1/billing/bills/3ec0c2e3-49af-4c10-b3cd-86df897c90b6/finalize","statusCode":201,"durationMs":87}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"3b786d2a-549c-43f4-89fd-ce3eee78d21c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"2186ce59-85a2-4a66-955b-dd17314312ee","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":49}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"4d1158d8-b7d6-49c5-9998-e4401ab87115","method":"POST","path":"/api/v1/staff/sessions/7ce75617-8353-475d-842e-225723b13935/pos-orders","statusCode":201,"durationMs":81}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"a6d2d5c3-fe80-4e80-a66f-a32ff9115387","method":"POST","path":"/api/v1/billing/sessions/7ce75617-8353-475d-842e-225723b13935/begin-checkout","statusCode":201,"durationMs":80}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"b196d7ce-d933-447b-a2d3-711ff3918552","method":"POST","path":"/api/v1/billing/bills/b623db22-cb2a-4b58-aa90-17031798e613/finalize","statusCode":201,"durationMs":73}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"4f70b293-fe28-4f48-8665-f619605ba0f3","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"87f4f7b1-4d5f-4244-b1f6-878c25c6c3ff","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"d9b55ee2-4dbf-43d6-8377-25373db78bbd","method":"POST","path":"/api/v1/staff/sessions/6550ece4-8d49-4707-ac2d-f03bb44bf89f/pos-orders","statusCode":201,"durationMs":85}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"df0191bc-cf81-45bd-9eee-ee807750f578","method":"POST","path":"/api/v1/billing/sessions/6550ece4-8d49-4707-ac2d-f03bb44bf89f/begin-checkout","statusCode":201,"durationMs":76}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"62842ea6-c131-4323-8f77-977926121e27","method":"POST","path":"/api/v1/billing/bills/a5efede6-8eb6-4bc1-8322-b8efed6286fe/finalize","statusCode":201,"durationMs":76}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"4df160b6-3f48-4d6b-b9d2-e7f280f39bb7","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"97356ac5-541e-4eea-b735-54f2297e322d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"60a36f2e-6a8c-4eb8-8c09-5a9a3634643c","method":"POST","path":"/api/v1/staff/sessions/90174f72-ed5c-48a7-ab6a-f6c6378ce7da/pos-orders","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"89d84287-b05e-4d92-bd9c-af525447e1b9","method":"POST","path":"/api/v1/billing/sessions/90174f72-ed5c-48a7-ab6a-f6c6378ce7da/begin-checkout","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"c8d809b5-2366-472f-9846-c87dcfa1edbb","method":"POST","path":"/api/v1/billing/bills/1a933057-0ef7-4549-82f5-cf5b5c3bba5f/finalize","statusCode":201,"durationMs":83}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"9651a2ec-44b2-4930-817d-ea92447f3681","method":"POST","path":"/api/v1/billing/bills/3ec0c2e3-49af-4c10-b3cd-86df897c90b6/settle","statusCode":201,"durationMs":83}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"307b319c-9954-44b2-87c9-1f284f142c5c","method":"POST","path":"/api/v1/billing/bills/3ec0c2e3-49af-4c10-b3cd-86df897c90b6/reverse-settlement","statusCode":201,"durationMs":87}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"11255604-13d3-4f68-8622-a1e5dcbef885","method":"POST","path":"/api/v1/billing/bills/b623db22-cb2a-4b58-aa90-17031798e613/settle","statusCode":201,"durationMs":72}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"76a5ac48-eaa0-4e8d-9f2d-2e53fd25b97e","method":"POST","path":"/api/v1/billing/bills/a5efede6-8eb6-4bc1-8322-b8efed6286fe/settle","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"a1b48b7f-d806-41b7-8d8f-4c925e77cdb6","method":"GET","path":"/api/v1/billing/bills?view=history&limit=10","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"904ce138-0aa9-46c8-aac0-248538a74b3b","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"e8aaffd4-5894-439a-8e36-ffdda7935ac6","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"92248820-7631-4eaa-8d75-353d4f7c8860","method":"GET","path":"/api/v1/billing/bills?view=history&limit=10","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"73cc0984-4488-4936-aa9a-e08335627886","method":"GET","path":"/api/v1/billing/bills?view=history&limit=10&cursor=MjAyNi0xMi0yNVQxNDo0Njo1My40NzBafGNmMzc3MzI1LTQ0ZTAtNGNjNi04MDIxLWZiMjhkODBmNDQ4MA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"64ce0b1e-257f-4bba-86b1-62d8cd8a34fe","method":"GET","path":"/api/v1/billing/bills?view=history&limit=50","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"2d4b2fd1-a4d1-4dfd-b2d3-f979c3c896d2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=50&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ny4xMTZafDM0YmQzYjM0LTg1OGMtNDFmOS1iN2QwLTQ2NmM5YTU1NThjMg","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"27130e55-ebd4-4619-9b21-61bef5bffa8b","method":"GET","path":"/api/v1/billing/bills?view=history&limit=50&cursor=MjAyNi0xMi0yNVQxNDo0NjozOC40NzBafDY0YmI5MGJiLTY5MmYtNDBlNy04ZDBlLWE3MTFiMTg5OTM2Nw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"65531c38-5070-4dd9-b8b5-f6f58c6e49e3","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"27169af7-7f86-4d76-ac8c-f24728228ba4","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"a21fc46c-9b11-46a2-825f-feb1167ce71c","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"156b86ec-8fe9-4c14-a071-e32678bf377b","method":"POST","path":"/api/v1/staff/sessions/8093815d-fd0e-4017-a502-411f798c6594/pos-orders","statusCode":201,"durationMs":82}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"68b91365-7774-4edd-8fc8-5b6ccc77970d","method":"POST","path":"/api/v1/billing/sessions/8093815d-fd0e-4017-a502-411f798c6594/begin-checkout","statusCode":201,"durationMs":86}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"134016e1-d4b9-4fec-8c8f-cadcd43ead3f","method":"POST","path":"/api/v1/billing/bills/683f6813-1eb1-48a3-b3aa-775e78dea20e/finalize","statusCode":201,"durationMs":77}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"19fe535c-2081-4d65-a63d-5a1b505e8898","method":"POST","path":"/api/v1/billing/bills/90d3f774-081a-4f42-a4cf-b31914e792df/correct-payment-method","statusCode":201,"durationMs":87}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"c90c52ca-f928-45dc-aa52-0a88838d085d","method":"POST","path":"/api/v1/billing/bills/683f6813-1eb1-48a3-b3aa-775e78dea20e/settle","statusCode":201,"durationMs":85}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"9e05d102-7550-44e6-96d1-5a5f791897d3","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ny4xMTZafDM0YmQzYjM0LTg1OGMtNDFmOS1iN2QwLTQ2NmM5YTU1NThjMg","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"10fbbb05-dfe7-4c26-95c4-621b2cf4e1c1","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0NjozOC40NzBafDVhODNlYzY0LWM3MWUtNDZjZC1iMDIyLTJmM2JlOTJlYzNmMg","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"cb9416bc-6e4d-4d8a-ba6a-4ab8c1537b0c","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"8d4c789f-26c9-4345-9f83-57ef99ef3afd","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ny40NzBafDE3NmJlNGJmLThjOTAtNDc3NS05MTNmLTdjYjE5MGZhNmE3YQ","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"201e6e6a-0457-4e6f-bea4-0f9df98bb4ca","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0NjozOS4xMTZafDg5NGMxYjdiLTRmZTUtNDVjNS04MjBlLTE4NTFiMWNjYmUxYw","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"98d1f91a-6cea-4e14-ab39-710732f364b4","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"8ae72d78-8d6c-4b80-849c-dd20e3020ff0","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":44}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"62546145-de30-4039-aef9-889fdf1ba209","method":"POST","path":"/api/v1/staff/sessions/53a5c6dc-6e0e-4d59-aaba-da2361ff72b1/pos-orders","statusCode":201,"durationMs":96}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"19eec4a9-7bc3-4470-895f-c8d8bd825662","method":"POST","path":"/api/v1/billing/sessions/53a5c6dc-6e0e-4d59-aaba-da2361ff72b1/begin-checkout","statusCode":201,"durationMs":68}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"aa9a134a-02c7-47ba-9f2c-3d6a4703c7d7","method":"POST","path":"/api/v1/billing/bills/23242b91-3e8f-4261-84d0-bae99007407e/finalize","statusCode":201,"durationMs":75}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"f159807b-1c94-4fb1-8339-3370dad842ad","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"54888060-bc22-48c2-98c7-bb951d111d65","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":44}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"ec691fe4-ed0e-430f-b30c-a453dbf5d7fe","method":"POST","path":"/api/v1/staff/sessions/09019ed2-e027-4902-9254-29d668168288/pos-orders","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"bf615e4e-f912-4576-aa22-3b898a0a48c6","method":"POST","path":"/api/v1/billing/sessions/09019ed2-e027-4902-9254-29d668168288/begin-checkout","statusCode":201,"durationMs":77}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5ac7f854-8517-4115-a20a-4523311b43a6","method":"POST","path":"/api/v1/billing/bills/a0474f88-dd03-4167-9b48-8c56e8736ec9/finalize","statusCode":201,"durationMs":70}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"d938434c-0826-48c0-9afa-331724ad2971","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"274405b7-9df1-426a-885d-62a84bcc5570","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":37}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5cb7c539-e6e4-420b-bca7-205c684bbb50","method":"POST","path":"/api/v1/staff/sessions/bde3f2ad-69e4-4820-bb99-88e45e2a841f/pos-orders","statusCode":201,"durationMs":80}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"2ceadfd1-a72b-49f5-94a2-43a14394a5de","method":"POST","path":"/api/v1/billing/sessions/bde3f2ad-69e4-4820-bb99-88e45e2a841f/begin-checkout","statusCode":201,"durationMs":82}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4cc928f5-49e1-425a-8363-027832244f23","method":"POST","path":"/api/v1/billing/bills/08b62d27-7091-473c-87e6-d17969400d39/finalize","statusCode":201,"durationMs":87}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"53fdcd34-c51e-4a02-ac23-39bd24f2de8b","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"14824439-2aeb-4da3-b862-55c0239f3589","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":41}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"875b30ce-dc33-428f-aea6-04a110d350d4","method":"POST","path":"/api/v1/staff/sessions/603f24dc-c39f-4144-bd70-e267a9214c60/pos-orders","statusCode":201,"durationMs":68}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"35c3a748-5ecf-44ef-ab71-2003212092ce","method":"POST","path":"/api/v1/billing/sessions/603f24dc-c39f-4144-bd70-e267a9214c60/begin-checkout","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"2f89948f-0209-40a5-b176-0bcda38a47d6","method":"POST","path":"/api/v1/billing/bills/949846d5-f6bb-4173-8e05-fab4c2f5af53/finalize","statusCode":201,"durationMs":75}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"ef6c7350-5516-43e0-b5bd-7e6c6f5efd2d","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"835e9c02-8e64-48ff-bce1-b3d8f94d1556","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":37}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5981df49-ea55-48c9-b8b5-9f5f6d976f67","method":"POST","path":"/api/v1/staff/sessions/b68277b8-9115-4002-afeb-dff6451109ca/pos-orders","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5f207e11-e869-4e83-9d9c-cce2f3a6f068","method":"POST","path":"/api/v1/billing/sessions/b68277b8-9115-4002-afeb-dff6451109ca/begin-checkout","statusCode":201,"durationMs":65}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"b5100b3c-6ce9-4da1-92d3-7ca06bdfbb7c","method":"POST","path":"/api/v1/billing/bills/f210d30c-2ed0-4110-a942-a9c59e11b0e0/finalize","statusCode":201,"durationMs":73}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"c620eecd-8956-4cc1-af05-dc56b82f23a4","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"e3635d02-ee96-4ec9-99dc-9e60c6236734","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":40}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"0ac2915b-6af1-43b4-b1b6-93e6b491ae9e","method":"POST","path":"/api/v1/staff/sessions/3fcff332-39f4-4aa0-9985-cb598b4485fe/pos-orders","statusCode":201,"durationMs":64}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"65d383a4-f34c-423a-bc02-fc97563bf484","method":"POST","path":"/api/v1/billing/sessions/3fcff332-39f4-4aa0-9985-cb598b4485fe/begin-checkout","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"88937e76-9096-4729-a00a-8e1cc9f43ebb","method":"POST","path":"/api/v1/billing/bills/76a76df3-a01c-4175-9fe5-7492766b49ce/finalize","statusCode":201,"durationMs":74}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"cea02237-9c94-46d3-9e78-19f837e64c37","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11","statusCode":200,"durationMs":57}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5ccee3c1-3258-4306-aca4-1c5dbc319a1c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9","statusCode":200,"durationMs":60}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"850958af-3697-4f62-8a0d-df58f0c39284","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo1NC4xMTZafDAxMjhhOGZjLWM4YmUtNDdlOC1iNjhlLWZlZmEyN2E3OTcxYw","statusCode":200,"durationMs":68}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"fffee6af-1d66-4625-817b-4b8f16e26ad5","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo1NC4xMTZafGJhN2M5OTEzLWRkYzUtNDQ3ZS1iNWIyLWQ1MWE3Yzg2MjBiYw","statusCode":200,"durationMs":70}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"9f805e4b-210a-4e9f-93e6-17d8ed332c34","method":"POST","path":"/api/v1/billing/bills/a0474f88-dd03-4167-9b48-8c56e8736ec9/settle","statusCode":201,"durationMs":169}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"a0bbb5a2-ddef-4500-9b55-0abfdcb8ef7a","method":"POST","path":"/api/v1/billing/bills/949846d5-f6bb-4173-8e05-fab4c2f5af53/settle","statusCode":201,"durationMs":173}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4cf0c314-e91f-45d9-9e47-b4c4b692e8d7","method":"POST","path":"/api/v1/billing/bills/08b62d27-7091-473c-87e6-d17969400d39/settle","statusCode":201,"durationMs":175}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"583b6d40-5908-4b8b-95ab-82e0cfd927a2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo1Mi4xMTZafDk5OWQ1NjM4LWY2OGMtNDQ0OC05MzcxLTIxNGI0MGZjYTZkZg","statusCode":200,"durationMs":46}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"ce230472-c3f6-4a84-89d7-8912fecc828c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo1Mi40NzBafGUzYTYxYzk2LTg0NzgtNGMyZi1iNDVmLTNiY2FhMWQ5ZGViNQ","statusCode":200,"durationMs":44}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"d15df6c0-aca4-42ab-95be-226bf7cd151c","method":"POST","path":"/api/v1/billing/bills/23242b91-3e8f-4261-84d0-bae99007407e/settle","statusCode":201,"durationMs":208}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"16c5777f-e7d3-4f5b-b70b-e4aac764718b","method":"POST","path":"/api/v1/billing/bills/f210d30c-2ed0-4110-a942-a9c59e11b0e0/settle","statusCode":201,"durationMs":216}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"06f49b36-f837-439d-bc52-06a85aac0949","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo1MS4xMTZafGYxNmZhMTQ5LTJhZDMtNDMwMi1iYTE0LTc3ZmE0NWRkODA3OQ","statusCode":200,"durationMs":39}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5e2ff8ed-a6f7-409f-9414-3860d19c852c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo1MC4xMTZafGRmMDkyMjhkLWFhNDktNGE2Mi1hN2NjLTQzMWUzNzFkYTQxNQ","statusCode":200,"durationMs":41}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"39b5cf53-36a5-4be3-9603-0d88b94b1d25","method":"POST","path":"/api/v1/billing/bills/76a76df3-a01c-4175-9fe5-7492766b49ce/settle","statusCode":201,"durationMs":231}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"1667ad59-54a6-4449-b0f0-1dbf383d0085","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OS40NzBafGY5NTQ3MjVmLTAyZTEtNGQwMC05MDMyLWI5NjU3YTE1ZGI0NA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"06af4f2a-8d86-46e6-a5ee-25d2a0a4d06d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDZiNTM5ZjZmLTBkYjYtNDgxNy1hOGJlLWEzMzQwMjBhODdmMA","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"de7379cf-084f-46cb-9faf-58712f05bd6d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC4xMTZafDc4NDg4YWZkLWE1YzItNDYzNi04OWEyLWEyYjkzZGI1N2JlMA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5c24cff2-b3ba-418d-9754-2d37436fd34c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ni40NzBafGJjODNmZTA4LTQyYTItNDM4Yy04OGJkLWQ5YWZjZTc5MzFiNw","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"fbc145c1-9556-4303-9929-17046853e683","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Ni40NzBafGQ5Yjg3YThkLTYwZDktNGI1NS1hNjdkLTg1YWM3NTJhZjBiMg","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"c9550ff5-41d1-459b-b2fa-dea107400da0","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo0NC40NzBafGNmY2E1NWY1LWUyMzItNDA1MC1iNzdmLTNjNDMwNjI1NzJmYg","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4205c40a-11b7-47f9-a116-93dc13129caf","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0NS4xMTZafGEwN2Q5NGY2LTcwNDktNGUwMi1iZWMzLWQ4YTg0YmRlMjc4YQ","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"2dd9c357-eda2-4134-9d93-aa12c8f77b70","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Mi40NzBafGIxYjhlYzdjLWFkYzAtNDhhNC1hM2ViLTRlNWJkOWQ2YTM4Zg","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"36f89ef6-c153-4873-b982-19da914e9c38","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0My40NzBafGFjMjM2ZDZkLTZmMDgtNDllYi05MzRmLTI1MTlmYjc3MWZkOA","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"3509a517-494e-4aa5-a635-8bcecf6545b7","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MS4xMTZafDUxYmNkMjgzLTNiZmQtNDA2NS04NjE0LTRmMjVlZDg1ZmU5Zg","statusCode":200,"durationMs":35}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"23d75c75-ea87-4bca-9331-20532979b36a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0Mi4xMTZafDg3YWEwZDQ0LTVkNGEtNGM5YS04Zjg3LWRmZWU0M2JjMDMyMg","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"e4f17c0a-4518-4d52-9419-a668a278f0fe","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0NjozOS4xMTZafDk2ZGM5OGNkLWU2MjAtNGZmZC05N2Q1LTNiMmNkMDBmYzJkNA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"d8d1a74b-7134-4bbf-b916-d984779c93e9","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MC40NzBafDFiOWYxODc4LTk2YzQtNDlhMi05Mzk3LTliN2MxNGVkOTc2ZQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"c2aa1419-1add-430b-89f1-3e4cba5ea92d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0NjozNi4xMTZafGJiZDNjNjg2LTIyOTQtNGI1MC1hNTc4LWRlYTg1OGU1ZTA0Ng","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"90d71317-77bd-44ff-9f1f-1da38f5fc49d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0NjozOS4xMTZafDk2ZGM5OGNkLWU2MjAtNGZmZC05N2Q1LTNiMmNkMDBmYzJkNA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"2f910c45-87fa-4134-b559-b04cb2d7ce47","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0NjozMi4xMTZafDYxMmRkMzQ1LTUyNDMtNGUxYy05YTZlLTJiMmJkMWRlMmU3Mg","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"00555dcb-9282-4f72-9a5d-f3ea755d90b5","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0NjozNy4xMTZafDA5YmI2OGI5LTJkMTQtNDZiMS1iMmE3LTM5OGQ4YmY0ZjA3Mw","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"3a11fa84-a591-4c99-9137-b2a878b44fda","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0NjozNC4xMTZafDgxNDFjNjdlLTc2NDItNDdjOS04OGM3LTdhZWY2ZDdkMmY4ZQ","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"e4030c24-c260-4485-84a8-b4defef3ea21","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"0445a007-e46d-470a-8402-c9d5545a4dd2","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDZiNTM5ZjZmLTBkYjYtNDgxNy1hOGJlLWEzMzQwMjBhODdmMA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"10cacc2c-735b-424d-a345-481b4e39bcc6","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MC4xMTZafDAzM2NjM2FjLTE1MmMtNGUzYS04OTJjLTFkYmY4MTAzZWFmMA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"1c440a73-45a2-440b-ae14-fc0cd29f08b9","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":35}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"a93ee886-750b-476e-ac54-11f07f77aaf8","method":"GET","path":"/api/v1/billing/bills?view=active&cursor=MjAyNi0xMi0yNVQxNDo0NTo1NS45ODRafDdhNWY3NDcwLTBiNTUtNGZhZi05ODRlLTA4N2Q5MTgyNWQ3Yg","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"229b0bca-f5e4-427a-af8f-7d82d79d3806","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":33}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"333cabe5-1ae2-45cd-8e5d-83add7aa75d9","method":"GET","path":"/api/v1/billing/bills?status=UNPAID_EXCEPTION","statusCode":409,"durationMs":15}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"e7d5e6f2-4484-4290-baaa-b49488c0502e","method":"GET","path":"/api/v1/billing/bills?status=PAYMENT_REVERSED","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"b8d2ca54-cb67-4b17-b3cf-d65be5911962","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"14071230-943d-4ced-bcb6-368011627807","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":50}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"a3675406-607f-4261-bc31-5962eb6cf84e","method":"POST","path":"/api/v1/staff/sessions/4ba2c865-34af-4290-9203-d17607784568/pos-orders","statusCode":201,"durationMs":68}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"0e5b685b-9c17-4370-a040-994f06b8f387","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":39}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?status=PAID
+[22m[39m{"level":"info","requestId":"48a36b2e-92c5-4bbc-8f7e-76acacb7c92f","method":"GET","path":"/api/v1/billing/bills?status=PAID","statusCode":400,"durationMs":15}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?status=settled
+[22m[39m{"level":"info","requestId":"5d8d3bf5-ad94-411d-ac94-a89bd3e15f5b","method":"GET","path":"/api/v1/billing/bills?status=settled","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?status=DRAFT&status=SETTLED
+[22m[39m{"level":"info","requestId":"aa84d8ee-20e4-4ffa-ae32-2bd3f04f15e5","method":"GET","path":"/api/v1/billing/bills?status=DRAFT&status=SETTLED","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=all
+[22m[39m{"level":"info","requestId":"0194fafd-5235-4ad1-943b-bb17fc54d64b","method":"GET","path":"/api/v1/billing/bills?view=all","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=
+[22m[39m{"level":"info","requestId":"2762421d-1429-4e4b-8315-6518853387d6","method":"GET","path":"/api/v1/billing/bills?view=","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&view=active
+[22m[39m{"level":"info","requestId":"b323bbcb-2504-45fb-b209-3f8775a8c154","method":"GET","path":"/api/v1/billing/bills?view=history&view=active","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=0
+[22m[39m{"level":"info","requestId":"12d81f16-e5d0-4d55-b8e3-0fb448ce8b11","method":"GET","path":"/api/v1/billing/bills?view=history&limit=0","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=101
+[22m[39m{"level":"info","requestId":"19d3611f-4830-4e8c-bfcf-3c98c516b6fc","method":"GET","path":"/api/v1/billing/bills?view=history&limit=101","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=active&limit=201
+[22m[39m{"level":"info","requestId":"fa995c59-922e-440b-82cf-29c3d0f9f317","method":"GET","path":"/api/v1/billing/bills?view=active&limit=201","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=ten
+[22m[39m{"level":"info","requestId":"128f0a6b-e09c-406f-b183-2ce086329a6f","method":"GET","path":"/api/v1/billing/bills?view=history&limit=ten","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=-1
+[22m[39m{"level":"info","requestId":"70ba3394-6bbf-43cb-85ab-48181534372e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=-1","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=1.5
+[22m[39m{"level":"info","requestId":"3adf7a38-0671-4d72-89e3-b97524376da8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=1.5","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=
+[22m[39m{"level":"info","requestId":"6e39158f-9e47-45ad-957f-357d29400de8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?limit=5
+[22m[39m{"level":"info","requestId":"f38309e9-871d-4c7f-98ed-986d4d676946","method":"GET","path":"/api/v1/billing/bills?limit=5","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?cursor=abc
+[22m[39m{"level":"info","requestId":"a533124d-bd16-4d55-8807-e51d1fa88350","method":"GET","path":"/api/v1/billing/bills?cursor=abc","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&status=SETTLED
+[22m[39m{"level":"info","requestId":"95768db1-57d8-487f-9156-c8730cee69df","method":"GET","path":"/api/v1/billing/bills?view=history&status=SETTLED","statusCode":400,"durationMs":14}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=abc
+[22m[39m{"level":"info","requestId":"a688366a-e452-4a2a-8792-ee140a6ce7e2","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=abc","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=
+[22m[39m{"level":"info","requestId":"185090dd-4cb0-4d3f-8296-18c134d14dcc","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=MjAyNi05OS05OVQwMDowMDowMC4wMDBafHg
+[22m[39m{"level":"info","requestId":"1296fc47-a84f-4160-ada9-08f477f4c01e","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi05OS05OVQwMDowMDowMC4wMDBafHg","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=MjAyNi0xMi0yNVQwMDowMDowMC4wMDBafCcgT1IgMT0x
+[22m[39m{"level":"info","requestId":"9605cb88-e478-4d87-9473-db4f8e9027b3","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQwMDowMDowMC4wMDBafCcgT1IgMT0x","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+[22m[39m{"level":"info","requestId":"57510538-f2c0-4a6a-b816-20d0ca4b54ad","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","statusCode":400,"durationMs":14}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"e55cd91f-7b68-46cd-bdf1-d10f873f11d9","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":150}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"bfdb2d13-df08-4bc3-a4b6-e343bc14ebd9","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"2cb178ee-2372-4bb1-9b62-b01c0fa22f62","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"eee4a2bb-a3e0-4c04-9cd1-3211056834d7","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDZiNTM5ZjZmLTBkYjYtNDgxNy1hOGJlLWEzMzQwMjBhODdmMA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"8d9f887b-324a-4cb1-8979-24ea4b84007b","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0Njo0MC4xMTZafDAzM2NjM2FjLTE1MmMtNGUzYS04OTJjLTFkYmY4MTAzZWFmMA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"811318f5-f96f-4df8-a7dd-d24c81ddc19e","method":"GET","path":"/api/v1/billing/bills/914cd644-08ca-45cf-8cf1-ae4c2c9e3739","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"ed834c33-bfa6-40c6-b994-ce4f498ef581","method":"GET","path":"/api/v1/billing/receipts/c9136f5e-c088-4410-9b0c-21ec975b4dfa","statusCode":200,"durationMs":15}
+
+ [31m❯[39m src/modules/billing/tests/bill-history.int.test.ts [2m([22m[2m34 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 11802[2mms[22m[39m
+   [31m❯[39m bill lists in pages (PostgreSQL integration) [2m(34)[22m
+     [32m✓[39m an empty history is one empty page[32m 57[2mms[22m[39m
+     [32m✓[39m with 1 settled bills, going through the pages shows each exactly once, newest first[32m 167[2mms[22m[39m
+     [33m[2m✓[22m[39m with 50 settled bills, going through the pages shows each exactly once, newest first[33m 348[2mms[22m[39m
+     [32m✓[39m with 51 settled bills, going through the pages shows each exactly once, newest first[32m 299[2mms[22m[39m
+     [33m[2m✓[22m[39m with 123 settled bills, going through the pages shows each exactly once, newest first[33m 647[2mms[22m[39m
+     [32m✓[39m the list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less[32m 214[2mms[22m[39m
+     [33m[2m✓[22m[39m the money at the top covers every bill and payment on every page of both views, to the paisa[33m 1784[2mms[22m[39m
+     [33m[2m✓[22m[39m a bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost[33m 762[2mms[22m[39m
+     [33m[2m✓[22m[39m bills that are settled while the pages are read are never shown twice or left out by the reload[33m 2459[2mms[22m[39m
+     [32m✓[39m more than 200 open bills: the first answer says so, and the next page has the rest[32m 265[2mms[22m[39m
+     [32m✓[39m an open bill keeps its reasons why it cannot be paid yet[32m 188[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?status=PAID[32m 17[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?status=settled[32m 14[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?status=DRAFT&status=SETTLED[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=all[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&view=active[32m 12[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&limit=0[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&limit=101[32m 14[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=active&limit=201[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&limit=ten[32m 12[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&limit=-1[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&limit=1.5[32m 12[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&limit=[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?limit=5[32m 14[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?cursor=abc[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&status=SETTLED[32m 16[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&cursor=abc[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&cursor=[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&cursor=MjAyNi05OS05OVQwMDowMDowMC4wMDBafHg[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&cursor=MjAyNi0xMi0yNVQwMDowMDowMC4wMDBafCcgT1IgMT0x[32m 13[2mms[22m[39m
+     [32m✓[39m a request it does not understand gets 400: ?view=history&cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[32m 15[2mms[22m[39m
+[31m     [31m×[31m shows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills[39m[32m 223[2mms[22m[39m
+     [32m✓[39m the oldest settled bill still opens with its receipt[32m 134[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m33 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 21:16:48
+[2m   Duration [22m 13.88s[2m (tests 86%, import 12%, transform 2%)[22m
+
+JSON report written to F:/DineFlow-Review-Packages/M3G_CP20_C01_COMBINED_AUTHOR_20261225T151608Z-claude/evidence/controls/fault-bill-history.0.report.json
+(node:26508) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/modules/billing/tests/bill-history.int.test.ts[2m > [22mbill lists in pages (PostgreSQL integration)[2m > [22mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[31m[1mAssertionError[22m: expected { bills: [ { …(31) }, …(49) ], …(2) } to match object { bills: [], nextCursor: null, …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,8 +1,1659 @@[39m
+[2m  {[22m
+[32m-   "bills": [],[39m
+[32m-   "nextCursor": null,[39m
+[31m+   "bills": [[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:47:00.257Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "6937d03f-6e09-4d08-bf68-b80ff6dd1fe8",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "76a76df3-a01c-4175-9fe5-7492766b49ce",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "c1315de0-5199-4f2e-9129-3cbb895c332e",[39m
+[31m+       "receiptNumber": "RCP-20261225-3A70CD",[39m
+[31m+       "sessionId": "3fcff332-39f4-4aa0-9985-cb598b4485fe",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:47:00.519Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "6d82f8ef-5650-4e7a-8b03-26eb29ce7037",[39m
+[31m+       "tableNumber": "BH12",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:47:00.533Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:59.971Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "7c0766db-7a42-427a-8a8a-13403b09dbff",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "f210d30c-2ed0-4110-a942-a9c59e11b0e0",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "969a3c63-d6b2-4117-96cc-a02b969c2b65",[39m
+[31m+       "receiptNumber": "RCP-20261225-193FF9",[39m
+[31m+       "sessionId": "b68277b8-9115-4002-afeb-dff6451109ca",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:47:00.507Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "d76f52c4-e5b6-4887-bac6-17332c2ce67b",[39m
+[31m+       "tableNumber": "BH11",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:47:00.520Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:58.725Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "8b551349-c6e1-4b01-918f-12f3cf20513b",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "23242b91-3e8f-4261-84d0-bae99007407e",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "50719fdc-7a30-4d92-a851-19f41a1c2ce9",[39m
+[31m+       "receiptNumber": "RCP-20261225-960F27",[39m
+[31m+       "sessionId": "53a5c6dc-6e0e-4d59-aaba-da2361ff72b1",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:47:00.499Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "c86cdb82-fce4-4632-a4a0-2b0952406bb6",[39m
+[31m+       "tableNumber": "BH7",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:47:00.513Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:59.676Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c53492ca-ee48-4383-871e-56a244dd0454",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "949846d5-f6bb-4173-8e05-fab4c2f5af53",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "70faae32-7406-4023-8d2d-378f8507ea37",[39m
+[31m+       "receiptNumber": "RCP-20261225-0C0BB4",[39m
+[31m+       "sessionId": "603f24dc-c39f-4144-bd70-e267a9214c60",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:47:00.467Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "86383269-d7e8-4d41-a658-25fc7bc2061b",[39m
+[31m+       "tableNumber": "BH10",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:47:00.479Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:59.353Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "2eaf0c1d-f8cf-46e7-8941-5a339972cd79",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "08b62d27-7091-473c-87e6-d17969400d39",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "fdcb5527-61ed-498c-9bbe-1640a81df660",[39m
+[31m+       "receiptNumber": "RCP-20261225-945284",[39m
+[31m+       "sessionId": "bde3f2ad-69e4-4820-bb99-88e45e2a841f",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:47:00.465Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "37b85d49-0903-420b-8859-db9895c5c956",[39m
+[31m+       "tableNumber": "BH9",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:47:00.478Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:59.030Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "0bf8861a-3286-4e10-8f03-2951c1859a9c",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "a0474f88-dd03-4167-9b48-8c56e8736ec9",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "3c68c8f3-b2cc-4885-be23-f64c7fbc4906",[39m
+[31m+       "receiptNumber": "RCP-20261225-945880",[39m
+[31m+       "sessionId": "09019ed2-e027-4902-9254-29d668168288",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:47:00.459Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "452f3d0c-07d9-467d-ab8b-147638b61b46",[39m
+[31m+       "tableNumber": "BH8",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:47:00.475Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:58.060Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "5bb0cbc0-a242-4252-95b5-104a035c3086",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "683f6813-1eb1-48a3-b3aa-775e78dea20e",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "0c6db58d-d4ea-446a-badb-cda303acfb1b",[39m
+[31m+       "receiptNumber": "RCP-20261225-1ADBD5",[39m
+[31m+       "sessionId": "8093815d-fd0e-4017-a502-411f798c6594",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:58.330Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "d5b049a7-efd0-4086-aa2a-346bc9a9a10f",[39m
+[31m+       "tableNumber": "BH6",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:46:58.338Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "2d767e0d-dc3c-4ac4-af32-6158cbbae758",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "90d3f774-081a-4f42-a4cf-b31914e792df",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "95b57f50-a925-4456-8b38-ed3d81456e3f",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-34",[39m
+[31m+       "sessionId": "77eb43d1-feb3-4d95-9180-e6134b8af350",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:46:58.245Z",[39m
+[31m+       "version": 5,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 1,[39m
+[31m+       "acceptedOrderCount": 1,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "120c0074-5249-41c5-a1d1-dcc22158fdfa",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "55ef8892-7c4c-4bd2-94a3-3fe4801b89c3",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "e9767365-1aca-4cef-b50c-5dd4740649fe",[39m
+[31m+       "receiptNumber": "RCP-20261225-796F73",[39m
+[31m+       "sessionId": "fdd9f73a-046a-4058-b410-45d1a7d739ed",[39m
+[31m+       "sessionStatus": "CLOSING",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T15:46:54.346Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "fc0f5f22-24ec-4d7e-ada6-fb563057c695",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "7c2e28e4-a050-4b83-92bd-8b353f9d6272",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "395039ee-b364-4b1f-bf64-b0508270ad51",[39m
+[31m+       "receiptNumber": "COPY-440df16e-1",[39m
+[31m+       "sessionId": "94f2551d-ed65-4945-a9ae-52926c169f82",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:55.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "ce45c375-ae3e-4121-aeae-6bdcb0cb1b9e",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "07365f77-36e5-4c38-9a8e-95e73e683a42",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "8ee14bf5-46e0-4ef5-b1b1-0f4dd2630c1d",[39m
+[31m+       "receiptNumber": "COPY-440df16e-2",[39m
+[31m+       "sessionId": "076fab8c-d81e-4cdf-81af-dfde66c794fd",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:55.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "5e9277bf-fcae-45e5-99d0-1af66751bf26",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "08224501-1f0b-4461-a34b-ada93c25c8b1",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "14bbcc7b-8627-4753-bdf3-2edc53e8ad1a",[39m
+[31m+       "receiptNumber": "COPY-e88c7d75-1",[39m
+[31m+       "sessionId": "afa6a5b8-e229-4340-b523-aad6de966bba",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:54.819Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "fded4646-69cc-440f-805c-5106d9d8ecb0",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "a17df277-f9bc-47d5-83bd-045881165e89",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "a68dc465-4eec-48ca-a09f-4cf57e4dc5e6",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-1",[39m
+[31m+       "sessionId": "b3f9ca58-11ea-47e0-9f80-ba2091c7e697",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:54.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "226bb09e-7a6d-4592-b668-228a7c812175",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "8112e822-14f7-47b8-8758-fcc7645dbfb4",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "4c571ea6-a6db-45e1-899c-db77e713930a",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-2",[39m
+[31m+       "sessionId": "97884cbd-d5b6-4470-b21b-6dca0057e74f",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:54.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "294f296c-bb74-41c7-9f56-d71d48253f03",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "ba7c9913-ddc5-447e-b5b2-d51a7c8620bc",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "a2885014-48a3-4c3e-8e87-74eb9cd0f01b",[39m
+[31m+       "receiptNumber": "COPY-440df16e-3",[39m
+[31m+       "sessionId": "87f5af27-de11-4223-a353-97ad4ea9d225",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:54.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "15703839-4c6e-4ac8-a66f-03f490ae9e74",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "5249ea56-ff18-4b65-b62b-bb4aac1753d3",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "db2636a6-52f2-4a34-b540-2a747d1a7560",[39m
+[31m+       "receiptNumber": "COPY-440df16e-4",[39m
+[31m+       "sessionId": "b3815144-0654-4827-9018-2cc6d28af434",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:54.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c638ae77-9c7c-4611-8a67-f3112f130eba",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "0128a8fc-c8be-47e8-b68e-fefa27a7971c",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "73553107-ea88-48d4-b6a7-ff77d512a98f",[39m
+[31m+       "receiptNumber": "COPY-440df16e-5",[39m
+[31m+       "sessionId": "de3e2099-bdb1-4cff-9a78-4fdda6537bc0",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:54.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c6cee3d7-c4c0-413b-a8b9-c3ada404a489",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "cf377325-44e0-4cc6-8021-fb28d80f4480",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "5ce28d7b-a294-4ab3-bf8f-281ad7827e25",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-4",[39m
+[31m+       "sessionId": "9f3b78b6-0ca5-48e1-afcb-0372039f8258",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:53.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "d7269e59-c415-4508-aa27-1b18cc33c7cd",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "c59ae53f-1f2e-4a02-af54-88e594d06b3a",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "048bd092-887e-499e-8570-aa3ed569ff2c",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-3",[39m
+[31m+       "sessionId": "8dc09106-f6f8-406a-af57-1dfbec5462ff",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:53.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "f333db03-dbff-490a-944d-ed7e50080839",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "51d02049-2d03-413c-8e0d-45bec9ba3da1",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "009e9ad8-d586-4872-a61c-b9275df82c1b",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-5",[39m
+[31m+       "sessionId": "9afee547-9e5b-410c-8496-0924e6d171cb",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:53.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "2a5f6b4f-6bdc-4b71-abdc-c262feedaaa4",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "6bbde1bb-30e4-4522-9ee1-f53e9dc9a1e8",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "7b6c5e53-72d9-49ea-96bc-9c7356fb77ed",[39m
+[31m+       "receiptNumber": "COPY-440df16e-6",[39m
+[31m+       "sessionId": "3a8b3cc5-f83e-4834-8e43-1ee8e175e677",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:53.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "bf797e91-2a2b-4262-b700-c337d5804b13",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "6ab22099-cff8-4665-a52a-2045b233cc87",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "e476611f-a659-4041-a0c8-abf698270120",[39m
+[31m+       "receiptNumber": "COPY-440df16e-8",[39m
+[31m+       "sessionId": "e0272fb0-465c-4a95-864c-611bde19c3c1",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:53.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c093310a-2905-44bd-9a28-9b86cfe2f81d",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "44402e37-1539-4c8e-8698-a55336b7244b",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "6d1e368b-cf87-48ac-ad2e-473e6c2eb6bf",[39m
+[31m+       "receiptNumber": "COPY-440df16e-7",[39m
+[31m+       "sessionId": "9886d955-ce26-489e-94f5-75b5f7de0e1c",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:53.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "3e8eb64b-00e9-4889-a08c-cd299b63ede8",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "e3a61c96-8478-4c2f-b45f-3bcaa1d9deb5",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "a3d92bc7-32bd-4975-a500-2115a1277553",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-8",[39m
+[31m+       "sessionId": "6dab8b2f-ce0e-43af-a30e-4a6601cdcb11",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:52.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c7d49da7-5374-4b94-8b93-ba6d2740dafa",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "77ba806d-9304-46a9-96fd-a8fa69659d7e",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "8b4d4c1f-8d43-44dd-9cd0-a32718cc359e",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-7",[39m
+[31m+       "sessionId": "84e55f58-f266-4dac-85a9-794ba1b00493",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:52.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "ac7e5e75-156a-439e-b32f-2cf2dc6c0b65",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "64cd82a7-ddf6-45c5-ac08-fd623bb36280",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "fd2953bd-75c5-4e38-a22c-737130b805a5",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-6",[39m
+[31m+       "sessionId": "a55de866-5507-4d25-9755-eb58816ba42e",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:52.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "54e01949-19f9-402d-a962-ac873c228eb8",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "c5c6bef3-54d7-43c1-a858-42091140d7ba",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "3d692104-765e-44c5-947f-e9218fa88383",[39m
+[31m+       "receiptNumber": "COPY-440df16e-10",[39m
+[31m+       "sessionId": "102ec605-d705-4c26-aff8-32120ecd379e",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:52.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "1e846666-6406-4b3e-a8c2-b6864e2ee523",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "999d5638-f68c-4448-9371-214b40fca6df",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "7275de3b-fced-4dd5-a5a0-d40256d7485f",[39m
+[31m+       "receiptNumber": "COPY-440df16e-9",[39m
+[31m+       "sessionId": "00cfa4ba-7950-4ded-82f3-b5c137710bcc",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:52.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "bd905ad1-b598-4422-a5f7-16a51e6465a5",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "2aecf83a-e79e-4371-9e1d-ac56d54eaaa3",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "b4778787-6522-4b42-9ff5-433fbb3fb0a7",[39m
+[31m+       "receiptNumber": "COPY-440df16e-11",[39m
+[31m+       "sessionId": "2572f9f5-358a-4195-8872-48c5384dd17e",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:52.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "7eeff7e9-7369-46fd-b8a1-e8b1e6600b8d",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "e4c4b116-c844-484d-8d81-0d5117455bf8",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "b03cf74a-05bc-40c0-b18a-1a703bd7bbd5",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-10",[39m
+[31m+       "sessionId": "e8d5f0df-42f3-44ef-8837-a14d7dd73e19",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:51.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "67f149ad-b8d5-44a9-8568-808e83213060",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "5bf0f089-76db-4c3b-a10a-35fa1ee35301",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "dc7a99f7-4e7a-49d9-bf4c-49821c9d2f23",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-11",[39m
+[31m+       "sessionId": "f8790b15-088a-478d-95f0-e566adec758e",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:51.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c3ccffea-a61e-4ec3-9843-e8b249070bfd",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "5b8c0762-7dff-4b9a-a38e-2a352bf33785",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "626f9db1-a722-44bc-9e22-bb2d3ed6880b",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-9",[39m
+[31m+       "sessionId": "e1713053-d357-42f8-9be6-d7983bc053e2",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:51.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c39faff8-81b4-482a-9b59-4d381d78e6f4",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "f16fa149-2ad3-4302-ba14-77fa45dd8079",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "fcfefa64-fb36-4c50-9c24-4ca0b449a6c5",[39m
+[31m+       "receiptNumber": "COPY-440df16e-13",[39m
+[31m+       "sessionId": "a786876b-52be-4795-a391-95701d193191",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:51.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "5cbbfedc-956e-40ce-8c73-a71b8aea7def",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "91ca67bf-9566-40bf-881f-a345de122947",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "e5efb734-eae6-4657-8412-7d4cc5ea669e",[39m
+[31m+       "receiptNumber": "COPY-440df16e-12",[39m
+[31m+       "sessionId": "0ecd95b3-87cd-40ed-bc07-f73f60750cb5",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:51.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "8ccbc379-83f8-4b10-80c1-87543387920f",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "84f93cf1-d076-46ec-81d6-067205498964",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "d0b4316e-f076-4f94-bd08-1c2e6510ec65",[39m
+[31m+       "receiptNumber": "COPY-440df16e-14",[39m
+[31m+       "sessionId": "b6ffcb55-29c2-4fd2-9696-cfef26de1b88",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:51.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "c91d4b31-47f4-4f44-b84c-d83e546174f6",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "b2d030c6-ad9e-41fa-a808-0dfd0cf697b5",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "331af4e1-d44c-411f-a1f6-efe7a4e3ac72",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-12",[39m
+[31m+       "sessionId": "3f388237-8d64-4656-a7cb-25390e0fe5a1",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:50.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "146448e8-49fc-4706-bf6c-5c7790ba3b8f",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "4a953086-404b-4170-ad26-5e8a4a6ec9f0",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "5e9f4c91-48a8-45da-a89a-bd1c9ebc68b7",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-14",[39m
+[31m+       "sessionId": "38c817fc-fe4b-4a54-8007-bc4642917917",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:50.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "77e82615-1a8a-4cd2-b489-56fc72d1e2b2",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "1b46ad5e-a562-4077-b1da-b8b22fcef5e6",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "7443c3f9-0481-433f-9792-1cf1a307643c",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-13",[39m
+[31m+       "sessionId": "34594093-dfeb-4425-9add-0f7db0071b8f",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:50.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "e271ca99-4c7f-443b-992c-5df4d478920f",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "df09228d-aa49-4a62-a7cc-431e371da415",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "891ff255-fdd8-4a33-a827-08eda8895ce1",[39m
+[31m+       "receiptNumber": "COPY-440df16e-17",[39m
+[31m+       "sessionId": "23184aaf-658f-4c80-994c-2f29b3cf64f3",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:50.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "77e17fa7-7130-42d4-b1d4-8dddea8cc9b0",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "56fdb408-41df-4083-a736-4a470a68d362",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "826290ba-450a-430b-9ebb-e22d5d7d261b",[39m
+[31m+       "receiptNumber": "COPY-440df16e-16",[39m
+[31m+       "sessionId": "305c76fd-5d3a-4c01-abaf-f7eb87619913",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:50.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "02d748ef-2b3a-45dd-ba24-c6b4749e69cc",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "406eb22a-2f7e-4fcc-9217-4d7682be5390",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "23a6fa38-25ad-46a4-8461-7971b13d8744",[39m
+[31m+       "receiptNumber": "COPY-440df16e-15",[39m
+[31m+       "sessionId": "60754650-de57-4984-a7c6-30c0fa168fe9",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:50.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "0de2850f-1549-47f2-a6ac-deb496d830d1",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "f954725f-02e1-4d00-9032-b9657a15db44",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "febbd0eb-4fa8-412d-8d59-c5eb167b90d8",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-17",[39m
+[31m+       "sessionId": "823bcd98-4c9c-448e-8466-8bd35ec8f76f",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:49.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "da35e359-7d85-4121-a865-ec855ebb5565",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "361b3eb5-9546-4e32-8600-0a210b216a66",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "21515149-ad81-4694-b194-f67636a7176a",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-15",[39m
+[31m+       "sessionId": "cbd53dab-a394-497a-9262-482f0e0bd22f",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:49.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "2aada5f5-b187-44ee-a555-e7c7b535eef2",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "0382152c-0423-44c8-a00f-b5c5586bfefe",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "b9f4d867-51a6-45b0-9e7d-9c333497b9cb",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-16",[39m
+[31m+       "sessionId": "15e1c9ed-12e6-49a0-ae16-ea50bdbf9c78",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:49.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "72cc0e71-0655-471d-b00f-6873c8459aa0",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "c57ae3ad-06da-4bd1-b028-6c9b5b7b3e5e",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "3e3bc303-f074-415f-8b00-0edaeac6d71a",[39m
+[31m+       "receiptNumber": "COPY-440df16e-20",[39m
+[31m+       "sessionId": "acb994d1-e917-487d-8fd7-70e62466a8d7",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:49.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "abef9ea5-833b-4b13-bc8e-bd66711fcaae",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "847969ee-7b40-4b52-98a8-5d0d1f308ee9",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "3d27be7c-46b0-4d41-acaf-8c38caa540e2",[39m
+[31m+       "receiptNumber": "COPY-440df16e-19",[39m
+[31m+       "sessionId": "0ae221b9-da82-4cbf-9fca-0eeabe5ef01a",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:49.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "96a3440a-b5aa-477e-ad6c-3015678ffff4",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "1ef1ecb1-d334-4a56-bd9c-7505ca635673",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "59400d79-c900-4156-9624-6953caeff2a7",[39m
+[31m+       "receiptNumber": "COPY-440df16e-18",[39m
+[31m+       "sessionId": "eed0acaf-9c06-454e-98fd-387bcfdb7b53",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:49.116Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "43d186c1-c95c-4187-80d5-771a33bd3dba",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "e8297236-0983-45dc-bd2e-7ae9cbcd4bf3",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "0c5809ee-ed5a-43b5-bd65-034007f7abb1",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-19",[39m
+[31m+       "sessionId": "206f8fbc-e3fb-4692-be02-0649b9803683",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:48.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "d27d3004-fc10-4ff8-b802-0436f0eda57e",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "805c6d9c-cf3d-431d-b4ec-b774dbc4ea97",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "da8648b5-df31-4d59-b8ce-f8ae217f8710",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-18",[39m
+[31m+       "sessionId": "691376e9-3b03-422a-b47a-762467f822b4",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:48.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+     {[39m
+[31m+       "acceptedItemCount": 0,[39m
+[31m+       "acceptedOrderCount": 0,[39m
+[31m+       "adjustmentMinor": "0",[39m
+[31m+       "areaName": "Main Hall",[39m
+[31m+       "billRequestId": null,[39m
+[31m+       "billRequestStatus": null,[39m
+[31m+       "billRequestVersion": null,[39m
+[31m+       "blockerCount": 0,[39m
+[31m+       "blockers": [],[39m
+[31m+       "cgstMinor": "400",[39m
+[31m+       "checkoutStartedAt": "2026-12-25T15:46:54.013Z",[39m
+[31m+       "closureOutcome": null,[39m
+[31m+       "currency": "INR",[39m
+[31m+       "currentRevisionId": "49789e65-b6f5-4344-8050-21c14e077212",[39m
+[31m+       "guestCount": 2,[39m
+[31m+       "id": "6b539f6f-0db6-4817-a8be-a334020a87f0",[39m
+[31m+       "paymentMethod": "UPI_EXTERNAL",[39m
+[31m+       "receiptId": "b4a5f1ae-1449-4f65-918e-42e285b1af3e",[39m
+[31m+       "receiptNumber": "COPY-ead2d149-20",[39m
+[31m+       "sessionId": "9710e71d-41ce-475b-9693-294ce350442d",[39m
+[31m+       "sessionStatus": "CLOSED",[39m
+[31m+       "sessionVersion": 2,[39m
+[31m+       "settledAt": "2026-12-25T15:46:54.333Z",[39m
+[31m+       "sgstMinor": "400",[39m
+[31m+       "status": "SETTLED",[39m
+[31m+       "subtotalMinor": "16000",[39m
+[31m+       "tableId": "20cae081-f729-4558-8a7d-67a00b53881d",[39m
+[31m+       "tableNumber": "BH1",[39m
+[31m+       "totalMinor": "16800",[39m
+[31m+       "updatedAt": "2026-12-25T14:46:48.470Z",[39m
+[31m+       "version": 4,[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "nextCursor": "MjAyNi0xMi0yNVQxNDo0Njo0OC40NzBafDZiNTM5ZjZmLTBkYjYtNDgxNy1hOGJlLWEzMzQwMjBhODdmMA",[39m
+[2m    "summary": {[22m
+[2m      "collectedAmountMinor": "0",[22m
+[2m      "outstandingAmountMinor": "0",[22m
+[2m      "outstandingCount": 0,[22m
+[2m      "settledCount": 0,[22m
+
+[36m [2m❯[22m src/modules/billing/tests/bill-history.int.test.ts:[2m202:51[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

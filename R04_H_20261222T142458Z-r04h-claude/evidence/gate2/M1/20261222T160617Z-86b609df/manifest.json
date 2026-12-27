@@ -1,0 +1,114 @@
+{
+  "runId": "20261222T160617Z-86b609df",
+  "startedAt": "2026-12-22T16:06:17.912Z",
+  "gitSha": "595dec4470b12cc131804ade21d8707aa1e50f7c",
+  "hostNode": "v24.13.1",
+  "patchedNode": "v24.24.0 (node:24.24.0-alpine)",
+  "pnpmVersion": "11.29.1",
+  "dockerVersion": "29.10.2",
+  "evidenceDir": "docs/evidence/verification-runs/M1/20261222T160617Z-86b609df",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Preflight",
+      "status": "PASS",
+      "durationMs": 1823
+    },
+    {
+      "stage": 2,
+      "name": "Node 24.24.0 Alpine",
+      "status": "PASS",
+      "durationMs": 286837
+    },
+    {
+      "stage": 3,
+      "name": "Host Regression",
+      "status": "PASS",
+      "durationMs": 165900
+    },
+    {
+      "stage": 4,
+      "name": "Disposable DB",
+      "status": "PASS",
+      "durationMs": 15276
+    },
+    {
+      "stage": 5,
+      "name": "HTTP/HTTPS Proxy & Browser",
+      "status": "PASS",
+      "durationMs": 79906
+    },
+    {
+      "stage": 7,
+      "name": "M1A Compatibility & Realtime E2E",
+      "status": "PASS",
+      "durationMs": 18354
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 13,
+      "containers": [],
+      "volumes": [],
+      "networks": [
+        "dineflow-verify-net-20261222T160617Z-86b609df"
+      ],
+      "databases": [
+        "dineflow_verify_s3_20261222t160617z_86b609df",
+        "dineflow_verify_s4_20261222t160617z_86b609df",
+        "dineflow_verify_s5_20261222t160617z_86b609df",
+        "dineflow_verify_m1a_20261222t160617z_86b609df"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "finalStatus": "PASS",
+  "tlsToolkit": {
+    "path": "C:\\Program Files\\Git\\mingw64\\bin\\openssl.exe",
+    "source": "path",
+    "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "sha256": "3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6"
+  },
+  "stage5Tls": {
+    "generator": "host-openssl",
+    "opensslPath": "C:\\Program Files\\Git\\mingw64\\bin\\openssl.exe",
+    "opensslSource": "path",
+    "opensslVersion": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "opensslSha256": "3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6",
+    "certFingerprint256": "76:21:52:F5:39:31:E3:5D:FA:81:73:07:9E:0D:B8:29:D1:7E:87:FA:02:84:D0:3E:DB:3E:D8:79:8F:C9:78:ED",
+    "certValidFrom": "Dec 22 16:14:24 2026 GMT",
+    "certValidTo": "Dec 23 16:14:24 2026 GMT",
+    "rsaBits": 2048,
+    "spkiPin": "Gkzc6c8UYfJUszhANnKu/UQcuDP8rDy0KwFzNmABOhU=",
+    "pinCrossChecked": true
+  },
+  "observability": {
+    "runId": "20261222T160617Z-86b609df",
+    "cleanupOutcome": "PASS",
+    "finalized": true,
+    "results": [
+      {
+        "invocationId": "20261222T160617Z-86b609df-http-stage5",
+        "namespaceLabel": "http-stage5",
+        "executed": true,
+        "overallStatus": "PASS",
+        "blocking": false,
+        "cleanupOutcome": "PASS"
+      },
+      {
+        "invocationId": "20261222T160617Z-86b609df-https-stage6",
+        "namespaceLabel": "https-stage6",
+        "executed": true,
+        "overallStatus": "PASS",
+        "blocking": false,
+        "cleanupOutcome": "PASS"
+      }
+    ],
+    "evidenceErrors": [],
+    "observationErrors": []
+  },
+  "baseFinalStatus": "PASS",
+  "finishedAt": "2026-12-22T16:16:43.404Z"
+}

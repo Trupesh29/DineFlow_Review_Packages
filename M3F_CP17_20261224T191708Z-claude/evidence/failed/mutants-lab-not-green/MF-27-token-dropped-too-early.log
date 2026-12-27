@@ -1,0 +1,43 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 2 failed) 1777ms
+   ❯ a sign-out that is not confirmed (11)
+     × MF-27: a failed sign-out keeps its security token (M3F-N-03) 10ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away 67ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 105 passed (107)
+   Start at  01:08:44
+   Duration  7.11s (tests 45%, environment 28%, import 25%, transform 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-27: a failed sign-out keeps its security token (M3F-N-03)
+DineFlowApiError: no token
+ ❯ OperationsApi.request ../../packages/api-client/dist/client/api-client.js:37:19
+     35|                 // Non-JSON error response; fall back to HTTP status m…
+     36|             }
+     37|             throw new DineFlowApiError(res.status, envelope?.error?.co…
+       |                   ^
+     38|         }
+     39|         if (res.status === 204) {
+ ❯ OperationsApi.logoutStaff ../../packages/api-client/dist/client/api-client.js:65:13
+ ❯ src/features/auth/SignOut.test.tsx:148:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/features/auth/SignOut.test.tsx:271:26
+    269|     act(() => void window.dispatchEvent(new Event('online')));
+    270|     expect(await screen.findByRole('button', { name: 'Sign in' })).toB…
+    271|     expect(first.signal!.aborted).toBe(true);
+       |                          ^
+    272|   });
+    273|   it('MF-29: a payment that waited for the network is not sent after a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

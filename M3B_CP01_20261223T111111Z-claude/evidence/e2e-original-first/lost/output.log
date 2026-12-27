@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:217:1 › @lost a committed order whose answer was lost stays with its visit (8.7s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:217:1 › @lost a committed order whose answer was lost stays with its visit 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Table T5 is no longer open for ordering/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Table T5 is no longer open for ordering/) with timeout 5000ms
+      - waiting for getByText(/Table T5 is no longer open for ordering/)
+
+
+      226 |   expect(committed.visits[t5]).toMatchObject({ orders: 1, tasks: 1, billLines: 1, billTotalMinor: '33600' });
+      227 |   await beginCheckout(t5);
+    > 228 |   await expect(blockedNotice(page, 'T5')).toBeVisible();
+          |                                           ^
+      229 |   const posts: string[] = [];
+      230 |   page.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/pos-orders')) posts.push(r.url().split('/api/v1')[1]!); });
+      231 |   await page.getByRole('button', { name: 'Discard these dishes' }).click();
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:228:43
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\lost\artifacts\m3b-pos-draft-visit--lost--179f6-s-lost-stays-with-its-visit\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:217:1 › @lost a committed order whose answer was lost stays with its visit 

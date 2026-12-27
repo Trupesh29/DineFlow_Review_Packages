@@ -1,0 +1,73 @@
+[
+ {
+  "name": "MF-28-records-cleared-too",
+  "app": "operations",
+  "spec": "sign-out",
+  "tag": "orders",
+  "expect": "record|toBe",
+  "edits": [
+   [
+    "apps/operations/src/features/waiter-pos/posCarts.ts",
+    "  const clear = () => keysWith(PREFIX).forEach((key) => localStorage.removeItem(key));\n  try {\n    await exclusively([OWNER, ...needs], (state) => {\n      if (!may(state)) return;",
+    "  const clear = () => [...keysWith(PREFIX), ...keysWith('dineflow-pos-submission-v1:')].forEach((key) => localStorage.removeItem(key));\n  try {\n    await exclusively([OWNER, ...needs], (state) => {\n      if (!may(state)) return;"
+   ]
+  ],
+  "exit": 1,
+  "said": "orders FAIL recorded only if it left | expect(received).toBe(expected) // Object.is equality | Expected: 1 | Received: 0 | 168 |     const onRecord = (await stored(page, SENT)).length; | 169 |     if (point === 'stored, no answer') expected += 1; | > 170 |     else expect(onRecord, 'recorded only if it left').toBe(requests.length - from); | |                                                       ^ | 171 |     if (point !== 'same moment') expect(onRecord, point).toBe(1); | 172 |     await held?.release(); // after the sign-out: refused if it had not been stored | 173 |     await expect.poll(() => written(visit).orders).toBe(expected); | at C:\\Users\\trupe\\AppDa",
+  "failed": 1,
+  "by": [
+   "orders FAIL recorded only if it left | expect(received).toBe(expected) // Object.is equality | Expected: 1 | Received: 0 | 168 |     const onRecord = (await stored(page, SENT)).length; | 169 |     if "
+  ],
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-25-owner-only-on-billing",
+  "app": "operations",
+  "spec": "sign-out",
+  "tag": "elsewhere",
+  "expect": "owner, Tables",
+  "edits": [
+   [
+    "apps/operations/src/workspaces/owner/OwnerWorkspace.tsx",
+    "useOpsRealtime(Boolean(user));",
+    "useOpsRealtime(Boolean(user) && activeTab === 'billing');"
+   ]
+  ],
+  "exit": 1,
+  "said": "elsewhere FAIL owner, Tables & QR | expect(locator).toBeVisible() failed | Locator: getByRole('button', { name: 'Sign in' }) | Expected: visible | Timeout: 6000ms | Error: element(s) not found | Call log: | - owner, Tables & QR getByRole('button', { name: 'Sign in' }) with timeout 6000ms | - waiting for getByRole('button', { name: 'Sign in' }) | 69 |       const other = await cookieOf(page.context()); | 70 |       expect((await call(other, '/auth/logout', undefined)).status).toBe(204); | > 71 |       await expect(page.getByRole('button', { name: 'Sign in' }), `${role}, ${tab}`).toBeVisible({ timeout: 6_000 }); | |",
+  "failed": 1,
+  "by": [
+   "elsewhere FAIL owner, Tables & QR | expect(locator).toBeVisible() failed | Locator: getByRole('button', { name: 'Sign in' }) | Expected: visible | Timeout: 6000ms | Error: element(s) not found | Call "
+  ],
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-24-screens-stay-while-signing-out",
+  "app": "operations",
+  "spec": "sign-out",
+  "tag": "quiet",
+  "expect": "not.toMatch|toEqual",
+  "edits": [
+   [
+    "apps/operations/src/features/auth/context/AuthContext.tsx",
+    "{note === null ? children : <SignOutPage",
+    "{note === null || waiting ? children : <SignOutPage"
+   ],
+   [
+    "apps/operations/src/features/auth/context/AuthContext.tsx",
+    "opsApi.stopWhile(() => readLock() !== null);",
+    "opsApi.stopWhile(() => false);"
+   ]
+  ],
+  "exit": 0,
+  "said": "quiet PASS",
+  "failed": 0,
+  "by": [
+   "quiet PASS"
+  ],
+  "caught": false,
+  "restored": false
+ }
+]

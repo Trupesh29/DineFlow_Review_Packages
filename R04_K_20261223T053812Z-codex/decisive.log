@@ -1,0 +1,11 @@
+PASS owned visit opened {"status":201}
+PASS initial order pending {"status":"PENDING"}
+PASS initial order accepted {"status":200}
+PASS lost answer followed committed order {"status":201,"firstQty":1}
+PASS staff accepted unanswered order {"status":200}
+PASS changed cart cannot submit yet {"orders":2,"quantity":2,"tasks":2,"billQuantity":2,"subtotalMinor":26000,"payments":0,"audit":2,"outbox":2}
+PASS reconciliation reports committed and leaves one unsent item {"status":200,"outcome":"COMMITTED","qty":[1],"afterCheck":{"orders":2,"quantity":2,"tasks":2,"billQuantity":2,"subtotalMinor":26000,"payments":0,"audit":2,"outbox":2}}
+PASS explicit additional order is distinct and one line {"status":201,"sameKey":false,"firstQty":1,"laterQty":1}
+PASS intentional extra accepted {"status":200}
+PASS exact finance, kitchen and event deltas {"orders":3,"quantity":3,"tasks":3,"billQuantity":3,"subtotalMinor":39000,"payments":0,"audit":3,"outbox":3}
+PASS no page exception []

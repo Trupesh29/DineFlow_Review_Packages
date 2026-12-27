@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\menu-live.spec.ts:141:1 › @order MF-20: events that come late, twice or the wrong way round leave the newest price on both screens, ten times (9.4s)
+
+
+  1) tests\e2e\m3f\menu-live.spec.ts:141:1 › @order MF-20: events that come late, twice or the wrong way round leave the newest price on both screens, ten times 
+
+    Error: round 1
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByText(/₹203(\.00)?$/).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - round 1 getByText(/₹203(\.00)?$/).first() with timeout 5000ms
+      - waiting for getByText(/₹203(\.00)?$/).first()
+
+
+      162 |       l.deliver([newer, older, older, newer, older]);
+      163 |     }
+    > 164 |     for (const p of [staff, guest]) await expect(guestPrice(p, 201 + 2 * round), `round ${round}`).toBeVisible();
+          |                                                                                                    ^
+      165 |   }
+      166 |   expectNoProblems();
+      167 | });
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\menu-live.spec.ts:164:100
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP16_20261224T185033Z-claude\evidence\menu-live-mutant-MF-20-price-taken-from-the-event\order\artifacts\m3f-menu-live--order-MF-20-3dd75-e-on-both-screens-ten-times\error-context.md
+
+  1 failed
+    tests\e2e\m3f\menu-live.spec.ts:141:1 › @order MF-20: events that come late, twice or the wrong way round leave the newest price on both screens, ten times 

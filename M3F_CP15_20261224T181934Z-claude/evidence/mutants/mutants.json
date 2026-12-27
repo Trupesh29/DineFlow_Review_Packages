@@ -1,0 +1,334 @@
+[
+ {
+  "name": "MF-01-one-attempt-only",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-01",
+  "edits": [
+   [
+    "const ATTEMPTS = 6;",
+    "const ATTEMPTS = 1;"
+   ]
+  ],
+  "failed": 5,
+  "passed": 7,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01 M3-I-FIN-03: the second payment takes the next free number",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01: five taken numbers in a row, and the sixth is stored",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-03: a payment that was uncertain and is confirmed gets its number the same way",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-02-look-first-then-insert",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "at the same moment; the first is stored",
+  "edits": [
+   [
+    "    const stored = await tx.$queryRaw",
+    "    if (await tx.receipt.findFirst({ where: { restaurantId, receiptNumber } })) continue;\n    const stored = await tx.$queryRaw"
+   ],
+   [
+    "      ON CONFLICT (restaurant_id, receipt_number) DO NOTHING\n",
+    ""
+   ]
+  ],
+  "failed": 1,
+  "passed": 11,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-03-only-the-direct-payment",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-03",
+  "edits": [
+   [
+    "        const receiptRow = await insertReceiptInTx(\n          tx,\n          { restaurantId: bill.restaurantId, billId: bill.id, paymentId: payment.id, issuedAt: now },\n          (number) => snapshotFor(number) as unknown as Prisma.InputJsonValue,\n        );",
+    "        const { randomBytes } = await import('node:crypto');\n        const plain = `RCP-${now.toISOString().slice(0, 10).replaceAll('-', '')}-${randomBytes(3).toString('hex').toUpperCase()}`;\n        const receiptRow = await tx.receipt.create({ data: { restaurantId: bill.restaurantId, billId: bill.id, paymentId: payment.id, receiptNumber: plain, snapshotJson: snapshotFor(plain) as unknown as Prisma.InputJsonValue, issuedAt: now } });"
+   ]
+  ],
+  "failed": 1,
+  "passed": 11,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-03: a payment that was uncertain and is confirmed gets its number the same way"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-04-payment-outside-the-transaction",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-04",
+  "edits": [
+   [
+    "      const payment = await tx.payment.create({\n        data: {\n          restaurantId: bill.restaurantId,\n          billId: bill.id,\n          billRevisionId: bill.currentRevision.id,\n          status: 'EFFECTIVE',",
+    "      const payment = await this.prisma.payment.create({\n        data: {\n          restaurantId: bill.restaurantId,\n          billId: bill.id,\n          billRevisionId: bill.currentRevision.id,\n          status: 'EFFECTIVE',"
+   ]
+  ],
+  "failed": 12,
+  "passed": 0,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01 M3-I-FIN-03: the second payment takes the next free number",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01: five taken numbers in a row, and the sixth is stored",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is rolled back: the second keeps the number (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-03: a payment that was uncertain and is confirmed gets its number the same way",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: any other rule that is broken is an error at once, not a reason to try another number",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-07: another restaurant may have the same number, without a second attempt",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-I-FIN-02: every way of paying keeps its meaning MF-08: cash with change, UPI, card after a failure, reversed and paid again, unpaid departure, nothing to pay"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-05-key-not-remembered",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-05",
+  "edits": [
+   [
+    "          return existing.responseBody as unknown as SettleBillResponseDto;\n        }\n      }\n\n      if (input.outcome",
+    "          idempotencyKey = undefined;\n        }\n      }\n\n      if (input.outcome"
+   ]
+  ],
+  "failed": 2,
+  "passed": 10,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-07-number-unique-for-everybody",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-07",
+  "edits": [
+   [
+    "    const stored = await tx.$queryRaw",
+    "    if (await tx.receipt.findFirst({ where: { receiptNumber } })) continue;\n    const stored = await tx.$queryRaw"
+   ]
+  ],
+  "failed": 1,
+  "passed": 11,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-07: another restaurant may have the same number, without a second attempt"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-08-one-paisa",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-08",
+  "edits": [
+   [
+    "          status: 'EFFECTIVE',\n          method: input.method,\n          amountMinor: requestedAmountMinor,",
+    "          status: 'EFFECTIVE',\n          method: input.method,\n          amountMinor: requestedAmountMinor + (input.method === 'CASH' ? 0n : 1n),"
+   ]
+  ],
+  "failed": 10,
+  "passed": 2,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01 M3-I-FIN-03: the second payment takes the next free number",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01: five taken numbers in a row, and the sixth is stored",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is rolled back: the second keeps the number (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later",
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-07: another restaurant may have the same number, without a second attempt",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once",
+   "M3F CP15 receipts and payments (PostgreSQL integration) M3-I-FIN-02: every way of paying keeps its meaning MF-08: cash with change, UPI, card after a failure, reversed and paid again, unpaid departure, nothing to pay"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-14-paid-twice",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-05",
+  "edits": [
+   [
+    "      if (bill.status === 'SETTLED') {",
+    "      if (bill.status === ('NEVER' as string)) {"
+   ],
+   [
+    "where: { billId: bill.id, status: { in: ['EFFECTIVE', 'UNCERTAIN'] } },",
+    "where: { billId: bill.id, status: 'UNCERTAIN' },"
+   ],
+   [
+    "      } else if (bill.status === 'FINALIZED' ||",
+    "      } else if (bill.status === 'SETTLED' || bill.status === 'FINALIZED' ||"
+   ]
+  ],
+  "failed": 0,
+  "passed": 12,
+  "by": [],
+  "ran": true,
+  "caught": false,
+  "restored": true
+ },
+ {
+  "name": "X-any-conflict-is-ignored",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "any other rule",
+  "edits": [
+   [
+    "ON CONFLICT (restaurant_id, receipt_number) DO NOTHING",
+    "ON CONFLICT DO NOTHING"
+   ]
+  ],
+  "failed": 1,
+  "passed": 11,
+  "by": [
+   "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: any other rule that is broken is an error at once, not a reason to try another number"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-09-guest-order-skips-open-check",
+  "file": "apps/api/src/modules/orders/orders.service.ts",
+  "tests": [
+   "order-races"
+  ],
+  "expect": "MF-09",
+  "edits": [
+   [
+    "      if (session.status !== 'OPEN') {\n        throw new ConflictException({\n          error: { code: 'SESSION_NOT_OPEN', message: 'Dining session is not open",
+    "      if (session.status === ('NEVER' as string)) {\n        throw new ConflictException({\n          error: { code: 'SESSION_NOT_OPEN', message: 'Dining session is not open"
+   ]
+  ],
+  "failed": 1,
+  "passed": 7,
+  "by": [
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-09 M3-S07: a guest order against checkout, each way round, ten times"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-11-decided-without-condition",
+  "file": "apps/api/src/modules/orders/pending-order.ts",
+  "tests": [
+   "order-races"
+  ],
+  "expect": "the first counts",
+  "edits": [
+   [
+    "  assertDecidable(order, expectedVersion, new Date(), expiredMessage);\n}",
+    "  void order;\n}"
+   ],
+   [
+    "      decisionStatus: 'PENDING',\n      version: expectedVersion,\n      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],\n",
+    ""
+   ]
+  ],
+  "failed": 6,
+  "passed": 2,
+  "by": [
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order accept before reject: the first counts, the second is told (four times)",
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order reject before accept: the first counts, the second is told (four times)",
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order accept before withdraw: the first counts, the second is told (four times)",
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order withdraw before accept: the first counts, the second is told (four times)",
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order reject before withdraw: the first counts, the second is told (four times)",
+   "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order withdraw before reject: the first counts, the second is told (four times)"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-10-staff-order-skips-open-check",
+  "file": "apps/api/src/modules/orders/order-acceptance.service.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "ME-09",
+  "edits": [
+   [
+    "    if (session.status !== 'OPEN') {\n      throw new ConflictException({\n        error: { code: 'SESSION_NOT_OPEN', message: 'POS orders",
+    "    if (session.status === ('NEVER' as string)) {\n      throw new ConflictException({\n        error: { code: 'SESSION_NOT_OPEN', message: 'POS orders"
+   ]
+  ],
+  "failed": 3,
+  "passed": 18,
+  "by": [
+   "M3E staff orders (PostgreSQL integration) for which visit M3-I-POS-04: in checkout, paid and closed: refused, and nothing is written",
+   "M3E staff orders (PostgreSQL integration) for which visit ME-09: checkout against the order, both ways round, ten times each: all of it or nothing",
+   "M3E staff orders (PostgreSQL integration) for which visit ME-09: closing the visit against the order, both ways round, ten times each: all of it or nothing"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-13-only-the-last-order-is-billed",
+  "file": "apps/api/src/modules/orders/order-acceptance.service.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "ME-20",
+  "edits": [
+   [
+    "      where: { billId: params.billId, restaurantId: params.restaurantId },\n      select: { lineAmountMinor: true },",
+    "      where: { billId: params.billId, restaurantId: params.restaurantId },\n      orderBy: { createdAt: 'desc' }, take: 1,\n      select: { lineAmountMinor: true },"
+   ]
+  ],
+  "failed": 1,
+  "passed": 20,
+  "by": [
+   "M3E staff orders (PostgreSQL integration) at which price ME-20: a guest order being accepted and a staff order, both ways round, five times each: the bill is their sum"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "routes": 60,
+ "excluded": 14,
+ "afterSeed": {
+  "checks": 300,
+  "mismatches": [],
+  "http5xx": [],
+  "logins": {
+   "WAITER": 200,
+   "KITCHEN": 200,
+   "CASHIER": 200,
+   "MANAGER": 200,
+   "OWNER": 200
+  },
+  "unauthenticated": 60
+ },
+ "withoutSeed": {
+  "checks": 300,
+  "mismatches": 18,
+  "http5xx": [],
+  "logins": {
+   "WAITER": 200,
+   "KITCHEN": 200,
+   "CASHIER": 200,
+   "MANAGER": 200,
+   "OWNER": 200
+  },
+  "unauthenticated": 60,
+  "sample": [
+   "WAITER sessions:close POST /staff/sessions/:id/close -> 403",
+   "WAITER tables:mark_clean POST /staff/tables/:id/mark-clean -> 403",
+   "WAITER orders:cancel_queued POST /staff/order-items/:id/cancel -> 403",
+   "CASHIER billing:reopen_checkout POST /billing/bills/:id/reopen -> 403",
+   "MANAGER billing:adjust POST /billing/bills/:id/adjustments -> 403",
+   "MANAGER billing:reopen_checkout POST /billing/bills/:id/reopen -> 403",
+   "MANAGER billing:reverse_settlement POST /billing/bills/:id/reverse-settlement -> 403",
+   "MANAGER billing:reverse_settlement POST /billing/bills/:id/correct-payment-method -> 403",
+   "MANAGER sessions:close POST /staff/sessions/:id/close -> 403",
+   "MANAGER tables:mark_clean POST /staff/tables/:id/mark-clean -> 403",
+   "MANAGER orders:cancel_queued POST /staff/order-items/:id/cancel -> 403",
+   "OWNER billing:adjust POST /billing/bills/:id/adjustments -> 403",
+   "OWNER billing:reopen_checkout POST /billing/bills/:id/reopen -> 403",
+   "OWNER billing:reverse_settlement POST /billing/bills/:id/reverse-settlement -> 403",
+   "OWNER billing:reverse_settlement POST /billing/bills/:id/correct-payment-method -> 403",
+   "OWNER sessions:close POST /staff/sessions/:id/close -> 403",
+   "OWNER tables:mark_clean POST /staff/tables/:id/mark-clean -> 403",
+   "OWNER orders:cancel_queued POST /staff/order-items/:id/cancel -> 403"
+  ]
+ },
+ "beforeUpgrade": {
+  "login": 200,
+  "openVisit": 500,
+  "visitsInDatabase": 0
+ }
+}

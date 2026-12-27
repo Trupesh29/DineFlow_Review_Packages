@@ -1,0 +1,44 @@
+✔ 1. rejects persistent development database before mutation (1.4287ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.4258ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (2.3997ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.4516ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (0.608ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (2.5422ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (1.5543ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.4582ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (0.8616ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.4652ms)
+✖ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (195.2973ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.4575
+
+✖ failing tests:
+
+test at scripts\verification\harness-safety.test.mjs:276:1
+✖ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (195.2973ms)
+  Error: Command failed: docker exec dineflow-postgres-test psql -U dineflow_test -d postgres -v ON_ERROR_STOP=1 -c CREATE DATABASE "dineflow_verify_probe_20261216t085243z_727bd628";
+  permission denied while trying to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine
+
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at checkExecSyncError (node:child_process:925:11)
+      at execFileSync (node:child_process:961:15)
+      at provisionOwnedDisposableDatabase (file:///F:/DineFlow/scripts/verification/harness-lib.mjs:179:3)
+      at TestContext.<anonymous> (file:///F:/DineFlow/scripts/verification/harness-safety.test.mjs:281:17)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19) {
+    status: 1,
+    signal: null,
+    output: [ null, <Buffer >, <Buffer 70 65 72 6d 69 73 73 69 6f 6e 20 64 65 6e 69 65 64 20 77 68 69 6c 65 20 74 72 79 69 6e 67 20 74 6f 20 63 6f 6e 6e 65 63 74 20 74 6f 20 74 68 65 20 64 ... 55 more bytes> ],
+    pid: 60156,
+    stdout: <Buffer >,
+    stderr: <Buffer 70 65 72 6d 69 73 73 69 6f 6e 20 64 65 6e 69 65 64 20 77 68 69 6c 65 20 74 72 79 69 6e 67 20 74 6f 20 63 6f 6e 6e 65 63 74 20 74 6f 20 74 68 65 20 64 ... 55 more bytes>
+  }

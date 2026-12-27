@@ -1,0 +1,435 @@
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/verify-m2g-ownership.test.mjs scripts/verification/m2g/report-contract.test.mjs scripts/verification/m2g/actor-diagnostics.test.mjs scripts/verification/m2g/verify-m2g-scenario-contract.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/m1-tls.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (4.1384ms)
+✔ test configuration never inherits the persistent development database URL (1.6996ms)
+✔ production configuration is never supplemented from the local env file (1.9274ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (46.8425ms)
+✔ normalizes /ops to the operations base path (16.1368ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (1.2849ms)
+✔ seed wrapper propagates a child failure exit code (0.1534ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.9276
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (1.0729ms)
+  ✔ missing OpenSSL everywhere throws (0.8832ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.614ms)
+  ✔ OpenSSL major version below 3 throws (0.6702ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.4718ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.4663ms)
+  ✔ version parser (1.2485ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (6.7104ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (413.6037ms)
+  ✔ the private key never appears in provenance (205.8201ms)
+  ✔ wrong SAN is rejected (157.9421ms)
+  ✔ missing localhost SAN is rejected (140.1033ms)
+  ✔ key mismatch is rejected (295.0991ms)
+  ✔ validity longer than 24h is rejected (143.2542ms)
+  ✔ RSA key below 2048 bits is rejected (88.9599ms)
+  ✔ expired (not currently valid) certificate is rejected (127.9514ms)
+  ✔ pin mismatch is rejected (333.966ms)
+  ✔ a corrupted certificate is rejected (123.6674ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.7722ms)
+✔ M1 offline TLS: generation and independent validation (2031.8493ms)
+(node:60988) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (1.687ms)
+✔ report directory is required, owned, canonical and paired with screenshots (51.1509ms)
+✔ valid observed report contracts and post-cleanup finalization (25.3497ms)
+✔ missing, malformed and incomplete reports fail closed (22.0475ms)
+✔ console error and missing checkpoint fail closed (17.7587ms)
+✔ cleanup failure cannot finalize PASS (12.2899ms)
+[verify:m2g:scenario] Shared API runtime cleanup: PASS ["dineflow-m2g-apirt-t"]
+[verify:m2g:scenario] Shared API runtime cleanup: FAIL []
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (9.7844ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (2.8695ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (2325.7805ms)
+✔ 4. container DATABASE_URL is derived only from a validated run-owned 5435 target (1.1214ms)
+✔ 5. API trusted-proxy range must be one private run-network CIDR (/16../30) (0.879ms)
+✔ 6. only run-owned verification resource names are accepted; protected names are refused (0.4375ms)
+✔ 7. container API environment is an explicit allow-list and never inherits arbitrary host variables (0.2183ms)
+✔ 8. registry removes containers before volumes before networks and reports volume failures (0.6702ms)
+✔ 9. API runtime volume is registered for cleanup before any build step can fail (0.4611ms)
+✔ 10. scenario CLI always removes the shared runtime and fails closed on runtime cleanup failure (1.2992ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-BmwPXj\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (147.7645ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (5.69ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (1.9228ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (1.2632ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (1.829ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (0.5456ms)
+✔ O01-O08: valid complete synthetic record, finalization, and deterministic index verification (81.7831ms)
+✔ O02: legitimate partial timeout record preserves unknown action timing without inventing cause (0.4855ms)
+✔ OBS-F01: integrity failure, same-size tamper, incomplete PRESENT, and absent/empty index cannot yield PASS (23.5252ms)
+✔ OBS-F02: identity mismatch between metadata, artifactIndex, and entries is rejected (13.1219ms)
+✔ OBS-F03: cleanup fail-closed matrix across all primary and cleanup outcomes (30.5976ms)
+✔ OBS-F04: finalization contract, fault injection at boundaries, and collision preservation (134.1404ms)
+✔ OBS-F05: invocation isolation, Windows unsafe segments, and symlink/junction rejection (5.7477ms)
+✔ OBS-F06: privacy contract rejects freeform note/label and secret sentinels without echoing (0.9313ms)
+✔ OBS-F07: timing, real calendar dates, duration hierarchy, and outcome consistency (1.9581ms)
+✔ O04: separate invented HTTP/HTTPS labels maintain independent namespaces without network activity (46.1555ms)
+✔ O03/O07: RESTRICTED and NOT_COLLECTED remain explicit and cannot be promoted to PASS (3.4963ms)
+✔ OBS-R01: stale cached indexVerification is ignored; fresh rootDir verification or blocking INCOMPLETE required (15.4147ms)
+✔ OBS-R02: authoritative reader rejects artifact tamper/deletion and contradictory summary, preserves valid FAIL/INCOMPLETE (177.5473ms)
+✔ OBS-R03: case-insensitive reserved constituent names and case-only duplicate paths are rejected (10.0623ms)
+✔ OBS-R04: timing hierarchy enforces all known pairs including action <= stage when test is null (0.8008ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (5.6328ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (16.4936ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (3.3275ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (2131.2247ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (90.4142ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (1.1447ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (204.0329ms)
+✔ IC03: distinct valid run/invocation identity and duplicate/mismatched rejection (5.8105ms)
+✔ IC04: invented HTTP/HTTPS labels produce independent namespaces with no cross-invocation artifact reuse (135.838ms)
+✔ IC05: synthetic complete primary/evidence/cleanup PASS produces finalized authoritative PASS (79.726ms)
+✔ IC06: synthetic primary FAIL/ERROR remains failure even if evidence complete; evidence error does not erase primary (80.6555ms)
+✔ IC07: synthetic TIMEOUT remains failure; unknown action timing null and no invented cause (82.0376ms)
+✔ IC08: required absent/empty/missing evidence cannot PASS under REQUIRE_INDEX (45.0147ms)
+✔ IC09: same-size tampered or deleted synthetic artifact cannot PASS; authoritative read rejects (73.0018ms)
+✔ IC10 & IC11: cleanup FAIL, UNKNOWN, and NOT_RUN block PASS (178.4505ms)
+✔ IC12: missing finalization record is rejected; partial package not authoritative (55.1241ms)
+✔ IC13: duplicate invocation/collision rejected and original bytes preserved (72.3072ms)
+✔ IC14: sensitive sentinel is not echoed in shared metadata, summaries, or errors (2.641ms)
+✔ IC15: unauthorized diagnostic collection request rejected or represented RESTRICTED (60.7503ms)
+✔ IC16: unexecuted invocation accurately represented with null timings and no fabricated PASS (55.1102ms)
+✔ R01-R04: resolveIntegratedOverallStatus enforces fail-closed outcome integration (0.563ms)
+✔ R05: explicit foreign artifact invocation identity rejected; absent identity assigned (63.1865ms)
+✔ R06-R08: same-size mutation, deletion/resize, and caller descriptor mutation after completion rejected/isolated (61.8072ms)
+✔ R09-R11: duplicate completion, unexecuted-to-completed, early failure, and outside-scope selection (190.2456ms)
+✔ RR13 & RR17: both expected HTTP/HTTPS executed PASS with standard timing reports and cleanup PASS yield overall PASS (152.768ms)
+✔ RR14 & RR18 & RR19: missing expected invocation, duplicate/wrong ID, or tampered timing-report.json blocks PASS (68.2159ms)
+✔ RR15 & RR16 & RR22: observation exceptions never replace primary error, skip command, or block cleanup; unauthorized detailed collection stays RESTRICTED (43.7422ms)
+✔ RT-F02: clock, start/end, and reporting callback faults isolate primary command, preserve falsy/sentinel errors, and reach caller cleanup (1.834ms)
+✔ RR05 & RR09 & RR10: genuine command boundary observations yield validated timing-report.json with null test/action (20.7454ms)
+✔ RR06 & RR07: missing, empty, or arbitrary hashed timing-report.json is rejected semantically (9.9531ms)
+✔ RR08: disallowed fields and secret sentinels are rejected without echoing (0.5682ms)
+✔ RR11: invalid UTC calendar dates, negative/nonfinite durations, and contradictory hierarchy rejected (0.8447ms)
+✔ RR12: unexecuted invocation cannot contain fabricated timings or emit PRESENT timing-report.json (1.5552ms)
+✔ RT-F01: terminal completed outcomes require valid endedAtUtc across validator, emitter, and reader (16.5137ms)
+ℹ tests 89
+ℹ suites 2
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2729.5285
+
+[verify:m2] >>> Stage "m1_foundation_complete": pnpm verify:m1
+$ node scripts/verification/verify-m1.mjs
+[2026-12-25T07:08:47.844Z] === STAGE 1: PREFLIGHT ===
+[2026-12-25T07:08:47.844Z] $ git rev-parse HEAD
+[2026-12-25T07:08:47.883Z] $ pnpm -v
+[2026-12-25T07:08:48.319Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-25T07:08:48.382Z] $ docker context show
+[2026-12-25T07:08:48.425Z] Run ID: 20261225T070847Z-19b9a310 | Git SHA: 74c0753fde932b77abf9ebde396745a9d883c6dc | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-25T07:08:48.455Z] TLS toolkit: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026) at C:\Program Files\Git\mingw64\bin\openssl.exe (path) sha256=3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6
+[2026-12-25T07:08:48.456Z] $ docker compose up -d --wait
+[2026-12-25T07:08:48.582Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T07:08:48.680Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T07:08:48.778Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-25T07:08:48.793Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-25T07:08:48.793Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-25T07:08:48.794Z] $ git ls-files
+[2026-12-25T07:08:56.494Z] $ docker run --rm -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/clean-src-20261225T070847Z-19b9a310:/src:ro" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/pnpm-store:/pnpm-store" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (555 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 518, reused 19, downloaded 0, added 0
+Progress: resolved 518, reused 42, downloaded 0, added 0
+Progress: resolved 518, reused 101, downloaded 0, added 0
+Progress: resolved 518, reused 141, downloaded 0, added 0
+Progress: resolved 518, reused 187, downloaded 0, added 0
+✓ Lockfile passes supply-chain policies (555 entries in 6.2s)
+Progress: resolved 518, reused 283, downloaded 0, added 0
+Progress: resolved 518, reused 321, downloaded 0, added 0
+Progress: resolved 518, reused 419, downloaded 0, added 0
+Progress: resolved 518, reused 480, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 518, reused 513, downloaded 0, added 5
+Progress: resolved 518, reused 515, downloaded 0, added 13
+Progress: resolved 518, reused 515, downloaded 0, added 16
+Progress: resolved 518, reused 516, downloaded 0, added 24
+Progress: resolved 518, reused 517, downloaded 0, added 33
+Progress: resolved 518, reused 517, downloaded 0, added 44
+Progress: resolved 518, reused 518, downloaded 0, added 44
+Progress: resolved 518, reused 518, downloaded 0, added 48
+Progress: resolved 518, reused 518, downloaded 0, added 50
+Progress: resolved 518, reused 518, downloaded 0, added 51
+Progress: resolved 518, reused 518, downloaded 0, added 53
+Progress: resolved 518, reused 518, downloaded 0, added 64
+Progress: resolved 518, reused 518, downloaded 0, added 67
+Progress: resolved 518, reused 518, downloaded 0, added 70
+Progress: resolved 518, reused 518, downloaded 0, added 72
+Progress: resolved 518, reused 518, downloaded 0, added 75
+Progress: resolved 518, reused 518, downloaded 0, added 84
+Progress: resolved 518, reused 518, downloaded 0, added 85
+Progress: resolved 518, reused 518, downloaded 0, added 88
+Progress: resolved 518, reused 518, downloaded 0, added 94
+Progress: resolved 518, reused 518, downloaded 0, added 102
+Progress: resolved 518, reused 518, downloaded 0, added 109
+Progress: resolved 518, reused 518, downloaded 0, added 112
+Progress: resolved 518, reused 518, downloaded 0, added 115
+Progress: resolved 518, reused 518, downloaded 0, added 116
+Progress: resolved 518, reused 518, downloaded 0, added 119
+Progress: resolved 518, reused 518, downloaded 0, added 120
+Progress: resolved 518, reused 518, downloaded 0, added 125
+Progress: resolved 518, reused 518, downloaded 0, added 128
+Progress: resolved 518, reused 518, downloaded 0, added 133
+Progress: resolved 518, reused 518, downloaded 0, added 134
+Progress: resolved 518, reused 518, downloaded 0, added 135
+Progress: resolved 518, reused 518, downloaded 0, added 139
+Progress: resolved 518, reused 518, downloaded 0, added 143
+Progress: resolved 518, reused 518, downloaded 0, added 147
+Progress: resolved 518, reused 518, downloaded 0, added 157
+Progress: resolved 518, reused 518, downloaded 0, added 160
+Progress: resolved 518, reused 518, downloaded 0, added 163
+Progress: resolved 518, reused 518, downloaded 0, added 166
+Progress: resolved 518, reused 518, downloaded 0, added 168
+Progress: resolved 518, reused 518, downloaded 0, added 178
+Progress: resolved 518, reused 518, downloaded 0, added 179
+Progress: resolved 518, reused 518, downloaded 0, added 181
+Progress: resolved 518, reused 518, downloaded 0, added 183
+Progress: resolved 518, reused 518, downloaded 0, added 191
+Progress: resolved 518, reused 518, downloaded 0, added 202
+Progress: resolved 518, reused 518, downloaded 0, added 210
+Progress: resolved 518, reused 518, downloaded 0, added 218
+Progress: resolved 518, reused 518, downloaded 0, added 225
+Progress: resolved 518, reused 518, downloaded 0, added 235
+Progress: resolved 518, reused 518, downloaded 0, added 252
+Progress: resolved 518, reused 518, downloaded 0, added 272
+Progress: resolved 518, reused 518, downloaded 0, added 279
+Progress: resolved 518, reused 518, downloaded 0, added 280
+Progress: resolved 518, reused 518, downloaded 0, added 287
+Progress: resolved 518, reused 518, downloaded 0, added 292
+Progress: resolved 518, reused 518, downloaded 0, added 297
+Progress: resolved 518, reused 518, downloaded 0, added 301
+Progress: resolved 518, reused 518, downloaded 0, added 302
+Progress: resolved 518, reused 518, downloaded 0, added 309
+Progress: resolved 518, reused 518, downloaded 0, added 312
+Progress: resolved 518, reused 518, downloaded 0, added 318
+Progress: resolved 518, reused 518, downloaded 0, added 322
+Progress: resolved 518, reused 518, downloaded 0, added 327
+Progress: resolved 518, reused 518, downloaded 0, added 333
+Progress: resolved 518, reused 518, downloaded 0, added 337
+Progress: resolved 518, reused 518, downloaded 0, added 342
+Progress: resolved 518, reused 518, downloaded 0, added 348
+Progress: resolved 518, reused 518, downloaded 0, added 352
+Progress: resolved 518, reused 518, downloaded 0, added 361
+Progress: resolved 518, reused 518, downloaded 0, added 372
+Progress: resolved 518, reused 518, downloaded 0, added 395
+Progress: resolved 518, reused 518, downloaded 0, added 412
+Progress: resolved 518, reused 518, downloaded 0, added 433
+Progress: resolved 518, reused 518, downloaded 0, added 448
+Progress: resolved 518, reused 518, downloaded 0, added 457
+Progress: resolved 518, reused 518, downloaded 0, added 459
+Progress: resolved 518, reused 518, downloaded 0, added 474
+Progress: resolved 518, reused 518, downloaded 0, added 477
+Progress: resolved 518, reused 518, downloaded 0, added 479
+Progress: resolved 518, reused 518, downloaded 0, added 480
+Progress: resolved 518, reused 518, downloaded 0, added 481
+Progress: resolved 518, reused 518, downloaded 0, added 482
+Progress: resolved 518, reused 518, downloaded 0, added 483
+Progress: resolved 518, reused 518, downloaded 0, added 484
+Progress: resolved 518, reused 518, downloaded 0, added 492
+Progress: resolved 518, reused 518, downloaded 0, added 500
+Progress: resolved 518, reused 518, downloaded 0, added 506
+Progress: resolved 518, reused 518, downloaded 0, added 511
+Progress: resolved 518, reused 518, downloaded 0, added 512
+Progress: resolved 518, reused 518, downloaded 0, added 513
+Progress: resolved 518, reused 518, downloaded 0, added 514
+Progress: resolved 518, reused 518, downloaded 0, added 515
+Progress: resolved 518, reused 518, downloaded 0, added 516
+Progress: resolved 518, reused 518, downloaded 0, added 517
+Progress: resolved 518, reused 518, downloaded 0, added 518
+Progress: resolved 518, reused 518, downloaded 0, added 518, done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../node_modules/prisma preinstall: Done
+.../argon2@0.45.3/node_modules/argon2 install: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (555 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.30.1.
+Changelog: https://pnpm.io/v/12.30.1
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+✓ Lockfile passes supply-chain policies (555 entries in 3.4s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 4.3s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 358ms
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+$ eslint apps packages
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2504 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-_ia3aeC6.css   22.69 kB │ gzip:   5.41 kB
+dist/assets/index-BMKZMgqO.js   522.11 kB │ gzip: 154.67 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 338ms
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2517 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-DX6-AQLF.css   23.05 kB │ gzip:   5.55 kB
+dist/assets/index-XwsXk4Bl.js   649.79 kB │ gzip: 185.78 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 378ms
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/guest test$ vitest run
+apps/operations test$ vitest run
+apps/api test:  RUN  v5.1.2 /work/apps/api
+apps/guest test:  RUN  v5.1.2 /work/apps/guest
+apps/operations test:  RUN  v5.1.2 /work/apps/operations
+apps/api test:  ✓ src/database/test-db-guard.unit.test.ts (5 tests) 136ms
+apps/api test:  ✓ src/config/guest-address.unit.test.ts (17 tests) 139ms
+apps/api test:  ✓ src/config/guest-claim-limits.unit.test.ts (7 tests) 243ms
+apps/api test:  ✓ src/modules/orders/tests/note.unit.test.ts (20 tests) 165ms
+apps/api test:  ✓ src/modules/billing/tests/m2e.unit.test.ts (3 tests) 111ms
+apps/api test:  ✓ src/modules/outbox/tests/outbox.dispatcher.unit.test.ts (2 tests) 100ms
+apps/api test:  ✓ src/modules/billing/tests/m2f.unit.test.ts (4 tests) 66ms
+apps/api test:  ✓ src/modules/orders/tests/m2c.unit.test.ts (4 tests) 67ms
+apps/api test:  ✓ src/modules/health/tests/health.unit.test.ts (5 tests) 86ms
+apps/guest test:  ✓ src/lib/useModalDialog.test.tsx (4 tests) 1692ms
+apps/guest test:    ✓ useModalDialog (R04-H G03) (4)
+apps/guest test:      ✓ moves focus inside, contains Tab/Shift+Tab, inerts background and locks scroll 1150ms
+apps/operations test:  ✓ src/features/waiter-pos/posCarts.test.ts (24 tests) 333ms
+apps/guest test:  ✓ src/app/App.test.tsx (1 test) 1232ms
+apps/guest test:    ✓ Guest Foundation Shell (1)
+apps/guest test:      ✓ renders public root shell and verifies API readiness state 1164ms
+apps/operations test:  ✓ src/features/kitchen-menu/StationDishesPanel.test.tsx (8 tests) 3118ms
+apps/operations test:    ✓ sold-out control (8)
+apps/operations test:      ✓ lists the dishes of the open station, says what is so in words, and offers nothing for a dish without a price 774ms
+apps/operations test:      ✓ sends the version it shows, once for a double press, and stays off until the list is read again 528ms
+apps/operations test:      ✓ shows loading, an error with a way on, and an empty station 437ms
+apps/operations test:      ✓ is not offered to who only looks: managers, owners, or a cook at a station that is not theirs 304ms
+apps/guest test:  ✓ src/features/guest-access/pages/GuestLegacyCart.test.tsx (5 tests) 2504ms
+apps/guest test:    ✓ a cart saved by the previous release (5)
+apps/guest test:      ✓ is dropped on first load when the cookie has expired and is no longer sent 929ms
+apps/guest test:      ✓ is kept for a guest who is still signed in, and protected like any other afterwards 597ms
+apps/guest test:      ✓ is dropped for another table too when there is no credential 362ms
+apps/guest test:      ✓ does not make a later first visit lose its cart 342ms
+apps/operations test:  ✓ src/features/waiter-serving/WaiterPanels.perRowPending.test.tsx (3 tests) 3051ms
+apps/operations test:    ✓ Waiter per-row pending isolation (3)
+apps/operations test:      ✓ disables only the active ready item when Mark served is in flight 1077ms
+apps/operations test:      ✓ disables only the clicked service request row when Acknowledge is in flight 565ms
+apps/operations test:      ✓ disables only the active incoming order card when Accept order is in flight 1404ms
+apps/api test:  ✓ src/modules/auth/tests/auth.unit.test.ts (11 tests) 2436ms
+apps/api test:    ✓ M1C Auth & Security (unit) (11)
+apps/api test:      ✓ hashes and verifies passwords with Argon2id 1579ms
+apps/api test:      ✓ auto-discovers all registered NestJS controllers and enforces unambiguous authorization policies 793ms
+apps/api test:  Test Files  10 passed (10)
+apps/api test:       Tests  78 passed (78)
+apps/api test:    Start at  07:13:26
+apps/api test:    Duration  11.76s (import 63%, transform 28%, tests 8%, worker 1%)
+apps/api test: Done
+apps/operations test:  ✓ src/features/owner-config/TablesAndAreasPanel.test.tsx (9 tests) 4589ms
+apps/operations test:    ✓ the QR code of a table (5)
+apps/operations test:      ✓ shows the guest address, never the address of the staff site 548ms
+apps/operations test:      ✓ says so when the browser refuses to copy 522ms
+apps/operations test:    ✓ printing (1)
+apps/operations test:      ✓ prints every usable table once, in natural order, and clears up afterwards 534ms
+apps/operations test:    ✓ replacing a code (3)
+apps/operations test:      ✓ needs a warning, a reason and a confirmation 1281ms
+apps/operations test:      ✓ changes nothing when the owner decides to keep the code 521ms
+apps/operations test:      ✓ explains a refusal and keeps the current code 820ms
+apps/guest test:  ✓ src/features/guest-access/pages/GuestMenuStates.test.tsx (4 tests) 3118ms
+apps/guest test:    ✓ Guest menu load states (4)
+apps/guest test:      ✓ shows the loading state while the menu is requested 919ms
+apps/guest test:      ✓ shows an accessible error, not the empty-filter message, when the menu request fails 1043ms
+apps/guest test:      ✓ retries only when the guest asks and then shows the dishes 575ms
+apps/guest test:      ✓ keeps the empty-filter message for a real search with no matches 574ms
+apps/guest test:  ❯ src/features/menu/GuestMenuLive.test.tsx (3 tests | 1 failed) 4308ms
+apps/guest test:    ❯ a dish sells out while the menu is open (3)
+apps/guest test:      × shows at once by the event 2792ms
+apps/guest test:      ✓ shows at once after the connection was lost and came back 833ms
+apps/guest test:      ✓ shows within a minute on a phone that does not order yet, and is not asked for again and again on one that is connected 673ms
+apps/operations test:  ✓ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx (8 tests) 4769ms
+apps/operations test:    ✓ an order from a phone that was never verified (8)
+apps/operations test:      ✓ refused with APPROVED_CREDENTIAL_EXISTS: staff are told to reject it first, not to enter it yet 1100ms
+apps/operations test:      ✓ refused with GUEST_CREDENTIAL_INVALID: staff are told to reject it first, not to enter it yet 367ms
+apps/operations test:      ✓ suggests POS only once the rejection is on record 806ms
+apps/operations test:      ✓ whose rejection got no answer: waits for the server before suggesting anything 744ms
+apps/operations test:      ✓ that expired meanwhile: says so, and only then suggests POS 676ms
+apps/operations test:      ✓ that a colleague accepted after all: warns against entering it again 686ms
+apps/operations test:  ✓ src/features/auth/SignOut.test.tsx (17 tests) 5329ms
+apps/operations test:    ✓ a sign-out that works (2)
+apps/operations test:      ✓ MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 1670ms
+apps/operations test:      ✓ the same page can sign in and out again 413ms
+apps/operations test:    ✓ a sign-out that is not confirmed (11)
+apps/operations test:      ✓ MF-26: no network: hidden and said so, kept over a reload, and done with Try again 474ms
+apps/operations test:      ✓ MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 339ms
+apps/operations test:      ✓ MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 448ms
+apps/operations test:      ✓ MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 500ms

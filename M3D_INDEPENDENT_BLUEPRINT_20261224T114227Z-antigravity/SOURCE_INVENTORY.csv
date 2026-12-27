@@ -1,0 +1,10 @@
+category,path_or_item,lines,role,impact
+allocator,apps/api/src/modules/orders/order-number.ts,1-48,Clock+random+advisory lock+1800-step allocator,Replace with nextval in M3D CP09 (no fallback)
+caller,apps/api/src/modules/orders/orders.service.ts,305,Guest order creation calls createNumberedOrder,Unchanged call signature; verify gap semantics
+caller,apps/api/src/modules/orders/order-acceptance.service.ts,243,POS order creation calls createNumberedOrder,Unchanged call signature; verify lock order
+lock,apps/api/src/modules/menu/menu-quotation.service.ts,101-111,FOR UPDATE on menu_items in sorted id order,M3-SYNC-06 fix candidate: FOR NO KEY UPDATE
+schema,apps/api/prisma/schema.prisma,670,Unique index (restaurant_id display_number),Preserve unchanged
+config,apps/api/package.json,1-45,Prisma 7.10.1 + @prisma/adapter-pg 7.10.1,Drift check mandatory first step in CP08
+db,dineflow_ramanam (PostgreSQL 17.12),ro,orders=0 restaurants=1 migrations=10 sequences=0,Safe for START WITH 1 (preflight still mandatory)
+decision,M3A_DECISION_REGISTER.md,49-54,D-08 and D-09 listed under Open not blocking M3A,Requires explicit owner approval (OD-1 / D-09)
+evidence,M3C_FINAL_FREEZE_20261224T112136Z-antigravity/RESOURCE_RECONCILIATION.md,1-11,4 leading spaces on 9 non-empty lines (+36 bytes),Pure indentation incident; zero semantic impact

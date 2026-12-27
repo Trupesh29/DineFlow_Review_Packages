@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:242:1 › @discard dishes are dropped only by choice and a new order starts clean (7.2s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:242:1 › @discard dishes are dropped only by choice and a new order starts clean 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Table T5 is no longer open for ordering/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Table T5 is no longer open for ordering/) with timeout 5000ms
+      - waiting for getByText(/Table T5 is no longer open for ordering/)
+
+
+      247 |   await buildOrder(page, t5);
+      248 |   await beginCheckout(t5);
+    > 249 |   await expect(blockedNotice(page, 'T5')).toBeVisible();
+          |                                           ^
+      250 |   const before = database();
+      251 |   await page.getByRole('button', { name: 'Discard these dishes' }).click();
+      252 |   await expect(line(page)).toHaveCount(0);
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:249:43
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\discard\artifacts\m3b-pos-draft-visit--disca-24570-nd-a-new-order-starts-clean\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:242:1 › @discard dishes are dropped only by choice and a new order starts clean 

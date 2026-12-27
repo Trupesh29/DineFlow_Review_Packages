@@ -1,0 +1,263 @@
+diff --git a/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx b/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx
+index 6faa1e0..a6cf366 100644
+--- a/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx
++++ b/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx
+@@ -1,7 +1,7 @@
+-import { useState } from 'react';
++import { useEffect, useRef, useState } from 'react';
+ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { DineFlowApiError } from '@dineflow/api-client';
+-import type { MenuItemDto, OrderQuotationDto } from '@dineflow/contracts';
++import type { MenuItemDto, OrderQuotationDto, StaffFloorResponseDto } from '@dineflow/contracts';
+ import { Button, Panel, StateBanner, StatusPill } from '@dineflow/ui';
+ import { opsApi } from '../../lib/api.ts';
+ import { useAuth } from '../auth/context/AuthContext.tsx';
+@@ -25,6 +25,13 @@ interface PosCartLine {
+   pricingVersion: number;
+ }
+ 
++/** The table visit an order is built for. The id is what counts: the same table gets a new one with every party. */
++interface DraftVisit {
++  sessionId: string;
++  tableNumber: string;
++  areaName: string;
++}
++
+ const toItems = (cart: PosCartLine[]) =>
+   cart.map((c) => ({
+     menuItemId: c.menuItemId,
+@@ -62,6 +69,8 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+   const [selOptionIds, setSelOptionIds] = useState<string[]>([]);
+   /** Set after an earlier order turns out to exist while dishes it did not include remain here. */
+   const [reviewRest, setReviewRest] = useState(false);
++  /** Set by the first dish, so a changing floor can never move the order to another visit. */
++  const [draftVisit, setDraftVisit] = useState<DraftVisit | null>(null);
+   const staffId = useAuth().user?.id ?? '';
+   const [feedback, setFeedback] = useState<{ tone: 'success' | 'danger'; message: string } | null>(null);
+ 
+@@ -81,9 +90,17 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+     (t) => t.activeSession && t.activeSession.status === 'OPEN',
+   );
+ 
+-  const activeTable =
+-    openTables.find((t) => t.activeSession?.id === selectedSessionId) ?? openTables[0] ?? null;
+-  const activeSessionId = activeTable?.activeSession?.id ?? '';
++  const draftUnanswered = usePosSubmission(draftVisit?.sessionId ?? '');
++  /** The visit is kept while dishes, a dish being configured or an unanswered order belong to it. */
++  const heldVisit = draftVisit && (cart.length > 0 || customizingItem || draftUnanswered) ? draftVisit : null;
++  const chosenTable = openTables.find((t) => t.activeSession?.id === selectedSessionId) ?? openTables[0];
++  const activeVisit: DraftVisit | null =
++    heldVisit ??
++    (chosenTable
++      ? { sessionId: chosenTable.activeSession!.id, tableNumber: chosenTable.tableNumber, areaName: chosenTable.areaName }
++      : null);
++  const activeSessionId = activeVisit?.sessionId ?? '';
++  const visitOpen = openTables.some((t) => t.activeSession?.id === activeSessionId);
+ 
+   const unanswered = usePosSubmission(activeSessionId);
+   const sentByAnother = Boolean(unanswered && unanswered.staffId !== staffId);
+@@ -91,13 +108,19 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+   const blocked =
+     reviewRest || sentByAnother || Boolean(unanswered && unanswered.payload !== JSON.stringify(toItems(cart)));
+ 
++  /** What is on screen now, for requests that start or answer later. */
++  const onScreen = useRef({ sessionId: '', payload: '' });
++  useEffect(() => {
++    onScreen.current = { sessionId: activeSessionId, payload: JSON.stringify(toItems(cart)) };
++  });
++
+   // Once nothing is left there is nothing to ask about.
+   if (reviewRest && cart.length === 0) setReviewRest(false);
+ 
+   const quotePayloadKey = cart.map((c) => `${c.lineKey}:${c.quantity}:${c.pricingVersion}`).join('|');
+   const quoteQuery = useQuery<OrderQuotationDto, DineFlowApiError>({
+     queryKey: ['staff', 'pos-quote', activeSessionId, quotePayloadKey],
+-    enabled: Boolean(activeSessionId) && cart.length > 0,
++    enabled: visitOpen && cart.length > 0,
+     retry: false,
+     queryFn: () =>
+       opsApi.quoteStaffPosOrder(activeSessionId, {
+@@ -117,10 +140,16 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+   };
+ 
+   const submitPosMutation = useMutation({
+-    mutationFn: async () => {
+-      const sessionId = activeSessionId;
+-      const items = toItems(cart);
++    // The confirmed visit and dishes are passed in: sending may start later, when the screen has moved on.
++    mutationFn: async ({ sessionId, cart: confirmed }: { sessionId: string; cart: PosCartLine[] }) => {
++      const items = toItems(confirmed);
+       const payload = JSON.stringify(items);
++      const stillOpen = qc
++        .getQueryData<StaffFloorResponseDto>(['staff', 'floor'])
++        ?.tables.some((t) => t.activeSession?.id === sessionId && t.activeSession.status === 'OPEN');
++      if (!stillOpen || onScreen.current.sessionId !== sessionId || onScreen.current.payload !== payload) {
++        throw new Error('The table or its dishes changed first, so nothing was sent. Check the order and confirm again.');
++      }
+       const previous = readPosSubmission(sessionId);
+       if (previous && (previous.staffId !== staffId || previous.payload !== payload)) {
+         throw new Error('Please deal with the earlier order first.');
+@@ -129,7 +158,7 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+         staffId,
+         key: crypto.randomUUID(),
+         payload,
+-        lines: cart.map((c) => ({ lineKey: c.lineKey, name: c.menuItemName, quantity: c.quantity })),
++        lines: confirmed.map((c) => ({ lineKey: c.lineKey, name: c.menuItemName, quantity: c.quantity })),
+       };
+       writePosSubmission(sessionId, attempt);
+       try {
+@@ -142,8 +171,8 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+         throw err;
+       }
+     },
+-    onSuccess: ({ created, lines }) => {
+-      setCart((current) => withoutSent(current, lines));
++    onSuccess: ({ created, lines }, { sessionId }) => {
++      if (onScreen.current.sessionId === sessionId) setCart((current) => withoutSent(current, lines));
+       setFeedback({
+         tone: 'success',
+         message: `POS order ${created.displayNumber} for Table ${created.tableNumber} confirmed and sent to kitchen.`,
+@@ -153,28 +182,30 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+     onError: (err: Error) => {
+       setFeedback({ tone: 'danger', message: err.message });
+       void qc.invalidateQueries({ queryKey: ['staff', 'menu'] });
++      void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
+     },
+   });
+ 
+   const checkMutation = useMutation({
+-    mutationFn: async () => {
+-      const sessionId = activeSessionId;
++    mutationFn: async (sessionId: string) => {
+       const attempt = readPosSubmission(sessionId);
+       if (!attempt || attempt.staffId !== staffId) return null;
+       const outcome = await opsApi.reconcileStaffPosOrder(sessionId, attempt.key);
+       writePosSubmission(sessionId, null);
+       return { outcome, lines: attempt.lines };
+     },
+-    onSuccess: (result) => {
++    onSuccess: (result, sessionId) => {
+       if (!result) return;
+       const { outcome, lines } = result;
+       if (outcome.outcome === 'NOT_COMMITTED') {
+         setFeedback({ tone: 'danger', message: 'The earlier order was not received and will not be placed.' });
+         return;
+       }
+-      const rest = withoutSent(cart, lines);
+-      setCart(rest);
+-      setReviewRest(rest.length > 0);
++      if (onScreen.current.sessionId === sessionId) {
++        const rest = withoutSent(cart, lines);
++        setCart(rest);
++        setReviewRest(rest.length > 0);
++      }
+       setFeedback({
+         tone: 'success',
+         message: `Earlier order ${outcome.order.displayNumber} was received and is with the kitchen: ${lines
+@@ -187,6 +218,10 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+   });
+ 
+   const addSimpleOrOpenModal = (item: MenuItemDto) => {
++    if (!heldVisit && activeVisit) {
++      setDraftVisit(activeVisit);
++      setSelectedSessionId(activeVisit.sessionId);
++    }
+     const activeVariants = item.variants.filter((v) => v.active);
+     const activeGroups = item.modifierGroups.filter((g) => g.active);
+     if (activeVariants.length === 0 && activeGroups.length === 0) {
+@@ -275,7 +310,7 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+     );
+   }
+ 
+-  if (openTables.length === 0) {
++  if (!activeVisit) {
+     return (
+       <Panel>
+         <StateBanner
+@@ -320,7 +355,7 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+               I have checked the order list
+             </Button>
+           ) : (
+-            <Button variant="secondary" disabled={checkMutation.isPending} onClick={() => checkMutation.mutate()}>
++            <Button variant="secondary" disabled={checkMutation.isPending} onClick={() => checkMutation.mutate(activeSessionId)}>
+               Check earlier order
+             </Button>
+           )}
+@@ -350,14 +385,16 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+           <div>
+             <h2 className="text-base font-bold">New table order</h2>
+             <p className="text-xs" style={{ color: 'var(--df-text-secondary)' }}>
+-              Table {activeTable?.tableNumber} · {activeTable?.areaName} · Active visit
++              Table {activeVisit.tableNumber} · {activeVisit.areaName} · {visitOpen ? 'Active visit' : 'No longer open'}
+             </p>
+           </div>
+           <label className="text-xs font-semibold">
+             Active table{' '}
+             <select
+               value={activeSessionId}
++              disabled={!visitOpen && cart.length > 0}
+               onChange={(e) => {
++                setDraftVisit(null);
+                 setSelectedSessionId(e.target.value);
+                 setCart([]);
+                 setReviewRest(false);
+@@ -366,6 +403,11 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+               className="ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"
+               style={{ borderColor: 'var(--df-border-subtle)' }}
+             >
++              {!visitOpen && (
++                <option value={activeSessionId} disabled>
++                  Table {activeVisit.tableNumber} (no longer open)
++                </option>
++              )}
+               {openTables.map((t) => (
+                 <option key={t.activeSession!.id} value={t.activeSession!.id}>
+                   Table {t.tableNumber} ({t.areaName})
+@@ -446,7 +488,7 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+         <Panel className="h-fit min-w-0 lg:sticky lg:top-4">
+           <h3 className="text-base font-bold">Current order</h3>
+           <p className="text-xs" style={{ color: 'var(--df-text-secondary)' }}>
+-            Table {activeTable?.tableNumber} · Authorized staff entry
++            Table {activeVisit.tableNumber} · Authorized staff entry
+           </p>
+ 
+           {cart.length === 0 ? (
+@@ -528,16 +570,37 @@ export function WaiterPosPanel({ initialSessionId }: { initialSessionId?: string
+                 </div>
+               )}
+ 
++              {!visitOpen && !submitPosMutation.isPending && (
++                <>
++                  <StateBanner
++                    tone="warning"
++                    message={`Table ${activeVisit.tableNumber} is no longer open for ordering, so these dishes cannot be sent. They were not moved to another table.`}
++                  />
++                  <Button
++                    variant="secondary"
++                    className="w-full"
++                    onClick={() => {
++                      setCart([]);
++                      setReviewRest(false);
++                      setFeedback(null);
++                    }}
++                  >
++                    Discard these dishes
++                  </Button>
++                </>
++              )}
++
+               <Button
+                 className="w-full"
+                 disabled={
++                  !visitOpen ||
+                   blocked ||
+                   submitPosMutation.isPending ||
+                   quoteQuery.isLoading ||
+                   quoteQuery.isError ||
+                   !quoteQuery.data
+                 }
+-                onClick={() => submitPosMutation.mutate()}
++                onClick={() => submitPosMutation.mutate({ sessionId: activeSessionId, cart })}
+               >
+                 {submitPosMutation.isPending ? 'Sending to kitchen...' : 'Confirm & send to kitchen'}
+               </Button>

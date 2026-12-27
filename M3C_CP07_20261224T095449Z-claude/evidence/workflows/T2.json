@@ -1,0 +1,126 @@
+{
+ "id": "T2",
+ "result": "PASS",
+ "seconds": 13,
+ "redirectedReads": 4,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 1
+  },
+  "payments": [
+   "EFFECTIVE UPI_EXTERNAL 44100"
+  ],
+  "receipts": 1,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 10,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T2",
+  "name": "Hybrid QR & Staff POS (Multi-round) + UPI",
+  "tableNumber": "T2",
+  "status": "PASS",
+  "durationMs": 6726,
+  "positiveControls": [
+   "QR Round 1",
+   "POS Round 2",
+   "QR Round 3",
+   "3-station fulfillment",
+   "UPI_EXTERNAL settlement ₹441.00"
+  ],
+  "negativeControls": [
+   "Single consolidated bill",
+   "Zero duplicate lines/receipts"
+  ],
+  "invariantsVerified": [
+   "INV-01",
+   "INV-02",
+   "INV-04",
+   "INV-05",
+   "INV-06",
+   "INV-07"
+  ],
+  "expectedFinancial": {
+   "key": "T2",
+   "tableNumber": "T2",
+   "partyLabel": "T2 Hybrid QR & POS",
+   "lines": [
+    {
+     "itemId": "ram-item-thatte-idli",
+     "name": "Thatte Idli",
+     "station": "Idli & Steaming",
+     "quantity": 1,
+     "unitPriceMinor": "21000",
+     "source": "QR"
+    },
+    {
+     "itemId": "ram-item-south-indian-filter-coffee",
+     "name": "South Indian Filter Coffee",
+     "station": "Beverages",
+     "quantity": 1,
+     "unitPriceMinor": "8000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-plain-dosa",
+     "name": "Plain Dosa",
+     "station": "Dosa",
+     "quantity": 1,
+     "unitPriceMinor": "13000",
+     "source": "QR"
+    }
+   ],
+   "adjustments": [],
+   "grossAcceptedMinor": "42000",
+   "adjustmentMinor": "0",
+   "adjustedSubtotalMinor": "42000",
+   "cgstMinor": "1050",
+   "sgstMinor": "1050",
+   "payableMinor": "44100",
+   "paymentMethod": "UPI_EXTERNAL",
+   "cashTenderMinor": null,
+   "changeMinor": null,
+   "closureOutcome": "SETTLED",
+   "settledHistorical": false,
+   "effectiveReceiptCount": 1
+  },
+  "observedFinancial": {
+   "session_id": "4fa65a57-3b55-4620-b874-fc9adfce1413",
+   "session_status": "CLOSED",
+   "closure_outcome": "SETTLED",
+   "opened_at": "2026-12-24T10:29:30.961",
+   "bill_id": "67dc46c8-95ef-4821-8fe6-3e069a06bfe7",
+   "bill_status": "SETTLED",
+   "subtotal_minor": "42000",
+   "adjustment_minor": "0",
+   "cgst_minor": "1050",
+   "sgst_minor": "1050",
+   "total_minor": "44100",
+   "current_revision_id": "f1df06ac-5d3d-4218-89fc-4eed05bf0383",
+   "current_revisions": 1,
+   "effective_payments": 1,
+   "effective_paid_minor": "44100",
+   "effective_method": "UPI_EXTERNAL",
+   "effective_tender_minor": null,
+   "effective_change_minor": null,
+   "effective_receipts": 1,
+   "unresolved_requests": 0,
+   "unserved_tasks": 0
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3C_CP07_20261224T095449Z-claude/evidence/workflows/T2/t2-cashier-upi-settled-1440.png"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/posCarts.test.ts (24 tests | 2 failed) 58ms
+   ❯ who an order belongs to (6)
+     × another person removes the orders and keeps the unanswered one 11ms
+     × the same person elsewhere removes the orders and keeps the unanswered one 2ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 66 passed (68)
+   Start at  21:45:53
+   Duration  4.74s (tests 46%, environment 30%, import 21%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/posCarts.test.ts > who an order belongs to > another person removes the orders and keeps the unanswered one
+ FAIL  src/features/waiter-pos/posCarts.test.ts > who an order belongs to > the same person elsewhere removes the orders and keeps the unanswered one
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ src/features/waiter-pos/posCarts.test.ts:53:46
+     51|     expect(carts()).toEqual([]);
+     52|     expect(readPosSubmission('s5')).toMatchObject({ staffId: 'w1', key…
+     53|     await expect(add(w1, 's5', line('late'))).rejects.toThrow(PosRefus…
+       |                                              ^
+     54|     await expect(beginSubmission(w1, 's5', { revision: 1, key: attempt…
+     55|     expect(carts()).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,13 @@
+[2026-12-13T06:04:01.061Z] === STAGE 5 & 6: HTTP/HTTPS NGINX, PROXIED F-01 CLIENT-IP & PLAYWRIGHT E2E ===
+[2026-12-13T06:04:01.062Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d postgres -c "CREATE DATABASE dineflow_verify_mxlfunc4_dsjz;"
+[2026-12-13T06:04:01.295Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+[2026-12-13T06:04:03.726Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-13T06:04:05.293Z] $ docker run --rm nginx:alpine sh -lc "getent ahostsv4 host.docker.internal | awk 'NR==1{print $1}'"
+[2026-12-13T06:04:05.941Z] Resolved Docker host IPv4 peer: 192.168.65.254
+[2026-12-13T06:04:05.941Z] $ docker network create dineflow-verify-net-mxlfunc4_dsjz
+[2026-12-13T06:04:10.529Z] F-01 genuine two-client proxied rate-limit isolation verified via Nginx.
+[2026-12-13T06:04:10.804Z] $ pnpm exec playwright test --workers=1 tests/e2e/auth-m1c.spec.ts tests/e2e/responsive-audit-temp.spec.ts tests/e2e/foundation.spec.ts
+[2026-12-13T06:04:18.977Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/runtime/tls:/tls" nginx:alpine sh -lc "apk add --no-cache openssl >/dev/null 2>&1 && openssl req -x509 -newkey rsa:2048 -nodes -keyout /tls/key.pem -out /tls/cert.pem -days 1 -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' >/dev/null 2>&1 && openssl x509 -in /tls/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl base64"
+[2026-12-13T06:04:47.284Z] $ pnpm exec playwright test tests/e2e/https-m1fc.spec.ts --config "F:\DineFlow\.verification-cache\runtime\playwright.https.config.mjs"
+[2026-12-13T06:04:51.068Z] === STAGE 8: VERIFY:M1 COMPLETED SUCCESSFULLY ===
+[2026-12-13T06:04:51.271Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d postgres -c "DROP DATABASE IF EXISTS dineflow_verify_mxlfunc4_dsjz;"

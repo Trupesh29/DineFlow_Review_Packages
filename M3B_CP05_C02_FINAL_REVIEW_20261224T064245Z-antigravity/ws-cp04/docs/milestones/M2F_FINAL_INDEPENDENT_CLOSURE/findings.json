@@ -1,0 +1,73 @@
+{
+  "verdict": "M2F CONDITIONAL — Specific reproducible material defects and essential verification gaps remain.",
+  "reviewedApplicationCommit": "b51d657526fa02198cdfe194fee37638aba5ebcc",
+  "reviewedEvidenceCheckpoint": "efed3255781a48756105a2f8714785ba6f578c63",
+  "materialFindings": [
+    {
+      "id": "F04",
+      "alias": "V03",
+      "status": "REPRODUCED_OPEN",
+      "source": "apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx:163-165",
+      "runId": "20261216T144804Z-f864f630",
+      "summary": "A delayed successful close response for Family A changed Family B's OCCUPIED T1 to CLEANING and cleared the newer session while retaining table version 5. The server remained OCCUPIED with Family B OPEN. A later GET corrected the UI.",
+      "requiredCorrection": "Apply close state only when response tableVersion is current or newer and the cached activeSession identity still matches the closing session. Preserve newer table/session entities and refetch."
+    },
+    {
+      "id": "F05",
+      "alias": "M1A integration ownership guard",
+      "status": "REPRODUCED_OPEN",
+      "source": "engineering/spikes/m1a/apps/api-test/src/test-records.int.test.ts:20-52",
+      "runId": "20261216T150104Z-3499a43e",
+      "summary": "The committed M1A integration test passed all three assertions with a foreign marker and missing ownership environment variables, and also with matching run/database claims plus a fabricated 64-hex proof.",
+      "requiredCorrection": "Require run/database context and cryptographically compare the resident marker proof with the current-run proof supplied by the harness."
+    }
+  ],
+  "essentialGaps": [
+    {
+      "id": "M1_FULL_CURRENT_CHECKPOINT",
+      "status": "FAILED_STAGE_2",
+      "runId": "20261216T132925Z-82f8d2d8",
+      "summary": "Complete pnpm verify:m1 exited 1 during Node 24.24.0 package linking after 516/517 packages; later stages did not run."
+    },
+    {
+      "id": "INTEGRATION_STANDARD",
+      "status": "FAILED_TIMEOUT",
+      "runId": "20261216T130028Z-9d7d902e",
+      "summary": "M2A beforeAll timed out at 30 seconds; 7/8 files passed, 41 passed, 5 skipped."
+    },
+    {
+      "id": "INTEGRATION_ALTERNATE_ORDER",
+      "status": "FAILED_TIMEOUT",
+      "runId": "20261216T130726Z-b8bfeb02",
+      "summary": "M2F passed 5/5; later M2B timed out at 5 seconds."
+    },
+    {
+      "id": "F03_IN_FLIGHT_RESPONSE",
+      "status": "PARTIAL",
+      "summary": "The committed test replays a genuine captured pre-mutation GET body after reconciliation but does not delay and release the original in-flight request."
+    },
+    {
+      "id": "F02_REVISION_ROLLBACK",
+      "status": "NOT_VERIFIED",
+      "summary": "No injected failure after immutable revision insertion and before mandatory session closure was executed in this review."
+    },
+    {
+      "id": "A10_EXTENDED_REVOCATION",
+      "status": "PARTIAL",
+      "summary": "Connected revocation event, old guest bill 401 and Family B isolation passed. Revoked reconnect, other private/receipt routes, old bootstrap/promotion and frontend cache removal remain incomplete."
+    }
+  ],
+  "preservedFindings": ["A01", "A02", "A05", "A06", "A07", "A08"],
+  "runIds": {
+    "m1Stage7": "20261216T132320Z-ecda4f4b",
+    "m2fBrowser": "20261216T132117Z-a4895741",
+    "m2eBrowser": "20261216T131659Z-860f6595",
+    "populatedUpgrade": "20261216T131303Z-d2debdc9",
+    "staleCloseAndHistoricalUi": "20261216T144804Z-f864f630",
+    "m1aForgedMarker": "20261216T150104Z-3499a43e"
+  },
+  "cleanup": "All newly owned databases, processes and containers were removed. Protected inventory fingerprints are unchanged.",
+  "applicationSourceModified": false,
+  "remotePush": false,
+  "m2fTagCreated": false
+}

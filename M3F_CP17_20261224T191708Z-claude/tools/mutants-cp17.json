@@ -1,0 +1,200 @@
+[
+ {
+  "name": "MF-26-login-page-although-not-confirmed",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-26",
+  "edits": [
+   [
+    "      if (!confirmed) {\n        setWaiting(false);\n        return;\n      }\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "MF-26-any-401-counts",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "a 401 that is not the server",
+  "edits": [
+   [
+    " && (err.code === 'SESSION_EXPIRED' || err.code === 'UNAUTHENTICATED')",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "MF-26-note-only-in-the-page",
+  "file": "apps/operations/src/features/auth/signOutLock.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "kept over a reload",
+  "edits": [
+   [
+    "    localStorage.setItem(KEY, note);\n    own = null;\n  } catch {\n    visible = false;",
+    "    void KEY;\n  } catch {\n    visible = false;"
+   ],
+   [
+    "exclusively([KEY], (state) => state.set(KEY, note))",
+    "Promise.resolve()"
+   ]
+  ]
+ },
+ {
+  "name": "MF-26-note-on-disk-not-asked",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "as after a crash",
+  "edits": [
+   [
+    "    void recoverLock().finally(() => setLooked(true));",
+    "    void Promise.resolve().then(() => setLooked(true));\n    void recoverLock;"
+   ]
+  ]
+ },
+ {
+  "name": "MF-27-token-dropped-too-early",
+  "file": "packages/api-client/src/client/api-client.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-27",
+  "edits": [
+   [
+    "    await this.request<void>('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });\n    this.csrfToken = null;",
+    "    try {\n      await this.request<void>('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });\n    } finally {\n      this.csrfToken = null;\n    }"
+   ]
+  ]
+ },
+ {
+  "name": "MF-28-stopped-request-kept-as-unanswered",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-28",
+  "edits": [
+   [
+    "(refused(err) || err instanceof RequestNotSentError) && !repeated",
+    "refused(err) && !repeated"
+   ]
+  ]
+ },
+ {
+  "name": "MF-29-waiting-payment-wakes-up",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-29",
+  "edits": [
+   [
+    "      queryClient.getMutationCache().clear(); // Those that wait for a network must not wake up for the next person.\n",
+    ""
+   ],
+   [
+    "    queryClient.getMutationCache().clear();\n    queryClient.removeQueries",
+    "    queryClient.removeQueries"
+   ]
+  ]
+ },
+ {
+  "name": "MF-30-late-answer-counts",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-30",
+  "edits": [
+   [
+    "    if (era !== this.era) throw new DOMException('An answer from before.', 'AbortError');\n",
+    "    void era;\n"
+   ]
+  ]
+ },
+ {
+  "name": "MF-30-earlier-attempt-goes-on",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "an earlier attempt is given up",
+  "edits": [
+   [
+    "      attempt.current?.abort(); // An older answer could still take the cookies of the next person away.\n",
+    ""
+   ],
+   [
+    "    attempt.current?.abort();\n    attempt.current = null;",
+    "    attempt.current = null;"
+   ]
+  ]
+ },
+ {
+  "name": "MF-31-one-permission-removed",
+  "file": "apps/api/src/modules/billing/billing.controller.ts",
+  "tests": [
+   "route-access"
+  ],
+  "expect": "whoever may not is told so",
+  "edits": [
+   [
+    "  @RequirePermissions(PERMISSIONS.BILLING_ADJUST)",
+    "  @RequirePermissions(PERMISSIONS.BILLING_READ)"
+   ]
+  ]
+ },
+ {
+  "name": "MF-31-a-route-nobody-decided-about",
+  "file": "apps/api/src/modules/billing/billing.controller.ts",
+  "tests": [
+   "route-access"
+  ],
+  "expect": "every route of the application",
+  "edits": [
+   [
+    "  @Post('bills/:id/settle')\n",
+    "  @Get('bills/:id/export')\n  @RequirePermissions(PERMISSIONS.BILLING_READ)\n  exportBill() {\n    return {};\n  }\n\n  @Post('bills/:id/settle')\n"
+   ]
+  ]
+ },
+ {
+  "name": "MF-33-release-told-to-phones",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-revoked-sync"
+  ],
+  "expect": "no phone",
+  "edits": [
+   [
+    "    if (ev.eventType === 'guest.revoked') {\n      // Staff screens only. The phone itself is told and cut off directly, and no other phone has any business knowing.\n      rooms.push(\n",
+    "    if (ev.eventType === 'guest.revoked') {\n      if (sessionId) rooms.push(`guest:session:${sessionId}`);\n      rooms.push(\n"
+   ]
+  ]
+ }
+]

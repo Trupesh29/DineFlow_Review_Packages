@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\guest-claim.spec.ts:155:3 › @nolocks two tabs of one phone pressing together end with one working device (without Web Locks) (31.7s)
+
+
+  1) tests\e2e\m3b\guest-claim.spec.ts:155:3 › @nolocks two tabs of one phone pressing together end with one working device (without Web Locks) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.reload: Test ended.
+    Call log:
+      - waiting for navigation until "load"
+        - navigated to "http://127.0.0.1:58470/guest/table/tbl_hVEwDjjIcO-3k3hH"
+
+
+      169 |     for (const [i, tab] of [page, second].entries()) {
+      170 |       await tab.bringToFront();
+    > 171 |       await tab.reload();
+          |                 ^
+      172 |       await signedIn(tab);
+      173 |       await addDish(tab);
+      174 |       await tab.getByRole('button', { name: /Submit order · ₹/ }).click();
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\guest-claim.spec.ts:171:17
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP03_20261223T131701Z-claude\evidence\claim-again1\nolocks\artifacts\m3b-guest-claim--nolocks-t-efaaf-g-device-without-Web-Locks-\error-context.md
+
+  1 failed
+    tests\e2e\m3b\guest-claim.spec.ts:155:3 › @nolocks two tabs of one phone pressing together end with one working device (without Web Locks) 

@@ -1,0 +1,162 @@
+{
+  "runId": "20261216T093339Z-0bc91fb2",
+  "database": "dineflow_verify_m2fa_20261216t093339z_0bc91fb2",
+  "results": {
+    "cancelVsPreparation": {
+      "status": "OBSERVED",
+      "statuses": [
+        403,
+        201
+      ],
+      "task": {
+        "id": "5ce37d0f-1893-48b2-aaea-d419fc4adabb",
+        "version": 2,
+        "item": "1e583052-478b-4cee-87a2-4cdf07c51977"
+      },
+      "adjustments": 0
+    },
+    "cancelVsServing": {
+      "status": "OBSERVED",
+      "statuses": [
+        200,
+        409
+      ],
+      "task": {
+        "id": "31ed705e-cc34-4d12-9892-2e6cd1b1555a",
+        "version": 4,
+        "item": "dd9d001d-80a3-4ba3-b8f4-46b9fc6b0459"
+      },
+      "adjustments": 1
+    },
+    "duplicateCancellation": {
+      "status": "OBSERVED",
+      "statuses": [
+        409,
+        200
+      ],
+      "adjustments": 1,
+      "bill": {
+        "id": "f0ee1af5-7db1-47dd-b5bc-a45c9116845b",
+        "version": 3,
+        "revision": null,
+        "total": "0",
+        "status": "DRAFT"
+      }
+    },
+    "adjustmentVsFinalize": {
+      "status": "OBSERVED",
+      "statuses": [
+        201,
+        409
+      ],
+      "bill": {
+        "id": "9f37a77f-bcfb-4cc8-a24a-4724a9242154",
+        "version": 3,
+        "revision": null,
+        "total": "0",
+        "status": "DRAFT"
+      },
+      "adjustments": 1
+    },
+    "uncertaintyConfirmVsFail": {
+      "status": "OBSERVED",
+      "statuses": [
+        201,
+        409
+      ],
+      "effective": 1,
+      "receipts": 1,
+      "bill": {
+        "id": "a7e6cbf2-d3eb-4fbe-8c8d-fc73cc19ff3a",
+        "version": 5,
+        "revision": "d102ce3f-2d92-4fad-abf9-2422ace4bab2",
+        "total": "17850",
+        "status": "SETTLED"
+      }
+    },
+    "financialRaces": {
+      "status": "OBSERVED",
+      "reopenVsSettle": [
+        409,
+        201
+      ],
+      "correction": [
+        201,
+        409
+      ],
+      "reverseVsResettle": [
+        201,
+        409
+      ],
+      "duplicateResettle": [
+        201,
+        409
+      ],
+      "counts": {
+        "effective": 1,
+        "reversed": 1,
+        "receipts": 1,
+        "corrections": 1
+      }
+    },
+    "cleanVsActivation": {
+      "status": "OBSERVED",
+      "statuses": [
+        200,
+        201
+      ],
+      "state": {
+        "table": "OCCUPIED",
+        "open": 1
+      }
+    },
+    "mandatoryAuditRollback": {
+      "status": "OBSERVED",
+      "cancellation": 500,
+      "cancellationUnchanged": true,
+      "closure": 500,
+      "closureUnchanged": true,
+      "credential": "APPROVED"
+    },
+    "crossRestaurantAdjustment": {
+      "status": "OBSERVED",
+      "rejected": true,
+      "constraint": "bill_adjustments_restaurant_id_bill_id_bill_item_id_fkey"
+    },
+    "closureVsPromotion": {
+      "status": "OBSERVED",
+      "statuses": [
+        200,
+        200
+      ],
+      "activeCredentials": 0
+    },
+    "closureVsGuestOrdering": {
+      "status": "OBSERVED",
+      "statuses": [
+        201,
+        409
+      ],
+      "pending": 1
+    },
+    "closureVsServiceRequest": {
+      "status": "FAILED",
+      "error": "Service request and unpaid closure both succeeded: {\"session\":\"CLOSED\",\"openRequests\":1}"
+    }
+  },
+  "error": null,
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fa_20261216t093339z_0bc91fb2"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "status": "INCOMPLETE"
+}

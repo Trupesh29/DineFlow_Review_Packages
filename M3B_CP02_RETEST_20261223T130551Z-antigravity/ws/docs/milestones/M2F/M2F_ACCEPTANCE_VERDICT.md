@@ -1,0 +1,21 @@
+# DineFlow — M2F Acceptance Verdict
+
+- **Milestone:** M2F — Exception Management, Financial Recovery & Complete Dining Lifecycle
+- **Dataset:** Ramanam — Authentic South Indian (`DINEFLOW_DATASET=ramanam`)
+- **Application & Test Checkpoint:** `f508533` (on branch `feat/m2f-exceptions-closure`)
+- **M2F Browser + DB Verification Run:** `20261216T045757Z-9ab9eb85` (`PASS`)
+- **Authoritative DB Proof:**
+  - `closed_sessions`: `1`
+  - `available_tables`: `8`
+  - `bill_adjustments`: `1`
+  - `superseded_revisions`: `1`
+  - `current_revisions`: `1`
+  - `reversed_receipts`: `1`
+  - `effective_receipts`: `1`
+  - `failed_payments`: `1`
+  - `reversed_payments`: `1`
+  - `effective_payments`: `1`
+  - `method_corrections`: `1`
+  - `resolved_exceptions`: `5`
+  - `t1_final_total_minor`: `"17850"` (Masala Dosa ₹170 + 5% demo GST after Filter Coffee `SERVED_WAIVER`)
+- **Verdict:** **M2F IMPLEMENTED AND SELF-VERIFIED — READY FOR INDEPENDENT ACCEPTANCE**

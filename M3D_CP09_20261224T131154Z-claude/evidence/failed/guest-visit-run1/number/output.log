@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3d\guest-visit.spec.ts:81:1 › @number one order number, the same on the phone and on every staff screen, also with more than six digits (8.0s)
+
+
+  1) tests\e2e\m3d\guest-visit.spec.ts:81:1 › @number one order number, the same on the phone and on every staff screen, also with more than six digits 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('ORD-1234567', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('ORD-1234567', { exact: true }) with timeout 5000ms
+      - waiting for getByText('ORD-1234567', { exact: true })
+
+
+      100 |
+      101 |   const kitchen = await staff(browser, 'kitchen', 768);
+    > 102 |   await expect(kitchen.getByText(number, { exact: true })).toBeVisible();
+          |                                                            ^
+      103 |   await kitchen.getByRole('button', { name: 'Start preparing' }).click();
+      104 |   await kitchen.getByRole('button', { name: 'Mark ready' }).click();
+      105 |   expect(await fits(kitchen)).toBe(true);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:102:60
+
+    Error Context: F:\DineFlow-Review-Packages\M3D_CP09_20261224T131154Z-claude\evidence\guest-visit-cp09\number\artifacts\m3d-guest-visit--number-on-477eb-o-with-more-than-six-digits\error-context.md
+
+  1 failed
+    tests\e2e\m3d\guest-visit.spec.ts:81:1 › @number one order number, the same on the phone and on every staff screen, also with more than six digits 

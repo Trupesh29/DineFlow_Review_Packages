@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens (35.1s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+    Call log:
+      - navigating to "http://127.0.0.1:59716/ops/login", waiting until "load"
+
+
+      104 | /** A waiter opens Staff POS and builds an order of two Rasam. `choose` picks the table; otherwise the screen's own choice stands. */
+      105 | async function buildOrder(page: Page, choose?: string) {
+    > 106 |   await page.goto(`${BASE}/ops/login`);
+          |              ^
+      107 |   await page.getByLabel('Email').fill('waiter@ramanam.demo');
+      108 |   await page.getByRole('textbox', { name: 'Password' }).fill(PASS);
+      109 |   await page.getByRole('button', { name: 'Sign in' }).click();
+        at buildOrder (F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:106:14)
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:177:11
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-corrected\path3\artifacts\m3b-pos-draft-visit--path3-c3c42-ses-and-another-table-opens\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:174:3 › @path3 the last visit closes and another table opens 

@@ -1,0 +1,240 @@
+[
+ {
+  "name": "empty-note-as-null",
+  "file": "apps/operations/src/features/waiter-pos/posSubmission.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "exactly what M3D sent",
+  "edits": [
+   [
+    "...(c.note ? { instructions: c.note } : {})",
+    "instructions: c.note ?? null"
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "without one the request is exactly what M3D sent: no field, not null 228ms",
+   "different notes are different entries; the same dish again joins the one without 163ms",
+   "notes that differ only in blanks are one entry; taking a note away joins the plain one 153ms",
+   "an unanswered order that is repeated leaves nothing behind to send twice (recorded before M3E) 1051ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > without one the request is exactly what M3D sent: no field, not null",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > different notes are different entries; the same dish again joins the one without",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > notes that differ only in blanks are one entry; taking a note away joins the plain one",
+   "src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx > what the browser kept > an unanswered order that is repeated leaves nothing behind to send twice (recorded before M3E)"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "same-entry-whatever-the-note",
+  "file": "apps/operations/src/features/waiter-pos/posCarts.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "different notes are different entries",
+  "edits": [
+   [
+    "lineKey: `${dish}::${note}`",
+    "lineKey: dish"
+   ]
+  ],
+  "failed": 6,
+  "by": [
+   "different notes are different entries; the same dish again joins the one without 1088ms",
+   "notes that differ only in blanks are one entry; taking a note away joins the plain one 1074ms",
+   "joining more than 20 of one dish is refused aloud and loses nothing 1326ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > different notes are different entries; the same dish again joins the one without",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > notes that differ only in blanks are one entry; taking a note away joins the plain one",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > joining more than 20 of one dish is refused aloud and loses nothing"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "note-only-with-enter",
+  "file": "apps/operations/src/features/waiter-pos/LineNote.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "right after typing",
+  "edits": [
+   [
+    "onBlur={() => void commit()}",
+    ""
+   ]
+  ],
+  "failed": 16,
+  "by": [
+   "is cleaned like a guest note, comes last, and is not sent before Confirm 1079ms",
+   "pressing Confirm right after typing sends the note 112ms",
+   "different notes are different entries; the same dish again joins the one without 1064ms",
+   "notes that differ only in blanks are one entry; taking a note away joins the plain one 1064ms",
+   "joining more than 20 of one dish is refused aloud and loses nothing 1296ms",
+   "an order that may be in the kitchen keeps its notes as they were 1068ms",
+   "is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay 77ms",
+   "every button on a line says what it does to which dish 1065ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > is cleaned like a guest note, comes last, and is not sent before Confirm",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > pressing Confirm right after typing sends the note",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > different notes are different entries; the same dish again joins the one without",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > notes that differ only in blanks are one entry; taking a note away joins the plain one",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > joining more than 20 of one dish is refused aloud and loses nothing",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > an order that may be in the kitchen keeps its notes as they were",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-04, PF-06: without a mouse and without seeing the screen > every button on a line says what it does to which dish"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "refused-note-is-forgotten",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "more than 20",
+  "edits": [
+   [
+    "if (noted === 'refused') throw new Error(",
+    "if (noted === 'refused') console.debug("
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "joining more than 20 of one dish is refused aloud and loses nothing 1442ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > joining more than 20 of one dish is refused aloud and loses nothing"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "new-price-taken-silently",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "PF-01",
+  "edits": [
+   [
+    "  const repriced = unanswered\n",
+    "  const repriced = unanswered || quoteQuery.data\n"
+   ]
+  ],
+  "failed": 6,
+  "by": [
+   "is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay 1099ms",
+   "a second change is asked about again 1047ms",
+   "a price refused by the server while sending leads to the same question, not to a second try 1049ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > a second change is asked about again",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > a price refused by the server while sending leads to the same question, not to a second try"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "confirm-without-reason",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "why the order cannot be sent",
+  "edits": [
+   [
+    "                aria-describedby=\"pos-confirm-reason\"\n",
+    ""
+   ]
+  ],
+  "failed": 18,
+  "by": [
+   "is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay 83ms",
+   "checkout has begun 1067ms",
+   "the floor is unknown 1066ms",
+   "a dish is sold out 1065ms",
+   "the prices are being checked 1061ms",
+   "the dishes cannot be priced 1064ms",
+   "the browser cannot keep orders 1064ms",
+   "an earlier order cannot be read 1077ms",
+   "an unanswered order with other dishes: the reason and the check stand in the order panel 88ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > checkout has begun",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > the floor is unknown",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > a dish is sold out",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > the prices are being checked",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > the dishes cannot be priced",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > the browser cannot keep orders",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > an earlier order cannot be read",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > M3-POS-04: why the order cannot be sent, next to the button > an unanswered order with other dishes: the reason and the check stand in the order panel"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "button-without-name",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "every button on a line",
+  "edits": [
+   [
+    "aria-label={`One more ${what}`}",
+    ""
+   ]
+  ],
+  "failed": 12,
+  "by": [
+   "asks for no quote for a visit that is no longer open 141ms",
+   "every button on a line says what it does to which dish 73ms",
+   "will not send a changed order until the earlier one is checked, then asks about the rest 1117ms",
+   "remembers the unanswered order after leaving the panel 1158ms",
+   "sends freely once the server says it never arrived 1115ms",
+   "forgets a plainly refused order 1109ms",
+   "src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > asks for no quote for a visit that is no longer open",
+   "src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > will not send a changed order until the earlier one is checked, then asks about the rest",
+   "src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > remembers the unanswered order after leaving the panel",
+   "src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > sends freely once the server says it never arrived",
+   "src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > forgets a plainly refused order",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-04, PF-06: without a mouse and without seeing the screen > every button on a line says what it does to which dish"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "escape-ignored",
+  "file": "apps/operations/src/features/waiter-pos/OptionsDialog.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "closes with Escape",
+  "edits": [
+   [
+    "e.key === 'Escape'",
+    "e.key === 'Never'"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "the options dialog has a name, takes the focus, keeps it, closes with Escape and gives it back 28ms",
+   "src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-04, PF-06: without a mouse and without seeing the screen > the options dialog has a name, takes the focus, keeps it, closes with Escape and gives it back"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

@@ -1,0 +1,5 @@
+# Frontend and browser verification
+
+The Guest and Operations production builds pass. `foundation.spec.ts` now expects the current unauthenticated Operations redirect and login text instead of obsolete shell text; this aligns with source behavior and does not appear to weaken that route assertion. `auth-m1c.spec.ts`, `responsive-m1d.spec.ts`, `foundation.spec.ts` and `https-m1fc.spec.ts` were inspected, but none was independently run in this re-verification. The repository provides Playwright specs and a guide, but no committed complete HTTP/HTTPS harness that starts API, Nginx, previews and isolated TLS resources end to end. The guide describes a temporary Nginx configuration rather than an executable committed fixture.
+
+The M1 login source retains mobile form-first ordering and canonical `--df-*` tokens. Live behavior at 320, 390, 768, 1024, 1440 and 1920 pixels, keyboard focus, contrast, overflow, account switching and HTTPS cookie behavior remain **NOT RUN**. Historical M1D/M1-FC screenshots are not independent evidence. M2–M8 restaurant screens are correctly outside this M1 gate.

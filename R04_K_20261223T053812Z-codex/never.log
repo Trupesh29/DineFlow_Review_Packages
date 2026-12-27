@@ -1,0 +1,5 @@
+PASS [never] repeated retries reuse one key and create nothing :: {"keys":1}
+PASS [never] guest is told it never arrived and keeps the edited cart :: {"told":true}
+PASS [never] the original request arriving late is refused :: {"status":409,"code":"SUBMISSION_VOIDED"}
+PASS [never] the intended order is then placed once :: {"orders":2,"lines":2,"qty":3,"tasks":1,"billQty":1,"subtotal":13000,"audit":2,"outbox":2}
+{"label":"independent-never","failed":0}

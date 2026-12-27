@@ -1,0 +1,92 @@
+[
+ {
+  "name": "no visits, application stopped",
+  "expected": 0,
+  "exit": 0,
+  "says": "READY: no open visits and nothing else connected",
+  "ms": 173,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "only a closed visit",
+  "expected": 0,
+  "exit": 0,
+  "says": "READY: no open visits and nothing else connected",
+  "ms": 175,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "one OPEN visit",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: 1 visit(s) are still open or in checkout; finish them normally first",
+  "ms": 167,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "one CLOSING visit",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: 1 visit(s) are still open or in checkout; finish them normally first",
+  "ms": 163,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "application still connected",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: 1 other connection(s) to this database; stop the application first",
+  "ms": 174,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "table locked: time limit",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: the check could not be completed (57014)",
+  "ms": 5159,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "wrong password",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: the check could not be completed (28P01)",
+  "ms": 159,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "no such database",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: the check could not be completed (3D000)",
+  "ms": 148,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "a database without DineFlow tables",
+  "expected": 1,
+  "exit": 1,
+  "says": "REFUSED: the check could not be completed (42P01)",
+  "ms": 164,
+  "leaks": false,
+  "ok": true
+ },
+ {
+  "name": "ready again",
+  "expected": 0,
+  "exit": 0,
+  "says": "READY: no open visits and nothing else connected",
+  "ms": 160,
+  "leaks": false,
+  "ok": true
+ }
+]

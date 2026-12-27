@@ -1,0 +1,2 @@
+# bash finish.sh  Ledger, runs, documents, secret scan, index, read-only, verification before and after.
+T=$(cd "$(dirname "$0")" && pwd -W); P=$(dirname $T); cd $T; node ledger.mjs && node runs.mjs && node docs.mjs || exit 1; node secret-scan.mjs || exit 1; rm -f "$(node -p "require('os').tmpdir().replaceAll('\\\\','/')")/$(basename $P)-state.json"; find $P -type d -empty -delete; cd $P/..; node $T/seal.mjs $P && node $T/verify-index.mjs $P && find $P -type f -exec chmod a-w {} + && node $T/verify-index.mjs $P; find $P -type f -writable | wc -l

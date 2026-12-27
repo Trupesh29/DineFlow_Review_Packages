@@ -1,0 +1,36 @@
+{
+ "workspace": "fin",
+ "database": "dineflow_verify_int_20261223t182929z_1c735031",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 52,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "startedAt": "2026-12-23T18:29:32.036Z",
+   "seconds": 17,
+   "exit": 1,
+   "passed": 52,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order withdraw does not overwrite an expiry that came first",
+     "message": "AssertionError: expected [ 500, undefined ] to deeply equal [ 201, 'PENDING' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+[
+ {
+  "name": "the mark is not set while a reload runs",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "answers 200 events during one slow reload with that reload and one more",
+   "loses no event that comes -1 ms from the moment an answer arrives",
+   "tries again after a failure only when something happened meanwhile",
+   "gives up on a request that hangs, and shows the change within 12 s",
+   "reloads only the lists the event is about, each on its own",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > answers 200 events during one slow reload with that reload and one more",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > loses no event that comes -1 ms from the moment an answer arrives",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > tries again after a failure only when something happened meanwhile",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > gives up on a request that hangs, and shows the change within 12 s",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > reloads only the lists the event is about, each on its own"
+  ],
+  "restored": true
+ },
+ {
+  "name": "an answer already on its way counts",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "does not count an answer that was already on its way when the event came",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > does not count an answer that was already on its way when the event came"
+  ],
+  "restored": true
+ },
+ {
+  "name": "marks stay after the end of the page",
+  "caught": false,
+  "exit": null,
+  "failed": [],
+  "restored": true
+ },
+ {
+  "name": "every event throws the running answer away",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "answers 200 events during one slow reload with that reload and one more",
+   "keeps showing newer states while events never stop coming",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > answers 200 events during one slow reload with that reload and one more",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > keeps showing newer states while events never stop coming"
+  ],
+  "restored": true
+ },
+ {
+  "name": "a hanging request holds everything back",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "gives up on a request that hangs, and shows the change within 12 s",
+   "src/lib/coalescedRefresh.test.ts > reloads after live events > gives up on a request that hangs, and shows the change within 12 s"
+  ],
+  "restored": true
+ }
+]

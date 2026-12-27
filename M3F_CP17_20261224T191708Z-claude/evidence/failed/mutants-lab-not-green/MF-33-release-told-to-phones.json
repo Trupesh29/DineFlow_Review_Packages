@@ -1,0 +1,41 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t194013z_aafbdd83",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 14,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/realtime/tests/guest-revoked-sync.int.test.ts",
+   "startedAt": "2026-12-24T19:40:16.662Z",
+   "seconds": 27,
+   "exit": 1,
+   "passed": 14,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told an unknown event reaches nobody, and asking for a room by name grants nothing",
+     "message": "AssertionError: expected [ 1, +0, 1 ] to deeply equal [ 1, +0, +0 ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) told only what is true an event that comes late, and again, after another phone took over: names the old phone, changes nothing, and leaves the new one alone",
+     "message": "AssertionError: expected [ { …(8) }, { …(8) } ] to deeply equal []",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

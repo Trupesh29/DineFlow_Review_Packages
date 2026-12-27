@@ -1,0 +1,41 @@
+{
+ "R04F-A13 waiter": {
+  "afterTheSignOutRequest": [
+   "GET /api/v1/auth/me",
+   "GET /api/v1/staff/floor",
+   "GET /api/v1/staff/orders",
+   "GET /api/v1/service/ready-items",
+   "GET /api/v1/service/requests",
+   "401 /api/v1/service/ready-items",
+   "401 /api/v1/service/requests",
+   "401 /api/v1/auth/me",
+   "401 /api/v1/staff/orders",
+   "401 /api/v1/staff/floor"
+  ]
+ },
+ "R04F-A13 manager": {
+  "afterTheSignOutRequest": [
+   "GET /api/v1/auth/me",
+   "GET /api/v1/billing/bills",
+   "401 /api/v1/auth/me",
+   "401 /api/v1/billing/bills"
+  ]
+ },
+ "M3F-N-02": {
+  "sessionsBefore": "1",
+  "screenAfterFailedSignOut": "/ops/login",
+  "sessionsAfter": "1",
+  "afterReload": "/ops/waiter",
+  "workspaceOpen": 1
+ },
+ "M3F-N-01": {
+  "Tables & QR": {
+   "socketRequestsSoFar": 0,
+   "ws": 0
+  },
+  "Billing & Checkout": {
+   "socketRequestsSoFar": 0,
+   "ws": 0
+  }
+ }
+}

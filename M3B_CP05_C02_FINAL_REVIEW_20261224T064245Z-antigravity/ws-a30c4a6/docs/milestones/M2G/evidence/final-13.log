@@ -1,0 +1,53 @@
+﻿Datasource "db": PostgreSQL database "dineflow_verify_m2fr_20261217t153929z_dac85a07", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Seeded ramanam demonstration identity data.
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:118:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px) (1.0m)
+  ok 2 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:390:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › F04 (V03): stale close response does not overwrite newer Family B visit or AVAILABLE table across two Waiter workspaces (8.1s)
+  ok 3 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:475:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, and Family B activation (18.8s)
+  ok 4 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:568:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check (27.6s)
+
+  4 passed (2.0m)
+[verify:m2f:ramanam] DB proof: {"settled_closed_sessions" : 2, "no_charge_closed_sessions" : 3, "unpaid_closed_sessions" : 1, "pre_prep_cancellations" : 2, "post_prep_waivers" : 1, "current_revisions" : 3, "reversed_receipts" : 1, "effective_receipts" : 3, "failed_payments" : 1, "reversed_payments" : 1, "effective_payments" : 3, "resolved_exceptions" : 4, "t1_final_total_minor" : "8400", "t2_final_total_minor" : "0", "t3_final_total_minor" : "13650", "t6_final_total_minor" : "8400"}
+[verify:m2f:ramanam] Evidence: docs\evidence\verification-runs\M2F_RAMANAM\20261217T153929Z-dac85a07 | Final Status: PASS
+=== COMMIT: 3a434b097b3581638b7743f019f360c9eda8f7e0 | CMD: pnpm verify:m2f:ramanam | EXIT: 0 | DURATION: 171.1s ===

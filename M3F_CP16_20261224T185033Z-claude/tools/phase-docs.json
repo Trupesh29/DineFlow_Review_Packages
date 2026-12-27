@@ -1,0 +1,104 @@
+{
+ "notRun": "See the CP15 package, or belongs to a later checkpoint or the final run",
+ "ledger": {
+  "MF-15": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-1.json; evidence/red-first/cp15.json",
+   "nine cases for eight actions, three runs"
+  ],
+  "MF-16": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-1.json",
+   "three runs, real sockets of nine people"
+  ],
+  "MF-17": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-1.json",
+   "three runs"
+  ],
+  "MF-18": [
+   "AUTHOR_VERIFIED",
+   "evidence/menu-live-local/price/output.log",
+   "three runs; red on the CP15 build"
+  ],
+  "MF-19": [
+   "AUTHOR_VERIFIED",
+   "evidence/menu-live-local/stale/output.log",
+   "three runs"
+  ],
+  "MF-20": [
+   "AUTHOR_VERIFIED",
+   "evidence/menu-live-local/order/output.log",
+   "ten rounds in each of three runs"
+  ],
+  "MF-21": [
+   "AUTHOR_VERIFIED",
+   "evidence/menu-live-local/reconnect/output.log",
+   "ten rounds in each of two runs; six staff screens and a phone"
+  ],
+  "MF-22": [
+   "AUTHOR_VERIFIED",
+   "evidence/menu-live-local/waiting/output.log",
+   "three runs; red on the CP15 build"
+  ],
+  "MF-23": [
+   "AUTHOR_VERIFIED",
+   "evidence/menu-live-local/old/output.log",
+   "four turnovers in each of four runs"
+  ]
+ },
+ "controls": {
+  "MF-15": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-16": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-17": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-18": [
+   "AUTHOR_VERIFIED",
+   "evidence/screen-mutants.json",
+   ""
+  ],
+  "MF-19": [
+   "AUTHOR_VERIFIED",
+   "evidence/screen-mutants.json",
+   ""
+  ],
+  "MF-20": [
+   "AUTHOR_VERIFIED",
+   "evidence/screen-mutants.json",
+   ""
+  ],
+  "MF-21": [
+   "AUTHOR_VERIFIED",
+   "evidence/screen-mutants.json",
+   "for the phone and for staff"
+  ],
+  "MF-22": [
+   "AUTHOR_VERIFIED",
+   "evidence/screen-mutants.json",
+   ""
+  ],
+  "MF-23": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants-unit/mutants.json; evidence/screen-mutants-b.json; evidence/screen-mutants-c.json",
+   "caught by the accepted unit test for this guard. In the browser one or two missing layers change nothing, because a third holds; three attempts are kept"
+  ]
+ },
+ "handoff": "The change on the server is one helper, `menuChangedInTx`, called in seven actions. Neither app needed a change to react.\n\n`menu-live.spec.ts` holds the live connection of a page in its hands: events are kept, repeated and turned round, and a cut line refuses new connections as a real one does.",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3F CP16: live menu and recovery\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **CP14-F-01 is closed** (author verified). Seven menu actions that told nobody now store one event each, in the same transaction. Undone changes tell nobody.\n- **Who hears:** waiter, manager, owner, the stations concerned, phones of open visits. Not cashiers, not other restaurants, not released phones. No event contains a price or a name.\n- **On the screens:** phone and staff order show the old and new price by themselves. Staff and guests accept by hand; quantity and note stay; what was ordered keeps its price.\n- **After a lost connection** all screens are right within twelve seconds, sooner than any asks by itself.\n- **A phone at a table without a visit** now asks every 20 seconds and stops once there is one. Seeing the visit does not claim it.\n\nResults: 11 new server checks and 10 accepted ones, three runs; 6 browser tests; units 78, 100, 135; harness 134.",
+  "SOURCE_DEPENDENCY_MAP.md": "# The seven paths\n\n| Action | Event | Stations named |\n|---|---|---|\n| `createCategory` | `menu.category.updated` | none |\n| `updateCategory` | `menu.category.updated` | those of its dishes |\n| `createItem` | `menu.item.updated` | its own |\n| `updateItem` | `menu.item.updated` | old and new |\n| `addVariant` | `menu.item.updated` | its own |\n| `updateVariant` | `menu.item.updated` | its own |\n| `addModifierGroup` | `menu.item.updated` | its own |\n\n`toggleAvailability` keeps its event `menu.item.availability_updated`.\n\nReaders: `apps/operations/src/lib/realtime.ts` and `apps/guest/src/lib/realtime.ts`, both unchanged; rooms in `realtime.gateway.ts`, unchanged. The only screen changed is `GuestTablePage.tsx`: one line for the waiting phone.",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | State |\n|---|---|\n| CP14-F-01, F-NEW-06 | Corrected |\n| Waiting phone (gap of M3-SYNC-03) | Corrected |\n\nA change that alters nothing but is stored with a new version also tells, because the menu really has a new version.\n\n## My own mistakes, kept as evidence\n\n- My test left dishes in the seeded menu, and the neighbouring file refused to start. It now cleans up.\n- It looked for \"987\" anywhere, which also occurs in random ids.\n- My first two ways to cut a connection were not like a real one.\n- Too many turnovers in a minute met the limit on claims. That limit is right; the test now does four a run.\n- Two lanes once got the same port. The tool now picks from its own range.\n\nAn API start failed once for that last reason; it is in the run list.",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R1 and R2. No contract, gateway or client reaction changed.\n\nEach change makes every phone of an open visit read the menu once. Many changes in a row, and many waiting phones, belong to the load test in M3G.\n\nNot included: tax changes and switching a station off; the server checks both when ordering."
+ }
+}

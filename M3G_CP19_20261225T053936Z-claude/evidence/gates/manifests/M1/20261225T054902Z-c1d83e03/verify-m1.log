@@ -1,0 +1,12 @@
+[2026-12-25T05:49:02.864Z] === STAGE 1: PREFLIGHT ===
+[2026-12-25T05:49:02.864Z] $ git rev-parse HEAD
+[2026-12-25T05:49:02.907Z] $ pnpm -v
+[2026-12-25T05:49:03.346Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-25T05:49:03.403Z] $ docker context show
+[2026-12-25T05:49:03.446Z] Run ID: 20261225T054902Z-c1d83e03 | Git SHA: 74c0753fde932b77abf9ebde396745a9d883c6dc | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-25T05:49:03.569Z] TLS toolkit: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026) at C:\Program Files\Git\mingw64\bin\openssl.exe (path) sha256=3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6
+[2026-12-25T05:49:03.569Z] $ docker compose up -d --wait
+[2026-12-25T05:49:03.699Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T05:49:03.797Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T05:49:03.894Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-25T05:49:03.910Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.

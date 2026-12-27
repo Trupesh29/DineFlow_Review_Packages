@@ -1,0 +1,45 @@
+Check,Requirement,What,Risk,Passes when,Who,Evidence,Status
+MG-01,M3-REG-01 / M3-G-REG-01,"M1 gate, unmodified",R1,"Exit 0; stages 1, 2, 3, 4, 5 and 7 PASS in its manifest; cleanup ok",Author and independent,evidence/gates/m1,NOT_RUN
+MG-02,M3-REG-01 / M3-G-REG-02,"M2 gate, profile full, unmodified",R1,"Exit 0; all 12 stages PASS, none reused; acceptanceEligible true; ledger 301500/57000/244500/6113/6113/256726, nine receipts",Author and independent,evidence/gates/m2,NOT_RUN
+MG-03,M3-REG-01 / M3-G-REG-03,"R04 suites, and every changed admission test compared with its replacement",R1,Suites pass; for each changed expectation since r04-verified an equal or stronger one is named; none is missing,Author and independent,evidence/r04-map.csv,NOT_RUN
+MG-04,M3-REG-03 / M3-G-REG-04,T3 at least 20 times under the load of the failed run,R2,"20 complete runs with error cause and arrival logs. A failure is explained, or reported open. No failure is reported as ""not reproduced""",Author; independent repeats 5,evidence/t3,NOT_RUN
+MG-05,M3-REG-03,The error cause is really captured,R2,"A planted reset is recorded with its code, socket and time",Author,evidence/t3/capture,NOT_RUN
+MG-06,M3-REG-03,"The suspected mechanism, tested on its own",R2,"T3 on the original gateway with its 5 s idle limit, 10 runs, idle time before the failing request recorded. A result either way is reported; the word ""resolved"" is not used",Author,evidence/t3/mechanism,NOT_RUN
+MG-07,M3-T12,Many tables at once,R1,"Eight tables, two areas, four stations, six roles; ledger difference 0. Runs inside MG-02 as stage m2g_concurrent_master",Author and independent,evidence/gates/m2,NOT_RUN
+MG-08,M3-MAN-01 / M3-PH01,Scan QR with a phone,R1,Opens the correct table over HTTPS,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-09,M3-MAN-01 / M3-PH02,Browse with no active visit,R1,"Menu visible, ordering not offered",Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-10,M3-MAN-01 / M3-PH03,Direct claim,R1,Start Ordering works without a waiter approval step,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-11,M3-MAN-01 / M3-PH04,Second browser or device,R1,Public menu only,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-12,M3-MAN-01 / M3-PH05,Release and replacement,R1,"Old phone loses access, new phone claims",Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-13,M3-MAN-01 / M3-PH06,Notes,R1,Typed note appears in the kitchen,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-14,M3-MAN-01 / M3-PH07,Confirmation and kitchen updates,R1,"Phone follows pending, preparing, ready, served",Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-15,M3-MAN-01 / M3-PH08,Service request,R1,Waiter sees and completes it,Browser automation is enough (D-12); phone if practical,evidence/phones,NOT_RUN
+MG-16,M3-MAN-01 / M3-PH09,Payment,R1,Cashier settles; the phone shows the result,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-17,M3-MAN-01 / M3-PH10,Receipt and closure,R1,"Receipt shown, then access ends",Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-18,M3-MAN-01 / M3-PH11,"Same QR, new visit",R1,New visit starts clean,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-19,M3-MAN-01 / M3-PH12,Old credential and cart isolation,R1,First phone shows nothing from either visit,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-20,M3-MAN-01 / M3-PH13,Reconnect after network loss,R1,State converges without a reload,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-21,M3-MAN-01 / M3-PH14,Controlled response loss,R1,One order only,Browser automation is enough (D-12); phone if practical,evidence/phones,NOT_RUN
+MG-22,M3-MAN-01 / M3-PH15,Reopen with an uncertain submission,R1,The earlier order is explained before a new send,Owner on a real phone; otherwise NOT_TESTED,evidence/phones,NOT_RUN
+MG-23,M3-MAN-01 / M3-PH16,Residual cart and duplicate settlement,R1,No resend of sent dishes; no second payment,Browser automation is enough (D-12); phone if practical,evidence/phones,NOT_RUN
+MG-24,M3-REG-01,"M3 gate, unmodified",R1,"Exit 0; every registered check passes. The number is read from the registry, not from this file",Author and independent,evidence/gates/m3,NOT_RUN
+MG-25,M3-REG-01,All 55 other M3 requirements bound to named checks of this run,R1,Every requirement has at least one passed check. The gate itself names 31 test ids of M3B only,Author; independent samples,evidence/requirement-map.json,NOT_RUN
+MG-26,Gate schedule,Widths,R3,"No sideways scrolling and every main button reachable, on the M2G screens and on: sign-out, sold-out list, guest orders and guest bill",Author,evidence/widths,NOT_RUN
+MG-27,M3-REG-01,T1 to T8 with an independent SQL oracle,R1,Per scenario and in total EXACT; T6-B 337.5 becomes 338 per component; one paisa more in T5 gives DIFFERS,Author and independent,evidence/finance,NOT_RUN
+MG-28,"Load, N02",W0 one user,R2,"Reference values, no limit",Author,evidence/load/w0,NOT_RUN
+MG-29,"Load, N01 to N03","W1 normal service with 100 clients, three runs",R1,Hard rules of WORKLOAD_AND_THRESHOLDS.csv; targets p95 under 500 ms and under 2 s,Author; independent one run,evidence/load/w1,NOT_RUN
+MG-30,Load,"W2 thirty orders at once, and a price change with 40 open carts",R1,Hard rules; every client has the right menu within 5 s,Author; independent one round,evidence/load/w2,NOT_RUN
+MG-31,"Load, N05",W3 everybody loses the connection for 10 s and returns,R1,All screens equal the database within 10 s without a reload,Author; independent one round,evidence/load/w3,NOT_RUN
+MG-32,Load,"W4 all tables pay, close and open again, with old phones watching",R1,No old data on any phone; one payment and one receipt each,Author,evidence/load/w4,NOT_RUN
+MG-33,Load,W5 twenty minutes without a break,R2,"Memory, connections and waiting events return to their level",Author,evidence/load/w5,NOT_RUN
+MG-34,Load,"W6 more clients in steps, until a limit",R2,Describes where it ends. No pass mark. Hard rules still hold,Author,evidence/load/w6,NOT_RUN
+MG-35,Load,W8 all database connections busy,R1,"Known answers, nothing half written, normal again within 10 s",Author; independent,evidence/load/w8,NOT_RUN
+MG-36,Polling,"Requests a minute, measured against POLLING_AND_RESOURCE_MAP.md",R2,Within 10 % of the formula for each row,Author,evidence/load/polling.json,NOT_RUN
+MG-37,IND-01,W9 with limited memory for the test programs,R2,Hard rules hold; slow answers are reported,Author,evidence/load/w9,NOT_RUN
+MG-38,Load,Books after every load run,R1,SQL: orders = accepted requests; one bill a visit; paid = payable; receipts = payments; no number twice,Author and independent,evidence/load/oracle,NOT_RUN
+MG-39,D-C02,Decision proof,R1,The nine cases of D_C02_RECONCILIATION_DECISION.md give the listed answers,Author; independent review,evidence/decisions,NOT_RUN
+MG-40,C06-F-03,Decision proof,R1,The six cases of C06_F_03_FIELDS_REVIEW.md give the listed answers,Author; independent review,evidence/decisions,NOT_RUN
+MG-41,Isolation,Every connection reaches the run's own servers,R1,Server identities differ; writing sessions to protected databases are refused; every row of the adapter table has a test,Author and independent,evidence/isolation,NOT_RUN
+MG-42,M3-G-RES-01,Protected things before and after,R1,"No difference in 95 tables, files, refs, containers, volumes, networks and packages",Author and independent,evidence/reconciliation,NOT_RUN
+MG-43,M3-G-RES-02,No empty success,R1,"Each report exists, belongs to this run, has more than zero checks, and no skipped one",Author and independent,evidence/reports,NOT_RUN
+MG-44,Cleanup,"Only own things removed, and all of them",R1,Nothing with this run's label is left; a failed removal ends with an error,Author and independent,evidence/cleanup,NOT_RUN

@@ -1,0 +1,161 @@
+{
+ "workspace": "ws-a30c4a6",
+ "database": "dineflow_verify_int_20261224t070224z_609a8551",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 2,
+  "failed": 26,
+  "notRun": 0,
+  "timeouts": 5
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/sessions/tests/guest-claim.int.test.ts",
+   "startedAt": "2026-12-24T07:02:27.198Z",
+   "seconds": 33,
+   "exit": 1,
+   "passed": 2,
+   "failed": 26,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) a successful claim gives the pressing browser access, and records exactly one credential, audit entry and event",
+     "message": "AssertionError: expected 404 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) a successful claim needs no waiter, but every guest order still does, and staff POS works beside it",
+     "message": "AssertionError: expected 404 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-S03: only one browser per visit the first of two wins, in whichever order they arrive",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-S03: only one browser per visit one of ten wins and nothing is left behind by the others",
+     "message": "AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(4) ] to deeply equal [ 200, 409, 409, 409, 409, 409, …(4) ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-S03: only one browser per visit M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409",
+     "message": "TypeError: Cannot read properties of undefined (reading 'id')",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-S03: only one browser per visit the losing browser keeps the menu and nothing else, over HTTP and over the socket",
+     "message": "AssertionError: /guest/session: expected 401 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) the same browser M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential",
+     "message": "AssertionError: expected 404 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) the same browser cannot repeat it after five minutes: only staff can help then",
+     "message": "AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'TABLE_ALREADY_CLAIMED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) the same browser two tabs pressing at once end with one credential that works",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) the same browser gets working access back when another tab replaced its bootstrap, by showing the credential it holds",
+     "message": "AssertionError: expected 'UNAUTHENTICATED' to be 'CSRF_INVALID' // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) the same browser stays signed in across refreshes and is not affected by others trying",
+     "message": "AssertionError: expected { error: { …(3) } } to match object { status: 'APPROVED', …(1) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-03: only the visit the page shows, and only while it is open refuses during checkout, after closing, before opening and for the previous party",
+     "message": "AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'SESSION_NOT_OPEN' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-03: only the visit the page shows, and only while it is open refuses an unknown, disabled or foreign table code",
+     "message": "AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 404, 'INVALID_QR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-04: forged and incomplete requests refuses them all and writes nothing",
+     "message": "AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 401, 'BOOTSTRAP_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-04: forged and incomplete requests re-reads the bootstrap once it is its turn",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-S04: claim against closing the visit claim first: closing ends the access at once, on the socket too",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-S04: claim against closing the visit closing first: the claim is refused and leaves no credential",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-07: an expired device keeps its place until staff release it refuses everyone, the same browser included (expiry noticed)",
+     "message": "AssertionError: expected 404 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-07: an expired device keeps its place until staff release it refuses everyone, the same browser included (expiry not yet noticed)",
+     "message": "AssertionError: expected 404 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-05 and 06: the older first-order admission beside direct claims is closed for a visit that was ever claimed, also after expiry and release",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 409, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-05 and 06: the older first-order admission beside direct claims never turns an unverified credential into access, and its stored answer and check still work after a claim",
+     "message": "AssertionError: expected 404 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) allows ten attempts on one table, then asks to wait, without touching other tables or staff",
+     "message": "AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(5) ] to deeply equal [ 200, 409, 409, 409, 409, 409, …(5) ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) lets the rightful browser recover while others have used up the table",
+     "message": "AssertionError: expected 404 to be 429 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) allows forty a minute behind one address: a full room on shared Wi-Fi",
+     "message": "AssertionError: expected [] to have a length of 5 but got +0",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) believes a forwarded address only from a trusted proxy",
+     "message": "AssertionError: expected 404 to be 429 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) notices the changes these checks rely on noticing",
+     "message": "TypeError: Cannot read properties of undefined (reading 'id')",
+     "diff": []
+    }
+   ],
+   "timeouts": 5
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+[
+ {
+  "name": "MF-26-login-page-although-not-confirmed",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-26",
+  "edits": [
+   [
+    "      if (!confirmed) {\n        setWaiting(false);\n        return;\n      }\n",
+    ""
+   ]
+  ],
+  "failed": 20,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 162ms",
+   "the same page can sign in and out again 132ms",
+   "MF-26: no network: hidden and said so, kept over a reload, and done with Try again 1053ms",
+   "MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 1059ms",
+   "MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 1044ms",
+   "MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 1042ms",
+   "MF-26: the network comes back: it is finished without anybody pressing 1058ms",
+   "MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1065ms",
+   "MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1060ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 46ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the network comes back: it is finished without anybody pressing",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-26-any-401-counts",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "a 401 that is not the server",
+  "edits": [
+   [
+    " && (err.code === 'SESSION_EXPIRED' || err.code === 'UNAUTHENTICATED')",
+    ""
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 180ms",
+   "the same page can sign in and out again 155ms",
+   "MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 1065ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 55ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-26-note-only-in-the-page",
+  "file": "apps/operations/src/features/auth/signOutLock.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "kept over a reload",
+  "edits": [
+   [
+    "    localStorage.setItem(KEY, note);\n    own = null;\n  } catch {\n    visible = false;",
+    "    void KEY;\n  } catch {\n    visible = false;"
+   ],
+   [
+    "exclusively([KEY], (state) => state.set(KEY, note))",
+    "Promise.resolve()"
+   ]
+  ],
+  "failed": 16,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 165ms",
+   "the same page can sign in and out again 107ms",
+   "MF-26: no network: hidden and said so, kept over a reload, and done with Try again 80ms",
+   "MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 44ms",
+   "MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 43ms",
+   "MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 64ms",
+   "MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1063ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 37ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-26-note-on-disk-not-asked",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "as after a crash",
+  "edits": [
+   [
+    "    void recoverLock().finally(() => setLooked(true));",
+    "    void Promise.resolve().then(() => setLooked(true));\n    void recoverLock;"
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 164ms",
+   "the same page can sign in and out again 117ms",
+   "MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1074ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 47ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-27-token-dropped-too-early",
+  "file": "packages/api-client/dist/client/api-client.js",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-27",
+  "edits": [
+   [
+    "        await this.request('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });\n        this.csrfToken = null;",
+    "        try {\n            await this.request('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });\n        }\n        finally {\n            this.csrfToken = null;\n        }"
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 166ms",
+   "the same page can sign in and out again 136ms",
+   "MF-27: a failed sign-out keeps its security token (M3F-N-03) 5ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 49ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-27: a failed sign-out keeps its security token (M3F-N-03)",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-28-stopped-request-kept-as-unanswered",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-28",
+  "edits": [
+   [
+    "(refused(err) || err instanceof RequestNotSentError) && !repeated",
+    "refused(err) && !repeated"
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 174ms",
+   "the same page can sign in and out again 125ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 51ms",
+   "MF-28: stopped by a sign-out before it left: nothing is on record, unless it is a repeat of an order that did leave 1161ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over",
+   "src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx > what the browser kept > MF-28: stopped by a sign-out before it left: nothing is on record, unless it is a repeat of an order that did leave"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-29-waiting-payment-wakes-up",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "MF-29",
+  "edits": [
+   [
+    "      queryClient.getMutationCache().clear(); // Those that wait for a network must not wake up for the next person.\n",
+    ""
+   ],
+   [
+    "    queryClient.getMutationCache().clear();\n    queryClient.removeQueries",
+    "    queryClient.removeQueries"
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 191ms",
+   "the same page can sign in and out again 127ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 44ms",
+   "MF-29: a payment that waited for the network is not sent after a sign-out, for nobody 109ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-29: a payment that waited for the network is not sent after a sign-out, for nobody"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-30-late-answer-counts",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "brings nobody back",
+  "edits": [
+   [
+    "    if (era !== this.era) throw new DOMException('An answer from before.', 'AbortError');\n",
+    "    void era;\n"
+   ]
+  ],
+  "failed": 6,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 158ms",
+   "the same page can sign in and out again 153ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 41ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over"
+  ],
+  "ran": true,
+  "caught": false,
+  "restored": true
+ },
+ {
+  "name": "MF-30-earlier-attempt-goes-on",
+  "file": "apps/operations/src/features/auth/context/AuthContext.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "an earlier attempt is given up",
+  "edits": [
+   [
+    "      attempt.current?.abort(); // An older answer could still take the cookies of the next person away.\n",
+    ""
+   ],
+   [
+    "    attempt.current?.abort();\n    attempt.current = null;",
+    "    attempt.current = null;"
+   ]
+  ],
+  "failed": 8,
+  "by": [
+   "MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 160ms",
+   "the same page can sign in and out again 128ms",
+   "MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 38ms",
+   "MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away 62ms",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes",
+   "src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-31-one-permission-removed",
+  "file": "apps/api/src/modules/billing/billing.controller.ts",
+  "tests": [
+   "route-access"
+  ],
+  "expect": "whoever may not is told so",
+  "edits": [
+   [
+    "  @RequirePermissions(PERMISSIONS.BILLING_ADJUST)",
+    "  @RequirePermissions(PERMISSIONS.BILLING_READ)"
+   ]
+  ],
+  "failed": 1,
+  "passed": 4,
+  "by": [
+   "M3F CP17 access to every route (PostgreSQL integration) whoever may not is told so, and not one row anywhere is different"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-31-a-route-nobody-decided-about",
+  "file": "apps/api/src/modules/billing/billing.controller.ts",
+  "tests": [
+   "route-access"
+  ],
+  "expect": "every route of the application",
+  "edits": [
+   [
+    "  @Post('bills/:id/settle')\n",
+    "  @Get('bills/:id/export')\n  @RequirePermissions(PERMISSIONS.BILLING_READ)\n  exportBill() {\n    return {};\n  }\n\n  @Post('bills/:id/settle')\n"
+   ]
+  ],
+  "failed": 1,
+  "passed": 4,
+  "by": [
+   "M3F CP17 access to every route (PostgreSQL integration) every route of the application is in the table, and nothing else"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-33-release-told-to-phones-named-right",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-revoked-sync"
+  ],
+  "expect": "leaves the new one alone",
+  "edits": [
+   [
+    "    if (ev.eventType === 'guest.revoked') {\n      // Staff screens only. The phone itself is told and cut off directly, and no other phone has any business knowing.\n      rooms.push(\n",
+    "    if (ev.eventType === 'guest.revoked') {\n      if (sessionId) rooms.push(`guest:session:${sessionId}`);\n      rooms.push(\n"
+   ]
+  ],
+  "failed": 2,
+  "passed": 14,
+  "by": [
+   "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told an unknown event reaches nobody, and asking for a room by name grants nothing",
+   "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) told only what is true an event that comes late, and again, after another phone took over: names the old phone, changes nothing, and leaves the new one alone"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-32-told-to-both-stations",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "M3-S17",
+  "edits": [
+   [
+    "      if (stationId) rooms.push(`station:${stationId}`);\n",
+    "      if (stationId) rooms.push(`restaurant:${ev.restaurantId}:staff`);\n"
+   ]
+  ],
+  "failed": 1,
+  "passed": 8,
+  "by": [
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-S17, M3-NOTE-04: a cook gets neither task nor note of another station, by request or by socket"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "workspace": "b5",
+ "database": "dineflow_verify_int_20261223t173031z_bca2f175",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 32,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/m2c.int.test.ts",
+   "startedAt": "2026-12-23T17:30:34.187Z",
+   "seconds": 10,
+   "exit": 0,
+   "passed": 5,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/sessions/tests/guest-claim.int.test.ts",
+   "startedAt": "2026-12-23T17:30:43.899Z",
+   "seconds": 14,
+   "exit": 1,
+   "passed": 27,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) a successful claim needs no waiter, but every guest order still does, and staff POS works beside it",
+     "message": "AssertionError: expected 44100n to be 33600n // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

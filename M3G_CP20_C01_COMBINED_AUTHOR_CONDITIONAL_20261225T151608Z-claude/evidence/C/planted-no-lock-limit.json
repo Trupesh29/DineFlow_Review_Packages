@@ -1,0 +1,56 @@
+{
+ "workspace": "g21",
+ "database": "dineflow_verify_int_20261225t160106z_20942f61",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 0,
+  "failed": 5,
+  "notRun": 0,
+  "timeouts": 2
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/visit-lock.int.test.ts",
+   "startedAt": "2026-12-25T16:01:09.448Z",
+   "seconds": 165,
+   "exit": 1,
+   "passed": 0,
+   "failed": 5,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "a visit that is locked for long (PostgreSQL integration) every change of it ends after 2 s with a name, writes nothing, and succeeds once when sent again with the same key",
+     "message": "TestTimeoutError: Test timed out in 90000ms.",
+     "diff": []
+    },
+    {
+     "test": "a visit that is locked for long (PostgreSQL integration) twelve changes of it for five seconds do not disturb one other visit or screen",
+     "message": "TestTimeoutError: Test timed out in 60000ms.",
+     "diff": []
+    },
+    {
+     "test": "a visit that is locked for long (PostgreSQL integration) a short wait ends as before: with the answer",
+     "message": "Error: timeout exceeded when trying to connect",
+     "diff": []
+    },
+    {
+     "test": "a visit that is locked for long (PostgreSQL integration) two requests with the same key: the second waits for the first, or says so",
+     "message": "Error: timeout exceeded when trying to connect",
+     "diff": []
+    },
+    {
+     "test": "a visit that is locked for long (PostgreSQL integration) the limit holds on every connection of the application, before and after a time-out, and nowhere else",
+     "message": "Error: timeout exceeded when trying to connect",
+     "diff": []
+    }
+   ],
+   "timeouts": 2
+  }
+ ]
+}

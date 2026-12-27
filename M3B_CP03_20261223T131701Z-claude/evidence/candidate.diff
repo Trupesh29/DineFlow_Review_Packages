@@ -1,0 +1,865 @@
+diff --git a/.env.example b/.env.example
+index 9adf66e..a65b683 100644
+--- a/.env.example
++++ b/.env.example
+@@ -13,6 +13,10 @@ TEST_DATABASE_URL="postgresql://dineflow_test:dineflow_local_test@127.0.0.1:5435
+ # CORS / Reverse-proxy origins
+ CORS_ORIGINS="http://127.0.0.1:5175,http://127.0.0.1:5174,http://localhost:5175,http://localhost:5174,http://127.0.0.1:8080"
+ 
++# How often guests may press Start Ordering in a minute, per network address and per table.
++GUEST_CLAIMS_PER_MINUTE_PER_IP=40
++GUEST_CLAIMS_PER_MINUTE_PER_TABLE=10
++
+ # Public address of the guest site, printed in every table QR code. No codes are shown until it is set.
+ # Must be https (http only on this computer). Codes are marked TEST ONLY until the address is declared permanent.
+ # GUEST_PUBLIC_BASE_URL="https://guest.example.com"
+diff --git a/apps/api/package.json b/apps/api/package.json
+index f7453ae..9455a10 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -12,9 +12,9 @@
+     "build": "tsc -p tsconfig.build.json",
+     "typecheck": "tsc -p tsconfig.json --noEmit",
+     "start:prod": "node dist/main.js",
+-    "test": "vitest run src/config/guest-address.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
++    "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/src/config/env.ts b/apps/api/src/config/env.ts
+index f904e00..e17c289 100644
+--- a/apps/api/src/config/env.ts
++++ b/apps/api/src/config/env.ts
+@@ -82,6 +82,13 @@ export function parseGuestAddress(env: {
+   return { baseUrl: url.origin, testOnly: !permanent };
+ }
+ 
++/** How often guests may press Start Ordering in a minute, per network address and per table. */
++const claimLimitsSchema = z.object({
++  GUEST_CLAIMS_PER_MINUTE_PER_IP: z.coerce.number().int().min(1).max(1000).default(40),
++  GUEST_CLAIMS_PER_MINUTE_PER_TABLE: z.coerce.number().int().min(1).max(1000).default(10),
++});
++export const guestClaimLimits = (raw: NodeJS.ProcessEnv = process.env) => claimLimitsSchema.parse(raw);
++
+ const envSchema = z.object({
+   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+   HOST: z.string().default('127.0.0.1'),
+@@ -115,6 +122,7 @@ const envSchema = z.object({
+       },
+       { message: 'TRUST_PROXY must be false, loopback, or comma-separated explicit IPs/narrow CIDRs' },
+     ),
++  ...claimLimitsSchema.shape,
+   GUEST_PUBLIC_BASE_URL: z.string().optional(),
+   GUEST_PUBLIC_ADDRESS_PERMANENT: z.string().optional(),
+ }).superRefine((env, ctx) => {
+diff --git a/apps/api/src/modules/restaurant/tests/qr-management.int.test.ts b/apps/api/src/modules/restaurant/tests/qr-management.int.test.ts
+index 66d77e6..cfd6a77 100644
+--- a/apps/api/src/modules/restaurant/tests/qr-management.int.test.ts
++++ b/apps/api/src/modules/restaurant/tests/qr-management.int.test.ts
+@@ -154,8 +154,11 @@ describe('M3B CP02 table QR management (PostgreSQL integration)', () => {
+     expect(rows).toHaveLength(1);
+     return rows[0] as { eventId: string; outboxId: string; delivery: Record<string, unknown> };
+   }
+-  const waiting = async () =>
+-    Number((await gate.query(`SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'`)).rows[0].count);
++  const waiting = async () => {
++    // Inside a transaction pg_stat_activity otherwise never shows connections opened since it was first read.
++    await gate.query('SELECT pg_stat_clear_snapshot()');
++    return Number((await gate.query(`SELECT count(*) FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'`)).rows[0].count);
++  };
+   /** Holds the table row, queues the requests strictly in the given order, then lets them through. */
+   async function inOrder(table: Table, ...requests: Array<() => Promise<Answer>>): Promise<Answer[]> {
+     await gate.query('BEGIN');
+diff --git a/apps/api/src/modules/sessions/sessions.controller.ts b/apps/api/src/modules/sessions/sessions.controller.ts
+index 6f264ae..000e8e0 100644
+--- a/apps/api/src/modules/sessions/sessions.controller.ts
++++ b/apps/api/src/modules/sessions/sessions.controller.ts
+@@ -3,6 +3,7 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
+ import {
+   closeSessionSchema,
+   guestBootstrapSchema,
++  guestClaimSchema,
+   guestRecoverSchema,
+   guestReplacementRequestSchema,
+   markTableCleanSchema,
+@@ -11,6 +12,8 @@ import {
+   staffRevokeGuestSchema,
+   type CloseSessionInput,
+   type GuestBootstrapInput,
++  type GuestClaimInput,
++  type GuestClaimResponseDto,
+   type GuestRecoverInput,
+   type GuestReplacementRequestInput,
+   type GuestSessionStatusDto,
+@@ -233,6 +236,33 @@ export class SessionsController {
+     };
+   }
+ 
++  @Public()
++  @Post('guest/sessions/claim')
++  @HttpCode(HttpStatus.OK)
++  @ApiOperation({ summary: 'Start Ordering: make this browser the one ordering device of the open visit' })
++  async claim(
++    @Body(new ZodValidationPipe(guestClaimSchema)) body: GuestClaimInput,
++    @Req() req: HttpReq,
++    @Res({ passthrough: true }) res: HttpRes,
++  ): Promise<GuestClaimResponseDto> {
++    const cookies = parseCookieHeader(typeof req.headers.cookie === 'string' ? req.headers.cookie : undefined);
++    const result = await this.sessionsService.claimGuestSession(body, {
++      rawBootstrapToken: cookies[GUEST_BOOTSTRAP_COOKIE],
++      rawGuestToken: cookies[GUEST_SESSION_COOKIE],
++      csrfHeader: typeof req.headers['x-csrf-token'] === 'string' ? req.headers['x-csrf-token'] : '',
++      ip: req.ip ?? req.socket?.remoteAddress ?? '127.0.0.1',
++      requestId: req.requestId,
++    });
++    setGuestCookies(res, result.rawToken, result.rawCsrfToken, result.expiresAt.getTime() - Date.now());
++    return {
++      status: 'APPROVED',
++      expiresAt: result.expiresAt.toISOString(),
++      sessionStatus: 'OPEN',
++      observedSessionId: body.observedSessionId,
++      csrfToken: result.rawCsrfToken,
++    };
++  }
++
+   @Public()
+   @Post('guest/sessions/replacement-request')
+   @ApiOperation({ summary: 'Request staff-assisted device replacement when an approved browser exists' })
+diff --git a/apps/api/src/modules/sessions/sessions.service.ts b/apps/api/src/modules/sessions/sessions.service.ts
+index 69a158b..433eca1 100644
+--- a/apps/api/src/modules/sessions/sessions.service.ts
++++ b/apps/api/src/modules/sessions/sessions.service.ts
+@@ -16,6 +16,7 @@ import type {
+   CloseSessionResponseDto,
+   DiningSessionDetailDto,
+   GuestBootstrapInput,
++  GuestClaimInput,
+   GuestRecoverInput,
+   GuestReplacementRequestInput,
+   MarkTableCleanInput,
+@@ -30,6 +31,7 @@ import type {
+   StaffRevokeGuestInput,
+ } from '@dineflow/contracts';
+ import { findIdempotencyRecord } from '../../common/idempotency/find-idempotency-record.js';
++import { guestClaimLimits } from '../../config/env.js';
+ import { PrismaService } from '../../database/prisma.service.js';
+ import { Prisma } from '../../generated/prisma/client.js';
+ import { PERMISSIONS } from '../auth/auth.constants.js';
+@@ -65,9 +67,22 @@ function isUniqueViolation(err: unknown): boolean {
+   return err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002';
+ }
+ 
++/**
++ * The device a visit belongs to. Expiry ends its access but not its place: until staff release it, no other browser,
++ * nor the same one, may take over.
++ */
++const HOLDER = { status: { in: ['APPROVED', 'EXPIRED'] }, approvedAt: { not: null }, revokedAt: null } satisfies Prisma.GuestCredentialWhereInput;
++
++const alreadyClaimed = () =>
++  new ConflictException({
++    error: { code: 'TABLE_ALREADY_CLAIMED', message: 'Another device is already ordering for this table. Please ask your waiter.' },
++  });
++
+ @Injectable()
+ export class SessionsService {
+   private readonly guestIpLimiter: LoginRateLimiter;
++  private readonly claimIpLimiter: LoginRateLimiter;
++  private readonly claimTableLimiter: LoginRateLimiter;
+ 
+   constructor(
+     @Inject(PrismaService) private readonly prisma: PrismaService,
+@@ -76,20 +91,29 @@ export class SessionsService {
+     @Optional() @Inject(RealtimeRevocationService) private readonly realtimeRevocation?: RealtimeRevocationService,
+   ) {
+     this.guestIpLimiter = new LoginRateLimiter(40, 60_000);
++    const limits = guestClaimLimits();
++    this.claimIpLimiter = new LoginRateLimiter(limits.GUEST_CLAIMS_PER_MINUTE_PER_IP, 60_000);
++    this.claimTableLimiter = new LoginRateLimiter(limits.GUEST_CLAIMS_PER_MINUTE_PER_TABLE, 60_000);
+   }
+ 
+   resetRateLimiter(): void {
+     this.guestIpLimiter.reset();
++    this.claimIpLimiter.reset();
++    this.claimTableLimiter.reset();
+   }
+ 
+   checkGuestIpRate(ip: string): void {
+-    const check = this.guestIpLimiter.checkAndRecord(ip);
++    this.checkRate(this.guestIpLimiter, ip);
++  }
++
++  private checkRate(limiter: LoginRateLimiter, key: string): void {
++    const check = limiter.checkAndRecord(key);
+     if (!check.allowed) {
+       throw new HttpException(
+         {
+           error: {
+             code: 'RATE_LIMITED',
+-            message: 'Too many guest requests. Please wait and try again.',
++            message: `Too many guest requests. Please wait ${check.retryAfterSeconds} seconds and try again.`,
+             details: { retryAfterSeconds: check.retryAfterSeconds },
+           },
+         },
+@@ -105,7 +129,14 @@ export class SessionsService {
+     ip: string,
+   ): Promise<{ id: string; restaurantId: string; sessionId: string }> {
+     this.checkGuestIpRate(ip);
++    return this.authenticateBootstrap(observedSessionId, rawBootstrapToken, csrfHeader);
++  }
+ 
++  private async authenticateBootstrap(
++    observedSessionId: string,
++    rawBootstrapToken: string | undefined,
++    csrfHeader: string,
++  ): Promise<{ id: string; restaurantId: string; sessionId: string }> {
+     if (!rawBootstrapToken) {
+       throw new UnauthorizedException({
+         error: { code: 'BOOTSTRAP_REQUIRED', message: 'Guest bootstrap session is required.' },
+@@ -136,6 +167,135 @@ export class SessionsService {
+     };
+   }
+ 
++  /**
++   * Start Ordering. The first browser to ask becomes the visit's one ordering device; staff still confirm every order.
++   * The visit row lock puts claims, release, checkout and closing in one order, and one_approved_credential_per_session
++   * backs it up. Repeating a claim from the same browser returns the same credential.
++   */
++  async claimGuestSession(
++    input: GuestClaimInput,
++    request: { rawBootstrapToken?: string; rawGuestToken?: string; csrfHeader: string; ip: string; requestId?: string },
++  ): Promise<{ rawToken: string; rawCsrfToken: string; expiresAt: Date }> {
++    this.checkRate(this.claimIpLimiter, request.ip);
++    const bootstrap = await this.authenticateBootstrap(input.observedSessionId, request.rawBootstrapToken, request.csrfHeader);
++    const table = await this.prisma.restaurantTable.findUnique({ where: { qrIdentifier: input.qrId }, include: { restaurant: true } });
++    if (!table || !table.active || !table.restaurant.active || table.operationalStatus === 'DISABLED') {
++      throw new NotFoundException({ error: { code: 'INVALID_QR', message: 'Invalid or disabled table QR.' } });
++    }
++
++    // Only a live credential in the cookie, or the bootstrap that created it, proves this is the same browser.
++    const presentedToken = request.rawGuestToken ? hashOpaque(request.rawGuestToken) : null;
++    const own = { sessionId: bootstrap.sessionId, OR: [{ bootstrapId: bootstrap.id }, ...(presentedToken ? [{ tokenHash: presentedToken }] : [])] };
++    // Others may not use up the attempts the rightful browser needs to recover.
++    if ((await this.prisma.guestCredential.count({ where: own })) === 0) this.checkRate(this.claimTableLimiter, table.id);
++
++    try {
++      return await this.prisma.$transaction(async (tx) => {
++        await tx.$queryRaw`
++          SELECT id FROM dining_sessions
++          WHERE id = ${bootstrap.sessionId} AND restaurant_id = ${bootstrap.restaurantId}
++          FOR UPDATE
++        `;
++        // Everything below is read again now that nobody else can change it.
++        const now = new Date();
++        const session = await tx.diningSession.findUniqueOrThrow({ where: { id: bootstrap.sessionId } });
++        if (session.tableId !== table.id) {
++          throw new ConflictException({
++            error: { code: 'STALE_VISIT_CONTEXT', message: 'This page belongs to another table visit. Please scan the code again.' },
++          });
++        }
++        if (!(await tx.guestBootstrap.count({ where: { id: bootstrap.id, revokedAt: null, expiresAt: { gt: now } } }))) {
++          throw new UnauthorizedException({
++            error: { code: 'BOOTSTRAP_EXPIRED', message: 'Guest bootstrap session is invalid or expired.' },
++          });
++        }
++        if (session.status !== 'OPEN') {
++          throw new ConflictException({
++            error: { code: 'SESSION_NOT_OPEN', message: 'This table is not open for ordering.' },
++          });
++        }
++
++        const rawToken = randomBytes(32).toString('base64url');
++        const rawCsrfToken = randomBytes(32).toString('base64url');
++        const secrets = { tokenHash: hashOpaque(rawToken), csrfTokenHash: hashOpaque(rawCsrfToken) };
++        const recoveryExpiresAt = new Date(now.getTime() + RECOVERY_WINDOW_MS);
++
++        const holders = await tx.guestCredential.findMany({ where: { sessionId: session.id, ...HOLDER } });
++        if (holders.length > 0) {
++          const live = holders.find((c) => c.status === 'APPROVED' && c.expiresAt > now);
++          const showsToken = live !== undefined && live.tokenHash === presentedToken;
++          const repeats = live?.bootstrapId === bootstrap.id && live.recoveryExpiresAt !== null && live.recoveryExpiresAt > now;
++          if (!live || !(showsToken || repeats)) throw alreadyClaimed();
++          await tx.guestCredential.update({
++            where: { id: live.id },
++            data: {
++              // A browser that shows the token only lost its CSRF value. Its other tabs are still using that token,
++              // so it stays, and the credential moves to the bootstrap this browser has now.
++              ...(showsToken ? { csrfTokenHash: secrets.csrfTokenHash, bootstrapId: bootstrap.id, recoveryExpiresAt } : secrets),
++              version: { increment: 1 },
++            },
++          });
++          await tx.auditLog.create({
++            data: {
++              restaurantId: session.restaurantId,
++              actorType: 'GUEST',
++              actorId: live.id,
++              action: 'guest.credential.recovered',
++              targetType: 'guest_credential',
++              targetId: live.id,
++              requestId: request.requestId ?? null,
++              details: { sessionId: session.id, status: live.status },
++            },
++          });
++          return { rawToken: showsToken ? request.rawGuestToken! : rawToken, rawCsrfToken, expiresAt: live.expiresAt };
++        }
++
++        const expiresAt = new Date(now.getTime() + APPROVED_TTL_MS);
++        const credential = await tx.guestCredential.create({
++          data: {
++            restaurantId: session.restaurantId,
++            sessionId: session.id,
++            bootstrapId: bootstrap.id,
++            status: 'APPROVED',
++            ...secrets,
++            correlationRef: generateCorrelationRef(),
++            approvedAt: now,
++            expiresAt,
++            recoveryExpiresAt,
++          },
++        });
++        await tx.auditLog.create({
++          data: {
++            restaurantId: session.restaurantId,
++            actorType: 'GUEST',
++            actorId: credential.id,
++            action: 'guest.device.claimed',
++            targetType: 'guest_credential',
++            targetId: credential.id,
++            requestId: request.requestId ?? null,
++            details: { sessionId: session.id },
++          },
++        });
++        await this.outbox.enqueueInTx(tx, {
++          restaurantId: session.restaurantId,
++          eventType: 'guest.approved',
++          aggregateType: 'guestCredential',
++          aggregateId: credential.id,
++          aggregateVersion: credential.version,
++          payload: { sessionId: session.id },
++          actorType: 'GUEST',
++          actorId: credential.id,
++        });
++        return { rawToken, rawCsrfToken, expiresAt };
++      });
++    } catch (err) {
++      if (isUniqueViolation(err)) throw alreadyClaimed();
++      throw err;
++    } finally {
++      this.outboxDispatcher?.triggerDispatch();
++    }
++  }
++
+   async getStaffFloor(staff: StaffIdentityDto): Promise<StaffFloorResponseDto> {
+     const [restaurant, areas, tables, activeSessions, waiterUsers] = await Promise.all([
+       this.prisma.restaurant.findUniqueOrThrow({ where: { id: staff.restaurantId } }),
+@@ -476,9 +636,7 @@ export class SessionsService {
+         sessions: {
+           where: { status: { in: ['OPEN', 'CLOSING'] } },
+           include: {
+-            guestCredentials: {
+-              where: { status: 'APPROVED' },
+-            },
++            guestCredentials: { where: HOLDER, select: { id: true }, take: 1 },
+           },
+           take: 1,
+         },
+@@ -492,10 +650,6 @@ export class SessionsService {
+     }
+ 
+     const activeSession = table.sessions[0] ?? null;
+-    const now = new Date();
+-    const hasApprovedGuest = Boolean(
+-      activeSession?.guestCredentials.some((c) => c.status === 'APPROVED' && c.expiresAt > now),
+-    );
+ 
+     return {
+       restaurantName: table.restaurant.name,
+@@ -506,7 +660,7 @@ export class SessionsService {
+       hasActiveSession: activeSession !== null,
+       sessionStatus: activeSession ? activeSession.status : null,
+       canBrowseMenu: true,
+-      requiresReplacement: hasApprovedGuest,
++      requiresReplacement: Boolean(activeSession?.guestCredentials.length),
+       observedSessionId: activeSession ? activeSession.id : null,
+       taxPolicy: {
+         demoCgstBps: table.restaurant.demoCgstBps,
+@@ -684,6 +838,24 @@ export class SessionsService {
+       });
+     }
+ 
++    // A visit is admitted one way only: once claimed directly, or while an expired device still holds it, this older
++    // staff-verified path is closed. A claimed credential is the only kind approved without a promotion.
++    if (!params.isReplacement) {
++      const prior = await tx.guestCredential.findFirst({
++        where: {
++          sessionId: session.id,
++          approvedAt: { not: null },
++          OR: [{ promotionConsumedAt: null }, { revokedAt: null, OR: [{ status: 'EXPIRED' }, { status: 'APPROVED', expiresAt: { lte: now } }] }],
++        },
++        select: { id: true },
++      });
++      if (prior) {
++        throw new ConflictException({
++          error: { code: 'CLAIM_REQUIRED', message: 'Reload this page and press Start Ordering, or ask your waiter.' },
++        });
++      }
++    }
++
+     // Expire stale provisional/approved credentials first
+     await tx.guestCredential.updateMany({
+       where: { sessionId: session.id, status: { in: ['PROVISIONAL', 'APPROVED'] }, expiresAt: { lte: now } },
+diff --git a/apps/guest/src/features/bill/GuestBillView.tsx b/apps/guest/src/features/bill/GuestBillView.tsx
+index 8445ca1..8d477d5 100644
+--- a/apps/guest/src/features/bill/GuestBillView.tsx
++++ b/apps/guest/src/features/bill/GuestBillView.tsx
+@@ -91,7 +91,7 @@ export function GuestBillView({
+       <Panel>
+         <StateBanner
+           tone="info"
+-          message="Your consolidated table bill and receipt become available once your table access is verified by a waiter."
++          message="Your consolidated table bill and receipt are shown on the phone that orders for your table."
+         />
+       </Panel>
+     );
+diff --git a/apps/guest/src/features/cart/CartDrawer.tsx b/apps/guest/src/features/cart/CartDrawer.tsx
+index e0afc4b..5599d13 100644
+--- a/apps/guest/src/features/cart/CartDrawer.tsx
++++ b/apps/guest/src/features/cart/CartDrawer.tsx
+@@ -27,6 +27,7 @@ export function CartDrawer({
+   onClose,
+   onEditLine,
+   onSubmitted,
++  start,
+ }: {
+   qrId: string;
+   observedSessionId: string;
+@@ -36,6 +37,8 @@ export function CartDrawer({
+   onClose: () => void;
+   onEditLine: (line: CartLineItem) => void;
+   onSubmitted: () => void;
++  /** Asking for this browser to become the table's ordering device. */
++  start: { run: () => void; pending: boolean; error: string | null };
+ }) {
+   const qc = useQueryClient();
+   const dialogRef = useModalDialog(onClose);
+@@ -96,6 +99,8 @@ export function CartDrawer({
+     cartChanged ||
+     submission?.state === 'UNVERIFIABLE' ||
+     (submission?.state === 'CONFIRMED' && lines.length > 0);
++  /** Only an unanswered first order may still be repeated without access; anything new needs it. */
++  const mustStart = !guestSession && !(isUnsettled(submission) && submission.kind === 'INITIAL');
+   const visit = { qrId, observedSessionId, scopeKey };
+ 
+   const refresh = () => {
+@@ -342,7 +347,16 @@ export function CartDrawer({
+               </Panel>
+             )}
+ 
+-            {!blockedByEarlierOrder && (
++            {!blockedByEarlierOrder && mustStart && (
++              <div className="space-y-2">
++                {start.error && <StateBanner tone="danger" message={start.error} />}
++                <Button className="w-full" disabled={start.pending} onClick={start.run}>
++                  {start.pending ? 'Starting...' : 'Start Ordering'}
++                </Button>
++              </div>
++            )}
++
++            {!blockedByEarlierOrder && !mustStart && (
+             <Button
+               className="w-full"
+               disabled={
+diff --git a/apps/guest/src/features/cart/GuestOrderRetry.test.tsx b/apps/guest/src/features/cart/GuestOrderRetry.test.tsx
+index 5e52879..b5392ba 100644
+--- a/apps/guest/src/features/cart/GuestOrderRetry.test.tsx
++++ b/apps/guest/src/features/cart/GuestOrderRetry.test.tsx
+@@ -14,7 +14,6 @@ import {
+   returnToTab,
+   settle,
+   tableFor,
+-  unauthenticated,
+ } from '../../test/guestHarness.tsx';
+ 
+ const api = vi.hoisted(() => ({
+@@ -60,7 +59,8 @@ beforeEach(() => {
+   resetGuestStorage();
+   api.resolvePublicTable.mockResolvedValue(tableFor('s1'));
+   api.getPublicMenu.mockResolvedValue(menu);
+-  api.getGuestSession.mockRejectedValue(unauthenticated());
++  // Only a browser admitted before Start Ordering existed, still waiting for the waiter, sends first orders.
++  api.getGuestSession.mockResolvedValue(guestSession('s1', 'PROVISIONAL'));
+   api.getGuestOrders.mockResolvedValue({ orders: [] });
+   api.getGuestBill.mockReturnValue(new Promise(() => {}));
+   api.getGuestServiceRequests.mockResolvedValue({ sessionStatus: 'OPEN', requests: [] });
+diff --git a/apps/guest/src/features/cart/GuestOrderSettlement.test.tsx b/apps/guest/src/features/cart/GuestOrderSettlement.test.tsx
+index bc285d4..82efabe 100644
+--- a/apps/guest/src/features/cart/GuestOrderSettlement.test.tsx
++++ b/apps/guest/src/features/cart/GuestOrderSettlement.test.tsx
+@@ -24,6 +24,8 @@ import {
+   unauthenticated,
+ } from '../../test/guestHarness.tsx';
+ import { useGuestCartStore } from './cartStore.ts';
++import { toOrderItems } from './orderSubmission.ts';
++import { writeSubmission } from './submission.ts';
+ 
+ const api = vi.hoisted(() => ({
+   resolvePublicTable: vi.fn(),
+@@ -221,7 +223,9 @@ describe('an edited cart after a lost answer', () => {
+ });
+ 
+ describe('the first order', () => {
++  // Only a browser admitted before Start Ordering existed, still waiting for the waiter, sends first orders.
+   const initialLost = async () => {
++    api.getGuestSession.mockResolvedValue(guestSession('s1', 'PROVISIONAL'));
+     api.submitInitialGuestOrder.mockRejectedValueOnce(lost()).mockResolvedValue({ csrfToken: '', order: {} });
+     api.reconcileInitialGuestOrder.mockResolvedValue(committed('PENDING'));
+     api.recoverGuest.mockImplementation(async () => {
+@@ -260,8 +264,18 @@ describe('the first order', () => {
+   });
+ 
+   it('still confirms the order when the phone can no longer be signed back in', async () => {
+-    await initialLost();
++    api.reconcileInitialGuestOrder.mockResolvedValue(committed('PENDING'));
+     api.recoverGuest.mockRejectedValue(new DineFlowApiError(401, 'RECOVERY_UNAVAILABLE', 'Please request staff re-verification.'));
++    renderGuest();
++    await addRasam();
++    const [sent] = useGuestCartStore.getState().cartsByScope[SCOPE]!;
++    writeSubmission(SCOPE, {
++      state: 'UNKNOWN', kind: 'INITIAL', sessionId: 's1', key: 'key-1', bootstrapCsrf: 'boot-1',
++      payload: JSON.stringify(toOrderItems(SCOPE)), lines: [{ lineKey: sent!.lineKey, name: 'Rasam', quantity: 1 }],
++    });
++    await openCart();
++    // Not signed in, yet the very same order may still be repeated; a changed one may not.
++    expect(sendButton()).toBeInTheDocument();
+     await click('Check earlier order');
+     expect(screen.getByText(/Your earlier order was received/)).toBeInTheDocument();
+     expect(screen.getByText(/could not be signed back in/i)).toBeInTheDocument();
+@@ -293,6 +307,7 @@ describe('while the browser session is still being set up', () => {
+     await settle();
+   };
+   const startSlowFirstOrder = async () => {
++    api.getGuestSession.mockResolvedValue(guestSession('s1', 'PROVISIONAL'));
+     const boot = deferred<{ csrfToken: string }>();
+     api.bootstrapGuest.mockReturnValue(boot.promise);
+     api.submitInitialGuestOrder.mockResolvedValue({ csrfToken: 'csrf-1', order: {} });
+diff --git a/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx b/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx
+index 3cfdaa8..26aabc4 100644
+--- a/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx
++++ b/apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx
+@@ -26,7 +26,7 @@ const api = vi.hoisted(() => ({
+   getGuestServiceRequests: vi.fn(),
+   quoteGuestOrder: vi.fn(),
+   bootstrapGuest: vi.fn(),
+-  submitInitialGuestOrder: vi.fn(),
++  claimGuest: vi.fn(),
+   promoteGuest: vi.fn(),
+   setCsrfToken: vi.fn(),
+ }));
+@@ -62,15 +62,10 @@ async function signedInGuestWithCart() {
+   return view;
+ }
+ 
+-async function submitFirstOrder() {
+-  fireEvent.click(screen.getByRole('button', { name: /View cart/ }));
+-  const submit = await screen.findByRole('button', { name: /Submit order/ });
+-  await waitFor(() => expect(submit).toBeEnabled());
+-  fireEvent.click(submit);
+-  await waitFor(() => expect(api.submitInitialGuestOrder).toHaveBeenCalledTimes(1));
++async function startOrdering() {
++  fireEvent.click(screen.getByRole('button', { name: 'Start Ordering' }));
++  await waitFor(() => expect(api.claimGuest).toHaveBeenCalledTimes(1));
+   await settle();
+-  // The page moves to Orders after submitting.
+-  fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+ }
+ 
+ beforeEach(() => {
+@@ -84,7 +79,7 @@ beforeEach(() => {
+   api.getGuestServiceRequests.mockResolvedValue({ sessionStatus: 'OPEN', requests: [] });
+   api.quoteGuestOrder.mockResolvedValue(quote);
+   api.bootstrapGuest.mockResolvedValue({ csrfToken: 'boot-csrf' });
+-  api.submitInitialGuestOrder.mockResolvedValue({ csrfToken: 'csrf-1' });
++  api.claimGuest.mockResolvedValue({ csrfToken: 'csrf-1' });
+ });
+ afterEach(() => {
+   cleanup();
+@@ -120,20 +115,23 @@ describe('cart is kept while a guest is not yet signed in', () => {
+     expect(cartNames(SCOPE)).toEqual(['Rasam']);
+   });
+ 
+-  it('ignores a slow pre-sign-in answer that lands after the first order was submitted', async () => {
++  it('ignores a slow pre-sign-in answer that lands after Start Ordering', async () => {
+     const first = deferred<never>();
+-    api.getGuestSession.mockReturnValueOnce(first.promise).mockResolvedValue(guestSession('s1', 'PROVISIONAL'));
++    // The page's own read, then the one Start Ordering makes, then those for the new credential.
++    api.getGuestSession
++      .mockReturnValueOnce(first.promise)
++      .mockRejectedValueOnce(unauthenticated())
++      .mockResolvedValue(guestSession('s1'));
+     renderGuest();
+     await addRasam();
+-    await submitFirstOrder();
++    await startOrdering();
+     // A new session read is made for the new credential instead of reusing the old one.
+-    expect(api.getGuestSession).toHaveBeenCalledTimes(2);
+-    await addRasam();
++    expect(screen.getByText(/Verified table access active/)).toBeInTheDocument();
+     await act(async () => first.reject(unauthenticated()));
+     await settle();
+     expect(cartNames(SCOPE)).toEqual(['Rasam']);
+     expect(api.setCsrfToken).not.toHaveBeenCalledWith('');
+-    expect(api.submitInitialGuestOrder).toHaveBeenCalledTimes(1);
++    expect(api.claimGuest).toHaveBeenCalledTimes(1);
+   });
+ });
+ 
+@@ -156,13 +154,16 @@ describe('cart and private data do not survive a lost credential or a turnover',
+     expect(cartNames(SCOPE)).toEqual([]);
+   });
+ 
+-  it('clears the cart when a credential created by submitting is lost before any session read', async () => {
++  it('clears the cart when a credential created by Start Ordering is lost before any session read', async () => {
+     const afterSubmit = deferred<never>();
+-    api.getGuestSession.mockRejectedValueOnce(unauthenticated()).mockReturnValue(afterSubmit.promise);
++    api.getGuestSession
++      .mockRejectedValueOnce(unauthenticated())
++      .mockRejectedValueOnce(unauthenticated())
++      .mockReturnValue(afterSubmit.promise);
+     renderGuest();
+     await addRasam();
+-    await submitFirstOrder();
+-    await addRasam();
++    await startOrdering();
++    expect(cartNames(SCOPE)).toEqual(['Rasam']);
+     await act(async () => afterSubmit.reject(expired()));
+     await settle();
+     expect(cartNames(SCOPE)).toEqual([]);
+diff --git a/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx b/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
+index fbedff1..6b2ef1c 100644
+--- a/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
++++ b/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
+@@ -15,6 +15,8 @@ import {
+   runEpochGuardedGuestQuery,
+ } from '../../../lib/guestPrivacy.ts';
+ import { useGuestRealtime } from '../../../lib/realtime.ts';
++import { refetchAfterChange } from '../../../lib/refetchAfterChange.ts';
++import { hasPendingClaim, startOrdering } from '../../../lib/startOrdering.ts';
+ import { CartDrawer } from '../../cart/CartDrawer.tsx';
+ import { useSubmission } from '../../cart/submission.ts';
+ import { buildCartScopeKey, useGuestCartStore, type CartLineItem } from '../../cart/cartStore.ts';
+@@ -112,8 +114,6 @@ export function GuestTablePage() {
+   const [sheetItem, setSheetItem] = useState<MenuItemDto | null>(null);
+   const [editingLine, setEditingLine] = useState<CartLineItem | null>(null);
+   const [cartOpen, setCartOpen] = useState(false);
+-  const [replacementRef, setReplacementRef] = useState<string | null>(null);
+-  const [replacementError, setReplacementError] = useState<string | null>(null);
+   const autoPromoteAttemptedRef = useRef<string | null>(null);
+   const isDemoShell = qrId === 'demo-table-05';
+ 
+@@ -228,13 +228,15 @@ export function GuestTablePage() {
+       const k = q.queryKey[1];
+       return k === 'orders' || k === 'service-requests' || k === 'bill' || k === 'receipt';
+     });
+-    if (hadGuestAuthRef.current || (tableInactive && (hasCartData || hasPrivateCache))) {
++    const lostAccess = hadGuestAuthRef.current;
++    if (lostAccess || (tableInactive && (hasCartData || hasPrivateCache))) {
+       hadGuestAuthRef.current = false;
+       setCartOpen(false);
+       setSheetItem(null);
+       setEditingLine(null);
+-      setReplacementRef(null);
+       clearPrivateGuestState(qc, { clearCart: true });
++      // Cleared first, asked afterwards: another tab may only have renewed this browser's access.
++      if (lostAccess) void refetchAfterChange(qc, ['guest', 'session']);
+     }
+   }, [guestSession, tableQuery.data?.hasActiveSession, qc]);
+ 
+@@ -295,24 +297,12 @@ export function GuestTablePage() {
+     }
+   }, [tableQuery.data]);
+ 
+-  const replacementMut = useMutation({
+-    mutationFn: async (observedSessionId: string) => {
+-      const boot = await guestApi.bootstrapGuest({ qrId, observedSessionId });
+-      return guestApi.requestGuestReplacement(
+-        { qrId, observedSessionId },
+-        boot.csrfToken,
+-        crypto.randomUUID(),
+-      );
+-    },
+-    onSuccess: (res, sessionId) => {
+-      noteGuestCredential(buildCartScopeKey(qrId, sessionId));
+-      setReplacementError(null);
+-      setReplacementRef(res.correlationRef);
+-    },
+-    onError: (err: Error) => {
+-      setReplacementError(err.message);
+-    },
++  const startMutation = useMutation({
++    mutationFn: (sessionId: string) =>
++      startOrdering(qc, { qrId, observedSessionId: sessionId, scopeKey: buildCartScopeKey(qrId, sessionId) }),
+   });
++  // What happened to one visit's request says nothing about the next.
++  const startError = startMutation.variables === observedSessionId ? (startMutation.error?.message ?? null) : null;
+ 
+   // Preserve M1 foundation/auth regression route probe without bypassing real QR resolution
+   if (isDemoShell) {
+@@ -366,6 +356,8 @@ export function GuestTablePage() {
+     tableInfo.sessionStatus === 'OPEN' &&
+     (!tableInfo.requiresReplacement || guestSession?.status === 'APPROVED');
+ 
++  const heldElsewhere = tableInfo.requiresReplacement && !hasPendingClaim(scopeKey);
++
+   const cartItemCount = cartLines.reduce((sum, l) => sum + l.quantity, 0);
+   const cartSubtotalMinor = cartLines.reduce(
+     (sum, l) => sum + BigInt(l.unitPriceMinor) * BigInt(l.quantity),
+@@ -462,30 +454,32 @@ export function GuestTablePage() {
+             />
+           )}
+ 
+-          {tableInfo.hasActiveSession && tableInfo.requiresReplacement && tableInfo.observedSessionId && guestSession?.status !== 'APPROVED' && (
++          {observedSessionId && tableInfo.sessionStatus === 'OPEN' && !isClosing && guestSession?.status !== 'APPROVED' && (heldElsewhere || !guestSession) && (
+             <Panel>
+               <p className="text-xs" style={{ color: 'var(--df-text-secondary)' }}>
+-                Another browser is currently approved for ordering at this table.
++                {heldElsewhere
++                  ? 'Another browser is currently approved for ordering at this table. You can still browse the menu. To order from this phone instead, please ask your waiter.'
++                  : 'To order from this phone, press Start Ordering. One phone orders for the whole table, and our team confirms every order.'}
+               </p>
+-              {replacementRef ? (
+-                <div className="mt-2">
+-                  <StateBanner
+-                    tone="info"
+-                    message={`Replacement reference: ${replacementRef}. Show this code to your waiter at the table.`}
+-                  />
+-                </div>
+-              ) : (
+-                <div className="mt-2 space-y-2">
+-                  {replacementError && <StateBanner tone="danger" message={replacementError} />}
++              <div className="mt-2 space-y-2">
++                {startError && <StateBanner tone="danger" message={startError} />}
++                {heldElsewhere ? (
+                   <Button
+                     variant="secondary"
+-                    disabled={replacementMut.isPending}
+-                    onClick={() => replacementMut.mutate(tableInfo.observedSessionId!)}
++                    onClick={() => {
++                      startMutation.reset();
++                      void qc.invalidateQueries({ queryKey: ['guest', 'table', qrId] });
++                      void qc.invalidateQueries({ queryKey: ['guest', 'session'] });
++                    }}
+                   >
+-                    {replacementMut.isPending ? 'Requesting...' : 'Request device replacement'}
++                    Check again
+                   </Button>
+-                </div>
+-              )}
++                ) : (
++                  <Button disabled={startMutation.isPending} onClick={() => startMutation.mutate(observedSessionId)}>
++                    {startMutation.isPending ? 'Starting...' : 'Start Ordering'}
++                  </Button>
++                )}
++              </div>
+             </Panel>
+           )}
+         </div>
+@@ -750,6 +744,7 @@ export function GuestTablePage() {
+           scopeKey={scopeKey}
+           guestSession={guestSession}
+           menuItems={allItems}
++          start={{ run: () => startMutation.mutate(observedSessionId), pending: startMutation.isPending, error: startError }}
+           onClose={() => setCartOpen(false)}
+           onEditLine={(line) => {
+             const found = allItems.find((m) => m.id === line.menuItemId);
+diff --git a/apps/guest/src/features/orders/GuestOrdersView.tsx b/apps/guest/src/features/orders/GuestOrdersView.tsx
+index 4c4badf..dc65072 100644
+--- a/apps/guest/src/features/orders/GuestOrdersView.tsx
++++ b/apps/guest/src/features/orders/GuestOrdersView.tsx
+@@ -106,7 +106,7 @@ export function GuestOrdersView({
+           <div className="space-y-2">
+             <StateBanner
+               tone="info"
+-              message="No active order verification on this browser yet. Add dishes to your cart and submit your order to begin."
++              message="This phone is not ordering for the table yet. Press Start Ordering above, or ask your waiter if another phone already is."
+             />
+             <Button variant="secondary" onClick={onRecoverSession}>
+               Check for existing browser session
+diff --git a/apps/guest/src/features/service/GuestServiceView.tsx b/apps/guest/src/features/service/GuestServiceView.tsx
+index 96f4a5c..50ca4c0 100644
+--- a/apps/guest/src/features/service/GuestServiceView.tsx
++++ b/apps/guest/src/features/service/GuestServiceView.tsx
+@@ -81,7 +81,7 @@ export function GuestServiceView({
+       <Panel>
+         <StateBanner
+           tone="info"
+-          message="Table service requests (water, napkins, waiter assistance, and bill) become available once your table access is verified by a waiter."
++          message="Table service requests (water, napkins, waiter assistance, and bill) become available on the phone that orders for your table."
+         />
+       </Panel>
+     );
+diff --git a/packages/api-client/src/client/api-client.ts b/packages/api-client/src/client/api-client.ts
+index de8b4c2..a213f34 100644
+--- a/packages/api-client/src/client/api-client.ts
++++ b/packages/api-client/src/client/api-client.ts
+@@ -66,6 +66,8 @@ import type {
+   OrderDto,
+   OrderQuotationDto,
+   GuestAddressDto,
++  GuestClaimInput,
++  GuestClaimResponseDto,
+   PublicMenuResponseDto,
+   PublicTableResolutionDto,
+   ReadyItemsResponseDto,
+@@ -350,6 +352,14 @@ export class DineFlowApiClient {
+     });
+   }
+ 
++  claimGuest(input: GuestClaimInput, csrfToken: string): Promise<GuestClaimResponseDto> {
++    return this.request('/guest/sessions/claim', {
++      method: 'POST',
++      headers: { 'x-csrf-token': csrfToken },
++      body: JSON.stringify(input),
++    });
++  }
++
+   requestGuestReplacement(
+     input: GuestReplacementRequestInput,
+     csrfToken: string,
+diff --git a/packages/contracts/src/sessions/index.ts b/packages/contracts/src/sessions/index.ts
+index db39583..8a8384f 100644
+--- a/packages/contracts/src/sessions/index.ts
++++ b/packages/contracts/src/sessions/index.ts
+@@ -43,6 +43,23 @@ export const guestBootstrapSchema = z
+   .strict();
+ export type GuestBootstrapInput = z.infer<typeof guestBootstrapSchema>;
+ 
++/** Sent only when the guest presses Start Ordering: the first browser to do so becomes the visit's one ordering device. */
++export const guestClaimSchema = z
++  .object({
++    qrId: z.string().trim().min(1).max(120),
++    observedSessionId: z.string().uuid(),
++  })
++  .strict();
++export type GuestClaimInput = z.infer<typeof guestClaimSchema>;
++
++export interface GuestClaimResponseDto {
++  status: 'APPROVED';
++  expiresAt: string;
++  sessionStatus: DiningSessionStatusDto;
++  observedSessionId: string;
++  csrfToken: string;
++}
++
+ export const guestReplacementRequestSchema = z
+   .object({
+     qrId: z.string().trim().min(1).max(120),
+@@ -141,6 +158,7 @@ export interface PublicTableResolutionDto {
+   hasActiveSession: boolean;
+   sessionStatus: DiningSessionStatusDto | null;
+   canBrowseMenu: boolean;
++  /** Another device holds this visit, or held it and was not released by staff after expiring. */
+   requiresReplacement: boolean;
+   observedSessionId: string | null;
+   taxPolicy: {

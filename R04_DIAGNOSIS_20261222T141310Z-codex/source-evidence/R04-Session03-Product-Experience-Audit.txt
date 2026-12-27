@@ -1,0 +1,24 @@
+R04 Session 03 — Product Experience Audit
+22 Dec 2026 | 13:40–13:47 UTC | http://127.0.0.1:8090 only
+
+SUMMARY
+Preflight passed: landing reported API Ready / DB up; readiness endpoint returned ready and database up. The main issues are missing tablet Requests navigation, squeezed guest cards and cart keyboard behavior.
+
+FINDINGS
+W-01 HIGH — Waiter, 768 × 844. Expected: Requests and its count are reachable. Actual: desktop sidebar and phone inline nav vanish; bottom bar has only Live floor, Orders, POS, Serving. Requests (1) exists at 390 and 1440. At 390 select it, then resize to 768: content remains but its entry and count disappear. After leaving, tested tablet nav offers no return path. Evidence: R04-waiter-floor-768.png.
+
+G-01 MEDIUM — Guest T5 menu, 768 × 844. Expected: dish names, prices and metadata fit. Actual: sidebar and two-column grid squeeze the image-bearing Vegetable Upma card; name and price collide and metadata wraps almost character by character. At 390 the single column fits. Evidence: R04-guest-menu-768.png.
+
+G-03 MEDIUM — Guest cart, 390 × 844. Expected: modal focus stays inside and Escape closes it. Actual: after Tab through X, quantity, Edit, Remove and Submit, the next Tab reaches browser chrome while the sheet remains. Escape with X focused does not dismiss it, although X works. Dish-detail Escape does close. Repro with a locally added item; it was removed, not submitted.
+
+G-02 LOW — Guest cart, 390 × 844: Edit and Remove are tiny, adjacent text actions; close and quantity controls are compact. Expected: easily distinguishable touch targets. This is a visual concern, not a measured target-size failure.
+
+M-01 LOW — Manager, 768 / 1440 × 844. Expected: role-accurate copy. Actual: Ananya Patel sees “Authenticated owner workspace” and configuration description, while manager navigation offers Billing & Checkout and M5/M6 placeholders, not owner configuration. Evidence: R04-manager-adjustments-768.png.
+
+COVERAGE — Responsive DevTools emulation, fit-to-window; dimensions are CSS pixels, not physical devices. Landing 1440 × 1070 and 390 × 844: clear status card, no overflow; small text links may be hard to hit. Full landing is explicitly deferred to P2, so absent role narrative / CTA is a placeholder observation, not a missing-feature failure. R04-landing-1440.png; R04-landing-390.png.
+
+Guest T5 390 / 768 × 844: menu, details and cart; unverified Orders, Service and Bill show explanatory blockers. Waiter 390 / 768: floor, T5 and serving, in owner-authorized context, not a separate waiter login. Kitchen 1024 / 1440: Dosa and Beverages stations, loading and empty columns; IDs and age are relatively small for distant viewing. R04-guest-detail-390.png; R04-kitchen-dosa-1440.png.
+
+Cashier /ops/cashier, manager and owner /ops/owner at 768 and 1440: read-only bill queues, T6 bill, T2 adjustment reasons, tables, catalog, stations and settings. Tablet bill detail has Back to queue; desktop is side-by-side. T5 empty bill explains blockers. M5/M6 are future placeholders, not failures. R04-cashier-bill-768.png; R04-owner-tables-768.png; R04-owner-settings-1440.png.
+
+LIMITS AND STATE — All non-landing viewports were 844px high. T5 was activated for this audit (2 guests, Rahul Verma) and remains OPEN / OCCUPIED, unverified. T1–T4 and T6 were not changed. No order, payment, kitchen transition, configuration edit or code change was made. Untested: verified/post-order guest screens, checkout/receipt, save outcomes, deliberate network errors, physical devices, screen reader and formal contrast/target-size measurement. Screenshots are alongside this report in the Skydive folder.

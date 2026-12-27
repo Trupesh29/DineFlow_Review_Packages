@@ -1,0 +1,38 @@
+{
+  "runId": "20261216T132925Z-82f8d2d8",
+  "startedAt": "2026-12-16T13:29:25.156Z",
+  "gitSha": "efed3255781a48756105a2f8714785ba6f578c63",
+  "hostNode": "v24.13.1",
+  "patchedNode": null,
+  "pnpmVersion": "11.29.1",
+  "dockerVersion": "29.5.3",
+  "evidenceDir": "docs/evidence/verification-runs/M1/20261216T132925Z-82f8d2d8",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Preflight",
+      "status": "PASS",
+      "durationMs": 1838
+    },
+    {
+      "stage": 2,
+      "name": "Node 24.24.0 Alpine",
+      "status": "FAIL",
+      "durationMs": 1810398,
+      "error": "Command failed: docker run --rm -v \"F:/DineFlow/.verification-cache/clean-src-20261216T132925Z-82f8d2d8:/src:ro\" -v \"F:/DineFlow/.verification-cache/pnpm-store:/pnpm-store\" -v \"F:/DineFlow/.verification-cache/pnpm-cache:/pnpm-cache\" node:24.24.0-alpine sh -lc \"cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test\""
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [],
+      "absentDatabases": []
+    }
+  },
+  "finalStatus": "FAIL",
+  "finishedAt": "2026-12-16T13:59:37.610Z"
+}

@@ -1,0 +1,1576 @@
+{
+  "L01": {
+    "preResolutionDetail": {
+      "sessionStatus": "CLOSING",
+      "billStatus": "DRAFT",
+      "totalMinor": "19950",
+      "billRequestStatus": "ACKNOWLEDGED",
+      "canFinalize": false,
+      "canBeginCheckout": true,
+      "blockers": [
+        "BILL_REQUEST_REQUIRES_CHECKOUT"
+      ]
+    },
+    "directFinalize": {
+      "status": 409,
+      "code": "BILL_REQUEST_REQUIRES_CHECKOUT",
+      "requestId": "4932e00d-4c0c-40e3-8393-45cb72a7a3a2",
+      "blockers": [
+        "BILL_REQUEST_REQUIRES_CHECKOUT"
+      ],
+      "before": {
+        "session": "CLOSING/-/v2",
+        "table": "OCCUPIED",
+        "bill": "DRAFT/19000/0/475/475/19950/v2",
+        "revisions": 0,
+        "revisionTotals": "",
+        "payments": "",
+        "receipts": 0,
+        "requests": "WATER:COMPLETED,BILL:ACKNOWLEDGED",
+        "auditRows": 22,
+        "events": 16
+      },
+      "after": {
+        "session": "CLOSING/-/v2",
+        "table": "OCCUPIED",
+        "bill": "DRAFT/19000/0/475/475/19950/v2",
+        "revisions": 0,
+        "revisionTotals": "",
+        "payments": "",
+        "receipts": 0,
+        "requests": "WATER:COMPLETED,BILL:ACKNOWLEDGED",
+        "auditRows": 22,
+        "events": 16
+      },
+      "unchanged": true
+    },
+    "closeWhileRequestActive": {
+      "status": 409,
+      "code": "OPEN_OPERATIONS_REMAIN",
+      "message": "Resolve or cancel pending orders, active kitchen tasks, and open service requests before UNPAID_EXCEPTION closure. Remaining: 1 open bill request. A bill request is completed by Begin checkout in Billing.",
+      "details": {
+        "blockers": [
+          {
+            "code": "ACTIVE_SERVICE_REQUESTS",
+            "count": 1,
+            "byType": {
+              "BILL": 1
+            }
+          }
+        ]
+      }
+    },
+    "uiPath": {
+      "blockerText": true,
+      "finalizeVisibleBefore": 0,
+      "beganCheckout": true,
+      "finalized": true
+    },
+    "final": {
+      "settle": 201,
+      "duplicateSettle": 409,
+      "dupCode": "BILL_ALREADY_SETTLED",
+      "close": 200,
+      "table": "AVAILABLE",
+      "oldGuestBill": 401,
+      "financial": {
+        "session": "CLOSED/SETTLED/v3",
+        "table": "AVAILABLE",
+        "bill": "SETTLED/19000/0/475/475/19950/v4",
+        "revisions": 1,
+        "revisionTotals": "CURRENT:19950",
+        "payments": "EFFECTIVE:CASH:19950",
+        "receipts": 1,
+        "requests": "WATER:COMPLETED,BILL:COMPLETED",
+        "auditRows": 28,
+        "events": 23
+      }
+    },
+    "consoleErrors": [
+      {
+        "label": "cashier",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:8096/ops/login"
+      }
+    ],
+    "failures": []
+  },
+  "FIN-01": {
+    "result": {
+      "finalize": [
+        409,
+        "EMPTY_OR_ZERO_TOTAL_BILL"
+      ],
+      "payment": [
+        409,
+        "BILL_NOT_FINALIZED"
+      ],
+      "closeWithoutDeparture": 400,
+      "close": [
+        200,
+        "NO_CHARGE"
+      ],
+      "table": "AVAILABLE",
+      "oldGuestBill": 401,
+      "financial": {
+        "session": "CLOSED/NO_CHARGE/v2",
+        "table": "AVAILABLE",
+        "bill": "DRAFT/19000/19000/0/0/0/v4",
+        "revisions": 0,
+        "revisionTotals": "",
+        "payments": "",
+        "receipts": 0,
+        "requests": "",
+        "auditRows": 41,
+        "events": 38
+      }
+    }
+  },
+  "console": {
+    "listenerControlCaptured": true,
+    "allErrors": [
+      {
+        "label": "status-owner",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:8096/ops/login"
+      },
+      {
+        "label": "status-waiter",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "url": "http://127.0.0.1:8096/ops/login"
+      }
+    ]
+  },
+  "W01": {
+    "openRequestsBefore": "1",
+    "resizeFromRequests": {
+      "stillActiveAfterResize": "page",
+      "navigatedAwayAndBack": true
+    },
+    "perWidth": {
+      "320": {
+        "navKind": "bottom",
+        "count": 5,
+        "labels": [
+          "Live floor",
+          "Orders",
+          "POS",
+          "Serving",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "44.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 657,
+          "navTop": 783
+        }
+      },
+      "390": {
+        "navKind": "bottom",
+        "count": 5,
+        "labels": [
+          "Live floor",
+          "Orders",
+          "POS",
+          "Serving",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "44.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 589,
+          "navTop": 783
+        }
+      },
+      "767": {
+        "navKind": "bottom",
+        "count": 5,
+        "labels": [
+          "Live floor",
+          "Orders",
+          "POS",
+          "Serving",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "44.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 435,
+          "navTop": 783
+        }
+      },
+      "768": {
+        "navKind": "bottom",
+        "count": 5,
+        "labels": [
+          "Live floor",
+          "Orders",
+          "POS",
+          "Serving",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "44.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 379,
+          "navTop": 783
+        }
+      },
+      "769": {
+        "navKind": "bottom",
+        "count": 5,
+        "labels": [
+          "Live floor",
+          "Orders",
+          "POS",
+          "Serving",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "44.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 379,
+          "navTop": 783
+        }
+      },
+      "1023": {
+        "navKind": "bottom",
+        "count": 5,
+        "labels": [
+          "Live floor",
+          "Orders",
+          "POS",
+          "Serving",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "44.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 379,
+          "navTop": 783
+        }
+      },
+      "1024": {
+        "navKind": "sidebar",
+        "count": 5,
+        "labels": [
+          "Live floorM2B",
+          "OrdersM2C",
+          "POSM2C",
+          "ServingM2D",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "36.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 379,
+          "navTop": 844
+        }
+      },
+      "1440": {
+        "navKind": "sidebar",
+        "count": 5,
+        "labels": [
+          "Live floorM2B",
+          "OrdersM2C",
+          "POSM2C",
+          "ServingM2D",
+          "Requests (1)"
+        ],
+        "requestsCurrent": "page",
+        "minTarget": "36.0",
+        "overlap": false,
+        "offscreen": false,
+        "docOverflow": false,
+        "keyboard": true,
+        "occlusion": {
+          "contentBottom": 379,
+          "navTop": 844
+        }
+      }
+    },
+    "otherRoles768": {
+      "owner@ramanam.demo": [
+        "Tables & QR",
+        "Menu catalog",
+        "Stations & Staff",
+        "Settings & Audit",
+        "Billing & Checkout"
+      ],
+      "manager@ramanam.demo": [
+        "Billing & Checkout"
+      ],
+      "cashier@ramanam.demo": [],
+      "kitchen@ramanam.demo": []
+    }
+  },
+  "ui": {
+    "failures-w01": [],
+    "failures-g01": [],
+    "failures-g03": [],
+    "failures-k01-m01-status-owner-guest": [
+      "STATUS-01 OCCUPIED present in both"
+    ],
+    "failures-status": []
+  },
+  "G01": {
+    "soldOutToggle": {
+      "item": "Coconut Twister",
+      "status": 200
+    },
+    "perWidth": {
+      "320": {
+        "splitWords": [],
+        "columns": 1,
+        "cards": 106,
+        "minTextWidth": 96,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 254,
+          "textW": 96,
+          "nameLines": 2,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 3,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 254,
+            "textW": 96,
+            "nameLines": 2,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 254,
+            "textW": 170,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 254,
+            "textW": 170,
+            "nameLines": 2,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 254,
+            "textW": 208,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 254,
+            "textW": 133,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      },
+      "390": {
+        "splitWords": [],
+        "columns": 1,
+        "cards": 106,
+        "minTextWidth": 166,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 324,
+          "textW": 166,
+          "nameLines": 1,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 2,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 324,
+            "textW": 166,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 324,
+            "textW": 240,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 324,
+            "textW": 240,
+            "nameLines": 2,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 324,
+            "textW": 278,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 324,
+            "textW": 203,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      },
+      "767": {
+        "splitWords": [],
+        "columns": 1,
+        "cards": 106,
+        "minTextWidth": 491,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 669,
+          "textW": 491,
+          "nameLines": 1,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 1,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 669,
+            "textW": 491,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 669,
+            "textW": 583,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 669,
+            "textW": 583,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 669,
+            "textW": 621,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 669,
+            "textW": 528,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      },
+      "768": {
+        "splitWords": [],
+        "columns": 1,
+        "cards": 106,
+        "minTextWidth": 248,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 426,
+          "textW": 248,
+          "nameLines": 1,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 2,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 426,
+            "textW": 248,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 426,
+            "textW": 340,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 426,
+            "textW": 340,
+            "nameLines": 2,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 426,
+            "textW": 378,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 426,
+            "textW": 285,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      },
+      "769": {
+        "splitWords": [],
+        "columns": 1,
+        "cards": 106,
+        "minTextWidth": 249,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 427,
+          "textW": 249,
+          "nameLines": 1,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 2,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 427,
+            "textW": 249,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 427,
+            "textW": 341,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 427,
+            "textW": 341,
+            "nameLines": 2,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 427,
+            "textW": 379,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 427,
+            "textW": 286,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      },
+      "1024": {
+        "splitWords": [],
+        "columns": 1,
+        "cards": 106,
+        "minTextWidth": 504,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 682,
+          "textW": 504,
+          "nameLines": 1,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 1,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 682,
+            "textW": 504,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 682,
+            "textW": 596,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 682,
+            "textW": 596,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 682,
+            "textW": 634,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 682,
+            "textW": 541,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      },
+      "1440": {
+        "splitWords": [],
+        "columns": 2,
+        "cards": 106,
+        "minTextWidth": 156,
+        "narrowest": {
+          "name": "Vegetable Upma",
+          "image": true,
+          "priceText": "₹130+ Add",
+          "soldOut": false,
+          "cardW": 334,
+          "textW": 156,
+          "nameLines": 1,
+          "overlap": false,
+          "outside": false
+        },
+        "anyOverlap": false,
+        "anyOutside": false,
+        "docOverflow": false,
+        "maxNameLines": 2,
+        "cases": {
+          "image": {
+            "name": "Vegetable Upma",
+            "image": true,
+            "priceText": "₹130+ Add",
+            "soldOut": false,
+            "cardW": 334,
+            "textW": 156,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "noImage": {
+            "name": "Rasam",
+            "image": false,
+            "priceText": "₹160+ Add",
+            "soldOut": false,
+            "cardW": 334,
+            "textW": 248,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "longest": {
+            "name": "Fresh Fruit Juice (Mosambi/Pineapple/Orange)",
+            "image": false,
+            "priceText": "₹140+ Add",
+            "soldOut": false,
+            "cardW": 334,
+            "textW": 248,
+            "nameLines": 2,
+            "overlap": false,
+            "outside": false
+          },
+          "priceRequired": {
+            "name": "Aerated Soft Drinks",
+            "image": false,
+            "priceText": "MRP",
+            "soldOut": false,
+            "cardW": 334,
+            "textW": 286,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          },
+          "soldOut": {
+            "name": "Coconut Twister",
+            "image": true,
+            "priceText": "₹150",
+            "soldOut": true,
+            "cardW": 334,
+            "textW": 193,
+            "nameLines": 1,
+            "overlap": false,
+            "outside": false
+          }
+        }
+      }
+    },
+    "soldOutRestore": 200
+  },
+  "G03": {
+    "perWidth": {
+      "390": {
+        "detailInitialFocus": {
+          "inside": true,
+          "active": "Close customization"
+        },
+        "detailLockOpen": {
+          "overflow": "hidden",
+          "inert": 1,
+          "dialogs": 1,
+          "activeConnected": true,
+          "active": "✕"
+        },
+        "detailEscapeReturn": "Customize and add Plain Dosa",
+        "detailLockClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "+ Add"
+        },
+        "cartInitialFocus": {
+          "inside": true,
+          "active": "Close cart"
+        },
+        "cartLockOpen": {
+          "overflow": "hidden",
+          "inert": 2,
+          "dialogs": 1,
+          "activeConnected": true,
+          "active": "✕"
+        },
+        "tabContained": true,
+        "shiftTabContained": true,
+        "escapeFromEach": {
+          "Close cart": true,
+          "Decrease quantity of Plain Dosa": true,
+          "Increase quantity of Plain Dosa": true,
+          "Edit": true,
+          "Remove": true,
+          "Submit order · ₹136.50": true
+        },
+        "editTransition": {
+          "focus": {
+            "inside": true,
+            "active": "Close customization"
+          },
+          "lock": {
+            "overflow": "hidden",
+            "inert": 2,
+            "dialogs": 1,
+            "activeConnected": true,
+            "active": "✕"
+          }
+        },
+        "editClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "View cart & submit"
+        },
+        "errorState": {
+          "focus": {
+            "inside": true,
+            "active": "Close cart"
+          }
+        },
+        "errorClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "View cart & submit"
+        },
+        "afterSubmit": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "WELCOME TORamanamAuthentic South IndianT"
+        }
+      },
+      "768": {
+        "detailInitialFocus": {
+          "inside": true,
+          "active": "Close customization"
+        },
+        "detailLockOpen": {
+          "overflow": "hidden",
+          "inert": 1,
+          "dialogs": 1,
+          "activeConnected": true,
+          "active": "✕"
+        },
+        "detailEscapeReturn": "Customize and add Plain Dosa",
+        "detailLockClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "+ Add"
+        },
+        "cartInitialFocus": {
+          "inside": true,
+          "active": "Close cart"
+        },
+        "cartLockOpen": {
+          "overflow": "hidden",
+          "inert": 2,
+          "dialogs": 1,
+          "activeConnected": true,
+          "active": "✕"
+        },
+        "tabContained": true,
+        "shiftTabContained": true,
+        "escapeFromEach": {
+          "Close cart": true,
+          "Decrease quantity of Plain Dosa": true,
+          "Increase quantity of Plain Dosa": true,
+          "Edit": true,
+          "Remove": true,
+          "Submit order · ₹136.50": true
+        },
+        "editTransition": {
+          "focus": {
+            "inside": true,
+            "active": "Close customization"
+          },
+          "lock": {
+            "overflow": "hidden",
+            "inert": 2,
+            "dialogs": 1,
+            "activeConnected": true,
+            "active": "✕"
+          }
+        },
+        "editClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "View cart & submit"
+        },
+        "errorState": {
+          "focus": {
+            "inside": true,
+            "active": "Close cart"
+          }
+        },
+        "errorClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "View cart & submit"
+        }
+      },
+      "1440": {
+        "detailInitialFocus": {
+          "inside": true,
+          "active": "Close customization"
+        },
+        "detailLockOpen": {
+          "overflow": "hidden",
+          "inert": 1,
+          "dialogs": 1,
+          "activeConnected": true,
+          "active": "✕"
+        },
+        "detailEscapeReturn": "Customize and add Plain Dosa",
+        "detailLockClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "+ Add"
+        },
+        "cartInitialFocus": {
+          "inside": true,
+          "active": "Close cart"
+        },
+        "cartLockOpen": {
+          "overflow": "hidden",
+          "inert": 2,
+          "dialogs": 1,
+          "activeConnected": true,
+          "active": "✕"
+        },
+        "tabContained": true,
+        "shiftTabContained": true,
+        "escapeFromEach": {
+          "Close cart": true,
+          "Decrease quantity of Plain Dosa": true,
+          "Increase quantity of Plain Dosa": true,
+          "Edit": true,
+          "Remove": true,
+          "Submit order · ₹136.50": true
+        },
+        "editTransition": {
+          "focus": {
+            "inside": true,
+            "active": "Close customization"
+          },
+          "lock": {
+            "overflow": "hidden",
+            "inert": 2,
+            "dialogs": 1,
+            "activeConnected": true,
+            "active": "✕"
+          }
+        },
+        "editClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "View cart & submit"
+        },
+        "errorState": {
+          "focus": {
+            "inside": true,
+            "active": "Close cart"
+          }
+        },
+        "errorClosed": {
+          "overflow": "",
+          "inert": 0,
+          "dialogs": 0,
+          "activeConnected": true,
+          "active": "View cart & submit"
+        }
+      }
+    }
+  },
+  "G02": {
+    "targets": {
+      "390": {
+        "close": {
+          "x": 338.5625,
+          "y": 396,
+          "w": 31.4,
+          "h": 28,
+          "cx": 354.28125,
+          "cy": 410,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "decrease": {
+          "x": 40,
+          "y": 509,
+          "w": 28,
+          "h": 28,
+          "cx": 54,
+          "cy": 523,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "increase": {
+          "x": 104,
+          "y": 509,
+          "w": 28,
+          "h": 28,
+          "cx": 118,
+          "cy": 523,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "edit": {
+          "x": 280.375,
+          "y": 515,
+          "w": 20.9,
+          "h": 16,
+          "cx": 290.8359375,
+          "cy": 523,
+          "size24": false,
+          "spacingException": true,
+          "pass": true
+        },
+        "remove": {
+          "x": 313.296875,
+          "y": 515,
+          "w": 43.7,
+          "h": 16,
+          "cx": 335.1484375,
+          "cy": 523,
+          "size24": false,
+          "spacingException": true,
+          "pass": true
+        }
+      },
+      "768": {
+        "close": {
+          "x": 588.5625,
+          "y": 220,
+          "w": 31.4,
+          "h": 28,
+          "cx": 604.28125,
+          "cy": 234,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "decrease": {
+          "x": 168,
+          "y": 333,
+          "w": 28,
+          "h": 28,
+          "cx": 182,
+          "cy": 347,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "increase": {
+          "x": 232,
+          "y": 333,
+          "w": 28,
+          "h": 28,
+          "cx": 246,
+          "cy": 347,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "edit": {
+          "x": 530.375,
+          "y": 339,
+          "w": 20.9,
+          "h": 16,
+          "cx": 540.8359375,
+          "cy": 347,
+          "size24": false,
+          "spacingException": true,
+          "pass": true
+        },
+        "remove": {
+          "x": 563.296875,
+          "y": 339,
+          "w": 43.7,
+          "h": 16,
+          "cx": 585.1484375,
+          "cy": 347,
+          "size24": false,
+          "spacingException": true,
+          "pass": true
+        }
+      },
+      "1440": {
+        "close": {
+          "x": 924.5625,
+          "y": 220,
+          "w": 31.4,
+          "h": 28,
+          "cx": 940.28125,
+          "cy": 234,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "decrease": {
+          "x": 504,
+          "y": 333,
+          "w": 28,
+          "h": 28,
+          "cx": 518,
+          "cy": 347,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "increase": {
+          "x": 568,
+          "y": 333,
+          "w": 28,
+          "h": 28,
+          "cx": 582,
+          "cy": 347,
+          "size24": true,
+          "spacingException": false,
+          "pass": true
+        },
+        "edit": {
+          "x": 866.375,
+          "y": 339,
+          "w": 20.9,
+          "h": 16,
+          "cx": 876.8359375,
+          "cy": 347,
+          "size24": false,
+          "spacingException": true,
+          "pass": true
+        },
+        "remove": {
+          "x": 899.296875,
+          "y": 339,
+          "w": 43.7,
+          "h": 16,
+          "cx": 921.1484375,
+          "cy": 347,
+          "size24": false,
+          "spacingException": true,
+          "pass": true
+        }
+      }
+    }
+  },
+  "K01": {
+    "results": {
+      "first-login-kitchen": {
+        "pillSequence": [
+          "Verifying",
+          "Authorized"
+        ],
+        "banner": "Authenticated kitchen workspace · Station: Beverages",
+        "emptyPanel": false,
+        "consoleErrors": []
+      },
+      "first-login-dosa-chef": {
+        "pillSequence": [
+          "Verifying",
+          "Authorized"
+        ],
+        "banner": "Authenticated kitchen workspace · Station: Dosa | Loading station tickets...",
+        "emptyPanel": false,
+        "consoleErrors": []
+      },
+      "slow-stations": {
+        "pillSequence": [
+          "Verifying",
+          "Authorized"
+        ],
+        "banner": "Authenticated kitchen workspace · Station: Beverages",
+        "emptyPanel": false,
+        "consoleErrors": []
+      },
+      "empty-assignment-simulated": {
+        "pillSequence": [
+          "Verifying"
+        ],
+        "banner": "No active kitchen station is assigned to your account.",
+        "emptyPanel": true,
+        "consoleErrors": []
+      },
+      "genuine-denial-simulated": {
+        "pillSequence": [
+          "Verifying",
+          "Denied"
+        ],
+        "banner": "Missing kitchen permission.",
+        "emptyPanel": false,
+        "consoleErrors": [
+          {
+            "label": "k01-genuine-denial-simulated",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          },
+          {
+            "label": "k01-genuine-denial-simulated",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          },
+          {
+            "label": "k01-genuine-denial-simulated",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          },
+          {
+            "label": "k01-genuine-denial-simulated",
+            "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          }
+        ]
+      },
+      "server-error-simulated": {
+        "pillSequence": [
+          "Verifying",
+          "Error"
+        ],
+        "banner": "Could not load kitchen stations: Simulated outage",
+        "emptyPanel": false,
+        "consoleErrors": [
+          {
+            "label": "k01-server-error-simulated",
+            "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          },
+          {
+            "label": "k01-server-error-simulated",
+            "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          },
+          {
+            "label": "k01-server-error-simulated",
+            "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          },
+          {
+            "label": "k01-server-error-simulated",
+            "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+            "url": "http://127.0.0.1:8096/ops/kitchen"
+          }
+        ]
+      },
+      "role-switch": {
+        "pillSequence": [
+          "Verifying",
+          "Authorized"
+        ],
+        "consoleErrors": [
+          {
+            "label": "k01-role-switch",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+            "url": "http://127.0.0.1:8096/ops/login"
+          },
+          {
+            "label": "k01-role-switch",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+            "url": "http://127.0.0.1:8096/ops/login"
+          },
+          {
+            "label": "k01-role-switch",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+            "url": "http://127.0.0.1:8096/ops/login"
+          },
+          {
+            "label": "k01-role-switch",
+            "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+            "url": "http://127.0.0.1:8096/ops/login"
+          }
+        ]
+      },
+      "directProbe": {
+        "other": 403,
+        "own": 200
+      }
+    }
+  },
+  "M01": {
+    "results": {
+      "manager": {
+        "title": "Ramanam · Manager workspace · DineFlow",
+        "header": "Ramanam · Manager workspace",
+        "banner": "Authenticated manager workspace · Actor verified by server",
+        "subtitle": "Ramanam management · Billing oversight, checkout exceptions and settlement authority. Restaurant configuration requires the Owner role."
+      },
+      "owner": {
+        "title": "Ramanam · Owner & Manager workspace · DineFlow",
+        "header": "Ramanam · Owner & Manager workspace",
+        "banner": "Authenticated owner workspace · Actor verified by server",
+        "subtitle": "Ramanam configuration · Tables, menu catalog, kitchen stations, and billing settings."
+      },
+      "api": {
+        "managerAdminConfig": 403,
+        "managerBilling": 200,
+        "ownerAdminConfig": 200
+      }
+    }
+  },
+  "STATUS-01": {
+    "pills": {
+      "owner": {
+        "AVAILABLE": {
+          "color": "rgb(64, 91, 67)",
+          "bg": "rgb(228, 237, 229)"
+        },
+        "OCCUPIED": {
+          "color": "rgb(128, 84, 20)",
+          "bg": "rgb(248, 236, 215)"
+        }
+      },
+      "waiter": {
+        "AVAILABLE": {
+          "color": "rgb(64, 91, 67)",
+          "bg": "rgb(228, 237, 229)"
+        },
+        "OCCUPIED": {
+          "color": "rgb(128, 84, 20)",
+          "bg": "rgb(248, 236, 215)"
+        }
+      }
+    }
+  },
+  "OWNER": {
+    "saveReload": {
+      "saveStatus": 200,
+      "shownAfterReload": "T8AVAILABLE6 seats",
+      "expected": "6 seats",
+      "restoreStatus": 200
+    }
+  },
+  "GUEST": {
+    "errorStates": {
+      "menuError-390": {
+        "overflow": false,
+        "text": "Your table is active. Explore our menu while our team assists you. | No dishes match your filter."
+      },
+      "console-390": 2,
+      "menuError-768": {
+        "overflow": false,
+        "text": "Your table is active. Explore our menu while our team assists you. | No dishes match your filter."
+      },
+      "console-768": 2,
+      "menuError-1440": {
+        "overflow": false,
+        "text": "Your table is active. Explore our menu while our team assists you. | No dishes match your filter."
+      },
+      "console-1440": 2
+    }
+  },
+  "KITCHEN-RT": {
+    "results": {
+      "table": "T2",
+      "sessionId": "ce6c3053-fe3d-47b9-a0c6-65cdc6324ef8",
+      "sec": {
+        "dosaReadsBeverages": 403,
+        "dosaListsBeveragesTasks": 403,
+        "dosaStartsBeveragesTask": 403,
+        "kitchenStartsDosaTask": 403,
+        "dosaReadsOwn": 200,
+        "managerReadsDosa": 200,
+        "managerReadsBeverages": 200,
+        "kitchenStartsBeverages": 201,
+        "dosaStartsDosa": 201
+      },
+      "latencyMs": {
+        "managerBev": 0,
+        "managerDosa": 52,
+        "kitchenBev": 0,
+        "dosaDosa": 0
+      },
+      "leak": {
+        "dosaSawOtherStationTasks": [],
+        "kitchenSawDosaTasks": []
+      },
+      "reconnect": {
+        "readyStatus": 201,
+        "reconnectMs": 24,
+        "convergenceMs": 53,
+        "resyncStatus": 200,
+        "taskStatusAfter": "READY"
+      },
+      "eventCounts": {
+        "dosa": 3,
+        "kitchen": 3,
+        "manager": 7
+      }
+    }
+  },
+  "DATA": {
+    "results": {
+      "roster": [
+        "cashier@ramanam.demo|CASHIER|true",
+        "kitchen-dosa@ramanam.demo|KITCHEN|true",
+        "kitchen@ramanam.demo|KITCHEN|true",
+        "manager@ramanam.demo|MANAGER|true",
+        "owner@ramanam.demo|OWNER|true",
+        "waiter@ramanam.demo|WAITER|true"
+      ],
+      "menu": {
+        "seedCount": 106,
+        "dbCount": 106,
+        "missing": [],
+        "extra": [],
+        "saffron": "0"
+      },
+      "invalidLogin": {
+        "status": 401,
+        "code": "INVALID_CREDENTIALS",
+        "requestId": "93d55434-2c71-45e7-9bef-1ee283296dee"
+      }
+    }
+  }
+}

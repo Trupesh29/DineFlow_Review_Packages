@@ -1,0 +1,15 @@
+FAIL fixture: T1 visit with accepted POS order {}
+PASS S1 manager sees private billing data before sign-out {"markers":["T1","136.50"]}
+PASS S1 logout POST succeeds {"m":"POST","p":"/api/v1/auth/logout","start":3011,"end":3036,"status":204}
+PASS S1 reaches /login; no private data left in the DOM {"billMarkers":["136.50"],"leftover":[]}
+PASS S1 no protected 2xx response for a request started after logout completed []
+PASS S1 no retry loop: no protected request starts >1s after reaching /login []
+PASS S1 401 count is bounded (<= 4) and classified [{"p":"/api/v1/auth/me","start":3029,"end":3048,"vsLogoutEnd":-7},{"p":"/api/v1/billing/bills","start":3030,"end":3050,"vsLogoutEnd":-6}]
+PASS S1 no uncaught page exception [{"at":83,"console":"Failed to load resource: the server responded with a status of 401 (Unauthorized)"},{"at":3048,"console":"Failed to load resource: the server responded with a status of 401 (Unauthorized)"},{"at":3050,"console":"Failed to load resource: the server responded with a status of 401 (Unauthorized)"}]
+PASS S1 browser Back after sign-out shows no private data and gets no protected 2xx {"url":"about:blank","backReqs":[]}
+PASS S2 delayed 200 billing response (server answered before logout) delivered after sign-out does not reappear {"heldStatuses":[200,401],"held":2,"onLogin":true,"leaked":[]}
+PASS S2 kitchen account after manager sign-out: no manager billing data shown, no billing read {"billingCalls":[]}
+PASS S2 kitchen cannot open the owner/manager workspace {"url":"http://127.0.0.1:8128/ops/forbidden"}
+PASS S2 cashier: no stale billing data before its own read completes; fresh data afterwards {"cashierHeld":true,"staleShown":[],"fresh":true}
+PASS S2 no uncaught page exception []
+PASS S3 old manager cookie is refused after logout (no authorization weakening) {"before":200,"logout":204,"replayBills":401,"replayMe":401}

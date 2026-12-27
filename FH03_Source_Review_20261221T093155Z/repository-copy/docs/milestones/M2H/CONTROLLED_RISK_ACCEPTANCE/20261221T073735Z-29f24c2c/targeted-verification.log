@@ -1,0 +1,82 @@
+$ node scripts/verification/verify-m2.mjs --profile targeted --domain verification_integrity
+warning: in the working copy of 'apps/api/src/common/middleware/request-id.middleware.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/milestones/M2H/requirements-registry.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'infrastructure/verification/nginx-http.conf.template', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verification/m2g/actor-diagnostics.test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verification/m2g/verify-m2g-env.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verification/m2g/verify-m2g-scenario.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verification/m2h/requirements-registry.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/verification/verify-m2.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/m2g/actors/actor-harness.ts', LF will be replaced by CRLF the next time Git touches it
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/*.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/harness-safety.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (5.0864ms)
+✔ test configuration never inherits the persistent development database URL (1.7313ms)
+✔ production configuration is never supplemented from the local env file (1.8475ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (53.8436ms)
+✔ normalizes /ops to the operations base path (13.8298ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (1.2968ms)
+✔ seed wrapper propagates a child failure exit code (0.9702ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.3833
+(node:23156) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (2.2951ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.6614ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (1.7663ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.7579ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (4.2147ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (5.9759ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.5781ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.7333ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (1.3722ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.5872ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (2341.992ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (3927.8095ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (150530.9374ms)
+(node:70972) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/DineFlow/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to F:\DineFlow\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (1.1577ms)
+✔ report directory is required, owned, canonical and paired with screenshots (34.7218ms)
+✔ verification proxy capture retains upstream diagnostics and removes query and credential values (8.1068ms)
+✔ valid observed report contracts and post-cleanup finalization (25.5967ms)
+✔ missing, malformed and incomplete reports fail closed (16.8617ms)
+✔ console error and missing checkpoint fail closed (18.5776ms)
+✔ cleanup failure cannot finalize PASS (9.8659ms)
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (4.5929ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.0309ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (2259.1675ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-zyJyeC\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (112.0922ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (3.3955ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (1.1183ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (1.8121ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (1.6512ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (0.5616ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (4.137ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (16.3478ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (2.6769ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (2076.3686ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (115.7752ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (1.1847ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (424.2672ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156960.0152
+
+[verify:m2] Evidence: docs\evidence\verification-runs\M2\20261221T074740Z-e3b6d14a | Final Status: PASS

@@ -1,0 +1,4 @@
+# Failed attempts, kept
+- n1, n2 (three jobs in parallel) and n3 (alone): time limits of 5 s hit in guest-claim and reconciliation, no wrong answer. Between about 17:46 and 17:56 UTC every request on the machine took roughly ten times longer, also ones this work does not touch (accept 871 ms, normally 70 ms; opening a visit 499 ms, normally 43 ms). Control immediately afterwards: untouched CP04 copy 34/34 in 22 s; candidate reconciliation 6/6 in 8 s and CP04 6/6 in 8 s back to back (dev/control-*). Cause on the machine not identified. No time limit was raised.
+- harness-no-git: 3 of 109 failed because the scratch copy was no Git repository and had no .verification-cache folder; rerun after giving the copy both.
+- m2-specs-final/m2cr, first run: the spec accepts only a database named dineflow_verify_m2cr_...; my runner used another prefix. Runner corrected, spec unchanged, rerun.

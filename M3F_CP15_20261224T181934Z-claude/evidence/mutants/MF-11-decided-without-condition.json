@@ -1,0 +1,61 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t183754z_41eb450e",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 2,
+  "failed": 6,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-races.int.test.ts",
+   "startedAt": "2026-12-24T18:37:57.602Z",
+   "seconds": 17,
+   "exit": 1,
+   "passed": 2,
+   "failed": 6,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order accept before reject: the first counts, the second is told (four times)",
+     "message": "AssertionError: {\"id\":\"7f2a6f89-6f99-47f4-b2a3-3609a2dfcd61\",\"restaurantId\":\"fc0f9926-a4a3-4f98-a4e8-35b3f902bbdd\",\"sessionId\":\"22674254-596a-4ed1-a113-9ae259559684\",\"tableId\":\"985cbff5-bf69-48ef-8b37-05600c7d58a2\",\"tabl",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order reject before accept: the first counts, the second is told (four times)",
+     "message": "AssertionError: {\"id\":\"946ce207-265d-46b2-8a33-a29fd7bc3645\",\"restaurantId\":\"fc0f9926-a4a3-4f98-a4e8-35b3f902bbdd\",\"sessionId\":\"c2d5317a-9450-428a-aec7-44c6a18fd3d6\",\"tableId\":\"a0699cbb-6afc-464f-9193-9f5f2ad24fd6\",\"tabl",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order accept before withdraw: the first counts, the second is told (four times)",
+     "message": "AssertionError: {\"id\":\"3ebb3410-e126-4e2f-9309-5792c0531dda\",\"restaurantId\":\"fc0f9926-a4a3-4f98-a4e8-35b3f902bbdd\",\"sessionId\":\"f80db857-aa51-439b-9ce0-32327a876377\",\"tableId\":\"a40207c2-d68f-457a-8b00-8db1816c1f86\",\"tabl",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order withdraw before accept: the first counts, the second is told (four times)",
+     "message": "AssertionError: {\"id\":\"12738dcd-7024-4f21-a461-70d510f9d0b8\",\"restaurantId\":\"fc0f9926-a4a3-4f98-a4e8-35b3f902bbdd\",\"sessionId\":\"2da6b523-0ae0-4a21-b407-127030c97030\",\"tableId\":\"bccc6a49-4895-4e90-9808-56c21b4817f4\",\"tabl",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order reject before withdraw: the first counts, the second is told (four times)",
+     "message": "AssertionError: {\"id\":\"48a46369-bbb2-42e3-9fe4-080acb37c736\",\"restaurantId\":\"fc0f9926-a4a3-4f98-a4e8-35b3f902bbdd\",\"sessionId\":\"cb6e04aa-1de5-4673-a3e3-c343461728f2\",\"tableId\":\"6d8efe6c-222a-4cec-afb5-ef58b41ca4f2\",\"tabl",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-11 M3-S10: one decision on one order withdraw before reject: the first counts, the second is told (four times)",
+     "message": "AssertionError: {\"id\":\"c608f41d-e12d-4a06-880d-c71bc734a208\",\"restaurantId\":\"fc0f9926-a4a3-4f98-a4e8-35b3f902bbdd\",\"sessionId\":\"77c86b9d-7624-467b-98cf-019b5168a91c\",\"tableId\":\"47f655e3-d6d4-4f47-843f-3c83a1ef5d0e\",\"tabl",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

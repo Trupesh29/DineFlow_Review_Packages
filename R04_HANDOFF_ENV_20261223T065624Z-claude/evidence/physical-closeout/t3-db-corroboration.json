@@ -1,0 +1,86 @@
+{
+  "inspectedAt": "2026-12-23T13:50:00+05:30",
+  "database": "dineflow_verify_r04env_0656",
+  "role": "dineflow_r04env_rt (read-only transaction)",
+  "t3FirstVisit": {
+    "sessionId": "fb7c14db-72fd-4cef-97da-31d0118adc24",
+    "status": "CLOSED",
+    "closureOutcome": "SETTLED",
+    "guestCount": 2,
+    "openedAt": "2026-12-23T08:00:01.339Z",
+    "closedAt": "2026-12-23T08:12:31.443Z",
+    "guestCredential": {
+      "id": "07ab363d-7cc9-4ff3-8c52-038284874574",
+      "correlationRef": "DF-TTF6",
+      "status": "REVOKED",
+      "createdAt": "2026-12-23T08:00:50.279Z",
+      "revokedAt": "2026-12-23T08:12:31.443Z",
+      "revocationReason": "SESSION_CLOSED_SETTLED"
+    },
+    "order": {
+      "id": "199fa9b4-faaa-449c-85aa-196b6356cc00",
+      "displayNumber": "ORD-080050-250",
+      "source": "QR",
+      "decisionStatus": "ACCEPTED",
+      "item": "Plain Dosa",
+      "quantity": 1,
+      "station": "Dosa",
+      "taskId": "97eceaa0-5572-4bf5-a583-8028fb608ac5",
+      "taskStatus": "READY",
+      "servedAt": "2026-12-23T08:05:14.471Z"
+    },
+    "serviceRequests": [
+      {
+        "id": "a4879c58-11bf-4d50-bc42-ec0e60f0cdf1",
+        "type": "WATER",
+        "status": "COMPLETED",
+        "createdAt": "2026-12-23T08:01:57.365Z",
+        "completedAt": "2026-12-23T08:02:10.318Z"
+      },
+      {
+        "id": "75abcf07-f289-4948-a979-5d3c9643d927",
+        "type": "BILL",
+        "status": "COMPLETED",
+        "createdAt": "2026-12-23T08:05:48.109Z",
+        "completedAt": "2026-12-23T08:07:22.902Z"
+      }
+    ],
+    "billPaymentReceipt": {
+      "billId": "46969ac9-5260-4771-baf7-e471188525a4",
+      "billRevisionId": "f18aa594-a059-4169-859b-8e11823e3c5b",
+      "paymentId": "eb889a75-3133-4a76-9985-ec3abe9f3b70",
+      "paymentStatus": "EFFECTIVE",
+      "method": "CASH",
+      "amountMinor": 13650,
+      "cashTenderMinor": 15000,
+      "changeMinor": 1350,
+      "recordedAt": "2026-12-23T08:08:44.924Z",
+      "receiptId": "7b24b834-3048-4564-b12d-d2200eb3b14f",
+      "receiptNumber": "RCP-20261223-9E154B",
+      "subtotalMinor": "13000",
+      "cgstMinor": "325",
+      "sgstMinor": "325",
+      "totalMinor": "13650"
+    }
+  },
+  "t3SecondVisit": {
+    "sessionId": "7a41c2e7-ffaf-4ae3-ae6e-8648f90c45a2",
+    "status": "OPEN",
+    "guestCount": 2,
+    "openedAt": "2026-12-23T08:14:34.176Z",
+    "ordersCount": 0,
+    "guestCredentialsCount": 0,
+    "note": "Opening of 7a41c2e7 proves T3 transitioned through CLEANING -> AVAILABLE between 08:12:31Z and 08:14:34Z."
+  },
+  "globalPaymentsSummary": {
+    "effectivePayments": 2,
+    "distinctBills": 2,
+    "totalAmountMinor": 54600
+  },
+  "otherFixtures": {
+    "T2": "OCCUPIED (1 CLOSED SETTLED session + 1 OPEN session)",
+    "T4": "OCCUPIED (1 OPEN session)",
+    "T7": "OCCUPIED (1 OPEN session)",
+    "T1_T5_T6_T8": "AVAILABLE"
+  }
+}

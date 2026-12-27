@@ -1,0 +1,159 @@
+{
+ "notRun": "Belongs to a later checkpoint or the final run",
+ "ledger": {
+  "MF-01": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json; evidence/red-first/frozen.json",
+   "three runs; also five taken numbers in a row, sixth stored"
+  ],
+  "MF-02": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json",
+   "ten times each way in each of three runs; the overlap is proven by two waiting connections"
+  ],
+  "MF-03": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json; evidence/red-first/frozen.json",
+   "three runs"
+  ],
+  "MF-04": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json; evidence/red-first/frozen.json",
+   "exactly six attempts, whole tables compared; also failures at three later points"
+  ],
+  "MF-05": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json; evidence/int/green-1.json",
+   "ten times in each of three runs; m2e line 1067 now asks for both answers"
+  ],
+  "MF-06": [
+   "AUTHOR_VERIFIED",
+   "evidence/across-money.json",
+   "11 of 11, real frozen M3E build. Planned three repeats, run once after a tool fault"
+  ],
+  "MF-07": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json",
+   "three runs"
+  ],
+  "MF-08": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json",
+   "three runs"
+  ],
+  "MF-09": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json",
+   "ten each way, three runs: 60 races"
+  ],
+  "MF-10": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   "M3E evidence reused (60 races); the orders code is unchanged. Its file ran again as control"
+  ],
+  "MF-11": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json",
+   "six pairs, four times, three runs: 72 races, and cancelling"
+  ],
+  "MF-12": [
+   "AUTHOR_VERIFIED",
+   "evidence/checkout-payment-local/race/output.log; evidence/checkout-payment-local/late/output.log",
+   "three runs"
+  ],
+  "MF-13": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   "M3E evidence reused; its file ran again as control"
+  ],
+  "MF-14": [
+   "AUTHOR_VERIFIED",
+   "evidence/checkout-payment-local/turnover/output.log",
+   "four runs"
+  ],
+  "MF-39": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/oracle.json; evidence/essential-logs/financial.json",
+   "on the CP15 build; repeated in the final run"
+  ]
+ },
+ "controls": {
+  "MF-01": [
+   "AUTHOR_VERIFIED",
+   "evidence/red-first/frozen.json; evidence/mutants/mutants.json",
+   "frozen code, and one attempt only"
+  ],
+  "MF-02": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-03": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-04": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json; evidence/mutants-corrected/mutants.json",
+   "the first version broke every test, so it proved little; the second leaves one trace outside and is caught by the comparison"
+  ],
+  "MF-05": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-06": [
+   "AUTHOR_VERIFIED",
+   "evidence/control-renumber.json",
+   ""
+  ],
+  "MF-07": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-08": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-09": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-10": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-11": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-12": [
+   "AUTHOR_VERIFIED",
+   "evidence/checkout-payment-control-open/late/output.log; evidence/mutant-mf12.diff",
+   "built API, seen in the browser"
+  ],
+  "MF-13": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-14": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants-corrected-2/mutants.json",
+   "two earlier versions changed the wrong line and were missed; both are kept"
+  ]
+ },
+ "handoff": "Start with `receipt-number.ts`: the only place that stores a receipt. Budget as ordered: one attempt and five more.\n\nThe tests decide the three random bytes of a number, so the same file runs on the frozen code; there it fails with 500 in six places.\n\n`race-harness.ts` is test code outside the build. Its `whileHeld` waits until PostgreSQL itself reports the waiting connections; nothing sleeps.",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3F CP15: receipts, payments and races\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **F-NEW-08 is corrected in both places.** On the frozen code a taken receipt number ends in \"An unexpected error occurred\" (reproduced). Now the next number is tried, six attempts in all; then 503 and nothing is stored.\n- **No migration, no sequence, same format.** Old numbers stay. The frozen M3E build and the new one read and answer each other's receipts.\n- **M3F-N-04:** two equal requests at once both get the same receipt. The accepted test now asks for that. The code was already right.\n- **Races:** guest order against checkout, and accept, reject, withdraw and cancel against each other, each way round. The frozen code already held; it is now proven at the row lock.\n- **Money exact:** T1 to T8 on this build.\n\nResults: billing and race files green in three runs; browser tests three runs; units 78, 100, 135; harness 134.",
+  "SOURCE_DEPENDENCY_MAP.md": "# What changed and what depends on it\n\n| File | Change | Used by |\n|---|---|---|\n| `billing/receipt-number.ts` | New: number and insert | `settleBill`, `resolveUncertainty` |\n| `billing/billing.service.ts` | Both call it; the snapshot is made for the number really stored | Cashier, guest bill, receipts |\n| `testing/race-harness.ts` | New, tests only, excluded from the build | CP15 to CP17 tests |\n| `m2e.int.test.ts` | One stronger expectation | Gate |\n\nThe rule \"one receipt for each payment\" and all references stay in force and still fail loudly.",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | State |\n|---|---|\n| F-NEW-08 | Reproduced, corrected |\n| M3F-N-04 | Test strengthened; the source was right |\n| M3F-N-06, UTC day | Unchanged, backlog |\n\n## The 41 controls\n\nThe sealed review counts 41 but lists only totals. The sealed ledger names 35; five rows have \"-\", and one is counted without a name. The 35 are taken word for word. The other six are mine and are marked so in `MUTATION_LEDGER.csv`.\n\n## Attempts\n\nThe planning text said \"at most five times\" in one place and \"5 retries\" in another. Your order settles it: six attempts.\n\n## My own mistakes, kept as evidence\n\n- Two controls were badly built: one broke everything, one broke nothing. Corrected, the second twice.\n- A browser test read the database before the refusal had arrived. It now waits for the message.\n- The build comparison first compared the order of JSON fields, which PostgreSQL does not keep.",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R1. No format, date, sequence, tax or tender change. Guest and staff order code untouched.\n\nFree memory was between 0.9 and 1.7 GB, below the preferred 2 GB. Heavy steps ran one after another; no timeout was raised.\n\nReceipt numbers still have no order and may have gaps, as decided."
+ }
+}

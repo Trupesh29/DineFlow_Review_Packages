@@ -1,0 +1,205 @@
+[
+ {
+  "name": "no-station-check",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "edits": [
+   [
+    "      if (enforceStationScope) {\n        const assigned",
+    "      if (enforceStationScope && staff.id === '') {\n        const assigned"
+   ]
+  ],
+  "tests": [
+   "kitchen-availability"
+  ],
+  "expect": "every other sign-in is refused",
+  "failed": 2,
+  "passed": 8,
+  "by": [
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) M3-I-GST-06: every other sign-in is refused and leaves no trace",
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) an assignment taken away counts at once"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "list-of-all-stations",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "edits": [
+   [
+    "stationId: { in: staff.assignedStations.map((s) => s.id) }, archivedAt: null",
+    "archivedAt: null"
+   ]
+  ],
+  "tests": [
+   "kitchen-availability"
+  ],
+  "expect": "their own stations, all of them, and nothing else",
+  "failed": 2,
+  "passed": 8,
+  "by": [
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) a cook sees the dishes of their own stations, all of them, and nothing else",
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) M3-I-GST-06: every other sign-in is refused and leaves no trace"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "no-event",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "edits": [
+   [
+    "        payload: { stationIds: [updated.stationId] },",
+    "        payload: { stationIds: [] },"
+   ]
+  ],
+  "tests": [
+   "kitchen-availability"
+  ],
+  "expect": "open menus learn of it",
+  "failed": 1,
+  "passed": 9,
+  "by": [
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) M3-I-GST-06: open menus learn of it: every visit, the station, waiters and the owner; no other station, no other restaurant, and no detail"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "guests-not-told",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "edits": [
+   [
+    "      rooms.push(...visits.map((v) => `guest:session:${v.id}`));",
+    "      void visits;"
+   ]
+  ],
+  "tests": [
+   "kitchen-availability"
+  ],
+  "expect": "open menus learn of it",
+  "failed": 1,
+  "passed": 9,
+  "by": [
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) M3-I-GST-06: open menus learn of it: every visit, the station, waiters and the owner; no other station, no other restaurant, and no detail"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "every-station-told",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "edits": [
+   [
+    "      for (const sid of stationIds) rooms.push(`station:${sid}`);\n      rooms.push(\n        `restaurant:${ev.restaurantId}:role:WAITER`,",
+    "      rooms.push(\n        `restaurant:${ev.restaurantId}:staff`,"
+   ]
+  ],
+  "tests": [
+   "kitchen-availability"
+  ],
+  "expect": "open menus learn of it",
+  "failed": 1,
+  "passed": 9,
+  "by": [
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) M3-I-GST-06: open menus learn of it: every visit, the station, waiters and the owner; no other station, no other restaurant, and no detail"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "version-ignored",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "edits": [
+   [
+    "        where: { id: itemId, restaurantId: staff.restaurantId, version: input.expectedVersion },\n        data: { available",
+    "        where: { id: itemId, restaurantId: staff.restaurantId },\n        data: { available"
+   ]
+  ],
+  "tests": [
+   "kitchen-availability"
+  ],
+  "expect": "change it once",
+  "failed": 1,
+  "passed": 9,
+  "by": [
+   "M3D CP11 sold-out control of the kitchen (PostgreSQL integration) two cooks, or one pressing twice, change it once: the later one is told that it has changed"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "double-press",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/kitchen-menu"
+  ],
+  "file": "apps/operations/src/features/kitchen-menu/StationDishesPanel.tsx",
+  "edits": [
+   [
+    "if (sending.current.has(dish.id)) return;",
+    ""
+   ]
+  ],
+  "expect": "sends a press only once",
+  "failed": 2,
+  "by": [
+   "sends a press only once even before the screen has caught up 66ms",
+   "src/features/kitchen-menu/StationDishesPanel.test.tsx > sold-out control > sends a press only once even before the screen has caught up"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "shown-to-onlookers",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/kitchen-menu"
+  ],
+  "file": "apps/operations/src/workspaces/kitchen/KitchenWorkspace.tsx",
+  "edits": [
+   [
+    "user?.permissions.includes('kitchen:operate') && user.assignedStations.some((s) => s.id === activeStation.id) && ",
+    "user && "
+   ]
+  ],
+  "expect": "who only looks",
+  "failed": 2,
+  "by": [
+   "is not offered to who only looks: managers, owners, or a cook at a station that is not theirs 40ms",
+   "src/features/kitchen-menu/StationDishesPanel.test.tsx > sold-out control > is not offered to who only looks: managers, owners, or a cook at a station that is not theirs"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "phone-deaf-to-menu",
+  "cwd": "apps/guest",
+  "unit": [
+   "src/features/menu"
+  ],
+  "file": "apps/guest/src/lib/realtime.ts",
+  "edits": [
+   [
+    "ev.type.startsWith('menu.')",
+    "ev.type.startsWith('none.')"
+   ]
+  ],
+  "expect": "by the event",
+  "failed": 2,
+  "by": [
+   "shows at once by the event 1146ms",
+   "src/features/menu/GuestMenuLive.test.tsx > a dish sells out while the menu is open > shows at once by the event"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

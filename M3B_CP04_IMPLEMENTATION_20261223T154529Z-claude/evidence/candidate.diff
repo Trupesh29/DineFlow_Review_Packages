@@ -1,0 +1,492 @@
+diff --git a/apps/api/package.json b/apps/api/package.json
+index 9455a10..a28f922 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -14,7 +14,7 @@
+     "start:prod": "node dist/main.js",
+     "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/src/modules/orders/order-acceptance.service.ts b/apps/api/src/modules/orders/order-acceptance.service.ts
+index 6cd0139..7d6e23f 100644
+--- a/apps/api/src/modules/orders/order-acceptance.service.ts
++++ b/apps/api/src/modules/orders/order-acceptance.service.ts
+@@ -15,6 +15,9 @@ import {
+ } from '../menu/menu-quotation.service.js';
+ import { OutboxService } from '../outbox/outbox.service.js';
+ import { SessionsService } from '../sessions/sessions.service.js';
++import { decidePendingOrder, lockPendingOrder } from './pending-order.js';
++
++const EXPIRED_FOR_STAFF = 'This order has expired. If the guests still want it, enter it in POS.';
+ 
+ export type OrderAcceptanceFailureHook = (stage: 'AFTER_ORDER_ACCEPTED' | 'AFTER_KITCHEN_TASK' | 'AFTER_BILL_UPDATE') => void;
+ 
+@@ -63,11 +66,8 @@ export class OrderAcceptanceService {
+       verifyGuestCredentialId?: string;
+       correlationRef?: string;
+       requestId?: string;
+-      now?: Date;
+     },
+   ): Promise<{ orderId: string; sessionId: string; displayNumber: string }> {
+-    const now = params.now ?? new Date();
+-
+     const orderMeta = await tx.order.findFirst({
+       where: { id: params.orderId, restaurantId: params.staff.restaurantId },
+       select: { id: true, sessionId: true },
+@@ -78,7 +78,7 @@ export class OrderAcceptanceService {
+       });
+     }
+ 
+-    // Lock DiningSession first (consistent lock order: DiningSession -> Order -> GuestCredential -> Bill -> MenuItem)
++    // Lock DiningSession first (consistent lock order: DiningSession -> Order -> GuestCredential -> MenuItem -> Bill)
+     await tx.$queryRaw`
+       SELECT id FROM dining_sessions
+       WHERE id = ${orderMeta.sessionId} AND restaurant_id = ${params.staff.restaurantId}
+@@ -101,6 +101,7 @@ export class OrderAcceptanceService {
+       });
+     }
+ 
++    await lockPendingOrder(tx, orderMeta.id, params.expectedVersion, EXPIRED_FOR_STAFF);
+     const order = await tx.order.findUniqueOrThrow({
+       where: { id: orderMeta.id },
+       include: {
+@@ -112,31 +113,14 @@ export class OrderAcceptanceService {
+       },
+     });
+ 
+-    if (order.decisionStatus !== 'PENDING') {
+-      throw new ConflictException({
+-        error: {
+-          code: 'ORDER_ALREADY_DECIDED',
+-          message: `Order is already ${order.decisionStatus.toLowerCase()}.`,
+-        },
+-      });
+-    }
+-
+-    if (order.expiresAt && order.expiresAt <= now) {
+-      throw new ConflictException({
+-        error: { code: 'ORDER_EXPIRED', message: 'Pending order submission has expired.' },
+-      });
+-    }
+-
+-    if (order.version !== params.expectedVersion) {
+-      throw new ConflictException({
+-        error: { code: 'STALE_VERSION', message: 'Order was modified by another action. Refresh and retry.' },
+-      });
+-    }
+-
+     // Guest verification check for QR orders
+     if (order.source === 'QR' && order.submittedByGuestId) {
+       const cred = order.submittedByGuest;
+-      if (!cred || cred.status === 'REVOKED' || cred.status === 'EXPIRED' || cred.expiresAt <= now) {
++      const now = new Date();
++      const live = cred && cred.status !== 'REVOKED' && cred.status !== 'EXPIRED' && cred.expiresAt > now;
++      // A phone that was once approved vouches for the orders it sent, even after it was released or expired. That says
++      // nothing about its access, which stays ended. A phone nobody approved vouches for nothing.
++      if (!cred || cred.sessionId !== session.id || (!live && cred.approvedAt === null)) {
+         throw new ConflictException({
+           error: {
+             code: 'GUEST_CREDENTIAL_INVALID',
+@@ -206,14 +190,11 @@ export class OrderAcceptanceService {
+       }
+     }
+ 
+-    await tx.order.update({
+-      where: { id: order.id },
+-      data: {
+-        decisionStatus: 'ACCEPTED',
+-        decidedByUserId: params.staff.id,
+-        decidedAt: now,
+-        version: { increment: 1 },
+-      },
++    // The last lock this decision needs; taken now so that waiting for it cannot carry the order past its deadline.
++    await tx.$queryRaw`SELECT id FROM bills WHERE id = ${session.bill.id} FOR UPDATE`;
++    const now = await decidePendingOrder(tx, order.id, params.expectedVersion, EXPIRED_FOR_STAFF, {
++      decisionStatus: 'ACCEPTED',
++      decidedByUserId: params.staff.id,
+     });
+ 
+     this.testFailureHook?.('AFTER_ORDER_ACCEPTED');
+diff --git a/apps/api/src/modules/orders/orders.service.ts b/apps/api/src/modules/orders/orders.service.ts
+index a931595..aba170f 100644
+--- a/apps/api/src/modules/orders/orders.service.ts
++++ b/apps/api/src/modules/orders/orders.service.ts
+@@ -43,6 +43,7 @@ import { MenuService } from '../menu/menu.service.js';
+ import { OutboxService } from '../outbox/outbox.service.js';
+ import { SessionsService } from '../sessions/sessions.service.js';
+ import { generateOrderDisplayNumber, OrderAcceptanceService } from './order-acceptance.service.js';
++import { decidePendingOrder, lockPendingOrder } from './pending-order.js';
+ 
+ const PENDING_ORDER_TTL_MS = 15 * 60 * 1000;
+ const MAX_PENDING_ORDERS_PER_SESSION = 5;
+@@ -156,21 +157,17 @@ export class OrdersService {
+     where: { restaurantId: string; sessionId?: string },
+     now: Date,
+   ): Promise<void> {
+-    const expired = await tx.order.findMany({
++    // One statement finds and changes them, so an order decided or expired by someone else meanwhile is not returned,
++    // and only what really expired here is announced.
++    const expired = await tx.order.updateManyAndReturn({
+       where: {
+         restaurantId: where.restaurantId,
+         ...(where.sessionId ? { sessionId: where.sessionId } : {}),
+         decisionStatus: 'PENDING',
+         expiresAt: { lte: now },
+       },
+-      select: { id: true, sessionId: true, version: true },
+-    });
+-
+-    if (expired.length === 0) return;
+-
+-    await tx.order.updateMany({
+-      where: { id: { in: expired.map((e) => e.id) }, decisionStatus: 'PENDING' },
+       data: { decisionStatus: 'EXPIRED', decidedAt: now, version: { increment: 1 } },
++      select: { id: true, sessionId: true, version: true },
+     });
+ 
+     for (const o of expired) {
+@@ -179,7 +176,7 @@ export class OrdersService {
+         eventType: 'order.expired',
+         aggregateType: 'order',
+         aggregateId: o.id,
+-        aggregateVersion: o.version + 1,
++        aggregateVersion: o.version,
+         payload: { sessionId: o.sessionId },
+         actorType: 'SYSTEM',
+         actorId: null,
+@@ -758,7 +755,6 @@ export class OrdersService {
+         }
+       }
+ 
+-      const now = new Date();
+       await tx.$queryRaw`
+         SELECT id FROM dining_sessions
+         WHERE id = ${guest.sessionId} AND restaurant_id = ${guest.restaurantId}
+@@ -769,7 +765,7 @@ export class OrdersService {
+       if (
+         !cred ||
+         cred.revokedAt ||
+-        cred.expiresAt <= now ||
++        cred.expiresAt <= new Date() ||
+         (cred.status !== 'PROVISIONAL' && cred.status !== 'APPROVED')
+       ) {
+         throw new UnauthorizedException({
+@@ -788,35 +784,13 @@ export class OrdersService {
+           error: { code: 'FORBIDDEN', message: 'You may only withdraw your own pending submission.' },
+         });
+       }
+-      if (order.decisionStatus !== 'PENDING') {
+-        throw new ConflictException({
+-          error: {
+-            code: 'ORDER_ALREADY_DECIDED',
+-            message: `Order cannot be withdrawn because it is already ${order.decisionStatus.toLowerCase()}.`,
+-          },
+-        });
+-      }
+-      if (order.expiresAt && order.expiresAt <= now) {
+-        throw new ConflictException({
+-          error: { code: 'ORDER_EXPIRED', message: 'Pending order has already expired.' },
+-        });
+-      }
+-      if (order.version !== input.expectedVersion) {
+-        throw new ConflictException({
+-          error: { code: 'STALE_VERSION', message: 'Order was modified. Refresh and retry.' },
+-        });
+-      }
+-
+-      const updated = await tx.order.update({
+-        where: { id: order.id },
+-        data: {
+-          decisionStatus: 'WITHDRAWN',
+-          decidedAt: now,
+-          decisionReason: 'Withdrawn by guest',
+-          version: { increment: 1 },
+-        },
+-        include: orderInclude,
++      const expiredMessage = 'This order has already expired.';
++      await lockPendingOrder(tx, order.id, input.expectedVersion, expiredMessage);
++      const now = await decidePendingOrder(tx, order.id, input.expectedVersion, expiredMessage, {
++        decisionStatus: 'WITHDRAWN',
++        decisionReason: 'Withdrawn by guest',
+       });
++      const updated = await tx.order.findUniqueOrThrow({ where: { id: order.id }, include: orderInclude });
+ 
+       await tx.auditLog.create({
+         data: {
+@@ -974,7 +948,6 @@ export class OrdersService {
+         }
+       }
+ 
+-      const now = new Date();
+       await this.acceptanceService.acceptPendingOrderInTx(tx, {
+         staff,
+         orderId,
+@@ -982,7 +955,6 @@ export class OrdersService {
+         verifyGuestCredentialId: input.verifyGuestCredentialId,
+         correlationRef: input.correlationRef,
+         requestId,
+-        now,
+       });
+ 
+       const updated = await tx.order.findUniqueOrThrow({
+@@ -1000,7 +972,7 @@ export class OrdersService {
+             requestHash: reqHash,
+             responseStatus: 200,
+             responseBody: dto as unknown as Prisma.InputJsonValue,
+-            expiresAt: new Date(now.getTime() + 60 * 60 * 1000),
++            expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+           },
+         });
+       }
+@@ -1047,34 +1019,14 @@ export class OrdersService {
+         FOR UPDATE
+       `;
+ 
+-      const now = new Date();
+-      const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
+-
+-      if (order.decisionStatus !== 'PENDING') {
+-        throw new ConflictException({
+-          error: {
+-            code: 'ORDER_ALREADY_DECIDED',
+-            message: `Order is already ${order.decisionStatus.toLowerCase()}.`,
+-          },
+-        });
+-      }
+-      if (order.version !== input.expectedVersion) {
+-        throw new ConflictException({
+-          error: { code: 'STALE_VERSION', message: 'Order was modified by another action. Refresh and retry.' },
+-        });
+-      }
+-
+-      const updated = await tx.order.update({
+-        where: { id: order.id },
+-        data: {
+-          decisionStatus: 'REJECTED',
+-          decidedByUserId: staff.id,
+-          decidedAt: now,
+-          decisionReason: input.reason,
+-          version: { increment: 1 },
+-        },
+-        include: orderInclude,
++      const expiredMessage = 'This order has already expired. Nothing from it will be prepared or charged.';
++      await lockPendingOrder(tx, orderId, input.expectedVersion, expiredMessage);
++      const now = await decidePendingOrder(tx, orderId, input.expectedVersion, expiredMessage, {
++        decisionStatus: 'REJECTED',
++        decidedByUserId: staff.id,
++        decisionReason: input.reason,
+       });
++      const updated = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: orderInclude });
+ 
+       await tx.auditLog.create({
+         data: {
+@@ -1083,9 +1035,9 @@ export class OrdersService {
+           actorId: staff.id,
+           action: 'staff.order.rejected',
+           targetType: 'order',
+-          targetId: order.id,
++          targetId: updated.id,
+           requestId: requestId ?? null,
+-          details: { sessionId: order.sessionId, displayNumber: order.displayNumber, reason: input.reason },
++          details: { sessionId: updated.sessionId, displayNumber: updated.displayNumber, reason: input.reason },
+         },
+       });
+ 
+@@ -1093,9 +1045,9 @@ export class OrdersService {
+         restaurantId: staff.restaurantId,
+         eventType: 'order.rejected',
+         aggregateType: 'order',
+-        aggregateId: order.id,
++        aggregateId: updated.id,
+         aggregateVersion: updated.version,
+-        payload: { sessionId: order.sessionId },
++        payload: { sessionId: updated.sessionId },
+         actorType: 'STAFF',
+         actorId: staff.id,
+       });
+diff --git a/apps/api/src/modules/sessions/sessions.service.ts b/apps/api/src/modules/sessions/sessions.service.ts
+index 433eca1..7a58554 100644
+--- a/apps/api/src/modules/sessions/sessions.service.ts
++++ b/apps/api/src/modules/sessions/sessions.service.ts
+@@ -183,9 +183,10 @@ export class SessionsService {
+       throw new NotFoundException({ error: { code: 'INVALID_QR', message: 'Invalid or disabled table QR.' } });
+     }
+ 
+-    // Only a live credential in the cookie, or the bootstrap that created it, proves this is the same browser.
++    // Only a live credential in the cookie, or the bootstrap that created it, proves this is the same browser. One that
++    // was released or has expired proves nothing.
+     const presentedToken = request.rawGuestToken ? hashOpaque(request.rawGuestToken) : null;
+-    const own = { sessionId: bootstrap.sessionId, OR: [{ bootstrapId: bootstrap.id }, ...(presentedToken ? [{ tokenHash: presentedToken }] : [])] };
++    const own = { sessionId: bootstrap.sessionId, status: 'APPROVED' as const, revokedAt: null, expiresAt: { gt: new Date() }, OR: [{ bootstrapId: bootstrap.id }, ...(presentedToken ? [{ tokenHash: presentedToken }] : [])] };
+     // Others may not use up the attempts the rightful browser needs to recover.
+     if ((await this.prisma.guestCredential.count({ where: own })) === 0) this.checkRate(this.claimTableLimiter, table.id);
+ 
+@@ -316,7 +317,7 @@ export class SessionsService {
+             include: { waiter: true },
+           },
+           guestCredentials: {
+-            where: { status: { in: ['PROVISIONAL', 'APPROVED'] } },
++            where: { OR: [{ status: 'PROVISIONAL' }, HOLDER] },
+             orderBy: { createdAt: 'desc' },
+           },
+         },
+@@ -344,6 +345,8 @@ export class SessionsService {
+       const s = sessionByTableId.get(t.id);
+       const primary = s?.waiterAssignments[0];
+       const approved = s?.guestCredentials.find((c) => c.status === 'APPROVED' && c.expiresAt > now);
++      // Its time is over but it still blocks the table: staff have to see that to release it.
++      const expiredHolder = !approved && s?.guestCredentials.some((c) => c.status !== 'PROVISIONAL');
+       const pendingPromo = s?.guestCredentials.some(
+         (c) =>
+           c.status === 'PROVISIONAL' &&
+@@ -373,7 +376,7 @@ export class SessionsService {
+               openedAt: s.openedAt.toISOString(),
+               primaryWaiterId: primary?.waiterId ?? '',
+               primaryWaiterName: primary?.waiter.name ?? 'Unassigned',
+-              guestAccessStatus: approved ? ('APPROVED' as const) : anyProvisional ? ('PROVISIONAL' as const) : ('NONE' as const),
++              guestAccessStatus: approved ? ('APPROVED' as const) : expiredHolder ? ('EXPIRED' as const) : anyProvisional ? ('PROVISIONAL' as const) : ('NONE' as const),
+               pendingPromotionReady: Boolean(pendingPromo),
+               version: s.version,
+             }
+@@ -1468,7 +1471,8 @@ export class SessionsService {
+         });
+       }
+     });
+-    this.realtimeRevocation?.revokeGuestCredential(input.credentialId, input.reason);
++    // The guest's browser receives this word. What staff typed is for staff.
++    this.realtimeRevocation?.revokeGuestCredential(input.credentialId, 'released');
+     this.outboxDispatcher?.triggerDispatch();
+ 
+     return this.getSessionDetail(staff, sessionId);
+diff --git a/apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx b/apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx
+index 7acd7ec..9141b93 100644
+--- a/apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx
++++ b/apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx
+@@ -1,4 +1,4 @@
+-import { useState } from 'react';
++import { useRef, useState } from 'react';
+ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { DineFlowApiError } from '@dineflow/api-client';
+ import type { FloorTableDto, StaffFloorResponseDto, StaffOrdersResponseDto } from '@dineflow/contracts';
+@@ -7,6 +7,13 @@ import { useAuth } from '../auth/context/AuthContext.tsx';
+ import { opsApi } from '../../lib/api.ts';
+ import { tableStatusPresentation } from '../../lib/tableStatus.ts';
+ import { usePendingIds } from '../../lib/usePendingIds.ts';
++import { ReleasePhoneForm } from './ReleasePhoneForm.tsx';
++
++const GUEST_ACCESS: Record<string, string> = {
++  NONE: 'Not yet verified',
++  APPROVED: 'Ordering phone active',
++  EXPIRED: 'Phone expired, waiting for release',
++};
+ 
+ function computeFloorCounts(tables: FloorTableDto[]) {
+   const counts = { available: 0, occupied: 0, cleaning: 0, disabled: 0 };
+@@ -30,6 +37,7 @@ export function WaiterFloorPanel({
+   const { user } = useAuth();
+   const qc = useQueryClient();
+   const pending = usePendingIds();
++  const canRelease = user?.permissions.includes('orders:confirm') ?? false;
+   const canCancelQueued = user?.permissions.includes('orders:cancel_queued') ?? false;
+   const [selectedTableId, setSelectedTableId] = useState<string>('');
+   const [guestCount, setGuestCount] = useState<number>(2);
+@@ -39,6 +47,10 @@ export function WaiterFloorPanel({
+   const [closureReason, setClosureReason] = useState('');
+   const [cancelOrderItemId, setCancelOrderItemId] = useState<string | null>(null);
+   const [cancelItemReason, setCancelItemReason] = useState('');
++  /** The visit whose release form is open. */
++  const [releasingSessionId, setReleasingSessionId] = useState<string | null>(null);
++  const tableHeadingRef = useRef<HTMLHeadingElement>(null);
++  const releaseButtonRef = useRef<HTMLDivElement>(null);
+   const [feedback, setFeedback] = useState<{ tone: 'success' | 'danger'; message: string } | null>(null);
+ 
+   const floorQuery = useQuery({
+@@ -372,6 +384,7 @@ export function WaiterFloorPanel({
+                             type="button"
+                             onClick={() => {
+                               setSelectedTableId(t.id);
++                              setReleasingSessionId(null);
+                               setGuestCount(Math.min(t.capacity, Math.max(1, guestCount)));
+                               setFeedback(null);
+                             }}
+@@ -400,7 +413,7 @@ export function WaiterFloorPanel({
+         </Panel>
+ 
+         <Panel>
+-          <h3 className="text-base font-bold">
++          <h3 ref={tableHeadingRef} tabIndex={-1} className="text-base font-bold outline-none">
+             {selectedTable ? `Table ${selectedTable.tableNumber}` : 'Select a table'}
+           </h3>
+           {!selectedTable ? (
+@@ -421,12 +434,10 @@ export function WaiterFloorPanel({
+                   <span style={{ color: 'var(--df-text-secondary)' }}>Primary waiter</span>
+                   <span className="font-semibold">{selectedTable.activeSession.primaryWaiterName}</span>
+                 </div>
+-                <div className="flex justify-between">
+-                  <span style={{ color: 'var(--df-text-secondary)' }}>Guest access</span>
+-                  <span className="font-semibold">
+-                    {selectedTable.activeSession.guestAccessStatus === 'NONE'
+-                      ? 'Not yet verified'
+-                      : selectedTable.activeSession.guestAccessStatus}
++                <div className="flex justify-between gap-3">
++                  <span className="shrink-0" style={{ color: 'var(--df-text-secondary)' }}>Guest access</span>
++                  <span className="text-right font-semibold">
++                    {GUEST_ACCESS[selectedTable.activeSession.guestAccessStatus] ?? selectedTable.activeSession.guestAccessStatus}
+                   </span>
+                 </div>
+               </div>
+@@ -438,8 +449,50 @@ export function WaiterFloorPanel({
+                   (sum, o) => sum + BigInt(o.acceptedSubtotalMinor ?? '0'),
+                   0n,
+                 );
++                const visit = selectedTable.activeSession!;
++                const held = visit.guestAccessStatus === 'APPROVED' || visit.guestAccessStatus === 'EXPIRED';
+                 return (
+                   <div className="space-y-2.5">
++                    {visit.guestAccessStatus === 'EXPIRED' && (
++                      <StateBanner tone="warning" message="The ordering phone’s time is over. No phone can order until staff release it." />
++                    )}
++                    {canRelease && releasingSessionId === visit.id ? (
++                      <ReleasePhoneForm
++                        key={visit.id}
++                        sessionId={visit.id}
++                        tableNumber={selectedTable.tableNumber}
++                        checkout={visit.status === 'CLOSING'}
++                        pendingOrders={pendingOrders}
++                        onOpenOrders={onOpenOrders}
++                        onClose={() => {
++                          setReleasingSessionId(null);
++                          requestAnimationFrame(() => releaseButtonRef.current?.querySelector('button')?.focus());
++                        }}
++                        onDone={(tone, message) => {
++                          setReleasingSessionId(null);
++                          setFeedback({ tone, message });
++                          void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
++                          void qc.invalidateQueries({ queryKey: ['staff', 'orders'] });
++                          requestAnimationFrame(() => tableHeadingRef.current?.focus());
++                        }}
++                      />
++                    ) : (
++                      canRelease &&
++                      held && (
++                        <div ref={releaseButtonRef}>
++                          <Button
++                            variant="secondary"
++                            className="w-full"
++                            onClick={() => {
++                              setFeedback(null);
++                              setReleasingSessionId(visit.id);
++                            }}
++                          >
++                            Release phone
++                          </Button>
++                        </div>
++                      )
++                    )}
+                     <div className="space-y-1.5 rounded-lg border p-3 text-xs" style={{ borderColor: 'var(--df-border-subtle)' }}>
+                       <div className="flex justify-between">
+                         <span style={{ color: 'var(--df-text-secondary)' }}>Accepted orders</span>

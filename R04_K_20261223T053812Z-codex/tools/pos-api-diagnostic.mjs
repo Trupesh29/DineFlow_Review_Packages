@@ -1,0 +1,10 @@
+import { writeFileSync } from 'node:fs';
+import { login, sql } from './lib.mjs';
+const sid = sql("SELECT s.id FROM dining_sessions s JOIN restaurant_tables t ON t.id=s.table_id WHERE t.table_number='T1' AND s.status='OPEN' ORDER BY s.created_at DESC LIMIT 1;");
+const item = sql("SELECT id||'|'||pricing_version FROM menu_items WHERE name='Plain Dosa' LIMIT 1;").split('|');
+const waiter = await login('waiter@ramanam.demo');
+const response = await waiter.post('/staff/sessions/' + sid + '/pos-orders', { items: [{ menuItemId: item[0], quantity: 1, expectedPricingVersion: Number(item[1]) }] }, crypto.randomUUID());
+const out = { session: sid, httpStatus: response.status, errorCode: response.json?.error?.code ?? null, orderId: response.json?.id ?? null };
+writeFileSync('F:/DineFlow-Review-Packages/R04_K_20261223T053812Z-codex/pos-api-diagnostic.json', JSON.stringify(out, null, 2));
+console.log(JSON.stringify(out));
+if (response.status !== 201) process.exitCode = 1;

@@ -1,0 +1,91 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t131833z_bb74d904",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 6,
+  "failed": 12,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-24T13:18:36.817Z",
+   "seconds": 15,
+   "exit": 1,
+   "passed": 6,
+   "failed": 12,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) regression: guest and POS, two visits, one moment: both are placed, with the next two numbers",
+     "message": "AssertionError: expected [ 3n, 4n ] to deeply equal [ 1n, 2n ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) regression: POS and guest, two visits, one moment: both are placed, with the next two numbers",
+     "message": "AssertionError: expected [ 5n, 6n ] to deeply equal [ 1n, 2n ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) regression: POS and POS, two visits, one moment: both are placed, with the next two numbers",
+     "message": "AssertionError: expected [ 7n, 8n ] to deeply equal [ 1n, 2n ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) an order still being written is not waited for; given up, it leaves nothing but a gap",
+     "message": "AssertionError: expected null to deeply equal [ 201, 2n ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) many at once, guests and POS, through two application instances: all placed, all different, all where they belong",
+     "message": "AssertionError: expected [ 503, 201, 503, 201, 201, 201, …(26) ] to deeply equal [ 201, 201, 201, 201, 201, 201, …(26) ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) guest: a repeated request is the same order and takes no second number; another key is another order",
+     "message": "AssertionError: expected [ [ 201, …(2) ], [ 201, …(2) ], …(2) ] to deeply equal [ [ 201, …(2) ], [ 201, …(2) ], …(2) ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) POS: a repeated request is the same order and takes no second number; another key is another order",
+     "message": "AssertionError: expected [ [ 201, …(2) ], [ 201, …(2) ], …(2) ] to deeply equal [ [ 201, …(2) ], [ 201, …(2) ], …(2) ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) grows past six digits and past what a JavaScript number can hold, without losing a digit",
+     "message": "AssertionError: expected [ 'ORD-000034', 'ORD-000035' ] to deeply equal [ 'ORD-999999', 'ORD-1000000' ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is missing; afterwards the same request succeeds",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 503, 'ORDER_NUMBER_UNAVAILABLE' ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence has no number left; afterwards the same request succeeds",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 503, 'ORDER_NUMBER_UNAVAILABLE' ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is something else (a fault of another kind is not disguised); afterwards the same request succeeds",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 500, 'INTERNAL_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "M3D CP09 order display numbers (PostgreSQL integration) a sequence that was put back repeats a number: that order is refused, not renumbered, and stores nothing",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 503, 'ORDER_NUMBER_UNAVAILABLE' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

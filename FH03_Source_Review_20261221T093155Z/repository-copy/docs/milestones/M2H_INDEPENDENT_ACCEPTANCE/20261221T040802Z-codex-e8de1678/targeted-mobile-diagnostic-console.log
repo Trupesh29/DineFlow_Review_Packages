@@ -1,0 +1,106 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2h_ui_20261221t044856z_dd0f0657", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+{
+  "status": "PARTIAL",
+  "runId": "20261221T044856Z-dd0f0657",
+  "checks": [
+    {
+      "name": "waiter-requests-320",
+      "keyboardTabSteps": 4,
+      "focusedRequests": true,
+      "keyboardEnterOpenedPanel": true,
+      "requestY": 377
+    },
+    {
+      "name": "guest-categories-320",
+      "totalControls": 17,
+      "lastLabel": "Ayyoo Beverages",
+      "focusedLast": true,
+      "keyboardEnterFiltered": true,
+      "matchingCards": 9,
+      "unrelatedSoup": 0,
+      "geometry": {
+        "scrollLeft": 1552,
+        "scrollWidth": 1840,
+        "clientWidth": 288,
+        "lastWithinStrip": true,
+        "lastLeft": 161.46875,
+        "lastRight": 304.03125,
+        "stripLeft": 16,
+        "stripRight": 304
+      },
+      "afterExplicitScroll": {
+        "scrollLeft": 1552,
+        "lastWithinStrip": true
+      }
+    },
+    {
+      "name": "guest-categories-390",
+      "totalControls": 17,
+      "lastLabel": "Ayyoo Beverages",
+      "focusedLast": true,
+      "keyboardEnterFiltered": true,
+      "matchingCards": 9,
+      "unrelatedSoup": 0,
+      "geometry": {
+        "scrollLeft": 1428,
+        "scrollWidth": 1840,
+        "clientWidth": 358,
+        "lastWithinStrip": false,
+        "lastLeft": 285.46875,
+        "lastRight": 428.03125,
+        "stripLeft": 16,
+        "stripRight": 374
+      },
+      "afterExplicitScroll": {
+        "scrollLeft": 1482,
+        "lastWithinStrip": true
+      }
+    }
+  ],
+  "errors": []
+}

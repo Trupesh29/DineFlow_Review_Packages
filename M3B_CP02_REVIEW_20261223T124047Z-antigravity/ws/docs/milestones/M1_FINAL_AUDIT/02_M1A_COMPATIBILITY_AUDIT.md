@@ -1,0 +1,3 @@
+# M1A compatibility audit
+
+The relocated `engineering/spikes/m1a/` is present as a pre-existing **untracked** tree; production workspace manifests do not reference it. Its historical evidence is distinct from production verification. This audit did not rerun spike database, websocket, restart, reconnect, or frozen-install experiments, as Docker access failed and equivalent production database evidence was unavailable. Status: **CONDITIONAL PASS**, historical evidence only. Before relying on spike conclusions, preserve/track the intended spike artifact and rerun its relevant checks in an isolated environment.

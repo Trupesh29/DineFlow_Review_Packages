@@ -1,0 +1,248 @@
+{
+ "rows": 63,
+ "by": {
+  "MIGRATE_SETUP": 30,
+  "MIGRATE_TO_HISTORICAL_FIXTURE": 7,
+  "REPLACE_ADMISSION_ASSERTION": 3,
+  "KEEP_UNCHANGED": 8,
+  "PORT_CLIENT_BEHAVIOUR": 15
+ },
+ "unchangedIdentical": 8,
+ "identicalBody": 25,
+ "keptWordForWord": 1201,
+ "removed": 106,
+ "added": 137,
+ "rowsWithFewerStatements": [
+  "m2e.int.test.ts:755 28->27",
+  "m2e.int.test.ts:936 29->28",
+  "m2e.int.test.ts:1174 36->35",
+  "m2e.int.test.ts:1311 91->90",
+  "m2f.int.test.ts:761 21->20",
+  "r04h.int.test.ts:278 66->65",
+  "r04h.int.test.ts:416 21->20",
+  "r04h.int.test.ts:445 19->18",
+  "r04h.int.test.ts:474 37->36",
+  "m2d.int.test.ts:243 27->26",
+  "m2d.int.test.ts:372 56->55",
+  "m2d.int.test.ts:672 20->19",
+  "m2d.int.test.ts:892 15->13",
+  "idempotency.int.test.ts:368 18->17",
+  "reconciliation.int.test.ts:186 14->13",
+  "reconciliation.int.test.ts:205 14->13",
+  "reconciliation.int.test.ts:221 8->7",
+  "reconciliation.int.test.ts:264 16->15",
+  "reconciliation.int.test.ts:286 16->15",
+  "realtime-auth-revocation.int.test.ts:482 26->25",
+  "GuestOrderSettlement.test.tsx:346 4->3"
+ ],
+ "skipped": 0,
+ "titles": [
+  {
+   "file": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+   "before": 5,
+   "after": 5,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+   "before": 5,
+   "after": 5,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+   "before": 4,
+   "after": 4,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+   "before": 4,
+   "after": 4,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+   "before": 3,
+   "after": 3,
+   "gone": [
+    "lets a browser that lost the first answer repeat it and recover its credential, with one order"
+   ],
+   "born": [
+    "lets a browser that lost both first answers repeat them and keep its access, with one order"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+   "before": 5,
+   "after": 5,
+   "gone": [
+    "enforces G03 first-order guest security, recovery, isolation, and promotion"
+   ],
+   "born": [
+    "enforces G06 first-order guest security, recovery, isolation, and claim"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+   "before": 6,
+   "after": 6,
+   "gone": [
+    "does the same for the first order, on the browser bootstrap, without issuing a credential"
+   ],
+   "born": [
+    "does the same for a first order from before Start Ordering, on the browser bootstrap, without issuing a credential"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "before": 30,
+   "after": 30,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "before": 27,
+   "after": 27,
+   "gone": [
+    "is closed for a visit that was ever claimed, also after expiry and release",
+    "never turns an unverified credential into access, and its stored answer and check still work after a claim"
+   ],
+   "born": [
+    "is closed for every visit, claimed or not, also after expiry and release",
+    "never turns an unverified credential into access, repeats no stored answer, and its check still works after a claim"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+   "before": 6,
+   "after": 6,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts",
+   "before": 10,
+   "after": 10,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+   "before": 6,
+   "after": 6,
+   "gone": [
+    "reuses the key and bootstrap, then recovers the credential the lost answer carried"
+   ],
+   "born": [
+    "reuses the key, the items and the access, and empties the cart once"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+   "before": 22,
+   "after": 22,
+   "gone": [
+    "leaves no doubt when the set-up fails, since nothing was sent",
+    "does not send if another tab has taken the order over meanwhile"
+   ],
+   "born": [
+    "leaves no doubt when Start Ordering fails, since nothing was sent",
+    "leaves alone what another tab has put on record meanwhile"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/guest/src/lib/startOrdering.test.tsx",
+   "before": 20,
+   "after": 21,
+   "gone": [],
+   "born": [
+    "gets its access by pressing Start Ordering in the cart, and only then can order"
+   ],
+   "skipped": []
+  },
+  {
+   "file": "apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx",
+   "before": 15,
+   "after": 15,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2c-ordering.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2c-ramanam-acceptance.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2d-operations.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2e-billing-settlement.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+   "before": 4,
+   "after": 4,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m3b/guest-claim.spec.ts",
+   "before": 8,
+   "after": 8,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  },
+  {
+   "file": "tests/e2e/m2g/m2g-master.spec.ts",
+   "before": 1,
+   "after": 1,
+   "gone": [],
+   "born": [],
+   "skipped": []
+  }
+ ],
+ "unexplained": []
+}

@@ -1,0 +1,10 @@
+[2026-12-25T05:51:16.308Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-25T05:51:16.308Z] $ pnpm test
+[2026-12-25T05:51:20.993Z] M1A unit/component tests (4/4) passed (note: failed-write suppression in test-records.unit.test.ts is a mock-based unit test).
+[2026-12-25T05:51:21.544Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_verify_m1a_20261225t055116z_c2fada10 -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T05:51:21.643Z] $ pnpm build
+[2026-12-25T05:51:25.994Z] $ pnpm --filter @dineflow/api-test exec prisma migrate deploy
+[2026-12-25T05:51:28.171Z] $ pnpm --filter @dineflow/api-test test:int
+[2026-12-25T05:51:31.452Z] M1A PostgreSQL integration tests (3/3) passed on owned disposable DB dineflow_verify_m1a_20261225t055116z_c2fada10.
+[2026-12-25T05:51:33.619Z] $ pnpm exec playwright test tests/e2e.spec.ts --workers=1 --output="C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\docs\evidence\verification-runs\M1\20261225T055116Z-c2fada10\playwright-artifacts"
+[2026-12-25T05:51:38.432Z] M1A realtime browser E2E (Socket.IO, reload, disconnect/reconnect) and API restart persistence (2 records) passed.

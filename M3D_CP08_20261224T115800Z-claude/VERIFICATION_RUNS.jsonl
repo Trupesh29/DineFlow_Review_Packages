@@ -1,0 +1,49 @@
+{"candidate":"7cf5dadb","step":"prisma gate: ten migrations","command":"prisma migrate deploy --config prisma.gate.config.ts","exit":0,"ms":2411,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: control: a database at ten compared with schema.prisma","command":"prisma migrate diff --from-config-datasource --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts","exit":2,"ms":1499,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: status with one pending","command":"prisma migrate status --config prisma.gate.config.ts","exit":1,"ms":1463,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: upgrade ten to eleven","command":"prisma migrate deploy --config prisma.gate.config.ts","exit":0,"ms":1519,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: fresh replay of eleven","command":"prisma migrate deploy --config prisma.gate.config.ts","exit":0,"ms":2251,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: upgraded: status","command":"prisma migrate status --config prisma.gate.config.ts","exit":0,"ms":1415,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: upgraded: database to schema.prisma","command":"prisma migrate diff --from-config-datasource --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts","exit":2,"ms":1452,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: upgraded: migration history to database (shadow replay)","command":"prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts","exit":0,"ms":2228,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: fresh: status","command":"prisma migrate status --config prisma.gate.config.ts","exit":0,"ms":1407,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: fresh: database to schema.prisma","command":"prisma migrate diff --from-config-datasource --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts","exit":2,"ms":1462,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: fresh: migration history to database (shadow replay)","command":"prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts","exit":0,"ms":2297,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: what the next generated migration would contain","command":"prisma migrate diff --from-migrations=prisma/migrations --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts","exit":2,"ms":2188,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: migrate dev --create-only on the disposable database","command":"prisma migrate dev --create-only --name gate_probe --config prisma.gate.config.ts","exit":0,"ms":3422,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: control: real drift","command":"prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts","exit":2,"ms":2296,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"prisma gate: control: sequence missing","command":"prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts","exit":0,"ms":2439,"evidence":"evidence/prisma-gate/runs.json"}
+{"candidate":"7cf5dadb","step":"upgrade: upgrade with history","command":"prisma migrate deploy","exit":0,"ms":1718,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"upgrade: deploy again","command":"prisma migrate deploy","exit":0,"ms":1564,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"upgrade: refusal: six digits","command":"prisma migrate deploy","exit":1,"ms":1485,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: refusal: thirteen digits in the other restaurant","command":"prisma migrate deploy","exit":1,"ms":1366,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: refusal: foreign sequence","command":"prisma migrate deploy","exit":1,"ms":1380,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: refusal: foreign table","command":"prisma migrate deploy","exit":1,"ms":1444,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: refusal: foreign view","command":"prisma migrate deploy","exit":1,"ms":1357,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: refusal: both at once","command":"prisma migrate deploy","exit":1,"ms":1372,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: after the cause is gone","command":"prisma migrate deploy","exit":0,"ms":1559,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"upgrade: fault: guard left out, name taken","command":"prisma migrate deploy --config prisma.around.config.ts","exit":1,"ms":1418,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: deploy after a failure","command":"prisma migrate deploy","exit":1,"ms":1567,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"upgrade: mark as rolled back","command":"prisma migrate resolve --rolled-back 20261224130000_m3d_order_display_number","exit":0,"ms":1396,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"upgrade: deploy after recovery","command":"prisma migrate deploy","exit":0,"ms":1581,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"upgrade: database does not exist yet","command":"prisma migrate deploy","exit":0,"ms":2479,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"upgrade","checks":24,"passed":24,"exit":0,"evidence":"evidence/migration/upgrade.json"}
+{"candidate":"7cf5dadb","step":"sequence: migrate","command":"prisma migrate deploy","exit":0,"ms":1692,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"sequence","checks":15,"passed":15,"exit":0,"evidence":"evidence/migration/sequence.json"}
+{"candidate":"7cf5dadb","step":"old-app","checks":8,"passed":8,"exit":0,"evidence":"evidence/migration/old-app.json"}
+{"candidate":"7cf5dadb","step":"fresh-seed: fresh","command":"prisma migrate deploy","exit":0,"ms":2411,"expectedFailure":false}
+{"candidate":"7cf5dadb","step":"fresh-seed","checks":4,"passed":4,"exit":0,"evidence":"evidence/migration/fresh-seed.json"}
+{"candidate":"7cf5dadb","step":"static build","exit":0}
+{"candidate":"7cf5dadb","step":"static typecheck","exit":0}
+{"candidate":"7cf5dadb","step":"static lint","exit":0}
+{"candidate":"7cf5dadb","step":"static lint-tests","exit":0}
+{"candidate":"7cf5dadb","step":"static test-code-not-built","exit":0}
+{"candidate":"7cf5dadb","step":"static lockfile","exit":0}
+{"candidate":"7cf5dadb","step":"integration src/modules/orders/tests/order-number.int.test.ts","exit":0,"passed":13,"failed":0,"seconds":20,"startedAt":"2026-12-24T13:01:09.028Z"}
+{"candidate":"7cf5dadb","step":"integration src/modules/orders/tests/m2c.int.test.ts","exit":0,"passed":5,"failed":0,"seconds":10,"startedAt":"2026-12-24T13:01:28.893Z"}
+{"candidate":"7cf5dadb","step":"integration src/modules/orders/tests/idempotency.int.test.ts","exit":0,"passed":3,"failed":0,"seconds":11,"startedAt":"2026-12-24T13:01:39.185Z"}
+{"candidate":"7cf5dadb","step":"harness tests","exit":0,"passed":44}
+{"candidate":"7cf5dadb","step":"negative control: hook removed","exit":1,"expectedFailure":true}
+{"candidate":"7cf5dadb","step":"failed run kept","class":"harness","evidence":"evidence/failed/reconcile-run1.json"}
+{"candidate":"7cf5dadb","step":"failed run kept","class":"harness","evidence":"evidence/failed/sequence-run1.json"}
+{"candidate":"7cf5dadb","step":"failed run kept","class":"harness","evidence":"evidence/failed/upgrade-run1-harness-expectation.json"}

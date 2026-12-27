@@ -1,0 +1,1406 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t132713z_f0db7530", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.1                       │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/sessions/tests/guest-claim.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/w3/apps/api
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > gives the pressing browser access, and records exactly one credential, audit entry and event
+{"level":"info","requestId":"2ed12e93-4ecc-4dbb-aff1-d71341f5c7e7","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":141}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > gives the pressing browser access, and records exactly one credential, audit entry and event
+{"level":"info","requestId":"96de09c7-a960-4f28-a6b5-8d46f72d9800","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":222}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > gives the pressing browser access, and records exactly one credential, audit entry and event
+{"level":"info","requestId":"87f5f519-3d28-45dd-b0bc-dc8cbc31ebf9","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":41}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > gives the pressing browser access, and records exactly one credential, audit entry and event
+{"level":"info","requestId":"207acc9b-9ca2-4d3c-9aad-d2a9b5c2e839","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":17}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > needs no waiter, but every guest order still does, and staff POS works beside it
+{"level":"info","requestId":"5207bbb5-5aa8-43d5-898c-0d1480c828c6","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":147}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > needs no waiter, but every guest order still does, and staff POS works beside it
+{"level":"info","requestId":"3f118320-8990-4edf-9229-5b0e0eb3350d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":162}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > needs no waiter, but every guest order still does, and staff POS works beside it
+{"level":"info","requestId":"323f495f-7e1e-41e1-9f9e-e3cdf8d2b2f6","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":17}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > needs no waiter, but every guest order still does, and staff POS works beside it
+{"level":"info","requestId":"8ef3f7c0-cc3f-4fd6-b32e-c3e76a6d3404","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":2}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the first of two wins, in whichever order they arrive
+{"level":"info","requestId":"30eae870-8d03-48c3-90da-865136a2150f","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":109}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the first of two wins, in whichever order they arrive
+{"level":"info","requestId":"f340129c-ae3b-41a1-a83a-6e22a8683c3d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":270}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the first of two wins, in whichever order they arrive
+{"level":"info","requestId":"e63d9be8-8415-47b1-b65d-8eef2890eb00","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":52}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the first of two wins, in whichever order they arrive
+{"level":"info","requestId":"d86bd5e1-32dc-4227-87b7-40bc341ea1b5","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":15}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the first of two wins, in whichever order they arrive
+{"level":"info","requestId":"dd8049ef-26bf-44b9-86ee-5997cd413d05","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"2a2f9a7c-73cf-4131-a920-bc60712bfde8","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":182}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"519e691d-899d-40ea-aa45-97836d729186","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":251}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"85895f5b-0e21-4413-b47d-1fd6936acc4a","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":33}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"036f37f3-27e7-4b4f-a06a-bccbbe039e24","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":26}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"702e7cea-6f06-4774-b4a9-369c483ddc04","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":49}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"bee8b4a2-c78f-43b3-8fff-f8005f59bdc8","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":46}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"409d3119-69a7-45f2-83e8-a77e17aa62ae","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":37}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"4f675d1a-f1ff-4896-8ded-14bcbc38accc","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":34}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"1066e102-edbe-4081-bab7-d447d5f4b7d8","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":38}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"345b6eca-419c-4449-9860-33d2a01b46b6","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":45}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"9c91e71a-92bf-49fd-a42b-404de9c99321","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":60}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"94f8ea48-0afd-4be0-b01f-f28e34e1f0fb","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":62}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"31a59121-6434-46fd-8164-73a19de021e3","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"beb5f702-dfdb-4d6b-9aac-1a73a21bc98b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"bb85e63e-12c5-49bc-8781-2fa34db82d39","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":8}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"1043a8c2-db74-429b-af71-74e3674948d1","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":6}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"b1f812d3-3803-4d93-86a5-9ff4c5df74d5","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"8b5a6810-27cd-4c3b-bd09-1aff8d8a4ce1","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":2}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"718da155-0818-4f7a-8149-55140adabd5a","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"dad57f78-ab18-4999-925f-a3e656db929e","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"13b2f02a-b0a3-4218-9350-5498dbc57598","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+{"level":"info","requestId":"f0483741-a297-40fd-9087-d41803397aa9","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409
+{"level":"info","requestId":"8f7a6e12-ede8-4c95-91d1-d0cbd3755e3f","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":131}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409
+{"level":"info","requestId":"c0fdbda4-7bf4-43c9-9b41-061bcb4da377","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":223}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409
+{"level":"info","requestId":"7b7eae21-d0dd-4c63-a74e-f7135b0d7350","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":45}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409
+{"level":"info","requestId":"dccb7aef-a2a1-454e-bf7d-d50354453394","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"18f19a2b-4f71-435e-9b64-9ef985c4a4a3","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":142}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"eab7d0d6-049a-4988-a870-49c17a4d8a44","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":260}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"1f56ed98-3db6-41a2-ae1e-29692e2aeb41","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":54}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"4a4bb97b-2bb8-4893-93f7-13228a0c2b10","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"6e06dff4-d0fc-473d-8c73-6c18d6c50025","method":"POST","path":"/api/v1/guest/orders","statusCode":401,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"9bb233a6-f640-4eca-993c-3c4281e5174b","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":61}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"b239ea3e-128a-4263-b0be-1ca9302fb74c","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"9c9098a2-0512-4be0-87c8-bfc125024f2d","method":"GET","path":"/api/v1/guest/menu?qrId=tbl_78QQZ0Mi2kyfGVse","statusCode":200,"durationMs":132}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"f81a865d-8ead-4dcf-8cd6-0c6408e38780","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+{"level":"info","requestId":"0f9e115f-5b12-44b7-9791-2c5c77b54b9a","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential
+{"level":"info","requestId":"7d799529-f727-4ad3-9212-c9f82f2ec8bc","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":219}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential
+{"level":"info","requestId":"2b8253c3-34a0-4bd9-9751-674f69a2171e","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":393}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential
+{"level":"info","requestId":"c92f5447-11d3-47bf-8da1-acca1ed72cc0","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":67}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential
+{"level":"info","requestId":"a66d54f0-1476-4d49-9a56-fac1b9af2935","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > cannot repeat it after five minutes: only staff can help then
+{"level":"info","requestId":"6f7ba210-d15d-473c-87a8-0bfd902b6e57","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":444}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > cannot repeat it after five minutes: only staff can help then
+{"level":"info","requestId":"1d25b5d5-9a97-41d6-91c0-95083ef34164","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":342}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > cannot repeat it after five minutes: only staff can help then
+{"level":"info","requestId":"f0bb4595-d215-4dad-861f-9acd4c6ec5ef","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":49}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > cannot repeat it after five minutes: only staff can help then
+{"level":"info","requestId":"dbb45b15-3cb7-4135-b00a-35ed52a86674","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > cannot repeat it after five minutes: only staff can help then
+{"level":"info","requestId":"cd863434-f2b6-47e1-878d-b71e4006092d","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > two tabs pressing at once end with one credential that works
+{"level":"info","requestId":"1f437ed3-a004-4806-9e75-0670790939ae","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":437}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > two tabs pressing at once end with one credential that works
+{"level":"info","requestId":"05f155d8-fc46-4b06-a378-6822cab88c71","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":381}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > two tabs pressing at once end with one credential that works
+{"level":"info","requestId":"7b508d62-3f5e-488f-9b5e-0397976ac08b","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":33}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > two tabs pressing at once end with one credential that works
+{"level":"info","requestId":"0588936d-c5a8-434a-b2c4-4367c619f394","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"d1acfa43-43d5-4ff2-a343-c8e591b51f82","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":121}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"82d84d12-193c-42af-9208-485ad658718a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":206}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"6077c7e8-4ecf-4a97-a233-699522c5d125","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":38}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"ed7ee4f6-65ac-43b8-ad6d-f6c35a7c48dd","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"9b2575c2-5e13-4123-9754-6079704ee124","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":33}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+{"level":"info","requestId":"233b007c-e151-4ae9-a368-d2aa6ef28fda","method":"POST","path":"/api/v1/guest/orders","statusCode":401,"durationMs":2}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"aba48ae3-1f16-49cd-b216-87260fb64173","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":101}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"1347d22f-97a3-4da3-94d1-728d42fd63d1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":266}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"5c4b7868-c361-4494-b42b-ee5159d44bfa","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":29}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"e547b6e4-2538-4f50-a991-0b01d569d280","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"15471777-3880-4340-a4cb-c2f7baad88db","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":40}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"b2e3af49-fd6a-4876-80d4-e7139720661f","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":12}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+{"level":"info","requestId":"bfb92826-4b76-4f97-a820-d21d945031c6","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":2}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses during checkout, after closing, before opening and for the previous party
+{"level":"info","requestId":"a9be42ce-b372-4361-97d7-55cf54e13c75","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":217}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses during checkout, after closing, before opening and for the previous party
+{"level":"info","requestId":"3563e4e4-95cb-4992-a503-843506aab9dc","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":198}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses during checkout, after closing, before opening and for the previous party
+{"level":"info","requestId":"38769540-46c6-4213-9f07-aecfbe808b28","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":44}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses during checkout, after closing, before opening and for the previous party
+{"level":"info","requestId":"351502b3-6eca-4d48-8224-674c84fdc02c","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+{"level":"info","requestId":"9cbb6e57-e0e4-4c1c-9807-d79fde25c4e1","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":197}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+{"level":"info","requestId":"ff9ca198-de87-413c-a184-3d165e80fe10","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":214}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+{"level":"info","requestId":"859bb202-f504-4c46-a25e-c8891e039c43","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":150}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+{"level":"info","requestId":"4a60e286-420a-4a75-a24b-1a1fa8980215","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":283}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+{"level":"info","requestId":"0fb7838e-53ad-4122-ba6c-74ca75286455","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":35}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+{"level":"info","requestId":"a137e210-2422-4c08-9204-de47223663a6","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > refuses them all and writes nothing
+{"level":"info","requestId":"7b5382fb-f3ea-44f0-98ca-41922d0420c9","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":198}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > refuses them all and writes nothing
+{"level":"info","requestId":"f37462f7-6110-4d4c-b711-4c6c8069932e","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":288}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > refuses them all and writes nothing
+{"level":"info","requestId":"cbc6dbda-9210-4447-88ca-0e7981bc3d6f","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":40}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > refuses them all and writes nothing
+{"level":"info","requestId":"6fae31e1-761e-4422-804a-b4c0a41c9eb5","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > re-reads the bootstrap once it is its turn
+{"level":"info","requestId":"168c952a-cc2a-45a0-ba76-a37a07f5c557","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":213}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > re-reads the bootstrap once it is its turn
+{"level":"info","requestId":"0fb137a0-f991-4cfa-a878-bc3d7fc8123a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":405}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > re-reads the bootstrap once it is its turn
+{"level":"info","requestId":"fbbb250d-ebbe-4a51-b2c7-7fdbb6bc602b","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":38}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > re-reads the bootstrap once it is its turn
+{"level":"info","requestId":"65603b02-e5a9-45ac-aeb6-c3ef1d1f700d","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":10}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"3a2cc077-dcb7-49d5-9493-25143c3fa10a","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":115}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"89fc3374-c4e4-476c-bc2a-5ece8d6893a3","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":209}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"4ff59ab5-0a85-4468-baaa-be116c8689dc","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":26}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"af8ac62b-7c36-4495-9269-02ead4e091a0","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+(node:39016) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"cb8eb55e-4653-468e-8cd8-c2f11dc14f5f","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":127}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"e78c9089-6885-42f0-8756-234e9e49f5a5","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":207}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"81bbb7b0-5873-4cfe-85d0-bc58d9c25256","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":33}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"26665488-cfca-4557-9da1-ac204789abcb","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"db78cafa-d324-4f92-9690-cd003a5bc83c","method":"POST","path":"/api/v1/staff/sessions/7c461c92-e1d0-4b9d-87de-1976b20395d8/close","statusCode":200,"durationMs":276}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"4de7a692-5c4b-4c6d-800a-51f8c8afe3bb","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":138}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"22c271bb-41e2-4a56-b829-59f454e4c09f","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":340}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"49326d59-1ad9-4ee0-8fc8-b8a6a1546c2e","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":32}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"168e608a-b600-43dd-bc0c-40656d01fe04","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"fd8a36c5-9374-4da9-a6a1-b77a35073182","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"1c45d375-76f2-484c-8cb5-3dce7e16b12e","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":34}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+{"level":"info","requestId":"2c7a8015-7d7c-458f-a265-332431a3d2ef","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+{"level":"info","requestId":"46a4734a-c086-4575-9692-8e3ab8f5ce33","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":170}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+{"level":"info","requestId":"3438ae4e-c939-44c7-a484-51ab6e3fd24d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":301}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+{"level":"info","requestId":"9369f01f-5d80-4609-8f81-3329ee0850f0","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":40}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+{"level":"info","requestId":"775871d7-4d51-422c-937b-12d41741bac1","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+{"level":"info","requestId":"78b7effc-7424-4f8e-a5ec-d973a0b1ffa7","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":41}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+{"level":"info","requestId":"f92b8add-f1f3-4e59-b5fc-08962e668260","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+{"level":"info","requestId":"93e2a03d-4a43-43d1-b99d-1ee56566361a","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":201}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+{"level":"info","requestId":"df98adfe-1162-42bc-8f63-2ff5d988220a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":290}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+{"level":"info","requestId":"f26b570b-6a12-4dee-8542-0afc556a2d92","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":52}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+{"level":"info","requestId":"40155891-6646-4f09-b970-a9eeb52a02a3","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+{"level":"info","requestId":"f439ef7a-4695-459f-b3df-a3b0ac8e508b","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":29}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+{"level":"info","requestId":"31fe1e6d-d1a5-43f4-821a-a30e0f93d41e","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":502}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+{"level":"info","requestId":"158115c5-9b3c-465d-aa83-932bef2f2eef","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":124}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+{"level":"info","requestId":"9bf6f942-c64b-4afd-a0a1-0e6403022d06","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":224}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+{"level":"info","requestId":"d65eb522-7d2f-4f55-bde4-ebe635970220","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":32}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+{"level":"info","requestId":"cb525751-2437-4b18-98b7-f145b96e0bab","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":486}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+{"level":"info","requestId":"8367a1fd-caba-48e0-b6b1-945025a7d1be","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":89}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+{"level":"info","requestId":"d340692a-46be-4ff6-9a59-338ef88a4fa8","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"c1d9b6ae-2464-4246-a636-c13694bdd5fd","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":147}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"76ec6651-7b5f-47c6-8f4e-e8a9247f69e0","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":290}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"7eb8c0d0-7789-41fc-9a4a-4ce2b8eff13f","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":233}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"f82b7c95-4726-4bff-9e17-0d547ad9e097","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":243}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"006e575c-ac53-4796-bfd8-7e960befc5c7","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"77b5b096-ab62-4a6e-bd89-c6712000e2bd","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"3632fd04-919b-4972-8530-3ab8280d481f","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"a49ee62e-2b76-4701-9104-4badc80b5c86","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"58b80f11-216c-4c1e-96ae-c7ca87bb3a48","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"5537ef18-7f72-42cd-843c-1fbd4b51b293","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"5682a3d1-edcf-4507-88ef-13f222aec128","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"98965f3c-2244-49d6-8b0f-ec8f38f9479e","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"309b9a16-f8ce-4dd9-ba35-28f629ec9256","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"c1b9bfd9-1ee4-434d-bcb0-6cccba2d365b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+{"level":"info","requestId":"a28bf502-e2e5-4497-9b9a-5c1b1a6e7f06","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":2}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"7225e14f-e3c9-4ef0-bc1b-942826cd7e43","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":149}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"5e48af4d-761e-45ee-861c-b4c668038515","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":356}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"b1a37d4d-70a5-46b1-a1cc-94b918c157a5","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":21}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"91703d70-c8df-451f-bfc6-c7ce754674d4","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":8}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"e50f86f7-64d9-4ef4-af24-4a2a6ca24860","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"f35990d1-7c4e-4afc-8903-0ff72e812d3b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"6229e3ee-a6ec-4119-8b98-b3cc23b957b1","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"80899f80-3374-4d51-8508-2b909c174735","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"0dac043f-d455-4c6b-82b5-fb16e15333f7","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"0cd8db08-32cf-473c-a8ad-7f9bf56c6b83","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"f2e8823a-5bfa-405e-8b9e-e4dd6fba537e","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":6}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"78cad13d-6282-4958-8f02-cb96167ba1a2","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"e5d97da1-d35c-4294-9c30-84bf06d27221","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+{"level":"info","requestId":"8b03e208-0dd7-4ba2-b771-42afefd46e9a","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":11}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"ace7ed62-59e2-48a6-b900-02c94416ebca","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":162}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"6815a2b2-44c1-4660-8e77-edf6c3f7c7a4","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":209}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"0b36c050-fdc0-47b1-ba46-721b53dece15","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":230}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"92d4849a-238e-40fa-9a28-32e7449e4cd1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":190}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"32b39be7-7354-4dbc-b368-1322796c49ca","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":162}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"500a1917-13bb-4623-a082-372dd0d68b1c","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":340}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"5fdf54d4-45e3-479d-be66-5df499c06c9e","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":144}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"38d8cd3c-c519-4bec-8129-304a102e5849","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":355}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"2d0705e1-1ed1-48a1-9777-e5351bb3430b","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":186}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"21aa05bd-7726-4533-ad06-5aa3bee84576","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":306}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"9304db7c-634e-4627-af2d-9491661e7729","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"43ea9f15-de27-4494-b06c-a70a39b5e44d","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"94a1eb5a-6d07-4986-8638-0e02484e7858","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"829b7902-4cea-4c44-be98-e7e1edb11a45","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"736329ae-b369-4b54-9a47-6a5f87f38dc2","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"c790cd20-37e2-4d91-baa9-e047512089e4","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"8a81c6f0-3199-47ec-b75e-eb82c82b290f","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"b4d2228e-1082-4542-9534-d42024da4a68","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"730121df-33a3-4964-ba84-111f18ec4ee3","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"32b81056-a0d2-4590-a44b-f2188ebb8ba5","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":4}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"bcad2fe0-df9d-42f1-a000-878241326959","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"be7bf5e7-7159-4da4-ab33-ad738e5f657b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"b23fef77-4002-4113-bddf-daec27cfad0d","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"78c0482b-2599-4a2e-8dbe-78d7856b7e74","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"069fdfec-0d7c-4e88-a072-81119228eb96","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"d7cc048d-298e-4731-9206-6e33a33d154c","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"07f800db-4458-4d49-9381-2beaeea5e731","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"41aa697d-6fe7-403e-b58b-ee240c7c9035","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"c806e307-ae9c-4c6c-abec-d5581c57b47e","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":7}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"da00dd60-ba6e-4382-937f-dba028461159","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"931a2a09-6598-460f-af7e-858787b01599","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":6}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"653ae9d4-0aa2-473b-9161-e893c538a674","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"e1ed94ce-9e1e-4a61-b331-dfe3a7c939ef","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"370d7a00-efdd-4bf1-8862-eebafbc72e89","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"78ffd580-feb0-4727-a21a-2c9e1de2e5d5","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"4f9e4d32-b005-4f48-9f8d-a89b83cb2f5f","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"f03fb118-a147-4412-a6c1-d6d9c4f1ea70","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"4dedbc89-da37-4f9b-aed6-7d3a0cdf1b0d","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"64cfee26-bbb3-450a-a761-4a3bd4143995","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"2350d4e2-b070-4f3f-afbb-b6b346971cd6","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"595032ec-aa9c-43d9-acba-c01e67511892","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"534ea558-24a3-44ef-af85-512687b21f74","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"aad943d9-8bc5-411d-b365-f9586abb1d16","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"9d0a5b68-2b79-4022-9449-df5c076e5abf","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"30363058-4254-4771-bd86-d30b04804681","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"195cb3f4-7876-484a-8eaf-231a603ffaa5","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"8ab688cc-5b56-4081-8f30-0b71f132014c","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"e3ac3501-340a-4995-86e4-747b3ee1e336","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"bbd1cfbf-980a-43e5-a6f9-5115a4364240","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+{"level":"info","requestId":"56b84455-5378-442e-8b50-134f488cf36e","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"e9ad6a3c-8eee-4cce-bb52-59f40d2a5da2","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":109}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"c073bc5a-7447-4888-9ac0-811f7bd58ec1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":148}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"dd213c42-0295-4ba2-848f-b3151817d724","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":108}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"2f3e1621-21e0-4f7b-ab05-e1eb428cb822","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":257}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"34a3c8c8-2bc6-4cc6-bdee-cdd21dd06dd4","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":92}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"0fb12d50-234e-4b0a-a221-38c047eb06e1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":231}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"83f3e021-5657-4507-8b5d-d2bc7d512f6b","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":167}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"08aa4f37-abea-4a5d-a06c-de4776415e13","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":166}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"126080b4-19f8-4989-b815-2533a212c04c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":139}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"44d82a70-a560-4054-bed1-8b307f6cedf1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":221}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"ea5707cf-9340-4a8d-943c-79206ce517d3","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"f1a5d225-32d8-46e1-a09d-f6ab87d9eb60","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"1f0bf250-7a54-4e05-af8c-c87fb8e25556","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"f91d8ee7-cf6a-4f45-a0c9-9a02f972d56e","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"9300ec83-70a0-4e13-89d4-05e56b5ec02b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"f5e7679c-7c21-4a77-8677-4e9ab44c6c5f","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"4ae319ea-55ee-4a8d-a9cc-65f10106a42d","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"894ee7c9-2a88-4349-9f0c-9cea5261e7bb","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"cb505ea9-5dfd-4762-a120-fe94878acf02","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"87372915-5c16-40c0-b393-dc4af452891b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"58558752-00d9-4caa-b4f3-49e0d415bf58","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"809b1312-f52e-404d-8e92-084ca978ff86","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"30677f8c-0ed7-4b1d-a54a-f7d9d600a9e1","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"9a5b9f13-717f-4a53-9a88-a91848121f07","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"4473998a-7109-4b5b-80d6-de5529a9ab8f","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"12022a68-cca4-4e1c-bce5-573a988f40c0","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"e8719e25-4e87-4994-91e3-7ff47a40fdc6","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"866e634a-bf24-4da9-94e8-31e1d9bb1ce2","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"e230ef6c-0e33-4a59-baa6-4f08f60bc1f2","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"079221a9-d69a-4773-9c2d-404b94502894","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"16130b88-0c28-4023-a10f-273c38150cf2","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"26a3f936-0c22-4629-9b90-9aaa68b3fe9c","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"51d4c6bc-6c33-407c-9e9d-cb09f82af190","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":3}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"d50bda95-ba34-4874-8967-7497990d0dc2","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"f1611ca6-ef52-4727-b5dc-980930f1c7d8","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"56cb5642-21aa-410e-9d3e-263342c31a44","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":2}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"b5819fc3-12a2-4107-9032-63ddd4a05591","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"aa097eb2-76d9-46b4-bd15-5a35f97d9f69","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"1fa313e3-a955-4a5c-a270-3bd76db3ef58","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"268e4afd-e53f-442a-b650-bb0106c48516","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"4588b123-df9d-4830-85e6-591fc50814da","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"16cef73d-aa5b-4295-a863-d24fa5703309","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"d755af7f-f43c-4516-a491-62ff7a88279b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"e7663292-8db1-4970-a7bb-5672eff24fd0","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"68cd25bf-b703-4ebe-aeaf-0144f70db37b","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"df43ec61-767a-42b8-bf8f-be8fa67befe1","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":5}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"d39fb299-f6c4-4af0-8f46-246120113807","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"6f74c9bd-d4e6-4f1d-8633-46c28a5dd3bb","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"194e292b-e850-40af-9e89-030d677fec95","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"1acba96f-c180-4628-86d8-121840b4f9a8","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"b2de70ac-6a88-49f6-a2ff-e376ca8623f5","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":112}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"8f381faf-8d2c-4c55-9555-55bef56b14ea","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":117}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+{"level":"info","requestId":"66a7713c-2a94-47ec-ac14-0263edc2c95a","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":0}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > notices the changes these checks rely on noticing
+{"level":"info","requestId":"a037af10-7488-4d13-88b0-f4865ac47b2a","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":99}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > notices the changes these checks rely on noticing
+{"level":"info","requestId":"59ab3e85-850a-487e-9508-d46ca3319ce8","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":249}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > notices the changes these checks rely on noticing
+{"level":"info","requestId":"f54d6f7d-b0a8-4cdf-a614-9f65aa83e4be","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":30}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > notices the changes these checks rely on noticing
+{"level":"info","requestId":"429db7cc-0e72-461c-8966-50b2bb950fda","method":"POST","path":"/guest/sessions/claim","statusCode":404,"durationMs":1}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"4cc16514-e593-4854-8b3d-7e0e12b3ca6d","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":635}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"1f9a1389-0d68-4aa3-9e10-90e6b0d5471c","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":445}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"7ddd7df7-1ea1-4a3d-a7dd-cb373bc96413","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":405}
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts (28 tests | 26 failed) 64127ms
+   ❯ M3B CP03 direct guest claim (PostgreSQL integration) (28)
+     ❯ a successful claim (3)
+       × gives the pressing browser access, and records exactly one credential, audit entry and event 720ms
+       × needs no waiter, but every guest order still does, and staff POS works beside it 368ms
+     ❯ M3-S03: only one browser per visit (4)
+       × the first of two wins, in whichever order they arrive 5023ms
+       × one of ten wins and nothing is left behind by the others 1092ms
+       × M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409 469ms
+       × the losing browser keeps the menu and nothing else, over HTTP and over the socket 773ms
+     ❯ the same browser (5)
+       × M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential 742ms
+       × cannot repeat it after five minutes: only staff can help then 1130ms
+       × two tabs pressing at once end with one credential that works 5022ms
+       × gets working access back when another tab replaced its bootstrap, by showing the credential it holds 471ms
+       × stays signed in across refreshes and is not affected by others trying 625ms
+     ❯ M3-I-ACC-03: only the visit the page shows, and only while it is open (3)
+       × refuses during checkout, after closing, before opening and for the previous party 929ms
+       × refuses an unknown, disabled or foreign table code 1129ms
+     ❯ M3-I-ACC-04: forged and incomplete requests (2)
+       × refuses them all and writes nothing 773ms
+       × re-reads the bootstrap once it is its turn 5019ms
+     ❯ M3-S04: claim against closing the visit (2)
+       × claim first: closing ends the access at once, on the socket too 5015ms
+       × closing first: the claim is refused and leaves no credential 5010ms
+     ❯ M3-I-ACC-07: an expired device keeps its place until staff release it (2)
+       × refuses everyone, the same browser included (expiry noticed) 851ms
+       × refuses everyone, the same browser included (expiry not yet noticed) 797ms
+     ❯ M3-I-ACC-05 and 06: the older first-order admission beside direct claims (2)
+       × is closed for a visit that was ever claimed, also after expiry and release 1570ms
+       × never turns an unverified credential into access, and its stored answer and check still work after a claim 1022ms
+     ❯ M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) (4)
+       × allows ten attempts on one table, then asks to wait, without touching other tables or staff 1302ms
+       × lets the rightful browser recover while others have used up the table 925ms
+       × allows forty a minute behind one address: a full room on shared Wi-Fi 3729ms
+       × believes a forwarded address only from a trusted proxy 3237ms
+     × notices the changes these checks rely on noticing 618ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > gives the pressing browser access, and records exactly one credential, audit entry and event
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:223:26
+    221|       const before = await everything();
+    222|       const res = await guest.claim(table, visit);
+    223|       expect(res.status).toBe(200);
+       |                          ^
+    224|       expect(Object.keys(res.body).sort()).toEqual(['csrfToken', 'expi…
+    225|       expect(res.body).toMatchObject({ status: 'APPROVED', sessionStat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > a successful claim > needs no waiter, but every guest order still does, and staff POS works beside it
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:255:56
+    253|       const { table, visit } = await openTable();
+    254|       const guest = browser();
+    255|       expect((await guest.start(table, visit)).status).toBe(200);
+       |                                                        ^
+    256|       const sent = await order(guest, table, visit);
+    257|       expect([sent.status, sent.body.decisionStatus]).toEqual([201, 'P…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the first of two wins, in whichever order they arrive
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:282:5
+    280|
+    281|   describe('M3-S03: only one browser per visit', () => {
+    282|     it('the first of two wins, in whichever order they arrive', async …
+       |     ^
+    283|       for (const reversed of [false, true]) {
+    284|         const { table, visit } = await openTable();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > one of ten wins and nothing is left behind by the others
+AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(4) ] to deeply equal [ 200, 409, 409, 409, 409, 409, …(4) ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
+  ]
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:301:51
+    299|       for (const b of crowd) await b.bootstrap(table, visit);
+    300|       const answers = await Promise.all(crowd.map((b) => b.claim(table…
+    301|       expect(answers.map((a) => a.status).sort()).toEqual([200, ...Arr…
+       |                                                   ^
+    302|       expect(new Set(answers.filter((a) => a.status === 409).map((a) =…
+    303|       const rows = await credentials(visit);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > M3-I-ACC-01: the database refuses a second holder even without the service, and the service turns that into a plain 409
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:313:211
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S03: only one browser per visit > the losing browser keeps the menu and nothing else, over HTTP and over the socket
+AssertionError: /guest/session: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:341:63
+    339|       for (const path of PRIVATE) {
+    340|         expect((await other.send('GET', path)).status, path).toBe(401);
+    341|         expect((await holder.send('GET', path)).status, path).toBe(pat…
+       |                                                               ^
+    342|       }
+    343|       expect((await order(other, table, visit)).status).toBe(401);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:358:29
+    356|       await guest.bootstrap(table, visit);
+    357|       const unseen = await guest.claim(table, visit, { keep: false });
+    358|       expect(unseen.status).toBe(200);
+       |                             ^
+    359|       const lostToken = unseen.cookies.find((c) => c.startsWith('df_gu…
+    360|       const [before] = await credentials(visit);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > cannot repeat it after five minutes: only staff can help then
+AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'TABLE_ALREADY_CLAIMED' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "TABLE_ALREADY_CLAIMED",
++   404,
++   "HTTP_404",
+  ]
+
+ ❯ refused src/modules/sessions/tests/guest-claim.int.test.ts:184:48
+    182|     const before = await everything();
+    183|     const res = await attempt();
+    184|     expect([res.status, res.body.error?.code]).toEqual([status, code]);
+       |                                                ^
+    185|     expect(res.cookies, 'a refusal sets no cookie').toEqual([]);
+    186|     expect(changed(before, await everything()), 'a refusal writes noth…
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:377:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > two tabs pressing at once end with one credential that works
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:380:5
+    378|     });
+    379|
+    380|     it('two tabs pressing at once end with one credential that works',…
+       |     ^
+    381|       const { table, visit } = await openTable();
+    382|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > gets working access back when another tab replaced its bootstrap, by showing the credential it holds
+AssertionError: expected 'UNAUTHENTICATED' to be 'CSRF_INVALID' // Object.is equality
+
+Expected: "CSRF_INVALID"
+Received: "UNAUTHENTICATED"
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:395:67
+    393|       const [before] = await credentials(visit);
+    394|       await guest.bootstrap(table, visit); // the second tab: this als…
+    395|       expect((await order(guest, table, visit)).body.error?.code).toBe…
+       |                                                                   ^
+    396|       const again = await guest.claim(table, visit);
+    397|       expect([again.status, again.body.expiresAt]).toEqual([200, befor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > the same browser > stays signed in across refreshes and is not affected by others trying
+AssertionError: expected { error: { …(3) } } to match object { status: 'APPROVED', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "observedSessionId": "5ed294ef-5a9a-4854-a08c-67a90fcc70cb",
+-   "status": "APPROVED",
++   "error": {
++     "code": "UNAUTHENTICATED",
++     "message": "Guest session credential is required.",
++     "requestId": "bfb92826-4b76-4f97-a820-d21d945031c6",
++   },
+  }
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:408:66
+    406|       for (let i = 0; i < 3; i++) {
+    407|         await browser().start(table, visit);
+    408|         expect((await guest.send('GET', '/guest/session')).body).toMat…
+       |                                                                  ^
+    409|       }
+    410|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses during checkout, after closing, before opening and for the previous party
+AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'SESSION_NOT_OPEN' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "SESSION_NOT_OPEN",
++   404,
++   "HTTP_404",
+  ]
+
+ ❯ refused src/modules/sessions/tests/guest-claim.int.test.ts:184:48
+    182|     const before = await everything();
+    183|     const res = await attempt();
+    184|     expect([res.status, res.body.error?.code]).toEqual([status, code]);
+       |                                                ^
+    185|     expect(res.cookies, 'a refusal sets no cookie').toEqual([]);
+    186|     expect(changed(before, await everything()), 'a refusal writes noth…
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:419:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-03: only the visit the page shows, and only while it is open > refuses an unknown, disabled or foreign table code
+AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 404, 'INVALID_QR' ]
+
+- Expected
++ Received
+
+  [
+    404,
+-   "INVALID_QR",
++   "HTTP_404",
+  ]
+
+ ❯ refused src/modules/sessions/tests/guest-claim.int.test.ts:184:48
+    182|     const before = await everything();
+    183|     const res = await attempt();
+    184|     expect([res.status, res.body.error?.code]).toEqual([status, code]);
+       |                                                ^
+    185|     expect(res.cookies, 'a refusal sets no cookie').toEqual([]);
+    186|     expect(changed(before, await everything()), 'a refusal writes noth…
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:438:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > refuses them all and writes nothing
+AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 401, 'BOOTSTRAP_REQUIRED' ]
+
+- Expected
++ Received
+
+  [
+-   401,
+-   "BOOTSTRAP_REQUIRED",
++   404,
++   "HTTP_404",
+  ]
+
+ ❯ refused src/modules/sessions/tests/guest-claim.int.test.ts:184:48
+    182|     const before = await everything();
+    183|     const res = await attempt();
+    184|     expect([res.status, res.body.error?.code]).toEqual([status, code]);
+       |                                                ^
+    185|     expect(res.cookies, 'a refusal sets no cookie').toEqual([]);
+    186|     expect(changed(before, await everything()), 'a refusal writes noth…
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:459:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-04: forged and incomplete requests > re-reads the bootstrap once it is its turn
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:476:5
+    474|     });
+    475|
+    476|     it('re-reads the bootstrap once it is its turn', async () => {
+       |     ^
+    477|       const { table, visit } = await openTable();
+    478|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:492:5
+    490|
+    491|   describe('M3-S04: claim against closing the visit', () => {
+    492|     it('claim first: closing ends the access at once, on the socket to…
+       |     ^
+    493|       const { table, visit } = await openTable();
+    494|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:504:5
+    502|     });
+    503|
+    504|     it('closing first: the claim is refused and leaves no credential',…
+       |     ^
+    505|       const { table, visit } = await openTable();
+    506|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry noticed)
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-07: an expired device keeps its place until staff release it > refuses everyone, the same browser included (expiry not yet noticed)
+AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'TABLE_ALREADY_CLAIMED' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "TABLE_ALREADY_CLAIMED",
++   404,
++   "HTTP_404",
+  ]
+
+ ❯ refused src/modules/sessions/tests/guest-claim.int.test.ts:184:48
+    182|     const before = await everything();
+    183|     const res = await attempt();
+    184|     expect([res.status, res.body.error?.code]).toEqual([status, code]);
+       |                                                ^
+    185|     expect(res.cookies, 'a refusal sets no cookie').toEqual([]);
+    186|     expect(changed(before, await everything()), 'a refusal writes noth…
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:523:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > is closed for a visit that was ever claimed, also after expiry and release
+AssertionError: expected [ 201, undefined ] to deeply equal [ 409, 'CLAIM_REQUIRED' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "CLAIM_REQUIRED",
++   201,
++   undefined,
+  ]
+
+ ❯ refused src/modules/sessions/tests/guest-claim.int.test.ts:184:48
+    182|     const before = await everything();
+    183|     const res = await attempt();
+    184|     expect([res.status, res.body.error?.code]).toEqual([status, code]);
+       |                                                ^
+    185|     expect(res.cookies, 'a refusal sets no cookie').toEqual([]);
+    186|     expect(changed(before, await everything()), 'a refusal writes noth…
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:547:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-05 and 06: the older first-order admission beside direct claims > never turns an unverified credential into access, and its stored answer and check still work after a claim
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:561:56
+    559|       const first = await firstOrder(old, table, visit, 'inflight');
+    560|       expect(first.status).toBe(201);
+    561|       expect((await guest.start(table, visit)).status).toBe(200);
+       |                                                        ^
+    562|       expect((await credentials(visit)).map((c) => c.status)).toEqual(…
+    563|       expect((await old.send('GET', '/guest/session')).body.status).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows ten attempts on one table, then asks to wait, without touching other tables or staff
+AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(5) ] to deeply equal [ 200, 409, 409, 409, 409, 409, …(5) ]
+
+- Expected
++ Received
+
+  [
+-   200,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   409,
+-   429,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
++   404,
+  ]
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:594:44
+    592|       const [one, two] = [await openTable(), await openTable()];
+    593|       const answers = await claims(11, one, '203.0.113.1');
+    594|       expect(answers.map((a) => a.status)).toEqual([200, ...Array(9).f…
+       |                                            ^
+    595|       const limited = answers[10]!;
+    596|       expect(limited.body.error?.code).toBe('RATE_LIMITED');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > lets the rightful browser recover while others have used up the table
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:611:72
+    609|       await guest.bootstrap(target.table, target.visit);
+    610|       await guest.claim(target.table, target.visit, { keep: false });
+    611|       expect((await claims(10, target, '203.0.113.9')).at(-1)!.status)…
+       |                                                                        ^
+    612|       expect((await guest.claim(target.table, target.visit)).status).t…
+    613|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > allows forty a minute behind one address: a full room on shared Wi-Fi
+AssertionError: expected [] to have a length of 5 but got +0
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:621:49
+    619|       for (let i = 0; i < 40; i++) statuses.push((await claims(1, tabl…
+    620|       expect(statuses.filter((s) => s === 429)).toEqual([]);
+    621|       expect(statuses.filter((s) => s === 200)).toHaveLength(5);
+       |                                                 ^
+    622|       expect((await claims(1, await openTable(), '203.0.113.2'))[0]!.s…
+    623|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-I-ACC-11: limits (D-11: 40 a minute per address, 10 a minute per table) > believes a forwarded address only from a trusted proxy
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:630:68
+    628|       for (let i = 0; i < 40; i++) await claims(1, tables[i % 5]!, `19…
+    629|       const fresh = await openTable();
+    630|       expect((await claims(1, fresh, '198.51.100.99'))[0]!.status).toB…
+       |                                                                    ^
+    631|       trustProxy('loopback');
+    632|       expect((await claims(1, fresh, '198.51.100.99'))[0]!.status).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > notices the changes these checks rely on noticing
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:645:215
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  26 failed | 2 passed (28)
+   Start at  18:57:36
+   Duration  78.45s (tests 83%, import 11%, transform 6%)
+
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\w3\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/sessions/tests/guest-claim.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

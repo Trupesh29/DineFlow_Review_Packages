@@ -1,0 +1,11 @@
+{
+  "runId": "M3B_CP02_RETEST_20261223T130551Z-antigravity",
+  "commands": [
+    { "cmd": "Verify 3 prior package indexes (78/78, 186/186, 3/3) and 1-file delta", "exitCode": 0 },
+    { "cmd": "db-fingerprint.mjs before retest (incl. M1A 5433; diffs=[])", "exitCode": 0 },
+    { "cmd": "int.sh qr-management.int.test.ts on original CP01 (8 failed | 8 passed)", "exitCode": 1 },
+    { "cmd": "sync.sh && pnpm install --frozen-lockfile && repeat.sh 3 1 (16/16 x3)", "exitCode": 0 },
+    { "cmd": "int.sh full API integration suite (13/13 files, 85/85 tests)", "exitCode": 0 },
+    { "cmd": "race-probe.int.test.ts deterministic old-snapshot reproduction (1 failed)", "exitCode": 1 }
+  ]
+}

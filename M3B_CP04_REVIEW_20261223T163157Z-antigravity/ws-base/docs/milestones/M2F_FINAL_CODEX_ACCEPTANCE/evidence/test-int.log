@@ -1,0 +1,126 @@
+$ pnpm --filter @dineflow/api test:int
+$ node ../../scripts/verification/run-int-tests.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261216t174713z_d042c949", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:26508) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:53604) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:7332) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:81232) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"71eaa30e-9cc0-4a62-90b0-54835bcc4920","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":386}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"fb15dbfd-0475-4c8b-b905-55acf3e3e55f","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":370}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"2e5c0ff6-f149-4f16-bf81-7bbeaa64f352","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":90}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"be87c5ce-e567-4d3b-a3fb-86b2c196701f","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":1042}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"bc65db57-7517-4618-bc4e-749bdad0a3e3","method":"POST","path":"/api/v1/staff/orders/fa1d4acd-5f4e-4a89-8816-e0bd3cbcb649/accept","statusCode":200,"durationMs":1345}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"02b5a072-d927-4002-882f-600635fd87c8","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":244}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"74cb44c6-12aa-43b9-9ce5-cef43b2ee74a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":443}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"64d542cf-a5cd-4cc1-9d5b-4af2876be4a8","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":113}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"700c2c83-a090-4a07-9144-937dee7ee0b3","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":1021}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"0ed155bd-8c21-4f20-b75a-4b7bf7c91d63","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":628}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+{"level":"info","requestId":"8a3eec41-8d71-4174-a9ff-e5785ce7bc52","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":506}
+
+ ❯ src/modules/kitchen/tests/m2d.int.test.ts (4 tests | 1 failed) 50573ms
+   ❯ M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) (4)
+     × enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery 12133ms
+(node:31312) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery
+Error: Timed out after 5000ms waiting for event
+ ❯ waitForEvent src/modules/kitchen/tests/m2d.int.test.ts:46:9
+     44|     await new Promise((r) => setTimeout(r, 50));
+     45|   }
+     46|   throw new Error(`Timed out after ${timeoutMs}ms waiting for event`);
+       |         ^
+     47| }
+     48|
+ ❯ src/modules/kitchen/tests/m2d.int.test.ts:1032:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 45 passed (46)
+   Start at  23:17:37
+   Duration  362.71s (tests 89%, import 11%)
+
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int: `node ../../scripts/verification/run-int-tests.mjs`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,132 @@
+{
+ "id": "T5",
+ "result": "PASS",
+ "seconds": 12,
+ "redirectedReads": 3,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 1
+  },
+  "payments": [
+   "EFFECTIVE CARD_EXTERNAL 65100"
+  ],
+  "receipts": 1,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 6,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T5",
+  "name": "Group Dining (4 Stations) & Cross-Station Isolation",
+  "tableNumber": "T5",
+  "status": "PASS",
+  "durationMs": 5574,
+  "positiveControls": [
+   "All 4 stations executed",
+   "Partial serve does not finalize early",
+   "Card settled ₹651.00"
+  ],
+  "negativeControls": [
+   "kitchen-dosa 403 on Beverages",
+   "kitchenPrimary 403 on Dosa",
+   "Tabs strictly station-scoped"
+  ],
+  "invariantsVerified": [
+   "INV-02",
+   "INV-03",
+   "INV-04",
+   "INV-05",
+   "INV-07"
+  ],
+  "expectedFinancial": {
+   "key": "T5",
+   "tableNumber": "T5",
+   "partyLabel": "T5 Group Multi-Station Dining",
+   "lines": [
+    {
+     "itemId": "ram-item-masala-dosa",
+     "name": "Masala Dosa",
+     "station": "Dosa",
+     "quantity": 1,
+     "unitPriceMinor": "17000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-idli-vada",
+     "name": "Idli Vada",
+     "station": "Idli & Steaming",
+     "quantity": 1,
+     "unitPriceMinor": "17000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-rasam",
+     "name": "Rasam",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "16000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-sweet-lassi",
+     "name": "Sweet Lassi",
+     "station": "Beverages",
+     "quantity": 1,
+     "unitPriceMinor": "12000",
+     "source": "POS"
+    }
+   ],
+   "adjustments": [],
+   "grossAcceptedMinor": "62000",
+   "adjustmentMinor": "0",
+   "adjustedSubtotalMinor": "62000",
+   "cgstMinor": "1550",
+   "sgstMinor": "1550",
+   "payableMinor": "65100",
+   "paymentMethod": "CARD_EXTERNAL",
+   "cashTenderMinor": null,
+   "changeMinor": null,
+   "closureOutcome": "SETTLED",
+   "settledHistorical": false,
+   "effectiveReceiptCount": 1
+  },
+  "observedFinancial": {
+   "session_id": "657db4f7-063d-4957-b94c-0336b9d896f5",
+   "session_status": "CLOSED",
+   "closure_outcome": "SETTLED",
+   "opened_at": "2026-12-24T14:05:25.711",
+   "bill_id": "c80c973c-19be-4016-beca-561587b217cc",
+   "bill_status": "SETTLED",
+   "subtotal_minor": "62000",
+   "adjustment_minor": "0",
+   "cgst_minor": "1550",
+   "sgst_minor": "1550",
+   "total_minor": "65100",
+   "current_revision_id": "ddf906bd-fbaa-4e23-a3a7-0ca2bda0e6ae",
+   "current_revisions": 1,
+   "effective_payments": 1,
+   "effective_paid_minor": "65100",
+   "effective_method": "CARD_EXTERNAL",
+   "effective_tender_minor": null,
+   "effective_change_minor": null,
+   "effective_receipts": 1,
+   "unresolved_requests": 0,
+   "unserved_tasks": 0
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3D_COMBINED_AUTHOR_20261224T140119Z-claude/evidence/workflows/T5/t5-card-settled-1440.png"
+  ]
+ }
+}

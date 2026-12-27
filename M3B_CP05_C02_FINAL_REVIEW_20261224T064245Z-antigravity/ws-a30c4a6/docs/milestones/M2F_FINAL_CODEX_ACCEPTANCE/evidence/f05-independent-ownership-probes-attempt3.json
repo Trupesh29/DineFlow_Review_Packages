@@ -1,0 +1,24 @@
+{
+  "runId": "20261216T172650Z-9a3a6109",
+  "dbName": "dineflow_verify_m1a_20261216t172650z_9a3a6109",
+  "gitHead": "d67bb90e2873f83fab16e85ad02035431e10b286",
+  "sourceTest": "engineering/spikes/m1a/apps/api-test/src/test-records.int.test.ts",
+  "cases": [],
+  "observer": {
+    "mechanism": "BEFORE STATEMENT triggers increment run-owned PostgreSQL sequences; nextval increments survive transaction rollback.",
+    "positiveControlEvents": {},
+    "testRecordsTriggerCount": 1
+  },
+  "currentDatabaseMismatch": {
+    "status": "SOURCE_ONLY",
+    "note": "No local proxy/database remapping was introduced; the live positive connection exercised current_database() equality."
+  },
+  "cleanup": {
+    "finallyCleanupOk": true,
+    "finallyCleanupErrors": 0
+  },
+  "secretsRecorded": false,
+  "verdict": "FAIL",
+  "error": "Command failed: docker exec dineflow-m1a-postgres psql -X -q -v ON_ERROR_STOP=1 -U dineflow_spike -d dineflow_verify_m1a_20261216t172650z_9a3a6109 -c BEGIN; INSERT INTO public.test_records(label) VALUES ('rollback observer control'); ROLLBACK;",
+  "proofHashRecorded": false
+}

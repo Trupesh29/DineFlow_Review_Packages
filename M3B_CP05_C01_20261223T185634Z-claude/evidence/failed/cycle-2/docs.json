@@ -1,0 +1,392 @@
+{
+ "ok": true,
+ "C5-G06-01": [
+  {
+   "name": "only title, status, G03 note and the row of G03 rule 13 of the approved draft changed",
+   "pass": true,
+   "detail": [
+    "# G06: direct guest claim (PROPOSED TEXT)",
+    "**Status:** approved in principle by the owner on 2026-12-23 (D-10). This draft lives outside the repository. It becomes `docs/decisions/G06_DIRECT_CLAIM.md` only when M3B is authorized.",
+    "**G03 is not edited.** It stays as the record of the earlier policy.",
+    "| 13: safe retry and stale-tab protection | Kept. The first-order route serves only attempts already in flight |"
+   ]
+  },
+  {
+   "name": "all twelve rules word for word",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "marked approved with the owner's authority",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "rule 13 states the retirement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "DECISIONS.md points to it",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "g06": {
+  "sha256Lf": "b8723ab0677e04f312413fc967cf5f0823297c319eead422c3cf6186c924862e",
+  "removedFromDraft": [
+   "# G06: direct guest claim (PROPOSED TEXT)",
+   "**Status:** approved in principle by the owner on 2026-12-23 (D-10). This draft lives outside the repository. It becomes `docs/decisions/G06_DIRECT_CLAIM.md` only when M3B is authorized.",
+   "**G03 is not edited.** It stays as the record of the earlier policy.",
+   "| 13: safe retry and stale-tab protection | Kept. The first-order route serves only attempts already in flight |"
+  ],
+  "added": [
+   "# G06: direct guest claim",
+   "**Status:** Approved. The owner approved the policy on 2026-12-23 (D-10) and its final wording, including the retirement of the first-order route, on 2026-12-23 with the M3B CP05 implementation order (D5-1 and D5-7).",
+   "**G03 is not edited.** It stays as the record of the earlier policy. Where the two differ on how a guest gets access, this record prevails, also over `API_CONTRACTS.md`, `TRD.md` and the other blueprint texts written for G03.",
+   "**Two things are called G06.** This is the *decision record* G06, about guest access. The *open gate* G06 in `docs/blueprint/v0.2/DECISIONS.md`, about library versions, hosting, backups and recovery, is a different matter. It is still open, and nothing here settles it.",
+   "| 13: safe retry and stale-tab protection | Kept for claims and for orders. The first-order route is retired: it always answers `410 CLAIM_REQUIRED`, stores nothing and repeats no earlier answer. The separate check of a first order whose answer was lost stays until M3C |",
+   "## Orders left from before",
+   "An order sent by a phone that nobody verified cannot be accepted once another phone holds the visit, or once its own access has ended. Nothing accepts, rejects or cancels it automatically, except the ordinary 15-minute expiry. Staff reject it first, and may enter it in POS only after the server has recorded that it was rejected or has expired. A visit cannot be closed while such an order waits."
+  ]
+ },
+ "C5-G06-03": [
+  {
+   "name": "storyboard shows Start Ordering and Accept order, no old step",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "C5-G06-04": [
+  {
+   "name": "only five documents changed, none historical",
+   "pass": true,
+   "detail": [
+    "docs/README.md",
+    "docs/blueprint/v0.2/DECISIONS.md",
+    "docs/blueprint/v0.2/README.md",
+    "docs/demonstrations/ACTOR_QUICK_REFERENCE.md",
+    "docs/demonstrations/SGP_DEMO_STORYBOARD.md"
+   ]
+  },
+  {
+   "name": "1563 historical, migration and G03 files identical to d4c46dd",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G03 Git object unchanged",
+   "pass": true,
+   "detail": "d02afcd76ff086bc0cece93e85f047ac472aff79"
+  }
+ ],
+ "g03": {
+  "gitObject": "d02afcd76ff086bc0cece93e85f047ac472aff79",
+  "sha256Bytes": "177dd4e48277b8e526ff267a8c991018ff161a7d96e6f26d5913d56053623e88"
+ },
+ "C5-ADD-02": [
+  {
+   "name": "the decision record separates itself from the open gate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "the open gate says the same, is still open and keeps its text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G03 unchanged",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "residual": [
+  {
+   "file": "apps/api/src/modules/orders/orders.controller.ts",
+   "line": 75,
+   "text": "@Post('guest/orders/initial')",
+   "why": "the retired route itself, which only answers 410"
+  },
+  {
+   "file": "apps/api/src/modules/orders/orders.controller.ts",
+   "line": 77,
+   "text": "submitInitialGuestOrder(@Res({ passthrough: true }) res: HttpRes): never {",
+   "why": "the retired route itself, which only answers 410"
+  },
+  {
+   "file": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "line": 552,
+   "text": "b.send('POST', '/guest/orders/initial', { qrId: table.qr, observedSessionId: visit, items: [{ menuItemId: dish.id, quantity: 1, expectedPricingVersion: dish.pri",
+   "why": "proof that it is retired"
+  },
+  {
+   "file": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+   "line": 586,
+   "text": "await refused(() => old.send('POST', '/guest/orders/initial', body, { csrf: bootCsrf, headers: { 'idempotency-key': 'inflight' } }), 410, 'CLAIM_REQUIRED');",
+   "why": "proof that it is retired"
+  },
+  {
+   "file": "apps/guest/src/lib/startOrdering.test.tsx",
+   "line": 94,
+   "text": "expect(DineFlowApiClient.prototype).not.toHaveProperty('submitInitialGuestOrder');",
+   "why": "proof that the client has no such method"
+  },
+  {
+   "file": "apps/guest/src/lib/startOrdering.test.tsx",
+   "line": 110,
+   "text": "expect(DineFlowApiClient.prototype).not.toHaveProperty('submitInitialGuestOrder');",
+   "why": "proof that the client has no such method"
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/legacy-first-order.int.test.ts",
+   "line": 137,
+   "text": "phone.send('POST', '/guest/orders/initial', { qrId: visit.table.qr, observedSessionId: visit.id, items: items() }, headers);",
+   "why": "proof that it is retired"
+  },
+  {
+   "file": "apps/api/src/modules/orders/tests/legacy-first-order.int.test.ts",
+   "line": 224,
+   "text": "const path = '/guest/orders/initial';",
+   "why": "proof that it is retired"
+  },
+  {
+   "file": "apps/api/src/testing/guest-admission.ts",
+   "line": 41,
+   "text": "* A first order exactly as `POST /guest/orders/initial` stored it before that route was retired: an unverified (PROVISIONAL)",
+   "why": "comment"
+  },
+  {
+   "file": "tests/e2e/m3b/historical-order.ts",
+   "line": 2,
+   "text": "* A first order exactly as `POST /guest/orders/initial` left it before that route was retired: an unverified credential, a",
+   "why": "comment"
+  }
+ ],
+ "C5-LEG-05": [
+  {
+   "name": "10 remaining mentions, every one explained",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no guest, operations or package source mentions it",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "C5-MIG-04": [
+  {
+   "name": "no test file lost a test, 6 renamed, none skipped",
+   "pass": true,
+   "detail": [
+    {
+     "file": "apps/api/src/modules/billing/tests/m2e.int.test.ts",
+     "before": 5,
+     "after": 5,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/billing/tests/m2f.int.test.ts",
+     "before": 5,
+     "after": 5,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/billing/tests/r04h.int.test.ts",
+     "before": 4,
+     "after": 4,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/kitchen/tests/m2d.int.test.ts",
+     "before": 4,
+     "after": 4,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/orders/tests/idempotency.int.test.ts",
+     "before": 3,
+     "after": 3,
+     "gone": [
+      "lets a browser that lost the first answer repeat it and recover its credential, with one order"
+     ],
+     "born": [
+      "lets a browser that lost both first answers repeat them and keep its access, with one order"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/orders/tests/m2c.int.test.ts",
+     "before": 5,
+     "after": 5,
+     "gone": [
+      "enforces G03 first-order guest security, recovery, isolation, and promotion"
+     ],
+     "born": [
+      "enforces G06 first-order guest security, recovery, isolation, and claim"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/orders/tests/reconciliation.int.test.ts",
+     "before": 6,
+     "after": 6,
+     "gone": [
+      "does the same for the first order, on the browser bootstrap, without issuing a credential"
+     ],
+     "born": [
+      "does the same for a first order from before Start Ordering, on the browser bootstrap, without issuing a credential"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts",
+     "before": 30,
+     "after": 30,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/sessions/tests/guest-claim.int.test.ts",
+     "before": 27,
+     "after": 27,
+     "gone": [
+      "is closed for a visit that was ever claimed, also after expiry and release",
+      "never turns an unverified credential into access, and its stored answer and check still work after a claim"
+     ],
+     "born": [
+      "is closed for every visit, claimed or not, also after expiry and release",
+      "never turns an unverified credential into access, repeats no stored answer, and its check still works after a claim"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/modules/sessions/tests/m2b.int.test.ts",
+     "before": 6,
+     "after": 6,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/api/src/realtime/tests/realtime-auth-revocation.int.test.ts",
+     "before": 10,
+     "after": 10,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "apps/guest/src/features/cart/GuestOrderRetry.test.tsx",
+     "before": 6,
+     "after": 6,
+     "gone": [
+      "reuses the key and bootstrap, then recovers the credential the lost answer carried"
+     ],
+     "born": [
+      "reuses the key, the items and the access, and empties the cart once"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/guest/src/features/cart/GuestOrderSettlement.test.tsx",
+     "before": 22,
+     "after": 22,
+     "gone": [
+      "leaves no doubt when the set-up fails, since nothing was sent",
+      "does not send if another tab has taken the order over meanwhile"
+     ],
+     "born": [
+      "leaves no doubt when Start Ordering fails, since nothing was sent",
+      "leaves alone what another tab has put on record meanwhile"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/guest/src/lib/startOrdering.test.tsx",
+     "before": 20,
+     "after": 21,
+     "gone": [],
+     "born": [
+      "gets its access by pressing Start Ordering in the cart, and only then can order"
+     ],
+     "skipped": []
+    },
+    {
+     "file": "apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx",
+     "before": 15,
+     "after": 15,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m2c-ordering.spec.ts",
+     "before": 1,
+     "after": 1,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m2c-ramanam-acceptance.spec.ts",
+     "before": 1,
+     "after": 1,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m2d-operations.spec.ts",
+     "before": 1,
+     "after": 1,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m2e-billing-settlement.spec.ts",
+     "before": 1,
+     "after": 1,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+     "before": 4,
+     "after": 4,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m3b/guest-claim.spec.ts",
+     "before": 8,
+     "after": 8,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    },
+    {
+     "file": "tests/e2e/m2g/m2g-master.spec.ts",
+     "before": 1,
+     "after": 1,
+     "gone": [],
+     "born": [],
+     "skipped": []
+    }
+   ]
+  }
+ ]
+}

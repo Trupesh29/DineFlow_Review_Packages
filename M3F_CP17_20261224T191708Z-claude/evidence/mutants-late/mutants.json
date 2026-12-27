@@ -1,0 +1,26 @@
+[
+ {
+  "name": "MF-30-late-answer-counts-later",
+  "file": "apps/operations/src/lib/api.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/auth",
+   "src/features/waiter-pos"
+  ],
+  "expect": "brings nobody back",
+  "edits": [
+   [
+    "    if (era !== this.era) throw new DOMException('An answer from before.', 'AbortError');\n",
+    "    void era;\n"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "MF-30: a late answer to \"who is signed in\" brings nobody back, and leaves the token of the next person alone 148ms",
+   "src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: a late answer to \"who is signed in\" brings nobody back, and leaves the token of the next person alone"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

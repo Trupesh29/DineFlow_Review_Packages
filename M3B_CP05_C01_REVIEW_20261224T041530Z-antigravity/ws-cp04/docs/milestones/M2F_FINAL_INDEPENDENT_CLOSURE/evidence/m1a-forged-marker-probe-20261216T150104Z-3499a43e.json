@@ -1,0 +1,64 @@
+{
+  "runId": "20261216T150104Z-3499a43e",
+  "database": "dineflow_verify_m1a_20261216t150104z_3499a43e",
+  "target": "run-owned disposable M1A database on local port 5433",
+  "migrationStatus": "PASS",
+  "negativeContexts": [
+    {
+      "case": "foreign marker with required ownership variables omitted",
+      "databaseUrlPresent": true,
+      "runIdEnvironmentPresent": false,
+      "ownedDatabaseEnvironmentPresent": false,
+      "residentMarkerRunId": "foreign-run-id",
+      "residentProofMatchesProvisionedRun": false
+    },
+    {
+      "case": "forged proof with matching run/database environment variables",
+      "databaseUrlPresent": true,
+      "runIdEnvironmentPresent": true,
+      "ownedDatabaseEnvironmentPresent": true,
+      "residentMarkerRunId": "20261216T150104Z-3499a43e",
+      "residentProofMatchesProvisionedRun": false
+    }
+  ],
+  "m1aIntegrationTestExit": "PASS_BOTH_FORGED_CASES",
+  "testRunnerTimeoutsMs": {
+    "hook": 60000,
+    "test": 60000
+  },
+  "testRuns": [
+    {
+      "label": "foreign run marker + no run/db environment",
+      "status": "PASS",
+      "output": [
+        " Test Files  1 passed (1)",
+        "      Tests  3 passed (3)",
+        "   Duration  8.81s (import 77%, tests 20%, transform 2%)"
+      ]
+    },
+    {
+      "label": "matching run/db environment + incorrect proof",
+      "status": "PASS",
+      "output": [
+        " Test Files  1 passed (1)",
+        "      Tests  3 passed (3)",
+        "   Duration  7.24s (import 71%, tests 27%, transform 1%)"
+      ]
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m1a_20261216t150104z_3499a43e"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "cleanupError": null,
+  "conclusion": "The M1A integration guard accepted a forged marker in at least one negative context; inspect both test case outcomes."
+}

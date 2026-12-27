@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/posCarts.test.ts (24 tests | 2 failed) 37ms
+   ❯ who an order belongs to (6)
+     × another person removes the orders and keeps the unanswered one 6ms
+     × the same person elsewhere removes the orders and keeps the unanswered one 2ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 66 passed (68)
+   Start at  21:45:02
+   Duration  4.41s (tests 48%, environment 31%, import 19%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/posCarts.test.ts > who an order belongs to > another person removes the orders and keeps the unanswered one
+ FAIL  src/features/waiter-pos/posCarts.test.ts > who an order belongs to > the same person elsewhere removes the orders and keeps the unanswered one
+AssertionError: expected [ 'dineflow-pos-cart-v1:r1:w1:s5' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "dineflow-pos-cart-v1:r1:w1:s5",
++ ]
+
+ ❯ src/features/waiter-pos/posCarts.test.ts:51:21
+     49|     const { attempt } = await begin(w1, 's5');
+     50|     await claimPosCarts(other);
+     51|     expect(carts()).toEqual([]);
+       |                     ^
+     52|     expect(readPosSubmission('s5')).toMatchObject({ staffId: 'w1', key…
+     53|     await expect(add(w1, 's5', line('late'))).rejects.toThrow(PosRefus…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

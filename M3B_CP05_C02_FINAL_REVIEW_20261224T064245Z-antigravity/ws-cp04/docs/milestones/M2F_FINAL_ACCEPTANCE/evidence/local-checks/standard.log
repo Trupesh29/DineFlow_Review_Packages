@@ -1,0 +1,221 @@
+$ pnpm --filter @dineflow/api test:int
+$ node ../../scripts/verification/run-int-tests.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261216t091039z_be90d405", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+ ❯ src/modules/orders/tests/m2c.int.test.ts (5 tests | 5 skipped) 30942ms
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts (5 tests | 5 skipped) 30144ms
+ ❯ src/modules/auth/tests/auth.int.test.ts (13 tests | 13 skipped) 30111ms
+ ❯ src/modules/billing/tests/m2e.int.test.ts (5 tests | 5 skipped) 61493ms
+(node:29524) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:77376) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"64a96efe-9b6b-4a46-aca7-e5608bcf563a","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":650}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"128aa0e8-e396-48df-93df-2cfb91ad2ec0","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1377}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"1967dcf4-c6e0-4e1b-8e61-4601ec6e7567","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":163}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"00621b89-fa6a-41fd-8ef5-d452e8ee08d0","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":2673}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"68306af1-98cf-4da2-a10d-6494fe3371a6","method":"POST","path":"/api/v1/staff/orders/7ffde619-2221-4f93-9025-2023ee075be2/accept","statusCode":200,"durationMs":3813}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"f77708d3-d28c-456c-8bfd-389f0daeffeb","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":750}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"76dfa43f-413b-4363-8aa7-e0137f579b2e","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":594}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"a15b9118-a971-440b-9553-70289bd506a1","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":517}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"2f4f6f43-9bf9-4a8e-8776-cdfe4c9bb148","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":1531}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"c324b9df-a734-43d4-be6e-5e6036a8d45f","method":"POST","path":"/api/v1/guest/service-requests","statusCode":409,"durationMs":581}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"25e5ac12-6743-474b-8d23-280970f8ea7a","method":"POST","path":"/api/v1/service/requests/2f74d9bb-9025-45c0-9d38-6da3ab2330b1/acknowledge","statusCode":201,"durationMs":1648}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"3bbc2126-551d-4d35-9d4e-e197816211c7","method":"POST","path":"/api/v1/service/requests/2f74d9bb-9025-45c0-9d38-6da3ab2330b1/dismiss","statusCode":201,"durationMs":1732}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"b14a3a68-e078-4813-85ce-6b74c7fd92ff","method":"POST","path":"/api/v1/service/requests/2f74d9bb-9025-45c0-9d38-6da3ab2330b1/complete","statusCode":409,"durationMs":1961}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"4cc77cb7-7961-44e7-8293-ee39cad19fb9","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":1519}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"e9957ea9-629e-478e-929e-5883947c225f","method":"POST","path":"/api/v1/service/requests/f684d2bd-663d-4919-9e0b-89cdc997be83/dismiss","statusCode":201,"durationMs":1439}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"31f538b2-e0df-481b-b504-63a1da58dba6","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":1925}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"cc94e0b4-7ad2-45c2-83a3-5d2047426a6c","method":"POST","path":"/api/v1/guest/service-requests","statusCode":409,"durationMs":694}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"d4cfcedc-fecf-4cdd-9149-57afb38b5326","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/complete","statusCode":409,"durationMs":692}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"a80bfe1b-be23-45f8-964f-2bc9ec700b0c","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/dismiss","statusCode":409,"durationMs":924}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"86ce33e8-fe91-4dc8-9e63-07fab8ce6f94","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/complete","statusCode":409,"durationMs":914}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"13c9a6fc-3201-4a80-b971-e97eaadcda7c","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/dismiss","statusCode":409,"durationMs":992}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"b4176da0-5bd7-412b-98ca-bc1eda030ff5","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/acknowledge","statusCode":201,"durationMs":1375}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"a1cd245f-7846-4458-8b5b-18551e329706","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/complete","statusCode":409,"durationMs":833}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"eecb6217-5d17-4a67-8244-60837895ed78","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/dismiss","statusCode":409,"durationMs":799}
+
+stdout | src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+{"level":"info","requestId":"21d23b0c-373d-4564-9757-fd1559e2dd0b","method":"POST","path":"/api/v1/service/requests/9bc7b9e1-7808-4a1b-8ab6-db511e6e9654/complete","statusCode":409,"durationMs":807}
+
+ ❯ src/modules/kitchen/tests/m2d.int.test.ts (4 tests | 1 failed) 126504ms
+   ❯ M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) (4)
+     × enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff 30021ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/auth/tests/auth.int.test.ts > M1C Staff Auth, RBAC, Scope & Security (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/auth/tests/auth.int.test.ts:34:3
+     32|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     33|
+     34|   beforeAll(async () => {
+       |   ^
+     35|     if (!process.env.TEST_DATABASE_URL) {
+     36|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 60000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/billing/tests/m2e.int.test.ts:66:3
+     64|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     65|
+     66|   beforeAll(async () => {
+       |   ^
+     67|     if (!process.env.TEST_DATABASE_URL) {
+     68|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/orders/tests/m2c.int.test.ts:41:3
+     39|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     40|
+     41|   beforeAll(async () => {
+       |   ^
+     42|     if (!process.env.TEST_DATABASE_URL) {
+     43|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts:33:3
+     31|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     32|
+     33|   beforeAll(async () => {
+       |   ^
+     34|     if (!process.env.TEST_DATABASE_URL) {
+     35|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration) > enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/kitchen/tests/m2d.int.test.ts:372:3
+    370|   }, 30000);
+    371|
+    372|   it('enforces ServiceRequest lifecycle, duplicate prevention, concurr…
+       |   ^
+    373|     const { ramanam, waiter, session, table, approvedCookie, approvedC…
+    374|     const manager = await loginAs('manager@ramanam.demo');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed | 3 passed (8)
+      Tests  1 failed | 16 passed | 28 skipped (45)
+   Start at  14:41:16
+   Duration  572.56s (tests 91%, import 9%)
+
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int: `node ../../scripts/verification/run-int-tests.mjs`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,3 @@
+cd F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools || exit 2; export M3B_ROOT=C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22; node gate-up.mjs $M3B_ROOT | tail -1
+bash t3-batch.sh 1 10; echo "batch 1 exit $?"; LOADTAG=b bash t3-batch.sh 2 10; echo "batch 2 exit $?"
+CHILD_NODE_OPTIONS= node watch-tree.mjs t3-old gate-run.mjs F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/evidence/t3/old.console.log F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools bash t3-old.sh | cut -c1-250; cat F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/evidence/t3/old.console.log | cut -c1-200

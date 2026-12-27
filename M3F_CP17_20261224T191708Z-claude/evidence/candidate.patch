@@ -1,0 +1,2919 @@
+diff --git a/apps/api/package.json b/apps/api/package.json
+index bd4e90e..f643cac 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -14,7 +14,7 @@
+     "start:prod": "node dist/main.js",
+     "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/orders/tests/shared-dishes.int.test.ts src/modules/orders/tests/guest-notes.int.test.ts src/modules/orders/tests/pos-orders.int.test.ts src/modules/menu/tests/kitchen-availability.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts src/realtime/tests/guest-revoked-sync.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/auth/tests/route-access.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/orders/tests/shared-dishes.int.test.ts src/modules/orders/tests/guest-notes.int.test.ts src/modules/orders/tests/pos-orders.int.test.ts src/modules/orders/tests/order-races.int.test.ts src/modules/menu/tests/kitchen-availability.int.test.ts src/modules/menu/tests/menu-events.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/modules/billing/tests/receipt-number.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts src/realtime/tests/guest-revoked-sync.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/src/modules/billing/billing.service.ts b/apps/api/src/modules/billing/billing.service.ts
+index 87ad88e..edda39e 100644
+--- a/apps/api/src/modules/billing/billing.service.ts
++++ b/apps/api/src/modules/billing/billing.service.ts
+@@ -1,4 +1,4 @@
+-import { createHash, randomBytes } from 'node:crypto';
++import { createHash } from 'node:crypto';
+ import {
+   ConflictException,
+   ForbiddenException,
+@@ -42,6 +42,7 @@ import type { AuthenticatedGuestContext } from '../auth/decorators/decorators.js
+ import { OutboxDispatcherService } from '../outbox/outbox.dispatcher.js';
+ import { OutboxService } from '../outbox/outbox.service.js';
+ import { computeBillFinancials, computeCashSettlement, createImmutableBillRevisionInTx, parseMinorAmount } from './billing-calculator.js';
++import { insertReceiptInTx } from './receipt-number.js';
+ 
+ export const NON_FISCAL_DEMONSTRATION_NOTICE =
+   'Non-fiscal academic demonstration receipt — not a statutory tax invoice.';
+@@ -56,12 +57,6 @@ function hashRequest(payload: unknown): string {
+   return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+ }
+ 
+-function generateReceiptNumber(now: Date): string {
+-  const datePart = now.toISOString().slice(0, 10).replace(/-/g, '');
+-  const randPart = randomBytes(3).toString('hex').toUpperCase();
+-  return `RCP-${datePart}-${randPart}`;
+-}
+-
+ @Injectable()
+ export class BillingService {
+   private testFailureHook: ((stage: BillingTestFailureStage) => void) | null = null;
+@@ -1268,8 +1263,8 @@ export class BillingService {
+       this.testFailureHook?.('AFTER_PAYMENT_INSERT');
+ 
+       const revSnapshot = billRevisionSnapshotSchema.parse(bill.currentRevision.snapshotJson);
+-      const receiptNumber = generateReceiptNumber(now);
+-      const receiptSnapshot = receiptSnapshotSchema.parse({
++      const billRevisionId = bill.currentRevision.id;
++      const snapshotFor = (receiptNumber: string) => receiptSnapshotSchema.parse({
+         restaurantId: bill.restaurantId,
+         restaurantName: revSnapshot.restaurantName,
+         restaurantTagline: revSnapshot.restaurantTagline,
+@@ -1277,7 +1272,7 @@ export class BillingService {
+         currency: revSnapshot.currency,
+         sessionId: bill.sessionId,
+         billId: bill.id,
+-        billRevisionId: bill.currentRevision.id,
++        billRevisionId,
+         revisionNumber: revSnapshot.revisionNumber,
+         tableNumber: revSnapshot.tableNumber,
+         areaName: revSnapshot.areaName,
+@@ -1305,17 +1300,12 @@ export class BillingService {
+         })),
+       });
+ 
+-      const receiptRow = await tx.receipt.create({
+-        data: {
+-          restaurantId: bill.restaurantId,
+-          billId: bill.id,
+-          paymentId: payment.id,
+-          receiptNumber,
+-          status: 'EFFECTIVE',
+-          snapshotJson: receiptSnapshot as unknown as Prisma.InputJsonValue,
+-          issuedAt: now,
+-        },
+-      });
++      const receiptRow = await insertReceiptInTx(
++        tx,
++        { restaurantId: bill.restaurantId, billId: bill.id, paymentId: payment.id, issuedAt: now },
++        (receiptNumber) => snapshotFor(receiptNumber) as unknown as Prisma.InputJsonValue,
++      );
++      const { receiptNumber } = receiptRow;
+ 
+       this.testFailureHook?.('AFTER_RECEIPT_INSERT');
+ 
+@@ -1392,7 +1382,7 @@ export class BillingService {
+           receiptNumber: receiptRow.receiptNumber,
+           status: receiptRow.status,
+           issuedAt: receiptRow.issuedAt.toISOString(),
+-          snapshot: receiptSnapshot,
++          snapshot: snapshotFor(receiptNumber),
+         },
+       };
+ 
+@@ -1958,16 +1948,16 @@ export class BillingService {
+         });
+ 
+         const revSnapshot = billRevisionSnapshotSchema.parse(bill.currentRevision.snapshotJson);
+-        receiptNumber = generateReceiptNumber(now);
+-        const receiptSnapshot = receiptSnapshotSchema.parse({
++        const billRevisionId = bill.currentRevision.id;
++        const snapshotFor = (number: string) => receiptSnapshotSchema.parse({
+           restaurantId: bill.restaurantId,
+           restaurantName: revSnapshot.restaurantName,
+           restaurantTagline: revSnapshot.restaurantTagline,
+-          receiptNumber,
++          receiptNumber: number,
+           currency: revSnapshot.currency,
+           sessionId: bill.sessionId,
+           billId: bill.id,
+-          billRevisionId: bill.currentRevision.id,
++          billRevisionId,
+           revisionNumber: revSnapshot.revisionNumber,
+           tableNumber: revSnapshot.tableNumber,
+           areaName: revSnapshot.areaName,
+@@ -1989,18 +1979,13 @@ export class BillingService {
+           items: revSnapshot.items,
+         });
+ 
+-        const receiptRow = await tx.receipt.create({
+-          data: {
+-            restaurantId: bill.restaurantId,
+-            billId: bill.id,
+-            paymentId: payment.id,
+-            receiptNumber,
+-            status: 'EFFECTIVE',
+-            snapshotJson: receiptSnapshot as unknown as Prisma.InputJsonValue,
+-            issuedAt: now,
+-          },
+-        });
++        const receiptRow = await insertReceiptInTx(
++          tx,
++          { restaurantId: bill.restaurantId, billId: bill.id, paymentId: payment.id, issuedAt: now },
++          (number) => snapshotFor(number) as unknown as Prisma.InputJsonValue,
++        );
+         receiptId = receiptRow.id;
++        receiptNumber = receiptRow.receiptNumber;
+         updatedBillStatus = 'SETTLED';
+       } else {
+         await tx.payment.update({
+diff --git a/apps/api/src/modules/billing/tests/m2e.int.test.ts b/apps/api/src/modules/billing/tests/m2e.int.test.ts
+index f0ef2be..8723d38 100644
+--- a/apps/api/src/modules/billing/tests/m2e.int.test.ts
++++ b/apps/api/src/modules/billing/tests/m2e.int.test.ts
+@@ -1064,7 +1064,9 @@ describe('M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Recei
+         }),
+       }),
+     ]);
+-    expect([r1.status, r2.status].some((s) => s === 201)).toBe(true);
++    // M3F-N-04: both are answered, with the same receipt.
++    expect([r1.status, r2.status]).toEqual([201, 201]);
++    expect(await r2.json()).toEqual(await r1.json());
+     expect(await prisma.payment.count({ where: { billId: t6Setup.session.billId, status: 'EFFECTIVE' } })).toBe(1);
+     expect(await prisma.receipt.count({ where: { billId: t6Setup.session.billId } })).toBe(1);
+ 
+diff --git a/apps/api/src/modules/menu/menu.service.ts b/apps/api/src/modules/menu/menu.service.ts
+index 7348a25..e204922 100644
+--- a/apps/api/src/modules/menu/menu.service.ts
++++ b/apps/api/src/modules/menu/menu.service.ts
+@@ -38,6 +38,27 @@ export class MenuService {
+     @Inject(OutboxService) private readonly outbox: OutboxService,
+   ) {}
+ 
++  /**
++   * Every open menu reads itself again after this change is stored. The event is stored with the change, so one that is undone tells
++   * nobody. It says which dish or category and which stations, never what a dish costs: prices come from the menu alone.
++   */
++  private async menuChangedInTx(
++    tx: Prisma.TransactionClient,
++    staff: StaffIdentityDto,
++    what: { type: 'menuItem' | 'menuCategory'; id: string; version: number; stationIds: string[] },
++  ): Promise<void> {
++    await this.outbox.enqueueInTx(tx, {
++      restaurantId: staff.restaurantId,
++      eventType: what.type === 'menuItem' ? 'menu.item.updated' : 'menu.category.updated',
++      aggregateType: what.type,
++      aggregateId: what.id,
++      aggregateVersion: what.version,
++      payload: { stationIds: [...new Set(what.stationIds)] },
++      actorType: 'STAFF',
++      actorId: staff.id,
++    });
++  }
++
+   private mapItem(
+     item: Prisma.MenuItemGetPayload<{
+       include: {
+@@ -157,6 +178,7 @@ export class MenuService {
+             details: { name: created.name, sortOrder: created.sortOrder },
+           },
+         });
++        await this.menuChangedInTx(tx, staff, { type: 'menuCategory', id: created.id, version: created.version, stationIds: [] });
+         return created;
+       });
+       return {
+@@ -231,6 +253,8 @@ export class MenuService {
+             details: { name: updated.name, archivedAt: updated.archivedAt },
+           },
+         });
++        const dishes = await tx.menuItem.findMany({ where: { categoryId, archivedAt: null }, distinct: ['stationId'], select: { stationId: true } });
++        await this.menuChangedInTx(tx, staff, { type: 'menuCategory', id: updated.id, version: updated.version, stationIds: dishes.map((d) => d.stationId) });
+         return updated;
+       });
+       return {
+@@ -306,6 +330,7 @@ export class MenuService {
+           details: { name: created.name, basePriceMinor: created.basePriceMinor.toString(), stationId: station.id },
+         },
+       });
++      await this.menuChangedInTx(tx, staff, { type: 'menuItem', id: created.id, version: created.version, stationIds: [created.stationId] });
+       return created;
+     });
+     return this.mapItem(item);
+@@ -412,6 +437,8 @@ export class MenuService {
+           },
+         },
+       });
++      // A dish that moves is news for the station it leaves, too.
++      await this.menuChangedInTx(tx, staff, { type: 'menuItem', id: updated.id, version: updated.version, stationIds: [existing.stationId, updated.stationId] });
+       return updated;
+     });
+     return this.mapItem(item);
+@@ -441,7 +468,7 @@ export class MenuService {
+             active: input.active,
+           },
+         });
+-        await tx.menuItem.update({
++        const changed = await tx.menuItem.update({
+           where: { id: item.id },
+           data: { pricingVersion: { increment: 1 }, version: { increment: 1 } },
+         });
+@@ -457,6 +484,7 @@ export class MenuService {
+             details: { menuItemId: item.id, name: created.name, priceMinor: created.priceMinor.toString() },
+           },
+         });
++        await this.menuChangedInTx(tx, staff, { type: 'menuItem', id: changed.id, version: changed.version, stationIds: [changed.stationId] });
+         return created;
+       });
+       return {
+@@ -527,6 +555,8 @@ export class MenuService {
+           details: { name: updated.name, priceMinor: updated.priceMinor.toString(), active: updated.active },
+         },
+       });
++      const dish = await tx.menuItem.findUniqueOrThrow({ where: { id: existing.menuItemId } });
++      await this.menuChangedInTx(tx, staff, { type: 'menuItem', id: dish.id, version: dish.version, stationIds: [dish.stationId] });
+       return updated;
+     });
+     return {
+@@ -571,7 +601,7 @@ export class MenuService {
+           },
+           include: { options: { orderBy: { name: 'asc' } } },
+         });
+-        await tx.menuItem.update({
++        const changed = await tx.menuItem.update({
+           where: { id: item.id },
+           data: { pricingVersion: { increment: 1 }, version: { increment: 1 } },
+         });
+@@ -587,6 +617,7 @@ export class MenuService {
+             details: { menuItemId: item.id, name: created.name, optionCount: created.options.length },
+           },
+         });
++        await this.menuChangedInTx(tx, staff, { type: 'menuItem', id: changed.id, version: changed.version, stationIds: [changed.stationId] });
+         return created;
+       });
+       return {
+diff --git a/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx b/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
+index 255d423..acb0e6a 100644
+--- a/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
++++ b/apps/guest/src/features/guest-access/pages/GuestTablePage.tsx
+@@ -120,6 +120,8 @@ export function GuestTablePage() {
+     queryFn: () => guestApi.resolvePublicTable(qrId),
+     enabled: Boolean(qrId) && !isDemoShell,
+     retry: false,
++    // Guests often sit down before staff open the visit. Nobody can tell this phone about it, so it asks until there is one.
++    refetchInterval: (query) => (query.state.data && !query.state.data.observedSessionId ? 20_000 : false),
+   });
+ 
+   const observedSessionId = tableQuery.data?.observedSessionId ?? null;
+diff --git a/apps/operations/src/features/auth/context/AuthContext.tsx b/apps/operations/src/features/auth/context/AuthContext.tsx
+index 99294fe..a6d8c08 100644
+--- a/apps/operations/src/features/auth/context/AuthContext.tsx
++++ b/apps/operations/src/features/auth/context/AuthContext.tsx
+@@ -1,9 +1,11 @@
+-import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
++import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { DineFlowApiError } from '@dineflow/api-client';
+ import type { AuthSessionResponse, StaffIdentityDto, StaffLoginInput } from '@dineflow/contracts';
+-import { opsApi } from '../../../lib/api.ts';
++import { opsApi, saysSignedOut } from '../../../lib/api.ts';
+ import { claimPosCarts, releasePosCarts } from '../../waiter-pos/posCarts.ts';
++import { SignOutPage } from '../pages/SignOutPage.tsx';
++import { lock, LOCK_KEY, lockedSince, readLock, recoverLock, stillLockedBy, unlock, useSignOutLock } from '../signOutLock.ts';
+ 
+ interface AuthContextValue {
+   user: StaffIdentityDto | null;
+@@ -16,11 +18,27 @@ interface AuthContextValue {
+ 
+ const AuthContext = createContext<AuthContextValue | null>(null);
+ 
++/** After this long without an answer staff are told that nothing is confirmed. The question itself goes on. */
++const PATIENCE_MS = 10_000;
++
++opsApi.stopWhile(() => readLock() !== null);
++
+ export function AuthProvider({ children }: { children: ReactNode }) {
+   const queryClient = useQueryClient();
++  const note = useSignOutLock();
++  /** Whether an earlier sign-out is still open is known before anything is asked or shown. */
++  const [looked, setLooked] = useState(false);
++  const [kept, setKept] = useState(true);
++  const [waiting, setWaiting] = useState(true);
++  const attempt = useRef<AbortController | null>(null);
++
++  useEffect(() => {
++    void recoverLock().finally(() => setLooked(true));
++  }, []);
+ 
+   const meQuery = useQuery<AuthSessionResponse | null, DineFlowApiError>({
+     queryKey: ['auth', 'me'],
++    enabled: looked && note === null,
+     queryFn: async () => {
+       try {
+         return await opsApi.getAuthMe();
+@@ -42,19 +60,92 @@ export function AuthProvider({ children }: { children: ReactNode }) {
+       return opsApi.loginStaff(input);
+     },
+     onSuccess: (session) => {
++      opsApi.newEra();
+       queryClient.setQueryData(['auth', 'me'], session);
+     },
+   });
+ 
++  /** Nothing of the last person is left in this page: no data, no token, and no request that waits for a network. */
++  const forget = useCallback(() => {
++    attempt.current?.abort();
++    attempt.current = null;
++    opsApi.newEra();
++    opsApi.setCsrfToken(null);
++    void queryClient.cancelQueries();
++    queryClient.getMutationCache().clear();
++    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' });
++    queryClient.setQueryData(['auth', 'me'], null);
++    // For the next sign-out in this page.
++    setWaiting(true);
++    setKept(true);
++  }, [queryClient]);
++
++  /** Asks the server to end the sign-in. Only its own word ends the wait. */
++  const askServer = useCallback(
++    async (forNote: string) => {
++      attempt.current?.abort(); // An older answer could still take the cookies of the next person away.
++      const mine = new AbortController();
++      attempt.current = mine;
++      setWaiting(true);
++      let confirmed: boolean;
++      try {
++        // After a reload the token is gone from this page; the server gives it back to whoever still holds the sign-in.
++        if (!opsApi.getCsrfToken()) await opsApi.getAuthMe(mine.signal);
++        await opsApi.logoutStaff(mine.signal);
++        confirmed = true;
++      } catch (err) {
++        // The request may have arrived although its answer did not.
++        confirmed = saysSignedOut(err) || (await opsApi.getAuthMe(mine.signal).then(() => false, saysSignedOut));
++      }
++      if (attempt.current !== mine) return;
++      if (!confirmed) {
++        setWaiting(false);
++        return;
++      }
++      await releasePosCarts(stillLockedBy(forNote), [LOCK_KEY]);
++      forget();
++      await unlock(forNote);
++    },
++    [forget],
++  );
++
+   const logout = useCallback(async () => {
+-    try {
+-      await opsApi.logoutStaff();
+-    } finally {
+-      await releasePosCarts();
++    const locked = await lock();
++    void locked.kept.then(setKept);
++    await askServer(locked.note);
++  }, [askServer]);
++
++  // The workspace is gone from the screen now, in every tab; what it had loaded goes too. Its own tab or another one asks the server.
++  const wasLocked = useRef(false);
++  useEffect(() => {
++    if (note === null) {
++      if (wasLocked.current) forget();
++      wasLocked.current = false;
++      return;
++    }
++    if (!wasLocked.current) {
++      wasLocked.current = true;
++      opsApi.newEra();
++      void queryClient.cancelQueries();
++      queryClient.getMutationCache().clear(); // Those that wait for a network must not wake up for the next person.
+       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' });
+       queryClient.setQueryData(['auth', 'me'], null);
+     }
+-  }, [queryClient]);
++    const tooLong = setTimeout(() => setWaiting(false), Math.max(0, lockedSince(note) + PATIENCE_MS - Date.now()));
++    return () => clearTimeout(tooLong);
++  }, [note, forget, queryClient]);
++
++  // A sign-out that was open when this page was loaded, or when the network came back, is taken up again.
++  useEffect(() => {
++    if (!looked) return;
++    const takeUp = () => {
++      const open = readLock();
++      if (open !== null) void askServer(open);
++    };
++    if (attempt.current === null) takeUp();
++    window.addEventListener('online', takeUp);
++    return () => window.removeEventListener('online', takeUp);
++  }, [looked, askServer]);
+ 
+   const handleUnauthorized = useCallback(() => {
+     opsApi.setCsrfToken(null);
+@@ -71,16 +162,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
+   const value = useMemo<AuthContextValue>(
+     () => ({
+       user: meQuery.data?.user ?? null,
+-      isLoading: meQuery.isLoading,
++      isLoading: !looked || meQuery.isLoading,
+       sessionExpired: meQuery.data === null && meQuery.isFetchedAfterMount,
+       login: loginMutation.mutateAsync,
+       logout,
+       handleUnauthorized,
+     }),
+-    [meQuery.data, meQuery.isLoading, meQuery.isFetchedAfterMount, loginMutation.mutateAsync, logout, handleUnauthorized],
++    [looked, meQuery.data, meQuery.isLoading, meQuery.isFetchedAfterMount, loginMutation.mutateAsync, logout, handleUnauthorized],
+   );
+ 
+-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
++  return (
++    <AuthContext.Provider value={value}>
++      {note === null ? children : <SignOutPage waiting={waiting} kept={kept} onRetry={() => void askServer(note)} />}
++    </AuthContext.Provider>
++  );
+ }
+ 
+ export function useAuth(): AuthContextValue {
+diff --git a/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx b/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx
+index 7d6e44c..dd180d8 100644
+--- a/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx
++++ b/apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx
+@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { DineFlowApiError } from '@dineflow/api-client';
+ import type { MenuItemDto, OrderQuotationDto, StaffFloorResponseDto } from '@dineflow/contracts';
+ import { Button, Panel, StateBanner, StatusPill } from '@dineflow/ui';
+-import { opsApi } from '../../lib/api.ts';
++import { opsApi, RequestNotSentError } from '../../lib/api.ts';
+ import { useAuth } from '../auth/context/AuthContext.tsx';
+ import {
+   changeDraft, claimPosCarts, discardDraft, MAX_QUANTITY, newId, usePosDrafts, withNote,
+@@ -211,8 +211,8 @@ export function WaiterPosPanel({
+       try {
+         created = await opsApi.createStaffPosOrder(sessionId, { items: JSON.parse(attempt.payload) }, attempt.key);
+       } catch (err) {
+-        // A refused repeat says nothing about the first send; only a check does.
+-        if (refused(err) && !repeated) await endSubmission(who, sessionId, attempt.key, false).catch(() => {});
++        // A refused repeat, or one that was never sent, says nothing about the first send; only a check does.
++        if ((refused(err) || err instanceof RequestNotSentError) && !repeated) await endSubmission(who, sessionId, attempt.key, false).catch(() => {});
+         throw err;
+       }
+       // Done here and not on the screen, which may be gone by now. If it fails the record stays, and staff can check.
+diff --git a/apps/operations/src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx b/apps/operations/src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx
+index cae2757..f948ff2 100644
+--- a/apps/operations/src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx
++++ b/apps/operations/src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx
+@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { DineFlowApiError } from '@dineflow/api-client';
+-import { opsApi } from '../../lib/api.ts';
++import { opsApi, RequestNotSentError } from '../../lib/api.ts';
+ import { denyIndexedDb } from '../../test/memoryIndexedDb.ts';
+ import { WaiterPosPanel } from './WaiterPosPanel.tsx';
+ 
+@@ -289,6 +289,20 @@ describe('what the browser kept', () => {
+     await waitFor(() => expect(screen.queryByText('1 × Plain Dosa')).toBeNull());
+     expect(localStorage.getItem('dineflow-pos-submission-v1:s5')).toBeNull();
+   });
++  it('MF-28: stopped by a sign-out before it left: nothing is on record, unless it is a repeat of an order that did leave', async () => {
++    await mount({ initialSessionId: 's5' });
++    add('Plain Dosa');
++    await dish('1 × Plain Dosa');
++    await (await send()).fail(new RequestNotSentError());
++    await waitFor(() => expect(localStorage.getItem('dineflow-pos-submission-v1:s5')).toBeNull());
++    expect(await dish('1 × Plain Dosa')).toBeInTheDocument();
++    const lost = await send();
++    await lost.fail(new Error('connection lost'));
++    const repeat = await send();
++    await repeat.fail(new RequestNotSentError());
++    expect(repeat.key).toBe(lost.key);
++    expect(localStorage.getItem('dineflow-pos-submission-v1:s5')).toContain(lost.key);
++  });
+   it('two presses in one moment send one request', async () => {
+     await mount({ initialSessionId: 's5' });
+     add('Plain Dosa');
+diff --git a/apps/operations/src/features/waiter-pos/posCarts.ts b/apps/operations/src/features/waiter-pos/posCarts.ts
+index a8a3a74..3f9157c 100644
+--- a/apps/operations/src/features/waiter-pos/posCarts.ts
++++ b/apps/operations/src/features/waiter-pos/posCarts.ts
+@@ -114,16 +114,21 @@ async function claim(who: PosIdentity): Promise<void> {
+     return next;
+   });
+ }
+-/** Explicit sign-out: this browser keeps no unsent order. Sent orders without an answer are kept elsewhere and stay. */
+-export async function releasePosCarts(): Promise<void> {
+-  current = null;
++/**
++ * Explicit sign-out: this browser keeps no unsent order. Sent orders without an answer are kept elsewhere and stay.
++ * `may` is asked in the same step, so that a sign-out that is long over cannot clear what the next person has begun.
++ */
++export async function releasePosCarts(may: (state: PosState) => boolean = () => true, needs: string[] = []): Promise<void> {
+   const clear = () => keysWith(PREFIX).forEach((key) => localStorage.removeItem(key));
+   try {
+-    await exclusively([OWNER], (state) => {
++    await exclusively([OWNER, ...needs], (state) => {
++      if (!may(state)) return;
++      current = null;
+       clear();
+       state.remove(OWNER);
+     });
+   } catch {
++    current = null;
+     clear(); // Without the storage nothing could have been sent either.
+   }
+ }
+diff --git a/apps/operations/src/lib/api.ts b/apps/operations/src/lib/api.ts
+index 3b7210c..c463d1b 100644
+--- a/apps/operations/src/lib/api.ts
++++ b/apps/operations/src/lib/api.ts
+@@ -1,3 +1,40 @@
+-import { DineFlowApiClient } from '@dineflow/api-client';
++import { DineFlowApiClient, DineFlowApiError } from '@dineflow/api-client';
++import type { AuthSessionResponse } from '@dineflow/contracts';
+ 
+-export const opsApi = new DineFlowApiClient('/api/v1');
++/** Stopped here because somebody is signing out: the server has certainly never seen it. */
++export class RequestNotSentError extends Error {
++  constructor() {
++    super('This device is being signed out, so nothing was sent.');
++  }
++}
++/** What the server says when the sign-in of this browser has ended. Any other 401, for example from a proxy, proves nothing. */
++export const saysSignedOut = (err: unknown) =>
++  err instanceof DineFlowApiError && err.status === 401 && (err.code === 'SESSION_EXPIRED' || err.code === 'UNAUTHENTICATED');
++
++const WHILE_SIGNING_OUT = new Set(['/auth/logout', '/auth/me']);
++
++class OperationsApi extends DineFlowApiClient {
++  private signingOut: () => boolean = () => false;
++  /** Grows whenever somebody begins or ends a sign-out or signs in: an answer to an earlier question is then worthless. */
++  private era = 0;
++
++  stopWhile(signingOut: () => boolean): void {
++    this.signingOut = signingOut;
++  }
++  newEra(): void {
++    this.era += 1;
++  }
++  override async request<T>(path: string, init?: RequestInit): Promise<T> {
++    if (this.signingOut() && !WHILE_SIGNING_OUT.has(path)) throw new RequestNotSentError();
++    return super.request<T>(path, init);
++  }
++  override async getAuthMe(signal?: AbortSignal): Promise<AuthSessionResponse> {
++    const { era } = this;
++    const session = await this.request<AuthSessionResponse>('/auth/me', signal ? { signal } : undefined);
++    if (era !== this.era) throw new DOMException('An answer from before.', 'AbortError');
++    this.setCsrfToken(session.csrfToken);
++    return session;
++  }
++}
++
++export const opsApi = new OperationsApi('/api/v1');
+diff --git a/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx b/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx
+index 300559b..8434e8f 100644
+--- a/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx
++++ b/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx
+@@ -25,7 +25,8 @@ export function OwnerWorkspace() {
+     canAdminManage ? 'tables' : canBillingRead ? 'billing' : 'tables',
+   );
+   const [billingTab, setBillingTab] = useState<CashierViewTab>('queue');
+-  const { connected } = useOpsRealtime(Boolean(user) && activeTab === 'billing');
++  // On every tab: this line also tells that the sign-in was ended elsewhere.
++  const { connected } = useOpsRealtime(Boolean(user));
+ 
+   const configQuery = useQuery({
+     queryKey: ['admin', 'config'],
+diff --git a/packages/api-client/src/client/api-client.ts b/packages/api-client/src/client/api-client.ts
+index 61e3f5e..326315a 100644
+--- a/packages/api-client/src/client/api-client.ts
++++ b/packages/api-client/src/client/api-client.ts
+@@ -175,12 +175,10 @@ export class DineFlowApiClient {
+     return res;
+   }
+ 
+-  async logoutStaff(): Promise<void> {
+-    try {
+-      await this.request<void>('/auth/logout', { method: 'POST' });
+-    } finally {
+-      this.csrfToken = null;
+-    }
++  /** The token is kept until the server has confirmed: without it a second attempt would be refused. */
++  async logoutStaff(signal?: AbortSignal): Promise<void> {
++    await this.request<void>('/auth/logout', { method: 'POST', ...(signal ? { signal } : {}) });
++    this.csrfToken = null;
+   }
+ 
+   getWaiterWorkspace(): Promise<WorkspaceProbeResponse> {
+diff --git a/scripts/verification/m3/m3b-registry.mjs b/scripts/verification/m3/m3b-registry.mjs
+index a13f0b7..ffa6adf 100644
+--- a/scripts/verification/m3/m3b-registry.mjs
++++ b/scripts/verification/m3/m3b-registry.mjs
+@@ -32,7 +32,8 @@ export const SUITES = Object.freeze([
+     files: {
+       'apps/operations/src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx': 19,
+       'apps/operations/src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx': 7,
+-      'apps/operations/src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx': 18,
++      'apps/operations/src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx': 19,
++      'apps/operations/src/features/auth/SignOut.test.tsx': 17,
+       'apps/operations/src/features/waiter-pos/WaiterPosPanel.notes.test.tsx': 21,
+       'apps/operations/src/features/waiter-pos/posCarts.test.ts': 24,
+       'apps/operations/src/features/owner-config/TablesAndAreasPanel.test.tsx': 9,
+@@ -53,7 +54,11 @@ export const SUITES = Object.freeze([
+       [`${API}orders/tests/shared-dishes.int.test.ts`]: 8,
+       [`${API}orders/tests/guest-notes.int.test.ts`]: 9,
+       [`${API}orders/tests/pos-orders.int.test.ts`]: 21,
++      [`${API}orders/tests/order-races.int.test.ts`]: 8,
++      [`${API}billing/tests/receipt-number.int.test.ts`]: 12,
+       [`${API}menu/tests/kitchen-availability.int.test.ts`]: 10,
++      [`${API}menu/tests/menu-events.int.test.ts`]: 11,
++      [`${API}auth/tests/route-access.int.test.ts`]: 5,
+       [`${API}restaurant/tests/qr-management.int.test.ts`]: 16,
+       [`${API}orders/tests/reconciliation.int.test.ts`]: 6,
+       [`${API}orders/tests/idempotency.int.test.ts`]: 3,
+@@ -75,6 +80,9 @@ export const SUITES = Object.freeze([
+       'tests/e2e/m3e/pos-carts.spec.ts': 6,
+       'tests/e2e/m3e/pos-tabs.spec.ts': 7,
+       'tests/e2e/m3e/pos-notes.spec.ts': 4,
++      'tests/e2e/m3f/checkout-payment.spec.ts': 3,
++      'tests/e2e/m3f/menu-live.spec.ts': 6,
++      'tests/e2e/m3f/sign-out.spec.ts': 8,
+     },
+     tags: {
+       [`${E2E}guest-claim.spec.ts`]: ['claim', 'race', 'tabs', 'nolocks', 'lost', 'r04', 'turnover', 'expired', 'widths'],
+@@ -88,6 +96,9 @@ export const SUITES = Object.freeze([
+       'tests/e2e/m3e/pos-carts.spec.ts': ['late', 'keep', 'account', 'turnover', 'closing', 'unknown'],
+       'tests/e2e/m3e/pos-tabs.spec.ts': ['same', 'slow', 'lost', 'again', 'refuse', 'people', 'old'],
+       'tests/e2e/m3e/pos-notes.spec.ts': ['kitchen', 'price', 'keys', 'reason'],
++      'tests/e2e/m3f/checkout-payment.spec.ts': ['race', 'late', 'turnover'],
++      'tests/e2e/m3f/menu-live.spec.ts': ['price', 'stale', 'order', 'reconnect', 'waiting', 'old'],
++      'tests/e2e/m3f/sign-out.spec.ts': ['quiet', 'elsewhere', 'failed', 'broken', 'answer', 'orders', 'payment', 'people'],
+     },
+     /** Guest site address per QR test; the others use the address under test itself. */
+     guestSite: { test: GUEST_SITE, permanent: GUEST_SITE, missing: null },
+diff --git a/apps/api/src/modules/auth/tests/route-access.int.test.ts b/apps/api/src/modules/auth/tests/route-access.int.test.ts
+new file mode 100644
+index 0000000..9929477
+--- /dev/null
++++ b/apps/api/src/modules/auth/tests/route-access.int.test.ts
+@@ -0,0 +1,205 @@
++/**
++ * M3F CP17 (M3-SEC-01, M3-I-SEC-01): who may use which route. The table is written by hand from the documented rules, not derived from the
++ * code. Every route the running application knows has to be in it: a new one fails here until somebody has decided who may use it.
++ */
++import 'reflect-metadata';
++import { randomUUID } from 'node:crypto';
++import { afterAll, beforeAll, describe, expect, it } from 'vitest';
++import { newKey, startRaceHarness, type Actor, type RaceHarness, type Role } from '../../../testing/race-harness.js';
++
++const [W, C, K, M, O] = ['waiter', 'cashier', 'kitchen', 'manager', 'owner'] as const;
++const FLOOR = [W, M, O], MONEY = [C, M, O], EVERYBODY = [W, C, K, M, O];
++type Who = readonly Role[] | 'public' | 'phone' | 'old phone';
++const v1 = { expectedVersion: 1 };
++/** Ids are of real rows of this restaurant. The body is valid, so that a stranger is stopped by the row and not by the form. */
++const ROUTES: Array<[string, Who, object?]> = [
++  ['GET /health/live', 'public'], ['GET /health/ready', 'public'],
++  ['POST /auth/login', 'public'], ['GET /auth/me', EVERYBODY], ['POST /auth/logout', EVERYBODY],
++  ['GET /ops/workspace/waiter', FLOOR], ['GET /ops/workspace/kitchen/stations/:station', [K, M, O]], ['GET /ops/workspace/cashier', MONEY], ['GET /ops/workspace/owner', [M, O]],
++
++  ['GET /billing/bills', MONEY], ['GET /billing/bills/:bill', MONEY], ['GET /billing/receipts/:receipt', MONEY],
++  ['POST /billing/sessions/:visit/begin-checkout', MONEY, v1], ['POST /billing/bills/:bill/finalize', MONEY, v1],
++  ['POST /billing/bills/:bill/settle', MONEY, { billRevisionId: ':revision', method: 'UPI_EXTERNAL', amountMinor: '16800' }],
++  ['POST /billing/bills/:bill/reopen', MONEY, { reason: 'Because', ...v1 }], ['POST /billing/bills/:bill/resolve-uncertainty', MONEY, { paymentId: ':payment', resolution: 'FAILED', ...v1 }],
++  ['POST /billing/bills/:bill/adjustments', [M, O], { billItemId: ':billItem', adjustmentType: 'SERVED_WAIVER', reason: 'Because', ...v1 }],
++  ['POST /billing/bills/:bill/reverse-settlement', [M, O], { paymentId: ':payment', reason: 'Because', ...v1 }],
++  ['POST /billing/bills/:bill/correct-payment-method', [M, O], { paymentId: ':payment', correctedMethod: 'CARD_EXTERNAL', reason: 'Because', ...v1 }],
++
++  ['GET /kitchen/stations', [K, M, O]], ['GET /kitchen/stations/:station/tasks', [K, M, O]], ['GET /kitchen/menu/items', [K]],
++  ['POST /kitchen/tasks/:task/start', [K], v1], ['POST /kitchen/tasks/:task/ready', [K], v1], ['POST /kitchen/tasks/:task/block', [K], { reason: 'Because', ...v1 }], ['POST /kitchen/tasks/:task/unblock', [K], v1],
++  ['POST /kitchen/menu/items/:item/availability', [K], { available: false, ...v1 }],
++
++  ['GET /staff/menu', FLOOR], ['GET /staff/floor', FLOOR], ['GET /staff/orders', FLOOR], ['GET /staff/orders/:order', FLOOR], ['GET /staff/sessions/:visit', FLOOR],
++  ['POST /staff/sessions', FLOOR, { tableId: ':table', guestCount: 2, primaryWaiterId: ':waiter' }],
++  ['POST /staff/sessions/:visit/pos-quote', FLOOR, { items: [{ menuItemId: ':item', quantity: 1, expectedPricingVersion: 1 }] }],
++  ['POST /staff/sessions/:visit/pos-orders', FLOOR, { items: [{ menuItemId: ':item', quantity: 1, expectedPricingVersion: 1 }] }], ['POST /staff/sessions/:visit/pos-orders/reconcile', FLOOR],
++  ['POST /staff/orders/:order/accept', FLOOR, v1], ['POST /staff/orders/:order/reject', FLOOR, { reason: 'Because', ...v1 }], ['POST /staff/order-items/:orderItem/cancel', FLOOR, { reason: 'Because', ...v1 }],
++  ['POST /staff/sessions/:visit/approve-guest', FLOOR, { credentialId: ':credential', inPersonVerified: true, ...v1 }], ['POST /staff/sessions/:visit/replace-guest', FLOOR, { credentialId: ':credential', inPersonVerified: true, ...v1 }],
++  ['POST /staff/sessions/:visit/revoke-guest', FLOOR, { credentialId: ':credential', reason: 'Because', ...v1 }],
++  ['POST /staff/sessions/:visit/close', FLOOR, { departureConfirmed: true, ...v1 }], ['POST /staff/tables/:table/mark-clean', FLOOR, v1],
++  ['GET /service/ready-items', FLOOR], ['GET /service/requests', FLOOR], ['POST /service/ready-items/:task/serve', FLOOR, v1],
++  ['POST /service/requests/:request/acknowledge', FLOOR, v1], ['POST /service/requests/:request/complete', FLOOR, v1], ['POST /service/requests/:request/dismiss', FLOOR, { reason: 'Because', ...v1 }],
++
++  ['GET /admin/config', [O]], ['GET /admin/menu', [O]], ['PATCH /admin/settings/tax', [O], { demoCgstBps: 250, demoSgstBps: 250 }],
++  ['POST /admin/dining-areas', [O]], ['PATCH /admin/dining-areas/:area', [O], { name: 'Hall', ...v1 }], ['POST /admin/tables', [O], { areaId: ':area', tableNumber: 'ZZ1', capacity: 2 }],
++  ['PATCH /admin/tables/:table', [O], { capacity: 3, ...v1 }], ['POST /admin/tables/:table/rotate-qr', [O], v1], ['POST /admin/stations', [O]], ['PATCH /admin/stations/:station', [O], { name: 'Stove', ...v1 }],
++  ['PUT /admin/users/:cook/stations', [O], { stationIds: [] }],
++  ['POST /admin/menu/categories', [O]], ['PATCH /admin/menu/categories/:category', [O], { name: 'Other', ...v1 }], ['POST /admin/menu/items', [O], { categoryId: ':category', stationId: ':station', name: 'Other', basePriceMinor: '100', prepTargetSeconds: 600 }],
++  ['PATCH /admin/menu/items/:item', [O], { name: 'Other', ...v1 }], ['POST /admin/menu/items/:item/variants', [O], { name: 'Other', priceMinor: '100', active: true }], ['PATCH /admin/menu/variants/:variant', [O], { name: 'Other', ...v1 }],
++  ['POST /admin/menu/items/:item/modifier-groups', [O], { name: 'Other', minSelect: 0, maxSelect: 1, options: [{ name: 'X', priceDeltaMinor: '0', active: true }] }], ['POST /admin/menu/items/:item/availability', [O], { available: false, ...v1 }],
++
++  ['GET /guest/tables/:qr', 'public'], ['GET /guest/menu', 'public'], ['POST /guest/sessions/bootstrap', 'public'], ['POST /guest/sessions/claim', 'public'], ['POST /guest/sessions/replacement-request', 'public'],
++  ['POST /guest/session/recover', 'public'], ['POST /guest/orders/quote', 'public'], ['POST /guest/orders/initial', 'public'], ['POST /guest/orders/initial/reconcile', 'public'],
++  ['GET /guest/session', 'phone'], ['GET /guest/orders', 'phone'], ['POST /guest/orders', 'phone'], ['POST /guest/orders/reconcile', 'phone'], ['POST /guest/orders/:guestOrder/withdraw', 'phone', v1], ['GET /guest/bill', 'phone'],
++  ['GET /guest/receipt', 'phone'], ['GET /guest/service-requests', 'phone'], ['POST /guest/service-requests', 'phone'], ['POST /guest/session/promote', 'old phone'],
++];
++
++describe('M3F CP17 access to every route (PostgreSQL integration)', () => {
++  let h: RaceHarness;
++  let ids: Record<string, string>;
++  let phone: Actor, released: Actor, stranger: Actor, otherPhone: Actor;
++  beforeAll(async () => {
++    h = await startRaceHarness('RA');
++    const p = h.prisma;
++    // One paid visit and one open one with a waiting order, a request and a phone.
++    const paid = await h.payableVisit();
++    expect((await h.staff.cashier.send('POST', `/billing/bills/${paid.billId}/settle`, { billRevisionId: paid.revisionId, method: 'UPI_EXTERNAL', amountMinor: String(paid.total) })).status).toBe(201);
++    const v = await h.openVisit();
++    phone = await h.phoneOf(v);
++    expect((await h.posOrder(v)).status).toBe(201);
++    expect((await h.guestOrder(phone, v)).status).toBe(201);
++    expect((await phone.send('POST', '/guest/service-requests', { requestType: 'WATER' })).status).toBe(201);
++    otherPhone = await h.phoneOf(await h.openVisit());
++    const gone = await h.openVisit();
++    released = await h.phoneOf(gone);
++    const c = await p.guestCredential.findFirstOrThrow({ where: { sessionId: gone.id } });
++    expect((await h.staff.waiter.send('POST', `/staff/sessions/${gone.id}/revoke-guest`, { credentialId: c.id, reason: 'Left', expectedVersion: c.version })).status).toBe(200);
++    const one = async (what: Promise<{ id: string } | null>) => (await what)!.id;
++    ids = {
++      visit: v.id, table: v.tableId, qr: v.qr, bill: (await h.billOf(v)).id, revision: paid.revisionId, payment: await one(p.payment.findFirst({ where: { billId: paid.billId } })), receipt: await one(p.receipt.findFirst({ where: { billId: paid.billId } })),
++      billItem: await one(p.billItem.findFirst({ where: { billId: paid.billId } })), order: await one(p.order.findFirst({ where: { sessionId: v.id, source: 'POS' } })), guestOrder: await one(p.order.findFirst({ where: { sessionId: v.id, source: 'QR' } })),
++      orderItem: await one(p.orderItem.findFirst({ where: { order: { sessionId: v.id, source: 'POS' } } })), task: await one(p.kitchenTask.findFirst({ where: { orderItem: { order: { sessionId: v.id } } } })), request: await one(p.serviceRequest.findFirst({ where: { sessionId: v.id } })),
++      credential: await one(p.guestCredential.findFirst({ where: { sessionId: v.id } })), item: h.rasam.id, station: h.rasam.stationId, category: await one(p.menuCategory.findFirst({ where: { restaurantId: h.restaurantId } })),
++      variant: await one(p.menuVariant.create({ data: { restaurantId: h.restaurantId, menuItemId: h.rasam.id, name: 'CP17', priceMinor: 100n, active: false } })), area: await one(p.diningArea.findFirst({ where: { restaurantId: h.restaurantId } })), waiter: await one(p.user.findFirst({ where: { login: 'waiter@ramanam.demo' } })),
++      cook: await one(p.user.findFirst({ where: { login: 'kitchen@ramanam.demo' } })),
++    };
++    // Somebody who may do everything, in another restaurant.
++    const seeded = await p.user.findFirstOrThrow({ where: { login: 'owner@ramanam.demo' } });
++    const roles = await p.role.findMany({ where: { key: { in: ['OWNER', 'KITCHEN'] } } });
++    const theirs = await p.restaurant.create({ data: { name: 'CP17 Neighbour', slug: `cp17-${randomUUID()}` } });
++    const user = await p.user.create({ data: { restaurantId: theirs.id, name: 'Neighbour', login: `cp17-${randomUUID()}@ramanam.demo`, passwordHash: seeded.passwordHash, active: true, userRoles: { create: roles.map((r) => ({ roleId: r.id })) } } });
++    stranger = await h.signIn(user.login);
++  }, 180_000);
++  afterAll(async () => {
++    // The seeded menu is left as it was.
++    if (ids) await h.prisma.menuVariant.delete({ where: { id: ids.variant! } });
++    await h?.stop();
++  });
++
++  const fill = <T,>(x: T): T => JSON.parse(JSON.stringify(x).replace(/:([a-zA-Z]+)/g, (all, name: string) => ids[name] ?? all)) as T;
++  const go = (who: Actor, route: string, body?: object) => {
++    const [method, path] = fill(route).split(' ') as [string, string];
++    return who.send(method, path === '/guest/menu' ? `${path}?qrId=${ids.qr}` : path, method === 'GET' ? undefined : fill(body ?? {}), newKey());
++  };
++  const without = (who: Actor, name: string) => {
++    const copy = h.stranger();
++    for (const [k, value] of who.jar) if (k !== name) copy.jar.set(k, value);
++    return copy;
++  };
++  const mutates = (route: string) => !route.startsWith('GET ');
++
++  it('every route of the application is in the table, and nothing else', () => {
++    type Layer = { route?: { path: string; methods: Record<string, boolean> } };
++    const { router } = h.app.getHttpAdapter().getInstance() as { router: { stack: Layer[] } };
++    const shape = (r: string) => r.replace(/:[a-zA-Z]+/g, ':id');
++    const known = router.stack.flatMap((l) => (l.route ? Object.keys(l.route.methods).filter((m) => l.route!.methods[m]).map((m) => shape(`${m.toUpperCase()} ${l.route!.path.replace('/api/v1', '')}`)) : []));
++    expect(known.length).toBeGreaterThan(80);
++    expect([...known].sort()).toEqual(ROUTES.map(([r]) => shape(r)).sort());
++  });
++
++  it('whoever may not is told so, and not one row anywhere is different', async () => {
++    const people: Array<[string, Actor]> = [...Object.entries(h.staff), ['nobody', h.stranger()], ['phone', phone], ['released phone', released]];
++    const before = await h.everything();
++    const wrong: string[] = [];
++    let asked = 0;
++    for (const [route, who, body] of ROUTES) {
++      if (who === 'public') continue;
++      for (const [name, actor] of people) {
++        const staff = name in h.staff;
++        let expected: number;
++        if (who === 'phone' || who === 'old phone') {
++          if (name === 'phone' && who === 'phone') continue;
++          expected = name === 'phone' ? 403 : 401;
++        } else {
++          if (who.includes(name as Role)) continue;
++          expected = staff ? 403 : 401;
++        }
++        asked += 1;
++        const { status } = await go(actor, route, body);
++        if (status !== expected) wrong.push(`${name}: ${route} gave ${status}, not ${expected}`);
++      }
++    }
++    expect(wrong).toEqual([]);
++    expect(asked).toBeGreaterThan(350);
++    expect(await h.everything()).toEqual(before);
++  }, 120_000);
++
++  it('without the token of the sign-in nothing can be changed, by nobody', async () => {
++    const before = await h.everything();
++    const wrong: string[] = [];
++    for (const [route, who, body] of ROUTES) {
++      if (who === 'public' || !mutates(route)) continue;
++      const actor = who === 'phone' || who === 'old phone' ? without(phone, 'df_guest_csrf') : without(h.staff[who[0]!], 'df_csrf');
++      const { status } = await go(actor, route, body);
++      if (status !== 403) wrong.push(`${route} gave ${status}`);
++    }
++    expect(wrong).toEqual([]);
++    expect(await h.everything()).toEqual(before);
++  }, 60_000);
++
++  it('somebody with every right in another restaurant finds nothing of this one and changes nothing', async () => {
++    const before = await h.everything();
++    const wrong: string[] = [];
++    let found = 0;
++    for (const [route, who, body] of ROUTES) {
++      if (typeof who === 'string' || route.includes('/auth/') || route.endsWith('/pos-orders/reconcile')) continue;
++      const usesOurRow = /:/.test(route) || /":[a-zA-Z]+"/.test(JSON.stringify(body ?? {}));
++      if (mutates(route) && !usesOurRow) continue; // creates something in their own restaurant
++      const answer = await go(stranger, route, body);
++      if (usesOurRow) {
++        found += 1;
++        // 410: the two retired ways to admit a phone, closed for everybody.
++        if (![404, 403, 422, ...(/approve-guest|replace-guest/.test(route) ? [400, 410] : [])].includes(answer.status)) wrong.push(`${route} gave ${answer.status} ${answer.text.slice(0, 120)}`);
++      } else if (answer.status !== 200) wrong.push(`${route} gave ${answer.status}`);
++      for (const [name, id] of Object.entries(ids)) if (!route.includes(`:${name}`) && !JSON.stringify(body ?? {}).includes(`:${name}`) && answer.text.includes(id)) wrong.push(`${route} names our ${name}`);
++      if (/Ramanam|Rahul/.test(answer.text)) wrong.push(`${route} names our people`);
++    }
++    // A phone of another visit.
++    const withdraw = await go(otherPhone, 'POST /guest/orders/:guestOrder/withdraw', v1);
++    if (withdraw.status !== 404) wrong.push(`another phone withdrew: ${withdraw.status}`);
++    expect(wrong).toEqual([]);
++    expect(found).toBeGreaterThan(40);
++    expect(await h.everything()).toEqual(before);
++    // This one answers for the key of the person who asks, and that person never sent it. It says so for any visit, real or not.
++    for (const visit of [':visit', randomUUID()]) expect((await go(stranger, `POST /staff/sessions/${visit}/pos-orders/reconcile`)).body).toEqual({ outcome: 'NOT_COMMITTED' });
++  }, 60_000);
++
++  it('whoever may is let in: every read answers, every change gets as far as its form', async () => {
++    const wrong: string[] = [];
++    for (const [route, who] of ROUTES) {
++      if (route === 'POST /auth/logout') continue;
++      const people: Array<[string, Actor]> = who === 'public' ? [['nobody', h.stranger()]] : who === 'phone' ? [['phone', phone]] : who === 'old phone' ? [] : who.map((r) => [r, h.staff[r]]);
++      for (const [name, actor] of people) {
++        const { status, text } = await go(actor, route, { nonsense: true });
++        // A bill that is not paid has no receipt yet, and a station belongs to one cook.
++        const fine = mutates(route) ? status < 500 && ![401, 403].includes(status) : status === 200 || (route === 'GET /guest/receipt' && status === 404);
++        if (!fine) wrong.push(`${name}: ${route} gave ${status} ${text.slice(0, 120)}`);
++      }
++    }
++    expect(wrong).toEqual([]);
++    for (const role of EVERYBODY) {
++      const actor = without(h.staff[role], '-');
++      expect([(await go(actor, 'POST /auth/logout')).status, (await go(actor, 'GET /auth/me')).status, (await go(h.staff[role], 'GET /auth/me')).status], role).toEqual([204, 401, 401]);
++    }
++  }, 60_000);
++});
+diff --git a/apps/api/src/modules/billing/receipt-number.ts b/apps/api/src/modules/billing/receipt-number.ts
+new file mode 100644
+index 0000000..79a1051
+--- /dev/null
++++ b/apps/api/src/modules/billing/receipt-number.ts
+@@ -0,0 +1,42 @@
++import { randomBytes, randomUUID } from 'node:crypto';
++import { ServiceUnavailableException } from '@nestjs/common';
++import type { Prisma } from '../../generated/prisma/client.js';
++
++/** One attempt and five more. With a hundred receipts a day a second attempt is needed about once in ten years. */
++const ATTEMPTS = 6;
++
++/** A number to show, not a fiscal one: the UTC day and 24 random bits. */
++function newReceiptNumber(now: Date): string {
++  return `RCP-${now.toISOString().slice(0, 10).replaceAll('-', '')}-${randomBytes(3).toString('hex').toUpperCase()}`;
++}
++
++/**
++ * Stores the receipt of a payment under a number this restaurant has not used, as the last of the rows that two bills can compete for.
++ *
++ * PostgreSQL ends a transaction at its first failed statement, so a taken number must not be an error: the insert leaves it alone and
++ * says so, and the next number is tried. An insert of the same number that is still open elsewhere is waited for. Only the number is
++ * treated like this. Any other broken rule, such as a second receipt for one payment, fails at once and undoes the payment.
++ */
++export async function insertReceiptInTx(
++  tx: Prisma.TransactionClient,
++  receipt: { restaurantId: string; billId: string; paymentId: string; issuedAt: Date },
++  snapshotFor: (receiptNumber: string) => Prisma.InputJsonValue,
++) {
++  const { restaurantId, billId, paymentId } = receipt;
++  const issuedAt = receipt.issuedAt.toISOString();
++  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
++    const receiptNumber = newReceiptNumber(receipt.issuedAt);
++    const stored = await tx.$queryRaw<Array<{ id: string }>>`
++      INSERT INTO receipts (id, restaurant_id, bill_id, payment_id, receipt_number, status, snapshot_json, issued_at)
++      VALUES (${randomUUID()}, ${restaurantId}, ${billId}, ${paymentId}, ${receiptNumber}, 'EFFECTIVE'::"ReceiptStatus",
++              ${JSON.stringify(snapshotFor(receiptNumber))}::jsonb, ${issuedAt}::timestamptz AT TIME ZONE 'UTC')
++      ON CONFLICT (restaurant_id, receipt_number) DO NOTHING
++      RETURNING id
++    `;
++    if (stored.length === 1) return tx.receipt.findUniqueOrThrow({ where: { id: stored[0]!.id } });
++    if (stored.length > 1) throw new Error('One receipt was to be stored, and more came back.');
++  }
++  throw new ServiceUnavailableException({
++    error: { code: 'RECEIPT_NUMBER_UNAVAILABLE', message: 'No receipt number was free, so the payment was not recorded. Please try again.' },
++  });
++}
+diff --git a/apps/api/src/modules/billing/tests/receipt-number.int.test.ts b/apps/api/src/modules/billing/tests/receipt-number.int.test.ts
+new file mode 100644
+index 0000000..58270bd
+--- /dev/null
++++ b/apps/api/src/modules/billing/tests/receipt-number.int.test.ts
+@@ -0,0 +1,292 @@
++/**
++ * M3F CP15 (M3-FIN-02, F-NEW-08; M3-FIN-03): two receipts never share a number, a payment is stored once or not at all, and every way of
++ * paying keeps its meaning. The three random bytes of a receipt number are decided by the test.
++ */
++import 'reflect-metadata';
++import { randomUUID } from 'node:crypto';
++import type { SettleBillResponseDto } from '@dineflow/contracts';
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
++import { newKey, outcome, startRaceHarness, type Actor, type Answer, type RaceHarness } from '../../../testing/race-harness.js';
++
++const suffix = vi.hoisted(() => ({ next: [] as string[], used: 0 }));
++vi.mock('node:crypto', async (original) => {
++  const real = await original<typeof import('node:crypto')>();
++  const randomBytes = (size: number, ...rest: []) => {
++    if (size !== 3) return real.randomBytes(size, ...rest);
++    suffix.used += 1;
++    return suffix.next.length > 0 ? Buffer.from(suffix.next.shift()!, 'hex') : real.randomBytes(3);
++  };
++  return { ...real, randomBytes, default: { ...real, randomBytes } };
++});
++
++type Payable = Awaited<ReturnType<RaceHarness['payableVisit']>>;
++const receiptOf = (a: Answer) => (a.body as unknown as SettleBillResponseDto).receipt!;
++const numberFor = (hex: string) => `RCP-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${hex}`;
++let unique = 0;
++/** A number no other test uses. */
++const fresh = () => (0xa00000 + ++unique).toString(16).toUpperCase();
++
++describe('M3F CP15 receipts and payments (PostgreSQL integration)', () => {
++  let h: RaceHarness;
++  beforeAll(async () => {
++    h = await startRaceHarness('RN');
++  }, 180_000);
++  afterEach(() => {
++    suffix.next = [];
++  });
++  afterAll(() => h?.stop());
++
++  const upi = (p: Payable, who: Actor = h.staff.cashier, key = newKey()) =>
++    who.send('POST', `/billing/bills/${p.billId}/settle`, { billRevisionId: p.revisionId, method: 'UPI_EXTERNAL', amountMinor: String(p.total) }, key);
++  const cash = (p: Payable, tender: string, key = newKey(), amount = String(p.total)) =>
++    h.staff.cashier.send('POST', `/billing/bills/${p.billId}/settle`, { billRevisionId: p.revisionId, method: 'CASH', amountMinor: amount, cashTenderMinor: tender }, key);
++  /** All that a paid bill consists of, read from the database; and that number, snapshot, audit entry and answer name the same receipt. */
++  async function paidOnce(p: Payable, answer?: Answer) {
++    const [payments, receipts, bill, audit, events] = await Promise.all([
++      h.prisma.payment.findMany({ where: { billId: p.billId, status: 'EFFECTIVE' } }),
++      h.prisma.receipt.findMany({ where: { billId: p.billId, status: 'EFFECTIVE' } }),
++      h.prisma.bill.findUniqueOrThrow({ where: { id: p.billId } }),
++      h.prisma.auditLog.findMany({ where: { targetId: p.billId, action: { in: ['bill.settled', 'bill.uncertainty_confirmed'] } } }),
++      h.prisma.operationalEvent.count({ where: { aggregateId: p.billId, eventType: 'bill.settled' } }),
++    ]);
++    expect([payments.length, receipts.length, bill.status, audit.length, events]).toEqual([1, 1, 'SETTLED', 1, 1]);
++    const [receipt] = receipts;
++    expect(receipt!.issuedAt.toISOString()).toBe((receipt!.snapshotJson as { settledAt: string }).settledAt);
++    expect(payments[0]!.amountMinor).toBe(p.total);
++    expect(receipt!.paymentId).toBe(payments[0]!.id);
++    expect((receipt!.snapshotJson as { receiptNumber: string }).receiptNumber).toBe(receipt!.receiptNumber);
++    expect(audit[0]!.details).toMatchObject({ receiptId: receipt!.id, receiptNumber: receipt!.receiptNumber });
++    if (answer) expect(receiptOf(answer)).toMatchObject({ id: receipt!.id, paymentId: payments[0]!.id, receiptNumber: receipt!.receiptNumber, snapshot: { receiptNumber: receipt!.receiptNumber } });
++    return receipt!;
++  }
++
++  describe('F-NEW-08: a number that exists already', () => {
++    it('MF-01 M3-I-FIN-03: the second payment takes the next free number', async () => {
++      const [a, b] = [await h.payableVisit(), await h.payableVisit()];
++      const [taken, free] = [fresh(), fresh()];
++      suffix.next = [taken, taken, free];
++      const first = await upi(a);
++      const second = await cash(b, '20000');
++      expect([first.status, second.status], second.text).toEqual([201, 201]);
++      expect((await paidOnce(a, first)).receiptNumber).toBe(numberFor(taken));
++      expect((await paidOnce(b, second)).receiptNumber).toBe(numberFor(free));
++      expect(receiptOf(second).snapshot).toMatchObject({ totalPaidMinor: '16800', cashTenderMinor: '20000', changeMinor: '3200' });
++    });
++    it('MF-01: five taken numbers in a row, and the sixth is stored', async () => {
++      const [a, b] = [await h.payableVisit(), await h.payableVisit()];
++      const [taken, free] = [fresh(), fresh()];
++      suffix.next = [taken, ...Array<string>(5).fill(taken), free];
++      expect((await upi(a)).status).toBe(201);
++      suffix.used = 0;
++      const second = await upi(b);
++      expect(second.status, second.text).toBe(201);
++      expect(suffix.used).toBe(6);
++      expect((await paidOnce(b, second)).receiptNumber).toBe(numberFor(free));
++    });
++    it('MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)', async () => {
++      for (let i = 0; i < 10; i++) {
++        const [a, b] = [await h.payableVisit(), await h.payableVisit()];
++        const [same, other] = [fresh(), fresh()];
++        suffix.next = [same, same, other];
++        // Both have written their payment; the first also its receipt. It is stopped at the audit entry, the second at the number.
++        const [first, second] = await h.whileHeld('LOCK TABLE audit_logs IN SHARE MODE', [() => upi(a), () => upi(b, h.staff.manager)]);
++        expect([first!.status, second!.status], second!.text).toEqual([201, 201]);
++        expect([(await paidOnce(a)).receiptNumber, (await paidOnce(b)).receiptNumber]).toEqual([numberFor(same), numberFor(other)]);
++      }
++    }, 60_000);
++    it('MF-02: at the same moment; the first is rolled back: the second keeps the number (ten times)', async () => {
++      for (let i = 0; i < 10; i++) {
++        const [a, b] = [await h.payableVisit(), await h.payableVisit()];
++        const same = fresh();
++        suffix.next = [same, same];
++        const [first, second] = await h.whileHeld('LOCK TABLE audit_logs IN SHARE MODE', [() => upi(a), () => upi(b, h.staff.manager)], async () => {
++          const [holder] = await h.waiting();
++          await h.watcher.query('SELECT pg_cancel_backend($1)', [holder!.pid]);
++          await expect.poll(async () => (await h.waiting()).some((w) => w.pid === holder!.pid)).toBe(false);
++        });
++        expect([first!.status, second!.status], second!.text).toEqual([500, 201]);
++        expect(await h.prisma.payment.count({ where: { billId: a.billId } })).toBe(0);
++        expect((await paidOnce(b)).receiptNumber).toBe(numberFor(same));
++        const again = await upi(a);
++        expect(again.status).toBe(201);
++        await paidOnce(a, again);
++      }
++    }, 60_000);
++    it('MF-03: a payment that was uncertain and is confirmed gets its number the same way', async () => {
++      const [a, b] = [await h.payableVisit(), await h.payableVisit()];
++      const [taken, free] = [fresh(), fresh()];
++      suffix.next = [taken, taken, free];
++      expect((await upi(a)).status).toBe(201);
++      const unsure = await h.staff.cashier.send('POST', `/billing/bills/${b.billId}/settle`, { billRevisionId: b.revisionId, method: 'UPI_EXTERNAL', amountMinor: String(b.total), outcome: 'UNCERTAIN' });
++      const payment = (unsure.body as unknown as SettleBillResponseDto).payment;
++      expect([unsure.status, payment.status]).toEqual([201, 'UNCERTAIN']);
++      const { version } = await h.prisma.bill.findUniqueOrThrow({ where: { id: b.billId } });
++      const done = await h.staff.manager.send('POST', `/billing/bills/${b.billId}/resolve-uncertainty`, { paymentId: payment.id, resolution: 'CONFIRMED', expectedVersion: version });
++      expect(done.status, done.text).toBeLessThan(300);
++      expect((await paidOnce(b, done)).receiptNumber).toBe(numberFor(free));
++    });
++    it('MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later', async () => {
++      const [a, b] = [await h.payableVisit(), await h.payableVisit()];
++      const taken = fresh();
++      suffix.next = [taken];
++      expect((await upi(a)).status).toBe(201);
++      const key = newKey();
++      suffix.next = Array<string>(7).fill(taken);
++      suffix.used = 0;
++      await h.refused(() => upi(b, h.staff.cashier, key), 503, 'RECEIPT_NUMBER_UNAVAILABLE');
++      expect([suffix.used, suffix.next.length], 'six attempts, no more').toEqual([6, 1]);
++      suffix.next = [];
++      const later = await upi(b, h.staff.cashier, key);
++      expect(later.status).toBe(201);
++      await paidOnce(b, later);
++    });
++    it('MF-04: any other rule that is broken is an error at once, not a reason to try another number', async () => {
++      const { insertReceiptInTx } = await import('../receipt-number.js');
++      const a = await h.payableVisit();
++      expect((await upi(a)).status).toBe(201);
++      const receipt = await h.prisma.receipt.findFirstOrThrow({ where: { billId: a.billId } });
++      const store = (change: object) =>
++        h.prisma.$transaction((tx) =>
++          insertReceiptInTx(tx, { restaurantId: h.restaurantId, billId: a.billId, paymentId: receipt.paymentId, issuedAt: new Date(), ...change }, (receiptNumber) => ({ receiptNumber }) as never),
++        );
++      const before = await h.everything();
++      for (const change of [{}, { paymentId: randomUUID() }, { paymentId: randomUUID(), billId: randomUUID() }]) {
++        suffix.used = 0;
++        await expect(store(change)).rejects.toThrow(/receipts_payment_id|violates|constraint/i);
++        expect(suffix.used, 'one attempt').toBe(1);
++      }
++      expect(await h.everything()).toEqual(before);
++    });
++    it('MF-07: another restaurant may have the same number, without a second attempt', async () => {
++      const [a, ours] = [await h.payableVisit(), await h.payableVisit()];
++      const same = fresh();
++      suffix.next = [same, same];
++      expect((await upi(a)).status).toBe(201);
++      // The neighbour's bill: the same rows as ours, under another restaurant.
++      const p = h.prisma;
++      const neighbour = await p.restaurant.create({ data: { name: 'CP15 Neighbour', slug: `cp15-${randomUUID()}` } });
++      const seeded = await p.user.findFirstOrThrow({ where: { login: 'cashier@ramanam.demo' } });
++      const role = await p.role.findUniqueOrThrow({ where: { key: 'CASHIER' } });
++      const cashier = await p.user.create({ data: { restaurantId: neighbour.id, name: 'Neighbour cashier', login: `cp15-${randomUUID()}@ramanam.demo`, passwordHash: seeded.passwordHash, active: true, userRoles: { create: { roleId: role.id } } } });
++      const area = await p.diningArea.create({ data: { restaurantId: neighbour.id, name: 'Hall' } });
++      const table = await p.restaurantTable.create({ data: { restaurantId: neighbour.id, areaId: area.id, tableNumber: 'N1', capacity: 2, qrIdentifier: randomUUID(), operationalStatus: 'OCCUPIED' } });
++      const session = await p.diningSession.create({ data: { restaurantId: neighbour.id, tableId: table.id, guestCount: 2, status: 'CLOSING', openedByUserId: cashier.id, cgstBpsSnapshot: 250, sgstBpsSnapshot: 250, taxPolicyLabel: 'as ours' } });
++      const old = await p.billRevision.findUniqueOrThrow({ where: { id: ours.revisionId } });
++      const oursBill = await p.bill.findUniqueOrThrow({ where: { id: ours.billId } });
++      const bill = await p.bill.create({ data: { restaurantId: neighbour.id, sessionId: session.id, status: 'DRAFT', subtotalMinor: oursBill.subtotalMinor, totalMinor: oursBill.totalMinor } });
++      const revision = await p.billRevision.create({
++        data: {
++          restaurantId: neighbour.id, billId: bill.id, finalizedByUserId: cashier.id, revisionNumber: 1, subtotalMinor: old.subtotalMinor, cgstMinor: old.cgstMinor,
++          sgstMinor: old.sgstMinor, totalMinor: old.totalMinor, snapshotJson: { ...(old.snapshotJson as object), restaurantId: neighbour.id },
++        },
++      });
++      await p.bill.update({ where: { id: bill.id }, data: { status: 'FINALIZED', currentRevisionId: revision.id } });
++      suffix.used = 0;
++      const theirs = { ...ours, billId: bill.id, revisionId: revision.id };
++      const answer = await upi(theirs, await h.signIn(cashier.login));
++      expect([answer.status, suffix.used], answer.text).toEqual([201, 1]);
++      expect((await paidOnce(theirs, answer)).receiptNumber).toBe(numberFor(same));
++    });
++  });
++
++  describe('M3-S13: one payment and one receipt', () => {
++    it('MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)', async () => {
++      for (let i = 0; i < 10; i++) {
++        const p = await h.payableVisit();
++        const key = newKey();
++        const answers = await h.inOrder(p.visit, () => upi(p, h.staff.cashier, key), () => upi(p, h.staff.cashier, key));
++        expect(answers.map((a) => a.status)).toEqual([201, 201]);
++        const receipt = await paidOnce(p, answers[0]);
++        expect(answers[1]!.body).toEqual(answers[0]!.body);
++        expect(receiptOf(answers[1]!).receiptNumber).toBe(receipt.receiptNumber);
++        await h.refused(() => cash(p, '20000', key), 409, 'IDEMPOTENCY_CONFLICT');
++        await h.refused(() => upi(p), 409, 'BILL_ALREADY_SETTLED');
++      }
++    }, 60_000);
++    it('MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told', async () => {
++      for (const cashierFirst of [true, false]) {
++        const p = await h.payableVisit();
++        const both = [() => upi(p), () => upi(p, h.staff.manager)];
++        const [first, second] = await h.inOrder(p.visit, ...(cashierFirst ? both : both.reverse()));
++        expect([first!.status, ...outcome(second!)]).toEqual([201, 409, 'BILL_ALREADY_SETTLED']);
++        await paidOnce(p, first);
++      }
++    });
++    it('MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once', async () => {
++      const { BillingService } = await import('../billing.service.js');
++      const billing = h.app.get(BillingService);
++      for (const at of ['AFTER_PAYMENT_INSERT', 'AFTER_RECEIPT_INSERT', 'AFTER_BILL_SETTLE_UPDATE'] as const) {
++        const p = await h.payableVisit();
++        const key = newKey();
++        billing.setTestFailureHook((stage) => {
++          if (stage === at) throw new Error(`forced ${at}`);
++        });
++        try {
++          await h.refused(() => upi(p, h.staff.cashier, key), 500);
++        } finally {
++          billing.setTestFailureHook(null);
++        }
++        const again = await upi(p, h.staff.cashier, key);
++        expect(again.status).toBe(201);
++        // The answer was lost on the way back: asked again, it is the same.
++        expect((await upi(p, h.staff.cashier, key)).body).toEqual(again.body);
++        await paidOnce(p, again);
++      }
++    });
++  });
++
++  describe('M3-I-FIN-02: every way of paying keeps its meaning', () => {
++    it('MF-08: cash with change, UPI, card after a failure, reversed and paid again, unpaid departure, nothing to pay', async () => {
++      const paid = (p: Payable) =>
++        h.prisma.payment.findMany({ where: { billId: p.billId }, orderBy: { recordedAt: 'asc' }, select: { status: true, method: true, amountMinor: true, cashTenderMinor: true, changeMinor: true } });
++      const bill = async (p: Payable) => (await h.prisma.bill.findUniqueOrThrow({ where: { id: p.billId } }));
++      const effective = { amountMinor: 16800n, cashTenderMinor: null, changeMinor: null, status: 'EFFECTIVE' };
++
++      const a = await h.payableVisit();
++      await h.refused(() => cash(a, '16799'), 422);
++      await h.refused(() => cash(a, '20000', newKey(), '16799'), 422, 'SETTLEMENT_AMOUNT_MISMATCH');
++      expect((await cash(a, '20000')).status).toBe(201);
++      expect(await paid(a)).toEqual([{ ...effective, method: 'CASH', cashTenderMinor: 20000n, changeMinor: 3200n }]);
++
++      const b = await h.payableVisit();
++      expect((await upi(b)).status).toBe(201);
++      expect(await paid(b)).toEqual([{ ...effective, method: 'UPI_EXTERNAL' }]);
++
++      const c = await h.payableVisit();
++      const card = (outcomeOf: string) => h.staff.cashier.send('POST', `/billing/bills/${c.billId}/settle`, { billRevisionId: c.revisionId, method: 'CARD_EXTERNAL', amountMinor: '16800', outcome: outcomeOf });
++      expect([(await card('FAILED')).status, await h.prisma.receipt.count({ where: { billId: c.billId } })]).toEqual([201, 0]);
++      expect((await card('CONFIRMED')).status).toBe(201);
++      expect((await paid(c)).map((x) => [x.status, x.method])).toEqual([['FAILED', 'CARD_EXTERNAL'], ['EFFECTIVE', 'CARD_EXTERNAL']]);
++
++      const d = await h.payableVisit();
++      expect((await cash(d, '16800')).status).toBe(201);
++      const [payment] = await h.prisma.payment.findMany({ where: { billId: d.billId } });
++      const reverse = await h.staff.manager.send('POST', `/billing/bills/${d.billId}/reverse-settlement`, { paymentId: payment!.id, reason: 'Wrong bill', expectedVersion: (await bill(d)).version });
++      expect(reverse.status, reverse.text).toBeLessThan(300);
++      const again = await upi(d);
++      expect(again.status, again.text).toBe(201);
++      expect((await paid(d)).map((x) => [x.status, x.method, x.amountMinor])).toEqual([['REVERSED', 'CASH', 16800n], ['EFFECTIVE', 'UPI_EXTERNAL', 16800n]]);
++      const receipts = await h.prisma.receipt.findMany({ where: { billId: d.billId }, orderBy: { issuedAt: 'asc' } });
++      expect(receipts.map((r) => r.status)).toEqual(['REVERSED', 'EFFECTIVE']);
++      expect(new Set(receipts.map((r) => r.receiptNumber)).size).toBe(2);
++
++      const e = await h.payableVisit();
++      const left = await h.staff.manager.send('POST', `/staff/sessions/${e.visit.id}/close`, { departureConfirmed: true, outcome: 'UNPAID_EXCEPTION', reason: 'Left without paying', expectedVersion: await h.sessionVersion(e.visit) });
++      expect(left.status, left.text).toBe(200);
++      await h.refused(() => upi(e), 403, 'MANAGER_AUTHORITY_REQUIRED');
++      expect((await upi(e, h.staff.manager)).status).toBe(201);
++      expect(await paid(e)).toEqual([{ ...effective, method: 'UPI_EXTERNAL' }]);
++
++      const nothing = await h.openVisit();
++      const free = await h.staff.waiter.send('POST', `/staff/sessions/${nothing.id}/close`, { departureConfirmed: true, expectedVersion: await h.sessionVersion(nothing) });
++      expect([free.status, free.body.closureOutcome]).toEqual([200, 'NO_CHARGE']);
++      const emptyBill = await h.billOf(nothing);
++      expect([emptyBill.totalMinor, await h.prisma.payment.count({ where: { billId: emptyBill.id } }), await h.prisma.receipt.count({ where: { billId: emptyBill.id } })]).toEqual([0n, 0, 0]);
++
++      // Five bills of 16800 were paid: money that came back and money that never came are not counted.
++      const income = await h.prisma.payment.aggregate({ where: { billId: { in: [a, b, c, d, e].map((x) => x.billId) }, status: 'EFFECTIVE' }, _sum: { amountMinor: true }, _count: true });
++      expect([income._sum.amountMinor, income._count]).toEqual([84000n, 5]);
++      expect(await h.prisma.payment.count({ where: { amountMinor: { lte: 0 } } })).toBe(0);
++    }, 60_000);
++  });
++});
+diff --git a/apps/api/src/modules/menu/tests/menu-events.int.test.ts b/apps/api/src/modules/menu/tests/menu-events.int.test.ts
+new file mode 100644
+index 0000000..5c945c4
+--- /dev/null
++++ b/apps/api/src/modules/menu/tests/menu-events.int.test.ts
+@@ -0,0 +1,188 @@
++/** M3F CP16 (M3-SYNC-02, CP14-F-01; M3-I-SYNC-01): every stored change of the menu tells open menus once, an undone one tells nobody, and no event says a price. */
++import 'reflect-metadata';
++import { randomUUID } from 'node:crypto';
++import type { RealtimeInvalidationEventDto } from '@dineflow/contracts';
++import { io, type Socket } from 'socket.io-client';
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
++import { assertSeededMenu } from '../../../testing/menu-fixture.js';
++import { ORIGIN, startRaceHarness, type Actor, type Answer, type RaceHarness } from '../../../testing/race-harness.js';
++import { OutboxDispatcherService } from '../../outbox/outbox.dispatcher.js';
++import { OutboxService } from '../../outbox/outbox.service.js';
++
++describe('M3F CP16 menu events (PostgreSQL integration)', () => {
++  let h: RaceHarness;
++  let stations: string[];
++  let category: string;
++  const sockets: Socket[] = [];
++  let seeded: { items: string[]; categories: string[] };
++  beforeAll(async () => {
++    h = await startRaceHarness('ME');
++    await h.app.get(OutboxDispatcherService).setPollingPaused(true);
++    stations = (await h.prisma.kitchenStation.findMany({ where: { restaurantId: h.restaurantId, active: true }, orderBy: { name: 'asc' } })).map((s) => s.id);
++    expect(stations.length).toBeGreaterThan(1);
++    seeded = {
++      items: (await h.prisma.menuItem.findMany({ select: { id: true } })).map((i) => i.id),
++      categories: (await h.prisma.menuCategory.findMany({ select: { id: true } })).map((c) => c.id),
++    };
++    const made = await h.staff.owner.send('POST', '/admin/menu/categories', { name: `CP16 ${randomUUID()}`, sortOrder: 99 });
++    category = made.body.id!;
++  }, 180_000);
++  afterEach(() => {
++    vi.restoreAllMocks();
++    for (const s of sockets.splice(0)) s.close();
++  });
++  afterAll(async () => {
++    try {
++      // Other files rely on the seeded menu, so it is left exactly as it was.
++      if (seeded) {
++        const mine = { menuItemId: { notIn: seeded.items } };
++        await h.prisma.modifierOption.deleteMany({ where: { group: mine } });
++        await h.prisma.modifierGroup.deleteMany({ where: mine });
++        await h.prisma.menuVariant.deleteMany({ where: mine });
++        await h.prisma.menuItem.deleteMany({ where: { id: { notIn: seeded.items } } });
++        await h.prisma.menuCategory.deleteMany({ where: { id: { notIn: seeded.categories } } });
++        await assertSeededMenu(h.prisma);
++      }
++    } finally {
++      await h?.stop();
++    }
++  });
++
++  const admin = (method: string, path: string, body: unknown) => h.staff.owner.send(method, `/admin/menu${path}`, body);
++  const newDish = async (stationId = stations[0]!, categoryId = category) => {
++    const made = await admin('POST', '/items', { categoryId, stationId, name: `Dish ${randomUUID()}`, basePriceMinor: '10000', prepTargetSeconds: 600 });
++    expect(made.status, made.text).toBe(201);
++    return made.body as unknown as { id: string; version: number };
++  };
++  const events = () => h.prisma.operationalEvent.findMany({ where: { eventType: { startsWith: 'menu.' } }, include: { outbox: true }, orderBy: { occurredAt: 'asc' } });
++  type Told = { type: string; id: string; stations: string[] };
++  /** The eight ways to change the menu, each prepared so that it can be done twice: once undone, once for good. */
++  const CHANGES: Array<[string, () => Promise<{ change: () => Promise<Answer>; told: (a: Answer) => Told }>]> = [
++    ['a new category', async () => {
++      const name = `C ${randomUUID()}`;
++      return { change: () => admin('POST', '/categories', { name, sortOrder: 5 }), told: (a) => ({ type: 'menu.category.updated', id: a.body.id!, stations: [] }) };
++    }],
++    ['a category renamed', async () => {
++      const c = await admin('POST', '/categories', { name: `C ${randomUUID()}`, sortOrder: 5 });
++      for (const s of [stations[0]!, stations[1]!, stations[0]!]) await newDish(s, c.body.id!);
++      return { change: () => admin('PATCH', `/categories/${c.body.id}`, { name: `D ${c.body.id}`, expectedVersion: 1 }), told: () => ({ type: 'menu.category.updated', id: c.body.id!, stations: [stations[0]!, stations[1]!] }) };
++    }],
++    ['a new dish', async () => {
++      const name = `Dish ${randomUUID()}`;
++      return { change: () => admin('POST', '/items', { categoryId: category, stationId: stations[1], name, basePriceMinor: '12000', prepTargetSeconds: 600 }), told: (a) => ({ type: 'menu.item.updated', id: a.body.id!, stations: [stations[1]!] }) };
++    }],
++    ['a new price', async () => {
++      const d = await newDish();
++      return { change: () => admin('PATCH', `/items/${d.id}`, { basePriceMinor: '98700', expectedVersion: d.version }), told: () => ({ type: 'menu.item.updated', id: d.id, stations: [stations[0]!] }) };
++    }],
++    ['a dish that moves to another station', async () => {
++      const d = await newDish();
++      return { change: () => admin('PATCH', `/items/${d.id}`, { stationId: stations[1], expectedVersion: d.version }), told: () => ({ type: 'menu.item.updated', id: d.id, stations: [stations[0]!, stations[1]!] }) };
++    }],
++    ['a new portion', async () => {
++      const d = await newDish();
++      return { change: () => admin('POST', `/items/${d.id}/variants`, { name: 'Large', priceMinor: '98700', active: true }), told: () => ({ type: 'menu.item.updated', id: d.id, stations: [stations[0]!] }) };
++    }],
++    ['a portion with a new price', async () => {
++      const d = await newDish();
++      const v = await admin('POST', `/items/${d.id}/variants`, { name: 'Large', priceMinor: '15000', active: true });
++      return { change: () => admin('PATCH', `/variants/${v.body.id}`, { priceMinor: '98700', expectedVersion: 1 }), told: () => ({ type: 'menu.item.updated', id: d.id, stations: [stations[0]!] }) };
++    }],
++    ['a new choice', async () => {
++      const d = await newDish();
++      return { change: () => admin('POST', `/items/${d.id}/modifier-groups`, { name: 'Extra', minSelect: 0, maxSelect: 1, options: [{ name: 'Ghee', priceDeltaMinor: '98700', active: true }] }), told: () => ({ type: 'menu.item.updated', id: d.id, stations: [stations[0]!] }) };
++    }],
++    ['a dish sold out', async () => {
++      const d = await newDish();
++      return { change: () => admin('POST', `/items/${d.id}/availability`, { available: false, expectedVersion: d.version }), told: () => ({ type: 'menu.item.availability_updated', id: d.id, stations: [stations[0]!] }) };
++    }],
++  ];
++
++  it.each(CHANGES)('MF-15 M3-I-SYNC-01: %s: stored, one event; undone, none', async (_name, prepare) => {
++    const { change, told } = await prepare();
++    const outbox = h.app.get(OutboxService);
++    const real = outbox.enqueueInTx.bind(outbox);
++    const stored = vi.spyOn(outbox, 'enqueueInTx').mockImplementationOnce(async (...args) => {
++      await real(...args);
++      throw new Error('forced after the event was written');
++    });
++    await h.refused(change, 500);
++    expect(stored).toHaveBeenCalledTimes(1);
++    const before = new Set((await events()).map((e) => e.id));
++    const answer = await change();
++    expect(answer.status, answer.text).toBeLessThan(300);
++    const fresh = (await events()).filter((e) => !before.has(e.id));
++    const expected = told(answer);
++    expect(fresh.map((e) => [e.eventType, e.aggregateId, e.outbox?.status])).toEqual([[expected.type, expected.id, 'PENDING']]);
++    const payload = fresh[0]!.payload as { stationIds: string[] };
++    expect(Object.keys(payload)).toEqual(['stationIds']);
++    expect([...payload.stationIds].sort()).toEqual([...expected.stations].sort());
++    expect(JSON.stringify(fresh[0]!.payload)).not.toMatch(/"98700"|price/i);
++    // The version is the one the menu now shows.
++    const row = expected.type === 'menu.category.updated' ? await h.prisma.menuCategory.findUniqueOrThrow({ where: { id: expected.id } }) : await h.prisma.menuItem.findUniqueOrThrow({ where: { id: expected.id } });
++    expect(fresh[0]!.aggregateVersion).toBe(row.version);
++  });
++
++  it('MF-15: a change that is refused tells nobody', async () => {
++    const d = await newDish();
++    const other = await newDish();
++    await admin('POST', `/items/${other.id}/variants`, { name: 'Large', priceMinor: '1000', active: true });
++    await h.refused(() => admin('PATCH', `/items/${d.id}`, { basePriceMinor: '11000', expectedVersion: 7 }), 409, 'STALE_VERSION');
++    await h.refused(() => admin('POST', `/items/${other.id}/variants`, { name: 'Large', priceMinor: '1000', active: true }), 409, 'DUPLICATE_VARIANT_NAME');
++    await h.refused(() => admin('PATCH', `/items/${randomUUID()}`, { basePriceMinor: '11000', expectedVersion: 1 }), 404);
++    for (const who of ['manager', 'waiter', 'cashier', 'kitchen'] as const) await h.refused(() => h.staff[who].send('PATCH', `/admin/menu/items/${d.id}`, { basePriceMinor: '1', expectedVersion: d.version }), 403);
++  });
++
++  async function listen(who: Actor) {
++    const frames: Array<[string, RealtimeInvalidationEventDto]> = [];
++    const socket = io(h.base, { path: '/socket.io', transports: ['websocket'], reconnection: false, forceNew: true, extraHeaders: { origin: ORIGIN, cookie: who.cookie } });
++    sockets.push(socket);
++    socket.onAny((name: string, body: RealtimeInvalidationEventDto) => frames.push([name, body]));
++    await expect.poll(() => frames.some(([n]) => n === 'df:ready')).toBe(true);
++    return { menu: () => frames.filter(([, b]) => b?.type?.startsWith('menu.')).map(([, b]) => b) };
++  }
++  const deliver = () => h.app.get(OutboxDispatcherService).dispatchPending(500, { allowWhilePaused: true });
++
++  /** One cook for each of the two stations, and nobody else's. */
++  async function cookOf(stationId: string, restaurantId = h.restaurantId, role = 'KITCHEN') {
++    const seeded = await h.prisma.user.findFirstOrThrow({ where: { login: 'kitchen@ramanam.demo' } });
++    const { id: roleId } = await h.prisma.role.findUniqueOrThrow({ where: { key: role as never } });
++    const user = await h.prisma.user.create({ data: { restaurantId, name: `CP16 ${role}`, login: `cp16-${randomUUID()}@ramanam.demo`, passwordHash: seeded.passwordHash, active: true, userRoles: { create: { roleId } } } });
++    if (stationId) await h.prisma.kitchenStaffAssignment.create({ data: { restaurantId, userId: user.id, stationId } });
++    return h.signIn(user.login);
++  }
++
++  it('MF-16, MF-17: a new price and a move reach waiter, manager, owner, the stations concerned and phones of open visits; nobody else, and never a price', async () => {
++    const [v, w] = [await h.openVisit(), await h.openVisit()];
++    const [phone, released] = [await h.phoneOf(v), await h.phoneOf(w)];
++    const credential = await h.prisma.guestCredential.findFirstOrThrow({ where: { sessionId: w.id } });
++    const neighbour = await h.prisma.restaurant.create({ data: { name: 'CP16 Neighbour', slug: `cp16-${randomUUID()}` } });
++    const people = {
++      waiter: h.staff.waiter, manager: h.staff.manager, owner: h.staff.owner, cashier: h.staff.cashier, phone, released, first: await cookOf(stations[0]!), second: await cookOf(stations[1]!),
++      neighbour: await cookOf('', neighbour.id, 'WAITER'),
++    };
++    const lines = Object.fromEntries(await Promise.all(Object.entries(people).map(async ([name, who]) => [name, await listen(who)] as const)));
++    expect((await h.staff.waiter.send('POST', `/staff/sessions/${w.id}/revoke-guest`, { credentialId: credential.id, reason: 'Left', expectedVersion: credential.version })).status).toBe(200);
++    const d = await newDish();
++    await deliver();
++    const heard = () => Object.fromEntries(Object.entries(lines).map(([name, l]) => [name, l!.menu().filter((e) => e.resourceId === d.id).length]));
++    const start = heard();
++    const since = () => Object.fromEntries(Object.entries(heard()).map(([k, n]) => [k, n - start[k]!]));
++    const change = async (body: object) => {
++      const { version } = await h.prisma.menuItem.findUniqueOrThrow({ where: { id: d.id } });
++      expect((await admin('PATCH', `/items/${d.id}`, { ...body, expectedVersion: version })).status).toBe(200);
++      await deliver();
++    };
++    const nobody = { cashier: 0, released: 0, neighbour: 0 };
++    await change({ basePriceMinor: '98700' });
++    await expect.poll(since).toEqual({ waiter: 1, manager: 1, owner: 1, phone: 1, first: 1, second: 0, ...nobody });
++    await change({ stationId: stations[1] });
++    await expect.poll(since).toEqual({ waiter: 2, manager: 2, owner: 2, phone: 2, first: 2, second: 1, ...nobody });
++    await change({ name: `Renamed ${d.id}` });
++    await expect.poll(since).toEqual({ waiter: 3, manager: 3, owner: 3, phone: 3, first: 2, second: 2, ...nobody });
++    const frame = lines.phone!.menu().at(-1)!;
++    const { version } = await h.prisma.menuItem.findUniqueOrThrow({ where: { id: d.id } });
++    expect({ ...frame, eventId: 'x', occurredAt: 'x' }).toEqual({ eventId: 'x', occurredAt: 'x', type: 'menu.item.updated', resourceType: 'menuItem', resourceId: d.id, version, sessionId: null, stationId: null });
++    expect(JSON.stringify(Object.values(lines).map((l) => l!.menu()))).not.toMatch(/"98700"|price|stationIds/i);
++  });
++});
+diff --git a/apps/api/src/modules/orders/tests/order-races.int.test.ts b/apps/api/src/modules/orders/tests/order-races.int.test.ts
+new file mode 100644
+index 0000000..b280001
+--- /dev/null
++++ b/apps/api/src/modules/orders/tests/order-races.int.test.ts
+@@ -0,0 +1,90 @@
++/** M3F CP15 (M3-SYNC-05; M3-S07, M3-S10): an order against checkout, and two decisions on one order, each way round, decided at the visit's row. */
++import 'reflect-metadata';
++import { afterAll, beforeAll, describe, expect, it } from 'vitest';
++import { outcome, startRaceHarness, type Actor, type Answer, type RaceHarness, type Visit } from '../../../testing/race-harness.js';
++
++describe('M3F CP15 races between orders, decisions and checkout (PostgreSQL integration)', () => {
++  let h: RaceHarness;
++  beforeAll(async () => {
++    h = await startRaceHarness('OR');
++  }, 180_000);
++  afterAll(() => h?.stop());
++
++  /** What exists because of the guest orders of a visit. The dish that was there before is not counted. */
++  async function ledger(v: Visit) {
++    const orders = await h.prisma.order.findMany({ where: { sessionId: v.id, source: 'QR' }, include: { items: { include: { kitchenTask: true, billItem: true } } } });
++    const lines = orders.flatMap((o) => o.items);
++    const bill = await h.billOf(v);
++    return {
++      decisions: orders.map((o) => o.decisionStatus),
++      tickets: lines.filter((l) => l.kitchenTask && l.kitchenTask.status !== 'CANCELLED').length,
++      charges: lines.filter((l) => l.billItem && !l.billItem.voidedAt).length,
++      total: Number(bill.totalMinor),
++      session: (await h.prisma.diningSession.findUniqueOrThrow({ where: { id: v.id } })).status,
++    };
++  }
++
++  it('MF-09 M3-S07: a guest order against checkout, each way round, ten times', async () => {
++    for (let i = 0; i < 10; i++) {
++      for (const orderFirst of [true, false]) {
++        const v = await h.openVisit();
++        const phone = await h.phoneOf(v);
++        expect((await h.posOrder(v)).status).toBe(201);
++        await h.serveAll(v);
++        const both = [() => h.guestOrder(phone, v), await h.beginCheckout(v)];
++        const [first, second] = await h.inOrder(v, ...(orderFirst ? both : both.reverse()));
++        if (orderFirst) {
++          expect([first!.status, first!.body.decisionStatus]).toEqual([201, 'PENDING']);
++          // Checkout may begin, but the bill cannot be closed over an order nobody has decided.
++          expect(second!.status).toBe(201);
++          await h.refused(() => h.finalize(v), 409);
++          expect(await ledger(v)).toEqual({ decisions: ['PENDING'], tickets: 0, charges: 0, total: 16800, session: 'CLOSING' });
++        } else {
++          expect([first!.status, ...outcome(second!)]).toEqual([201, 409, 'SESSION_NOT_OPEN']);
++          expect(await ledger(v)).toEqual({ decisions: [], tickets: 0, charges: 0, total: 16800, session: 'CLOSING' });
++          expect((await h.finalize(v)).status).toBe(201);
++        }
++      }
++    }
++  }, 90_000);
++
++  describe('MF-11 M3-S10: one decision on one order', () => {
++    type Order = { id: string; version: number };
++    const act: Record<string, (phone: Actor, o: Order) => Promise<Answer>> = {
++      accept: (_p, o) => h.staff.waiter.send('POST', `/staff/orders/${o.id}/accept`, { expectedVersion: o.version }),
++      reject: (_p, o) => h.staff.manager.send('POST', `/staff/orders/${o.id}/reject`, { expectedVersion: o.version, reason: 'Sold out' }),
++      withdraw: (p, o) => p.send('POST', `/guest/orders/${o.id}/withdraw`, { expectedVersion: o.version }),
++    };
++    const RESULT: Record<string, string> = { accept: 'ACCEPTED', reject: 'REJECTED', withdraw: 'WITHDRAWN' };
++    const pending = async () => {
++      const v = await h.openVisit();
++      const phone = await h.phoneOf(v);
++      const sent = await h.guestOrder(phone, v);
++      expect(sent.status).toBe(201);
++      return { v, phone, order: { id: sent.body.id!, version: sent.body.version! } };
++    };
++    it.each([['accept', 'reject'], ['reject', 'accept'], ['accept', 'withdraw'], ['withdraw', 'accept'], ['reject', 'withdraw'], ['withdraw', 'reject']])(
++      '%s before %s: the first counts, the second is told (four times)',
++      async (one, two) => {
++        for (let i = 0; i < 4; i++) {
++          const { v, phone, order } = await pending();
++          const [first, second] = await h.inOrder(v, () => act[one]!(phone, order), () => act[two]!(phone, order));
++          expect([first!.status < 300, second!.status], second!.text).toEqual([true, 409]);
++          const accepted = one === 'accept' ? 1 : 0;
++          expect(await ledger(v)).toEqual({ decisions: [RESULT[one]], tickets: accepted, charges: accepted, total: accepted * 16800, session: 'OPEN' });
++        }
++      },
++    );
++    it('cancelling a dish against accepting its order: before acceptance there is nothing to cancel; afterwards ticket and charge go together', async () => {
++      const { v, phone, order } = await pending();
++      const { id: itemId } = await h.prisma.orderItem.findFirstOrThrow({ where: { orderId: order.id } });
++      const cancel = () => h.staff.waiter.send('POST', `/staff/order-items/${itemId}/cancel`, { reason: 'Changed their mind', expectedVersion: 1 });
++      await h.refused(cancel, 409, 'ORDER_NOT_ACCEPTED');
++      expect((await act.accept!(phone, order)).status).toBe(200);
++      const task = await h.prisma.kitchenTask.findFirstOrThrow({ where: { orderItemId: itemId } });
++      const done = await h.staff.waiter.send('POST', `/staff/order-items/${itemId}/cancel`, { reason: 'Changed their mind', expectedVersion: task.version });
++      expect(done.status, done.text).toBeLessThan(300);
++      expect(await ledger(v)).toMatchObject({ decisions: ['ACCEPTED'], tickets: 0, charges: 0, total: 0 });
++    });
++  });
++});
+diff --git a/apps/api/src/testing/race-harness.ts b/apps/api/src/testing/race-harness.ts
+new file mode 100644
+index 0000000..49b22c9
+--- /dev/null
++++ b/apps/api/src/testing/race-harness.ts
+@@ -0,0 +1,192 @@
++/**
++ * For integration tests that need the real application, real requests and an agreed order of events: signed-in people, visits, a second
++ * connection that holds a row until every request has arrived there, and a comparison of everything money and orders can touch.
++ * Only for a disposable database; never part of the build.
++ */
++import { randomBytes } from 'node:crypto';
++import type { INestApplication } from '@nestjs/common';
++import { Test } from '@nestjs/testing';
++import pg from 'pg';
++import { expect } from 'vitest';
++import { AppModule } from '../app.module.js';
++import { GlobalHttpExceptionFilter } from '../common/filters/http-exception.filter.js';
++import { requestIdMiddleware } from '../common/middleware/request-id.middleware.js';
++import { PrismaService } from '../database/prisma.service.js';
++import { runDemoSeed } from '../database/seed.js';
++import { assertSafeIntegrationTestDatabase } from '../database/test-db-guard.js';
++import { AuthService } from '../modules/auth/auth.service.js';
++import { SessionsService } from '../modules/sessions/sessions.service.js';
++import { assertSeededMenu } from './menu-fixture.js';
++
++export const ORIGIN = 'http://127.0.0.1:8080';
++const PASS = 'DineFlowDemo!2026';
++const TABLES = [
++  'restaurant_tables', 'dining_sessions', 'orders', 'order_items', 'order_item_modifiers', 'kitchen_tasks', 'service_requests', 'bills', 'bill_items', 'bill_adjustments',
++  'bill_revisions', 'payments', 'payment_method_corrections', 'receipts', 'exception_records', 'idempotency_records', 'audit_logs', 'operational_events', 'guest_credentials',
++  'menu_categories', 'menu_items', 'menu_variants', 'modifier_groups', 'modifier_options',
++];
++export type Json = Record<string, unknown> & { error?: { code: string; message: string }; id?: string; version?: number };
++export type Answer = { status: number; body: Json; text: string };
++export type Visit = { id: string; qr: string; tableId: string; tableNumber: string };
++export type Role = 'owner' | 'manager' | 'waiter' | 'cashier' | 'kitchen';
++export const newKey = () => randomBytes(12).toString('hex');
++export const outcome = (a: Answer) => [a.status, a.body.error?.code];
++
++export class Actor {
++  readonly jar = new Map<string, string>();
++  constructor(private readonly base: string) {}
++  get cookie() {
++    return [...this.jar].map(([k, v]) => `${k}=${v}`).join('; ');
++  }
++  async send(method: string, path: string, body?: unknown, key: string | null = newKey()): Promise<Answer> {
++    const res = await fetch(`${this.base}/api/v1${path}`, {
++      method,
++      headers: {
++        'content-type': 'application/json', origin: ORIGIN, ...(key ? { 'idempotency-key': key } : {}), ...(this.jar.size ? { cookie: this.cookie } : {}),
++        'x-csrf-token': this.jar.get('df_csrf') ?? this.jar.get('df_guest_csrf') ?? '',
++      },
++      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
++    });
++    for (const c of res.headers.getSetCookie()) {
++      const [name, value] = c.split(';')[0]!.split('=') as [string, string];
++      this.jar.set(name, value);
++    }
++    const text = await res.text();
++    return { status: res.status, text, body: JSON.parse(text || '{}') as Json };
++  }
++}
++
++export async function startRaceHarness(tablePrefix: string) {
++  const url = process.env.TEST_DATABASE_URL;
++  if (!url) throw new Error('TEST_DATABASE_URL must be set to a run-owned disposable database');
++  process.env.DATABASE_URL = url;
++  const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
++  const app: INestApplication = moduleRef.createNestApplication();
++  app.setGlobalPrefix('api/v1');
++  app.use(requestIdMiddleware);
++  app.useGlobalFilters(new GlobalHttpExceptionFilter());
++  await app.listen(0, '127.0.0.1');
++  const base = `http://127.0.0.1:${(app.getHttpServer().address() as { port: number }).port}`;
++  const prisma = moduleRef.get(PrismaService);
++  await assertSafeIntegrationTestDatabase(prisma);
++  const seedEnabled = process.env.DEMO_SEED_ENABLED;
++  process.env.DEMO_SEED_ENABLED = 'true';
++  try {
++    await runDemoSeed(prisma, PASS);
++  } finally {
++    if (seedEnabled === undefined) delete process.env.DEMO_SEED_ENABLED;
++    else process.env.DEMO_SEED_ENABLED = seedEnabled;
++  }
++  await assertSeededMenu(prisma);
++  const restaurantId = (await prisma.restaurant.findUniqueOrThrow({ where: { slug: 'ramanam' } })).id;
++  const rasam = await prisma.menuItem.findFirstOrThrow({ where: { externalKey: 'ram-item-rasam' }, select: { id: true, pricingVersion: true, stationId: true } });
++  const signIn = async (login: string) => {
++    app.get(AuthService).resetRateLimiter();
++    const actor = new Actor(base);
++    expect((await actor.send('POST', '/auth/login', { login, password: PASS })).status).toBe(200);
++    return actor;
++  };
++  const staff = {} as Record<Role, Actor>;
++  for (const role of ['owner', 'manager', 'waiter', 'cashier', 'kitchen'] as const) staff[role] = await signIn(`${role}@ramanam.demo`);
++  const [gate, watcher] = [new pg.Client({ connectionString: url }), new pg.Client({ connectionString: url })];
++  await gate.connect();
++  await watcher.connect();
++  let tables = 0;
++
++  const line = (extra: object = {}) => ({ menuItemId: rasam.id, quantity: 1, expectedPricingVersion: rasam.pricingVersion, ...extra });
++  async function openVisit(table?: Visit): Promise<Visit> {
++    app.get(SessionsService).resetRateLimiter();
++    let place = table;
++    if (!place) {
++      const area = await prisma.diningArea.findFirstOrThrow({ where: { restaurantId, name: 'Main Hall' } });
++      const tableNumber = `${tablePrefix}${++tables}`;
++      const made = await staff.owner.send('POST', '/admin/tables', { areaId: area.id, tableNumber, capacity: 4 });
++      expect(made.status).toBe(201);
++      place = { id: '', tableId: made.body.id!, qr: made.body.qrIdentifier as string, tableNumber };
++    }
++    const { id: primaryWaiterId } = await prisma.user.findFirstOrThrow({ where: { login: 'waiter@ramanam.demo' } });
++    const visit = await staff.waiter.send('POST', '/staff/sessions', { tableId: place.tableId, guestCount: 2, primaryWaiterId });
++    expect(visit.status).toBe(201);
++    return { ...place, id: visit.body.id! };
++  }
++  async function phoneOf(v: Visit) {
++    const phone = new Actor(base);
++    const place = { qrId: v.qr, observedSessionId: v.id };
++    expect((await phone.send('POST', '/guest/sessions/bootstrap', place)).status).toBe(200);
++    expect((await phone.send('POST', '/guest/sessions/claim', place)).status).toBe(200);
++    return phone;
++  }
++  const posOrder = (v: Visit, items: object[] = [line()], key = newKey()) => staff.waiter.send('POST', `/staff/sessions/${v.id}/pos-orders`, { items }, key);
++  const guestOrder = (phone: Actor, v: Visit, items: object[] = [line()]) => phone.send('POST', '/guest/orders', { qrId: v.qr, observedSessionId: v.id, items });
++  const serveAll = (v: Visit) =>
++    prisma.kitchenTask.updateMany({ where: { orderItem: { order: { sessionId: v.id } }, status: { not: 'CANCELLED' } }, data: { status: 'READY', servedAt: new Date() } });
++  const sessionVersion = async (v: Visit) => (await prisma.diningSession.findUniqueOrThrow({ where: { id: v.id } })).version;
++  const billOf = (v: Visit) => prisma.bill.findUniqueOrThrow({ where: { sessionId: v.id }, include: { currentRevision: true } });
++  const beginCheckout = async (v: Visit) => {
++    const expectedVersion = await sessionVersion(v);
++    return () => staff.cashier.send('POST', `/billing/sessions/${v.id}/begin-checkout`, { expectedVersion });
++  };
++  const finalize = async (v: Visit) => {
++    const bill = await billOf(v);
++    return staff.cashier.send('POST', `/billing/bills/${bill.id}/finalize`, { expectedVersion: bill.version });
++  };
++  /** One Rasam, 16000 paise and 800 of tax, eaten and ready to be paid. */
++  async function payableVisit(quantity = 1) {
++    const visit = await openVisit();
++    expect((await posOrder(visit, [line({ quantity })])).status).toBe(201);
++    await serveAll(visit);
++    expect((await (await beginCheckout(visit))()).status).toBe(201);
++    expect((await finalize(visit)).status).toBe(201);
++    const bill = await billOf(visit);
++    return { visit, billId: bill.id, revisionId: bill.currentRevision!.id, total: bill.currentRevision!.totalMinor };
++  }
++
++  /** Every row money, orders, the menu and access are made of. Only the delivery state of events is left out: it moves by itself. */
++  async function everything() {
++    const { rows } = await watcher.query<{ t: string; h: string }>(
++      TABLES.map((t) => `SELECT '${t}' AS t, count(*) || ':' || md5(coalesce(string_agg(x::text, '|' ORDER BY x::text), '')) AS h FROM ${t} x`).join(' UNION ALL ')
++        + ` UNION ALL SELECT 'event_outbox', count(*)::text FROM event_outbox`,
++    );
++    return Object.fromEntries(rows.map((r) => [r.t, r.h]));
++  }
++  /** Refused as expected, and not one row anywhere is different. */
++  async function refused(attempt: () => Promise<Answer>, ...expected: [number, string?]) {
++    const before = await everything();
++    const answer = await attempt();
++    expect(expected.length === 1 ? [answer.status] : outcome(answer)).toEqual(expected);
++    expect(await everything(), 'a refusal writes nothing').toEqual(before);
++    return answer;
++  }
++  const waiting = async () =>
++    (await watcher.query<{ pid: number; q: string }>(`SELECT pid, left(query, 80) AS q FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock' ORDER BY query_start`)).rows;
++  const untilWaiting = (n: number) => expect.poll(async () => (await waiting()).length, { timeout: 4_000, interval: 5 }).toBe(n);
++  /** Holds what `lock` takes until every request waits, one after another; then lets go. */
++  async function whileHeld(lock: string, requests: Array<() => Promise<Answer>>, meanwhile?: () => Promise<unknown>) {
++    await gate.query('BEGIN');
++    try {
++      await gate.query(lock);
++      const answers: Array<Promise<Answer>> = [];
++      for (const request of requests) {
++        answers.push(request());
++        await untilWaiting(answers.length);
++      }
++      await meanwhile?.();
++      await gate.query('COMMIT');
++      return await Promise.all(answers);
++    } finally {
++      await gate.query('ROLLBACK');
++    }
++  }
++  const inOrder = (v: Visit, ...requests: Array<() => Promise<Answer>>) => whileHeld(`SELECT 1 FROM dining_sessions WHERE id = '${v.id}' FOR UPDATE`, requests);
++
++  return {
++    app, base, prisma, watcher, restaurantId, rasam, staff, signIn, stranger: () => new Actor(base), line, openVisit, phoneOf, posOrder, guestOrder, serveAll, sessionVersion, billOf,
++    beginCheckout, finalize, payableVisit, everything, refused, waiting, whileHeld, inOrder,
++    async stop() {
++      await gate.end();
++      await watcher.end();
++      await app.close();
++    },
++  };
++}
++export type RaceHarness = Awaited<ReturnType<typeof startRaceHarness>>;
+diff --git a/apps/operations/src/features/auth/SignOut.test.tsx b/apps/operations/src/features/auth/SignOut.test.tsx
+new file mode 100644
+index 0000000..70742ad
+--- /dev/null
++++ b/apps/operations/src/features/auth/SignOut.test.tsx
+@@ -0,0 +1,288 @@
++/** M3F CP17 (M3-SEC-03; R04F-A13, M3F-N-02, M3F-N-03): a sign-out hides everything at once and is done only when the server says so. */
++import '@testing-library/jest-dom/vitest';
++import { onlineManager, QueryClient, QueryClientProvider, useMutation, useQuery } from '@tanstack/react-query';
++import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { opsApi, RequestNotSentError } from '../../lib/api.ts';
++import { changeDraft, claimPosCarts } from '../waiter-pos/posCarts.ts';
++import { AuthProvider, useAuth } from './context/AuthContext.tsx';
++import { lock, readLock, unlock } from './signOutLock.ts';
++
++const NOTE = 'dineflow-sign-out-v1';
++const CART = 'dineflow-pos-cart-v1:r1:w1:s5';
++type Sent = { method: string; path: string; csrf: string | null; signal?: AbortSignal | null };
++/** A server with one sign-in, and a network the test decides about. */
++let server: { signedIn: string | null; sent: Sent[]; answer: (s: Sent) => Promise<Response> | undefined };
++const json = (status: number, body?: unknown) => new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
++const ended = () => json(401, { error: { code: 'SESSION_EXPIRED', message: 'over' } });
++const offline = () => Promise.reject(new TypeError('Failed to fetch'));
++const real = (s: Sent): Response => {
++  if (s.path === '/auth/login') server.signedIn = 'w1';
++  if (!server.signedIn) return ended();
++  if (s.path === '/auth/logout') {
++    if (s.csrf !== `csrf-${server.signedIn}`) return json(403, { error: { code: 'CSRF_INVALID', message: 'no token' } });
++    server.signedIn = null;
++    return json(204);
++  }
++  if (s.path === '/auth/me' || s.path === '/auth/login')
++    return json(200, { user: { id: server.signedIn, restaurantId: 'r1', name: 'Rahul Secret', roles: ['WAITER'], permissions: [], homeRoute: '/waiter' }, csrfToken: `csrf-${server.signedIn}`, sessionExpiresAt: '2030-01-01T00:00:00.000Z' });
++  return json(200, { tables: ['T5 Secret'] });
++};
++function Work() {
++  const { user, isLoading, login, logout } = useAuth();
++  const floor = useQuery({ queryKey: ['staff', 'floor'], queryFn: () => opsApi.request<{ tables: string[] }>('/staff/floor'), enabled: Boolean(user), refetchInterval: 30, retry: false });
++  const settle = useMutation({ mutationFn: () => opsApi.request('/billing/settle', { method: 'POST' }) });
++  if (isLoading) return <p>Checking</p>;
++  if (!user) return <button onClick={() => void login({ login: 'a', password: 'b' })}>Sign in</button>;
++  return (
++    <div>
++      <p>{user.name}</p>
++      <p>{floor.data?.tables[0]}</p>
++      <button onClick={() => void logout()}>Sign out</button>
++      <button onClick={() => settle.mutate()}>Pay</button>
++    </div>
++  );
++}
++let client: QueryClient;
++function open() {
++  client = new QueryClient();
++  render(<QueryClientProvider client={client}><AuthProvider><Work /></AuthProvider></QueryClientProvider>);
++}
++/** The page is loaded again: nothing in memory is left. */
++function reload() {
++  cleanup();
++  opsApi.setCsrfToken(null);
++  open();
++}
++const paths = () => server.sent.map((s) => `${s.method} ${s.path}`);
++const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
++async function working() {
++  open();
++  expect(await screen.findByText('T5 Secret')).toBeInTheDocument();
++  await claimPosCarts({ restaurantId: 'r1', staffId: 'w1' });
++  await changeDraft({ restaurantId: 'r1', staffId: 'w1' }, { sessionId: 's5', tableNumber: 'T5', areaName: 'Hall' }, () => ({ review: false }));
++  server.sent = [];
++}
++const hidden = () => expect(document.body.textContent).not.toMatch(/Secret/);
++const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-out is not confirmed' });
++
++beforeEach(() => {
++  localStorage.clear();
++  opsApi.setCsrfToken(null);
++  server = { signedIn: 'w1', sent: [], answer: () => undefined };
++  vi.stubGlobal('fetch', (url: string, init: RequestInit = {}) => {
++    const s: Sent = { method: init.method ?? 'GET', path: url.replace('/api/v1', ''), csrf: (init.headers as Record<string, string>)?.['x-csrf-token'] ?? null, signal: init.signal };
++    server.sent.push(s);
++    return server.answer(s) ?? Promise.resolve(real(s));
++  });
++});
++afterEach(async () => {
++  cleanup();
++  onlineManager.setOnline(true);
++  vi.useRealTimers();
++  vi.unstubAllGlobals();
++  vi.restoreAllMocks();
++  const left = readLock();
++  if (left !== null) await unlock(left);
++});
++
++describe('a sign-out that works', () => {
++  it('MF-24: nothing but the sign-out is sent once it is pressed, however long it takes', async () => {
++    await working();
++    let answer!: (r: Response) => void;
++    server.answer = (s) => (s.path === '/auth/logout' ? new Promise((r) => { answer = r; }) : undefined);
++    press('Sign out');
++    hidden(); // in the same moment
++    expect(screen.getByRole('heading', { name: 'Signing out…' })).toHaveFocus();
++    await act(() => new Promise((r) => setTimeout(r, 200))); // several rounds of polling would fit
++    expect(paths()).toEqual(['POST /auth/logout']);
++    server.signedIn = null;
++    await act(async () => answer(json(204)));
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    expect(paths().filter((p) => p !== 'GET /auth/me')).toEqual(['POST /auth/logout']);
++    expect([localStorage.getItem(NOTE), localStorage.getItem(CART), opsApi.getCsrfToken()]).toEqual([null, null, null]);
++  });
++  it('the same page can sign in and out again', async () => {
++    await working();
++    press('Sign out');
++    fireEvent.click(await screen.findByRole('button', { name: 'Sign in' }));
++    expect(await screen.findByText('T5 Secret')).toBeInTheDocument();
++    press('Sign out');
++    expect(screen.getByRole('heading', { name: 'Signing out…' })).toBeInTheDocument();
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++  });
++});
++
++describe('a sign-out that is not confirmed', () => {
++  it.each<[string, (s: Sent) => Promise<Response> | undefined]>([
++    ['no network', offline],
++    ['the server fails', () => Promise.resolve(json(500, { error: { code: 'INTERNAL_ERROR', message: 'x' } }))],
++    ['a 401 that is not the server’s', () => Promise.resolve(new Response('<h1>Wi-Fi login</h1>', { status: 401 }))],
++    ['the sign-out fails, but the sign-in is still there', (s) => (s.path === '/auth/logout' ? offline() : undefined)],
++  ])('MF-26: %s: hidden and said so, kept over a reload, and done with Try again', async (_name, answer) => {
++    await working();
++    server.answer = answer;
++    press('Sign out');
++    expect(await notConfirmed()).toHaveFocus();
++    hidden();
++    expect(screen.getByRole('alert')).toHaveTextContent('may still be signed in');
++    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Try again']);
++    expect(localStorage.getItem(CART), 'unsent dishes wait until it is certain').not.toBeNull();
++    expect(localStorage.getItem(NOTE)).toMatch(/^[0-9a-f]{32}\|\d+$/);
++    reload();
++    hidden();
++    expect(await notConfirmed()).toBeInTheDocument();
++    hidden();
++    expect(server.signedIn).toBe('w1');
++    // MF-27: the second attempt has what it needs, also after the reload.
++    server.answer = () => undefined;
++    press('Try again');
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    expect([server.signedIn, localStorage.getItem(NOTE), localStorage.getItem(CART)]).toEqual([null, null, null]);
++  });
++  it('MF-27: a failed sign-out keeps its security token (M3F-N-03)', async () => {
++    await opsApi.getAuthMe();
++    server.answer = offline;
++    await expect(opsApi.logoutStaff()).rejects.toThrow();
++    server.answer = () => undefined;
++    await opsApi.logoutStaff();
++    expect(server.sent.at(-1)).toMatchObject({ path: '/auth/logout', csrf: 'csrf-w1' });
++    expect([server.signedIn, opsApi.getCsrfToken()]).toEqual([null, null]);
++  });
++  it('MF-26: the server did it, and only its answer was lost: this counts as done', async () => {
++    await working();
++    server.answer = (s) => {
++      if (s.path !== '/auth/logout') return undefined;
++      real(s);
++      return offline();
++    };
++    press('Sign out');
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    expect(localStorage.getItem(NOTE)).toBeNull();
++  });
++  it('MF-26: no answer for ten seconds: staff are told, and a later answer still counts', async () => {
++    await working();
++    vi.useFakeTimers({ shouldAdvanceTime: true });
++    let answer!: (r: Response) => void;
++    server.answer = (s) => (s.path === '/auth/logout' ? new Promise((r) => { answer = r; }) : undefined);
++    press('Sign out');
++    await act(() => vi.advanceTimersByTimeAsync(10_100));
++    expect(await notConfirmed()).toBeInTheDocument();
++    server.signedIn = null;
++    await act(async () => answer(json(204)));
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++  });
++  it('MF-26: the network comes back: it is finished without anybody pressing', async () => {
++    await working();
++    server.answer = offline;
++    press('Sign out');
++    await notConfirmed();
++    server.answer = () => undefined;
++    act(() => void window.dispatchEvent(new Event('online')));
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    expect(server.signedIn).toBeNull();
++  });
++  it('MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload', async () => {
++    await working();
++    const { denyIndexedDb } = await import('../../test/memoryIndexedDb.ts');
++    denyIndexedDb();
++    const set = Storage.prototype.setItem;
++    Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
++    server.answer = offline;
++    try {
++      press('Sign out');
++      await notConfirmed();
++      hidden();
++      expect(await screen.findByText(/could not note the sign-out/)).toBeInTheDocument();
++      server.answer = () => undefined;
++      press('Try again');
++      expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    } finally {
++      Storage.prototype.setItem = set;
++    }
++  });
++  it('MF-26: storage that cannot be read when the page loads: not opened, but signed out first', async () => {
++    const get = Storage.prototype.getItem;
++    Storage.prototype.getItem = () => { throw new DOMException('denied', 'SecurityError'); };
++    try {
++      open();
++      hidden();
++      expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++      expect([server.signedIn, paths().at(-1)]).toEqual([null, 'POST /auth/logout']);
++      hidden();
++    } finally {
++      Storage.prototype.getItem = get;
++    }
++  });
++  it('MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts', async () => {
++    await working();
++    server.answer = offline;
++    press('Sign out');
++    await notConfirmed();
++    await waitFor(async () => expect((await lock()).kept).toBeDefined());
++    localStorage.removeItem(NOTE);
++    reload();
++    hidden();
++    expect(await notConfirmed()).toBeInTheDocument();
++  });
++});
++
++describe('other tabs, late answers, waiting requests', () => {
++  it('MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over', async () => {
++    await working();
++    const note = `${'a'.repeat(32)}|${Date.now()}`;
++    localStorage.setItem(NOTE, note);
++    act(() => void window.dispatchEvent(new StorageEvent('storage', { key: NOTE })));
++    hidden();
++    await expect(opsApi.request('/staff/floor')).rejects.toThrow(RequestNotSentError);
++    await act(() => new Promise((r) => setTimeout(r, 100)));
++    expect(paths()).toEqual([]);
++    server.signedIn = null;
++    localStorage.removeItem(NOTE);
++    act(() => void window.dispatchEvent(new StorageEvent('storage', { key: NOTE })));
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    hidden();
++  });
++  it('MF-30: a late answer to "who is signed in" brings nobody back, and leaves the token of the next person alone', async () => {
++    await working();
++    let late!: (r: Response) => void;
++    server.answer = (s) => (s.path === '/auth/me' ? new Promise((r) => { late = r; }) : undefined);
++    void client.invalidateQueries({ queryKey: ['auth', 'me'] });
++    await waitFor(() => expect(late).toBeDefined());
++    const old = json(200, { user: { id: 'w1', restaurantId: 'r1', name: 'Rahul Secret', roles: [], permissions: [], homeRoute: '/waiter' }, csrfToken: 'csrf-old', sessionExpiresAt: '2030-01-01T00:00:00.000Z' });
++    press('Sign out');
++    const signIn = await screen.findByRole('button', { name: 'Sign in' });
++    hidden();
++    server.answer = () => undefined;
++    fireEvent.click(signIn);
++    await screen.findByText('T5 Secret');
++    await act(async () => late(old));
++    await act(() => new Promise((r) => setTimeout(r, 20)));
++    expect(opsApi.getCsrfToken()).toBe('csrf-w1');
++    expect(client.getQueryData<{ csrfToken: string }>(['auth', 'me'])?.csrfToken).toBe('csrf-w1');
++  });
++  it('MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away', async () => {
++    await working();
++    server.answer = (s) => (s.path === '/auth/logout' ? new Promise((_r, no) => s.signal!.addEventListener('abort', () => no(new DOMException('', 'AbortError')))) : undefined);
++    press('Sign out');
++    await waitFor(() => expect(paths()).toContain('POST /auth/logout'));
++    const first = server.sent.find((s) => s.path === '/auth/logout')!;
++    server.answer = () => undefined;
++    act(() => void window.dispatchEvent(new Event('online')));
++    expect(await screen.findByRole('button', { name: 'Sign in' })).toBeInTheDocument();
++    expect(first.signal!.aborted).toBe(true);
++  });
++  it('MF-29: a payment that waited for the network is not sent after a sign-out, for nobody', async () => {
++    await working();
++    onlineManager.setOnline(false);
++    press('Pay');
++    await waitFor(() => expect(client.isMutating()).toBe(1));
++    press('Sign out');
++    await screen.findByRole('button', { name: 'Sign in' });
++    await act(async () => onlineManager.setOnline(true));
++    press('Sign in');
++    await screen.findByText('T5 Secret');
++    await act(() => client.resumePausedMutations());
++    expect(paths()).not.toContain('POST /billing/settle');
++  });
++});
+diff --git a/apps/operations/src/features/auth/pages/SignOutPage.tsx b/apps/operations/src/features/auth/pages/SignOutPage.tsx
+new file mode 100644
+index 0000000..762bf1b
+--- /dev/null
++++ b/apps/operations/src/features/auth/pages/SignOutPage.tsx
+@@ -0,0 +1,31 @@
++import { useEffect, useRef } from 'react';
++import { Button, Panel, StateBanner } from '@dineflow/ui';
++
++/** Takes the place of everything else while a sign-out is not confirmed. It shows no name, no restaurant and no work. */
++export function SignOutPage({ waiting, kept, onRetry }: { waiting: boolean; kept: boolean; onRetry: () => void }) {
++  const heading = useRef<HTMLHeadingElement>(null);
++  useEffect(() => {
++    document.title = 'Signing out · DineFlow';
++  }, []);
++  useEffect(() => heading.current?.focus(), [waiting]);
++  return (
++    <main data-experience="operations" className="grid min-h-screen place-items-center p-6" style={{ backgroundColor: 'var(--df-canvas-workspace)', color: 'var(--df-text-primary)' }}>
++      <Panel className="w-full max-w-md space-y-4">
++        <h1 ref={heading} tabIndex={-1} className="text-lg font-bold outline-none">
++          {waiting ? 'Signing out…' : 'Sign-out is not confirmed'}
++        </h1>
++        {waiting ? (
++          <p role="status" className="text-sm" style={{ color: 'var(--df-text-secondary)' }}>
++            Waiting for the server.
++          </p>
++        ) : (
++          <>
++            <StateBanner tone="danger" message="The server has not confirmed it, so this device may still be signed in. Keep it with you and try again." />
++            <Button onClick={onRetry}>Try again</Button>
++          </>
++        )}
++        {!kept && <StateBanner tone="warning" message="This browser could not note the sign-out. Do not reload or close this page before it is confirmed." />}
++      </Panel>
++    </main>
++  );
++}
+diff --git a/apps/operations/src/features/auth/signOutLock.ts b/apps/operations/src/features/auth/signOutLock.ts
+new file mode 100644
+index 0000000..3dc5498
+--- /dev/null
++++ b/apps/operations/src/features/auth/signOutLock.ts
+@@ -0,0 +1,103 @@
++/**
++ * "Somebody pressed Sign out here, and the server has not confirmed it yet." While this is noted, no tab of this browser shows or sends
++ * anything of a workspace, also after a reload, after opening the browser again and without a network. The note holds no name, no
++ * credential and no work: only a random number and the time. It is not the sign-out itself; that is the server's word alone.
++ *
++ * It is written to localStorage, which every tab sees at once, and to IndexedDB, which is on disk before the browser goes on.
++ */
++import { useSyncExternalStore } from 'react';
++import { newId } from '../waiter-pos/posCarts.ts';
++import { exclusively, type PosState } from '../waiter-pos/posStorage.ts';
++
++const KEY = 'dineflow-sign-out-v1';
++/** The browser does not let us look, so we cannot know. */
++const UNREADABLE = 'unreadable';
++
++/** For this page alone: what storage would not take, or would not say. */
++let own: string | null = null;
++let unreadableIsOver = false;
++const listeners = new Set<() => void>();
++const changed = () => listeners.forEach((l) => l());
++
++/** The note in force, or `null`. Anything that is there counts, also if it cannot be understood. */
++export function readLock(): string | null {
++  if (own !== null) return own;
++  try {
++    return localStorage.getItem(KEY);
++  } catch {
++    return unreadableIsOver ? null : UNREADABLE;
++  }
++}
++export const lockedSince = (lock: string) => Number(lock.split('|')[1] ?? 0) || 0;
++
++/** Closes every tab at once. Tells whether the note will outlive this page. */
++export async function lock(): Promise<{ note: string; kept: Promise<boolean> }> {
++  const existing = readLock();
++  const note = existing ?? `${newId()}|${Date.now()}`;
++  own = note;
++  let visible = true;
++  try {
++    localStorage.setItem(KEY, note);
++    own = null;
++  } catch {
++    visible = false;
++  }
++  changed();
++  const kept = exclusively([KEY], (state) => state.set(KEY, note)).then(
++    () => true,
++    () => visible,
++  );
++  return { note, kept };
++}
++
++/** After a crash localStorage may be older than the note. Asked once, before anything is shown. */
++export async function recoverLock(): Promise<void> {
++  if (readLock() !== null) return;
++  try {
++    const note = await exclusively([KEY], (state) => state.get<string>(KEY));
++    if (note === undefined || readLock() !== null) return;
++    try {
++      localStorage.setItem(KEY, note);
++    } catch {
++      own = note;
++    }
++    changed();
++  } catch {
++    // Without IndexedDB the note is only in localStorage, which has just been read.
++  }
++}
++
++/** For `releasePosCarts`: only the sign-out that is still open may clean up, not one that somebody finished long ago. */
++export const LOCK_KEY = KEY;
++export const stillLockedBy = (note: string) => (state: PosState) => {
++  const here = readLock();
++  return here === note && (state.get<string>(KEY) ?? note) === note;
++};
++/** The server has confirmed. The last step, so that a page that ends before it asks again instead of opening. */
++export async function unlock(note: string): Promise<void> {
++  if (readLock() !== note) return;
++  await exclusively([KEY], (state) => {
++    if (state.get<string>(KEY) === note) state.remove(KEY);
++  }).catch(() => {});
++  own = null;
++  if (note === UNREADABLE) unreadableIsOver = true;
++  try {
++    if (localStorage.getItem(KEY) === note) localStorage.removeItem(KEY);
++  } catch {
++    unreadableIsOver = true;
++  }
++  changed();
++}
++
++function subscribe(listener: () => void): () => void {
++  const onStorage = (e: StorageEvent) => {
++    if (e.key === KEY || e.key === null) listener();
++  };
++  listeners.add(listener);
++  window.addEventListener('storage', onStorage);
++  return () => {
++    listeners.delete(listener);
++    window.removeEventListener('storage', onStorage);
++  };
++}
++export const useSignOutLock = () => useSyncExternalStore(subscribe, readLock);
+diff --git a/tests/e2e/m3f/checkout-payment.spec.ts b/tests/e2e/m3f/checkout-payment.spec.ts
+new file mode 100644
+index 0000000..fd98d46
+--- /dev/null
++++ b/tests/e2e/m3f/checkout-payment.spec.ts
+@@ -0,0 +1,126 @@
++/** M3F CP15 (M3-T07, M3-T09): orders and decisions against checkout as people see it, and one payment from table to table. */
++import { expect, test, type Browser } from '@playwright/test';
++import {
++  add, BASE, beginCheckout, call, closeAndClean, confirm, expectNoProblems, hold, login, newPage, openCart, openPos, openVisit, phoneAt, picture, putInCart, record, signIn, sql,
++  startOrdering, submitOrder, tableAddress, written,
++} from './support.ts';
++
++const decisions = (visit: string) => sql(`SELECT string_agg(decision_status::text, ',' ORDER BY created_at) FROM orders WHERE session_id = '${visit}'`);
++const serveAll = async (visit: string) => {
++  const kitchen = await signIn('kitchen');
++  const waiter = await signIn('waiter');
++  for (const id of sql(`SELECT k.id FROM kitchen_tasks k JOIN order_items i ON i.id = k.order_item_id JOIN orders o ON o.id = i.order_id WHERE o.session_id = '${visit}' AND k.status = 'QUEUED'`).split('\n').filter(Boolean)) {
++    const version = () => Number(sql(`SELECT version FROM kitchen_tasks WHERE id = '${id}'`));
++    expect((await call(kitchen, `/kitchen/tasks/${id}/start`, { expectedVersion: version() })).status).toBeLessThan(300);
++    expect((await call(kitchen, `/kitchen/tasks/${id}/ready`, { expectedVersion: version() })).status).toBeLessThan(300);
++    expect((await call(waiter, `/service/ready-items/${id}/serve`, { expectedVersion: version() })).status).toBeLessThan(300);
++  }
++};
++async function screens(browser: Browser) {
++  const visit = await openVisit(await signIn('waiter'), 'T2');
++  const guest = await phoneAt(browser, 'T2');
++  const waiter = await newPage(browser);
++  await login(waiter);
++  return { visit, guest, waiter };
++}
++async function rasamFor(visit: string) {
++  const [id, version] = sql(`SELECT id || '|' || pricing_version FROM menu_items WHERE external_key = 'ram-item-rasam'`).split('|');
++  expect((await call(await signIn('waiter'), `/staff/sessions/${visit}/pos-orders`, { items: [{ menuItemId: id, quantity: 1, expectedPricingVersion: Number(version) }] })).status).toBe(201);
++}
++
++test('@race MF-12: a guest order, a staff order and an acceptance against checkout, on the screens', async ({ browser }) => {
++  test.setTimeout(120_000);
++  const { visit, guest, waiter } = await screens(browser);
++  await rasamFor(visit);
++  // Stored before checkout, answered after it.
++  await putInCart(guest, 'Rasam');
++  await openCart(guest);
++  const answer = await hold(guest, '**/api/v1/guest/orders*', 'before the page');
++  await submitOrder(guest).click();
++  await answer.arrived();
++  await openPos(waiter, visit);
++  await add(waiter, 'Rasam');
++  await expect(confirm(waiter)).toBeEnabled();
++  const pos = await hold(waiter, '**/pos-orders', 'before the server');
++  await confirm(waiter).click();
++  await pos.arrived();
++  await beginCheckout(visit);
++  await answer.release();
++  await expect(guest.getByText('PENDING').first()).toBeVisible();
++  await pos.release();
++  await expect(waiter.getByText(/only be created while the dining session is OPEN/).first()).toBeVisible();
++  await picture(waiter, 'race-staff-order-too-late');
++  expect(decisions(visit)).toBe('ACCEPTED,PENDING');
++  expect(written(visit)).toMatchObject({ orders: 2, tasks: 1, billQuantity: 1, billTotalMinor: '16800' });
++  // The bill cannot be closed over the undecided order, and the cashier sees why.
++  const cashier = await newPage(browser);
++  await login(cashier, 'cashier');
++  await cashier.getByRole('button', { name: 'Select Table T2 bill' }).first().click();
++  await expect(cashier.getByText(/blocker/i).first()).toBeVisible();
++  await picture(cashier, 'race-cashier-blocked');
++  // Acceptance after checkout began: refused, and nothing goes to the kitchen.
++  await waiter.getByRole('button', { name: /^Orders\b/ }).first().click();
++  await waiter.getByRole('button', { name: 'Accept order', exact: true }).click();
++  await expect(waiter.getByText(/only be accepted while the dining session is OPEN/).first()).toBeVisible();
++  expect(decisions(visit)).toBe('ACCEPTED,PENDING');
++  expect(written(visit)).toMatchObject({ tasks: 1, billTotalMinor: '16800' });
++  expectNoProblems();
++});
++
++test('@late MF-12: a guest order that reaches the server after checkout began is refused and stays in the cart', async ({ browser }) => {
++  const { visit, guest } = await screens(browser);
++  await rasamFor(visit);
++  await putInCart(guest, 'Rasam');
++  await openCart(guest);
++  const order = await hold(guest, '**/api/v1/guest/orders*', 'before the server');
++  await submitOrder(guest).click();
++  await order.arrived();
++  await beginCheckout(visit);
++  await order.release();
++  await expect(guest.getByText('Dining session is not open for ordering.')).toBeVisible();
++  await expect(guest.getByRole('button', { name: 'Remove' })).toBeVisible();
++  await picture(guest, 'late-guest-order');
++  expect(decisions(visit)).toBe('ACCEPTED');
++  expect(written(visit)).toMatchObject({ orders: 1, billTotalMinor: '16800' });
++  expectNoProblems();
++});
++
++test('@turnover MF-14 M3-T09: one payment, one receipt, and the next party sees nothing of it', async ({ browser }) => {
++  test.setTimeout(120_000);
++  const { visit, guest } = await screens(browser);
++  await rasamFor(visit);
++  await serveAll(visit);
++  const cashier = await newPage(browser);
++  await login(cashier, 'cashier');
++  await cashier.getByRole('button', { name: 'Select Table T2 bill' }).first().click();
++  await cashier.getByRole('button', { name: 'Begin checkout' }).click();
++  await cashier.getByRole('button', { name: 'Finalize bill' }).click();
++  await cashier.getByRole('button', { name: 'External UPI', exact: true }).click();
++  await cashier.getByRole('checkbox').first().check();
++  await cashier.getByRole('button', { name: /Record verified external payment/i }).click();
++  await cashier.getByRole('button', { name: /Confirm & issue receipt/i }).dblclick();
++  await expect(cashier.getByText(/Payment recorded .* Receipt RCP-/)).toBeVisible();
++  const [number, payments, receipts, amount] = sql(`SELECT (SELECT receipt_number FROM receipts) || '|' || (SELECT count(*) FROM payments) || '|' || (SELECT count(*) FROM receipts) || '|' || (SELECT sum(amount_minor) FROM payments WHERE status = 'EFFECTIVE')`).split('|');
++  expect([payments, receipts, amount]).toEqual(['1', '1', '16800']);
++  await expect(cashier.getByText(new RegExp(`Receipt ${number}`)).first()).toBeVisible();
++  await guest.getByRole('button', { name: /^Bill/ }).first().click();
++  await expect(guest.getByText(new RegExp(`Receipt ${number}`))).toBeVisible();
++  await picture(guest, 'turnover-guest-receipt');
++
++  const waiter = await signIn('waiter');
++  await closeAndClean(waiter, visit, 'T2');
++  const next = await openVisit(waiter, 'T2');
++  const newcomer = await newPage(browser, 390, 844);
++  await newcomer.goto(tableAddress('T2'));
++  await startOrdering(newcomer);
++  for (const page of [newcomer, guest]) {
++    await page.reload();
++    await expect(page.getByText(/Ramanam/).first()).toBeVisible();
++    expect(await page.locator('body').innerText()).not.toContain(number);
++  }
++  const old = await guest.evaluate(async (base) => (await fetch(`${base}/api/v1/guest/receipt`)).status, BASE);
++  expect(old).toBe(401);
++  expect(written(next)).toMatchObject({ orders: 0, billTotalMinor: '0' });
++  record('turnover', { number, payments, receipts, amount });
++  expectNoProblems();
++});
+diff --git a/tests/e2e/m3f/menu-live.spec.ts b/tests/e2e/m3f/menu-live.spec.ts
+new file mode 100644
+index 0000000..cafcdd9
+--- /dev/null
++++ b/tests/e2e/m3f/menu-live.spec.ts
+@@ -0,0 +1,276 @@
++/** M3F CP16 (M3-SYNC-02, 03; M3-T08, T10, S14, S15, S21): open menus follow the menu, and every screen is right again after what it missed. */
++import { expect, test, type Page, type WebSocketRoute } from '@playwright/test';
++import {
++  add, call, closeAndClean, confirm, expectNoProblems, hold, login, newPage, openCart, openPos, openVisit, orderRequests, phoneAt, picture, putInCart, record, signIn, sql,
++  startOrdering, submitOrder, tableAddress, written, type Actor,
++} from './support.ts';
++
++const rasam = () => sql(`SELECT id FROM menu_items WHERE external_key = 'ram-item-rasam'`);
++const versionOf = (id: string) => Number(sql(`SELECT version FROM menu_items WHERE id = '${id}'`));
++const setPrice = async (owner: Actor, rupees: number) =>
++  expect((await call(owner, `/admin/menu/items/${rasam()}`, { basePriceMinor: `${rupees}00`, expectedVersion: versionOf(rasam()) }, 'PATCH')).status).toBe(200);
++const setAvailable = async (owner: Actor, available: boolean) =>
++  expect((await call(owner, `/admin/menu/items/${rasam()}/availability`, { available, expectedVersion: versionOf(rasam()) })).status).toBe(200);
++let waiterAccount: Actor | null = null;
++const pos = async (visit: string, quantity = 1) => {
++  waiterAccount ??= await signIn('waiter');
++  const version = Number(sql(`SELECT pricing_version FROM menu_items WHERE id = '${rasam()}'`));
++  return call(waiterAccount, `/staff/sessions/${visit}/pos-orders`, { items: [{ menuItemId: rasam(), quantity, expectedPricingVersion: version }] });
++};
++
++/** The live connection of a page in the test's hands: events can be kept, repeated, turned round, and the line can be cut. */
++async function wire(page: Page) {
++  const state = { keep: false, kept: [] as string[], connects: 0 };
++  let live: { page: WebSocketRoute; server: WebSocketRoute } | null = null;
++  // Without a network a new connection fails at once. Playwright cannot refuse one, so the page then dials a port where nobody listens.
++  await page.addInitScript(() => {
++    const Real = window.WebSocket;
++    window.WebSocket = class extends Real {
++      constructor(url: string | URL, protocols?: string | string[]) {
++        super((window as { lineCut?: boolean }).lineCut ? 'ws://127.0.0.1:9/' : url, protocols);
++      }
++    };
++  });
++  const cutNow = (cut: boolean) => page.evaluate((c) => { (window as { lineCut?: boolean }).lineCut = c; }, cut);
++  await page.routeWebSocket(/socket\.io/, (ws) => {
++    state.connects += 1;
++    const server = ws.connectToServer();
++    live = { page: ws, server };
++    ws.onMessage((m) => server.send(m));
++    server.onMessage((m) => {
++      if (state.keep && String(m).includes('df:invalidation')) state.kept.push(String(m));
++      else ws.send(m);
++    });
++  });
++  return {
++    state,
++    deliver: (frames: string[]) => frames.forEach((f) => live!.page.send(f)),
++    async cut() {
++      await cutNow(true);
++      await live!.server.close();
++      await live!.page.close({ code: 1012 });
++    },
++    mend: () => cutNow(false),
++  };
++}
++const guestPrice = (page: Page, rupees: number) => page.getByText(new RegExp(`₹${rupees}(\\.00)?$`)).first();
++
++test('@price MF-18: a new price shows on the phone and in the staff order by itself, is accepted by hand, and changes nothing that was ordered', async ({ browser }) => {
++  test.setTimeout(90_000);
++  const owner = await signIn('owner');
++  const waiter = await signIn('waiter');
++  const visit = await openVisit(waiter, 'T2');
++  expect((await pos(visit)).status).toBe(201);
++  const before = written(visit);
++  const guest = await phoneAt(browser, 'T2');
++  await putInCart(guest, 'Rasam');
++  await openCart(guest);
++  const staff = await newPage(browser);
++  await login(staff);
++  await openPos(staff, visit);
++  await add(staff, 'Rasam', 2);
++  await staff.getByRole('button', { name: 'Add note for Rasam' }).click();
++  await staff.getByRole('textbox', { name: 'Note for Rasam' }).fill('less salt');
++  await staff.getByRole('textbox', { name: 'Note for Rasam' }).press('Enter');
++  await expect(confirm(staff)).toBeEnabled();
++  const sent = [...orderRequests(staff)];
++  const loads = { guest: 0, staff: 0 };
++  guest.on('load', () => (loads.guest += 1));
++  staff.on('load', () => (loads.staff += 1));
++  await setPrice(owner, 187);
++  await expect(staff.getByText('Rasam, note: less salt: ₹160 → ₹187')).toBeVisible();
++  await expect(staff.getByText('Food subtotal: ₹320 → ₹374')).toBeVisible();
++  await expect(confirm(staff)).toBeDisabled();
++  await expect(guest.getByText(/Menu pricing changed since you added items/)).toBeVisible();
++  await expect(guestPrice(guest, 187)).toBeVisible();
++  await picture(guest, 'price-guest');
++  await picture(staff, 'price-staff');
++  expect([loads, sent]).toEqual([{ guest: 0, staff: 0 }, []]);
++  expect(written(visit), 'what was ordered keeps its price').toEqual(before);
++  await staff.getByRole('button', { name: 'Use the new prices' }).click();
++  await expect(confirm(staff)).toBeEnabled();
++  await confirm(staff).click();
++  await expect(staff.getByText(/confirmed and sent to kitchen/)).toBeVisible();
++  // 16000 once and 18700 twice, with 2.5% and 2.5%.
++  expect(written(visit)).toMatchObject({ orders: 2, quantity: 3, billTotalMinor: '56070' });
++  await guest.getByRole('button', { name: /accept|updated price|use/i }).first().click();
++  await submitOrder(guest).click();
++  await expect(guest.getByText('PENDING').first()).toBeVisible();
++  expect(sql(`SELECT quoted_unit_price_minor FROM order_items i JOIN orders o ON o.id = i.order_id WHERE o.source = 'QR'`)).toBe('18700');
++  expectNoProblems();
++});
++
++test('@stale MF-19: a screen that heard nothing is refused by name; nothing is replaced', async ({ browser }) => {
++  test.setTimeout(90_000);
++  const owner = await signIn('owner');
++  const visit = await openVisit(await signIn('waiter'), 'T2');
++  const staff = await newPage(browser);
++  const guest = await newPage(browser, 390, 844);
++  const lines = [await wire(staff), await wire(guest)];
++  await login(staff);
++  await openPos(staff, visit);
++  await guest.goto(tableAddress('T2'));
++  await startOrdering(guest);
++  await add(staff, 'Rasam');
++  await expect(confirm(staff)).toBeEnabled();
++  await putInCart(guest, 'Rasam');
++  await openCart(guest);
++  await expect(submitOrder(guest)).toBeEnabled();
++  for (const l of lines) l.state.keep = true;
++  for (const [change, words] of [[() => setPrice(owner, 187), /"?Rasam"? changed/], [() => setAvailable(owner, false), /Rasam/]] as const) {
++    await change();
++    await confirm(staff).click();
++    await expect(staff.getByText(words).first()).toBeVisible();
++    await submitOrder(guest).click();
++    await expect(guest.getByText(words).first()).toBeVisible();
++    expect(sql(`SELECT count(*) FROM orders`)).toBe('0');
++    if (words.source.includes('changed')) {
++      await staff.getByRole('button', { name: 'Use the new prices' }).click();
++      await expect(confirm(staff)).toBeEnabled();
++      await guest.getByRole('button', { name: /accept|updated price|use/i }).first().click();
++      await expect(submitOrder(guest)).toBeEnabled();
++    }
++  }
++  await picture(staff, 'stale-staff');
++  await picture(guest, 'stale-guest');
++  await expect(staff.getByText(/Sold out: Rasam/)).toBeVisible();
++  expect(written(visit)).toMatchObject({ orders: 0, billTotalMinor: '0' });
++  expectNoProblems();
++});
++
++test('@order MF-20: events that come late, twice or the wrong way round leave the newest price on both screens, ten times', async ({ browser }) => {
++  test.setTimeout(150_000);
++  const owner = await signIn('owner');
++  const visit = await openVisit(await signIn('waiter'), 'T2');
++  const staff = await newPage(browser);
++  const guest = await newPage(browser, 390, 844);
++  const lines = [await wire(staff), await wire(guest)];
++  await login(staff);
++  await openPos(staff, visit);
++  await staff.getByLabel('Search POS menu').fill('Rasam');
++  await guest.goto(tableAddress('T2'));
++  await startOrdering(guest);
++  await guest.getByPlaceholder(/Search/).first().fill('Rasam');
++  for (let round = 1; round <= 10; round++) {
++    for (const l of lines) Object.assign(l.state, { keep: true, kept: [] });
++    await setPrice(owner, 200 + 2 * round);
++    await setPrice(owner, 201 + 2 * round);
++    for (const l of lines) await expect.poll(() => l.state.kept.length).toBeGreaterThanOrEqual(2);
++    for (const l of lines) {
++      l.state.keep = false;
++      const [older, newer] = l.state.kept.slice(-2) as [string, string];
++      l.deliver([newer, older, older, newer, older]);
++    }
++    for (const p of [staff, guest]) await expect(guestPrice(p, 201 + 2 * round), `round ${round}`).toBeVisible();
++  }
++  expectNoProblems();
++});
++
++test('@reconnect MF-21 M3-S14 M3-T10: what happened while the line was cut is on every screen once it is back, ten times', async ({ browser }) => {
++  test.setTimeout(240_000);
++  const owner = await signIn('owner');
++  const waiterApi = await signIn('waiter');
++  const visit = await openVisit(waiterApi, 'T2');
++  const names = ['waiter', 'kitchen', 'cashier', 'manager', 'owner'] as const;
++  const screens = {} as Record<(typeof names)[number] | 'guest' | 'floor', { page: Page; line: Awaited<ReturnType<typeof wire>> }>;
++  for (const name of [...names, 'floor'] as const) {
++    const page = await newPage(browser);
++    screens[name] = { page, line: await wire(page) };
++    await login(page, name === 'floor' ? 'waiter' : name);
++  }
++  const guest = await newPage(browser, 390, 844);
++  screens.guest = { page: guest, line: await wire(guest) };
++  await guest.goto(tableAddress('T2'));
++  await startOrdering(guest);
++  await guest.getByRole('button', { name: /^Orders/ }).first().click();
++  await openPos(screens.waiter.page, visit);
++  await screens.waiter.page.getByLabel('Search POS menu').fill('Rasam');
++  const station = sql(`SELECT s.name FROM menu_items i JOIN kitchen_stations s ON s.id = i.station_id WHERE i.external_key = 'ram-item-rasam'`);
++  await screens.kitchen.page.getByRole('tab', { name: station }).click();
++  await screens.owner.page.getByRole('button', { name: /^Billing/ }).first().click();
++  const tables = ['T3', 'T4', 'T5', 'T6', 'T7'];
++  for (let round = 1; round <= 10; round++) {
++    const all = Object.values(screens);
++    for (const s of all) await s.line.cut();
++    await setPrice(owner, 300 + round);
++    expect((await pos(visit)).status).toBe(201);
++    if (round <= tables.length) await openVisit(waiterApi, tables[round - 1]!);
++    const number = sql(`SELECT display_number FROM orders ORDER BY created_at DESC LIMIT 1`);
++    const total = Number(sql(`SELECT total_minor FROM bills WHERE session_id = '${visit}'`)) / 100;
++    const rupees = total.toFixed(2);
++    // Nobody can know yet; the screens still show the state of before.
++    await expect(guest.getByText(new RegExp(`${number}\\b`))).toHaveCount(0);
++    for (const s of all) await s.line.mend();
++    const soon = { timeout: 12_000 }; // sooner than any screen asks by itself
++    await expect(guestPrice(screens.waiter.page, 300 + round), `waiter ${round}`).toBeVisible(soon);
++    await expect(guest.getByText(new RegExp(`${number}\\b`)).first(), `guest ${round}`).toBeVisible(soon);
++    await expect(screens.kitchen.page.getByText(number, { exact: true }).first(), `kitchen ${round}`).toBeVisible(soon);
++    for (const name of ['cashier', 'manager', 'owner'] as const) await expect(screens[name].page.getByText(new RegExp(`₹${rupees.replace('.', '\\.').replace(/\\\.00$/, '(\\.00)?')}`)).first(), `${name} ${round}`).toBeVisible(soon);
++    if (round <= tables.length) await expect(screens.floor.page.getByRole('button', { name: new RegExp(`^${tables[round - 1]}\\b.*(OCCUPIED|Occupied|guests)`, 's') }).first(), `floor ${round}`).toBeVisible(soon);
++  }
++  record('reconnect', Object.fromEntries(Object.entries(screens).map(([k, s]) => [k, s.line.state.connects])));
++  for (const s of Object.values(screens)) expect(s.line.state.connects).toBeGreaterThanOrEqual(11);
++  expectNoProblems();
++});
++
++test('@waiting MF-22: a phone at a table without a visit offers ordering soon after staff open it, without a reload', async ({ browser }) => {
++  test.setTimeout(120_000);
++  const waiter = await signIn('waiter');
++  const page = await newPage(browser, 390, 844);
++  let loads = 0;
++  const asked: number[] = [];
++  page.on('request', (r) => { if (/\/api\/v1\/(public|guest)\/.*table|\/guest\/tables?\//.test(r.url())) asked.push(Date.now()); });
++  await page.goto(tableAddress('T2'));
++  page.on('load', () => (loads += 1));
++  await expect(page.getByText(/Ramanam/).first()).toBeVisible();
++  await expect(page.getByRole('button', { name: 'Start Ordering' })).toHaveCount(0);
++  const visit = await openVisit(waiter, 'T2');
++  await expect(page.getByRole('button', { name: 'Start Ordering' }).first()).toBeVisible({ timeout: 45_000 });
++  expect(loads).toBe(0);
++  expect(sql(`SELECT count(*) FROM guest_credentials`), 'seeing it is not claiming it').toBe('0');
++  await startOrdering(page);
++  expect(sql(`SELECT session_id FROM guest_credentials WHERE status = 'APPROVED'`)).toBe(visit);
++  record('waiting', { questions: asked.length });
++  // Once there is a visit, the question stops.
++  const n = asked.length;
++  await page.waitForTimeout(25_000);
++  expect(asked.length - n).toBeLessThanOrEqual(1);
++  expectNoProblems();
++});
++
++test('@old MF-23 M3-S15 M3-S21: answers of the last visit, held back over a turnover, change nothing for the next, four times', async ({ browser }) => {
++  test.setTimeout(240_000);
++  const waiter = await signIn('waiter');
++  const table = 'T2';
++  let visit = await openVisit(waiter, table);
++  const guest = await phoneAt(browser, table);
++  for (let round = 1; round <= 4; round++) { // more would meet the limit on claims from one address
++    const mark = sql(`SELECT count(*) FROM orders`);
++    const answers = await hold(guest, /\/api\/v1\/guest\/(session|orders|bill|service-requests)(\?|$)/, 'before the page', 'GET');
++    // The next round of questions is answered by the server for the old visit, and kept.
++    await guest.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
++    expect((await pos(visit)).status).toBe(201);
++    const old = { visit, number: sql(`SELECT display_number FROM orders ORDER BY created_at DESC LIMIT 1`) };
++    // Really held: the old order, and the old visit as this phone's own.
++    await expect.poll(() => answers.texts.some((x) => x.includes(old.number)) && answers.texts.some((x) => x.includes('"status":"APPROVED"') && x.includes(old.visit))).toBe(true);
++    expect(sql(`SELECT count(*) FROM orders`)).toBe(String(Number(mark) + 1));
++    // The party leaves: its dish is cancelled, so that the visit can simply be closed.
++    const item = sql(`SELECT i.id || '|' || k.version FROM order_items i JOIN kitchen_tasks k ON k.order_item_id = i.id JOIN orders o ON o.id = i.order_id WHERE o.session_id = '${visit}'`).split('|');
++    expect((await call(waiter, `/staff/order-items/${item[0]}/cancel`, { reason: 'Left', expectedVersion: Number(item[1]) })).status).toBeLessThan(300);
++    await closeAndClean(waiter, visit, table);
++    visit = await openVisit(waiter, table);
++    await guest.evaluate(() => window.dispatchEvent(new Event('visibilitychange'))); // somebody looks at the phone again
++    await expect(guest.getByRole('button', { name: 'Start Ordering' }).first()).toBeVisible({ timeout: 30_000 });
++    await answers.release();
++    await guest.waitForTimeout(150);
++    await expect(guest.getByRole('button', { name: 'Start Ordering' }).first(), 'the old answers do not sign the phone in').toBeVisible();
++    await startOrdering(guest);
++    expect(await guest.locator('body').innerText()).not.toContain(old.number);
++    await guest.getByRole('button', { name: /^Orders/ }).first().click();
++    expect(await guest.locator('body').innerText()).not.toContain(old.number);
++    await guest.getByRole('button', { name: 'Menu', exact: true }).first().click();
++    expect(written(visit)).toMatchObject({ orders: 0, billTotalMinor: '0' });
++    expect(sql(`SELECT count(*) FROM guest_credentials WHERE session_id = '${visit}' AND status = 'APPROVED'`)).toBe('1');
++  }
++  expectNoProblems();
++});
+diff --git a/tests/e2e/m3f/sign-out.spec.ts b/tests/e2e/m3f/sign-out.spec.ts
+new file mode 100644
+index 0000000..0352b51
+--- /dev/null
++++ b/tests/e2e/m3f/sign-out.spec.ts
+@@ -0,0 +1,274 @@
++/**
++ * M3F CP17 (M3-SEC-03; M3-E-SEC-02, M3-E-SEC-03; R04F-A13, M3F-N-01, N-02, N-03): signing out as people do it, and what the server and the
++ * database then say. Also on a plain HTTP address. An account may sign in ten times a minute, which bounds the rounds of one run.
++ */
++import { expect, test, type BrowserContext, type Page } from '@playwright/test';
++import {
++  add, BASE, call, CART, confirm, dish, expectNoProblems, hold, login, newPage, openPos, openVisit, orderRequests, PASS, picture, record, seen, SENT, signIn, sql, stored, written,
++} from './support.ts';
++
++const NOTE = 'dineflow-sign-out-v1';
++const signOut = (page: Page) => page.getByRole('button', { name: 'Sign out' }).first();
++const notConfirmed = (page: Page) => page.getByRole('heading', { name: 'Sign-out is not confirmed' });
++const activeSessions = (role: string) => Number(sql(`SELECT count(*) FROM staff_sessions s JOIN users u ON u.id = s.user_id WHERE u.login = '${role}@ramanam.demo' AND s.revoked_at IS NULL`));
++/** Words that only a workspace shows. */
++const WORK = /Rahul|Verma|Ramanam|Table T|Live floor|Billing|₹/;
++const cookieOf = async (context: BrowserContext) => {
++  const cookies = await context.cookies();
++  return { cookie: cookies.map((c) => `${c.name}=${c.value}`).join('; '), csrf: decodeURIComponent(cookies.find((c) => c.name === 'df_csrf')?.value ?? '') };
++};
++async function signInAgain(page: Page, role: string) {
++  await expect(page).toHaveURL(/\/ops\/login/);
++  await page.getByLabel('Email').fill(`${role}@ramanam.demo`);
++  await page.getByRole('textbox', { name: 'Password' }).fill(PASS);
++  await page.getByRole('button', { name: 'Sign in' }).click();
++  await expect(signOut(page)).toBeVisible();
++}
++
++test('@quiet MF-24 M3-E-SEC-02: after the sign-out request no workspace asks for anything, connected or polling', async ({ browser }) => {
++  test.setTimeout(120_000);
++  await openVisit(await signIn('waiter'), 'T2');
++  const pages: Array<{ name: string; page: Page; log: string[]; answer: Awaited<ReturnType<typeof hold>> }> = [];
++  for (const [role, live] of [['waiter', true], ['kitchen', true], ['cashier', true], ['manager', true], ['owner', true], ['waiter', false], ['kitchen', false], ['cashier', false]] as const) {
++    const page = await newPage(browser);
++    if (!live) await page.routeWebSocket(/socket\.io/, () => {}); // never answers: the screen asks every 15 seconds instead
++    await login(page, role);
++    await expect(signOut(page)).toBeVisible();
++    pages.push({ name: `${role}${live ? '' : ', polling'}`, page, log: [], answer: await hold(page, '**/auth/logout', 'before the page') });
++  }
++  await pages[0]!.page.waitForTimeout(1_000);
++  for (const p of pages) p.page.on('request', (r) => { if (r.url().includes('/api/') || r.url().includes('socket.io')) p.log.push(`${r.method()} ${new URL(r.url()).pathname}`); });
++  for (const p of pages) {
++    await signOut(p.page).click();
++    expect(await p.page.locator('body').innerText()).not.toMatch(WORK);
++  }
++  await pages[0]!.page.waitForTimeout(17_000); // longer than any screen waits before it asks again
++  for (const p of pages) expect(p.log, p.name).toEqual(['POST /api/v1/auth/logout']);
++  for (const p of pages) await p.answer.release();
++  for (const p of pages) await expect(p.page.getByRole('button', { name: 'Sign in' })).toBeVisible();
++  await pages[0]!.page.waitForTimeout(700);
++  for (const p of pages) expect(p.log.filter((x) => x !== 'GET /api/v1/auth/me'), p.name).toEqual(['POST /api/v1/auth/logout']);
++  record('quiet', Object.fromEntries(pages.map((p) => [p.name, p.log])));
++  for (const role of ['waiter', 'kitchen', 'cashier', 'manager', 'owner']) expect(activeSessions(role), role).toBe(role === 'waiter' ? 1 : 0); // the waiter who opened the visit, elsewhere
++  expectNoProblems();
++});
++
++test('@elsewhere MF-25 M3-E-SEC-03: ended elsewhere, every tab of every workspace goes to the sign-in page by itself', async ({ browser }) => {
++  test.setTimeout(150_000);
++  const TABS: Record<string, string[]> = {
++    owner: ['Tables & QR', 'Menu catalog', 'Stations & Staff', 'Settings & Audit', 'Billing & Checkout'], manager: ['Billing & Checkout'], cashier: ['Checkout queue', 'Transactions'],
++    waiter: ['Live floor', 'Orders', 'POS', 'Serving', 'Requests'], kitchen: [''],
++  };
++  const seenTabs: string[] = [];
++  for (const [role, tabs] of Object.entries(TABS)) {
++    for (const tab of tabs) {
++      const page = await newPage(browser);
++      await login(page, role);
++      if (tab) await page.getByRole(role === 'cashier' ? 'tab' : 'button', { name: new RegExp(`^${tab}`) }).first().click();
++      await page.waitForTimeout(700); // connected
++      const other = await cookieOf(page.context());
++      expect((await call(other, '/auth/logout', undefined)).status).toBe(204);
++      await expect(page.getByRole('button', { name: 'Sign in' }), `${role}, ${tab}`).toBeVisible({ timeout: 6_000 });
++      expect(await page.locator('body').innerText()).not.toMatch(/Rahul|Verma|₹/);
++      expect(await stored(page, NOTE), 'this was not a sign-out of this device').toEqual([]);
++      seenTabs.push(`${role}: ${tab || 'station'}`);
++      await page.context().close();
++    }
++  }
++  record('elsewhere', seenTabs);
++  expect(seenTabs).toHaveLength(14);
++});
++
++for (const [name, sabotage, confirmedBy] of [
++  ['the request never reaches the server', (page: Page) => page.route('**/auth/**', (r) => r.abort()), 'nobody'],
++  ['the server fails', (page: Page) => page.route('**/auth/logout', (r) => r.fulfill({ status: 500, json: { error: { code: 'INTERNAL_ERROR', message: 'x' } } })), 'nobody'],
++  ['the server did it, but its answer is lost', (page: Page) => page.route('**/auth/logout', async (r) => { await r.fetch(); await r.abort(); }), 'the server'],
++] as const) {
++  const tag = confirmedBy === 'the server' ? '@answer' : name.startsWith('the request') ? '@failed' : '@broken';
++  test(`${tag} MF-26, MF-27: ${name}`, async ({ browser }) => {
++    const page = await newPage(browser);
++    const context = page.context();
++    const visit = await openVisit(await signIn('waiter'), 'T2');
++    await login(page);
++    await openPos(page, visit);
++    await add(page, 'Rasam');
++    await expect(dish(page, '1 × Rasam')).toBeVisible();
++    const before = activeSessions('waiter');
++    const old = await cookieOf(context);
++    await sabotage(page);
++    await signOut(page).click();
++    if (confirmedBy === 'the server') {
++      await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
++      expect(activeSessions('waiter')).toBe(before - 1);
++    } else {
++      await expect(notConfirmed(page)).toBeVisible();
++      await picture(page, `${tag.slice(1)}-not-confirmed`);
++      expect(activeSessions('waiter'), 'the server still counts it').toBe(before);
++      expect(await stored(page, CART), 'unsent dishes wait').toHaveLength(1);
++      // Reloaded, opened at another address, opened in a new tab, always without the server: never a workspace.
++      await context.route('**/auth/**', (r) => r.abort());
++      for (const open of [() => page.reload(), () => page.goto(`${BASE}/ops/waiter`), () => page.goto(`${BASE}/ops/login`)]) {
++        await open();
++        await expect(notConfirmed(page)).toBeVisible();
++        expect(await page.locator('body').innerText()).not.toMatch(WORK);
++      }
++      const tab = await context.newPage();
++      await tab.goto(`${BASE}/ops/waiter`);
++      await expect(notConfirmed(tab)).toBeVisible();
++      await expect(tab.getByRole('button')).toHaveText(['Try again']);
++      expect(JSON.stringify(await stored(page, NOTE))).toMatch(/^\[\["dineflow-sign-out-v1","[0-9a-f]{32}\|\d+"\]\]$/);
++      // The server is there again. One tab asks, both open the sign-in page.
++      await context.unroute('**/auth/**');
++      await page.unroute('**/auth/**');
++      await page.unroute('**/auth/logout');
++      await tab.getByRole('button', { name: 'Try again' }).click();
++      for (const p of [tab, page]) await expect(p.getByRole('button', { name: 'Sign in' })).toBeVisible();
++      expect(activeSessions('waiter')).toBe(before - 1);
++    }
++    expect([await stored(page, NOTE), await stored(page, CART)]).toEqual([[], []]);
++    expect((await context.cookies()).filter((c) => c.name.startsWith('df_')).length, 'cookies of the sign-in').toBeLessThanOrEqual(confirmedBy === 'the server' ? 2 : 0);
++    const again = await fetch(`${BASE}/api/v1/staff/floor`, { headers: { cookie: old.cookie } });
++    expect(again.status, 'the old cookie opens nothing').toBe(401);
++    await page.goto(`${BASE}/ops/waiter`);
++    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
++    seen.problems = seen.problems.filter((x) => !x.includes('/auth/logout'));
++    expectNoProblems();
++  });
++}
++
++test('@orders MF-28: signing out before, during and after sending an order never makes two, and never forgets one', async ({ browser }) => {
++  test.setTimeout(180_000);
++  const visit = await openVisit(await signIn('waiter'), 'T2');
++  const page = await newPage(browser);
++  const requests = orderRequests(page);
++  await login(page);
++  const results: string[] = [];
++  let expected = 0;
++  for (let round = 0; round < 6; round++) {
++    const point = (['same moment', 'on its way', 'stored, no answer'] as const)[round % 3]!;
++    await openPos(page, visit);
++    await add(page, 'Rasam');
++    await expect(confirm(page)).toBeEnabled();
++    const from = requests.length;
++    let held: Awaited<ReturnType<typeof hold>> | null = null;
++    if (point === 'same moment') {
++      await page.evaluate(() => {
++        const press = (text: string) => [...document.querySelectorAll('button')].find((b) => b.textContent?.includes(text))!.click();
++        press('Confirm & send to kitchen');
++        press('Sign out');
++      });
++    } else {
++      held = await hold(page, '**/pos-orders', point === 'on its way' ? 'before the server' : 'before the page');
++      await confirm(page).click();
++      await held.arrived();
++      await signOut(page).click();
++    }
++    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
++    expect(await stored(page, CART), 'nothing unsent stays').toEqual([]);
++    const onRecord = (await stored(page, SENT)).length;
++    if (point === 'stored, no answer') expected += 1;
++    else expect(onRecord, 'recorded only if it left').toBe(requests.length - from);
++    if (point !== 'same moment') expect(onRecord, point).toBe(1);
++    await held?.release(); // after the sign-out: refused if it had not been stored
++    await expect.poll(() => written(visit).orders).toBe(expected);
++    await signInAgain(page, 'waiter');
++    await openPos(page, visit);
++    if ((await stored(page, SENT)).length > 0) {
++      await page.getByRole('button', { name: 'Check earlier order' }).click();
++      await expect(page.getByText(point === 'stored, no answer' ? /was received and is with the kitchen/ : /was not received and will not be placed/)).toBeVisible();
++    }
++    expect(await stored(page, SENT)).toEqual([]);
++    expect(written(visit)).toMatchObject({ orders: expected, quantity: expected, tasks: expected, keys: expected });
++    results.push(`${point}: ${requests.length - from} sent, ${onRecord} on record`);
++  }
++  record('orders', { results, written: written(visit) });
++  expectNoProblems();
++});
++
++test('@payment MF-29: signing out while a payment is on its way: it is stored once, or not at all, and the bill says which', async ({ browser }) => {
++  // The cashier's screen needs crypto.randomUUID, which plain HTTP does not have (CP12-F-03, a hosting item). Everything else here runs on both.
++  test.skip(!/^https:|\/\/(127\.0\.0\.1|localhost)/.test(BASE), 'needs a secure address');
++  test.setTimeout(150_000);
++  const waiter = await signIn('waiter');
++  const [kitchen, api] = [await signIn('kitchen'), await signIn('cashier')];
++  const page = await newPage(browser);
++  await login(page, 'cashier');
++  const [menuItemId, version] = sql(`SELECT id || '|' || pricing_version FROM menu_items WHERE external_key = 'ram-item-rasam'`).split('|');
++  for (const [i, table] of ['T2', 'T3', 'T4', 'T5'].entries()) {
++    const arrives = i % 2 === 0;
++    const visit = await openVisit(waiter, table);
++    expect((await call(waiter, `/staff/sessions/${visit}/pos-orders`, { items: [{ menuItemId, quantity: 1, expectedPricingVersion: Number(version) }] })).status).toBe(201);
++    const task = sql(`SELECT k.id FROM kitchen_tasks k JOIN order_items i ON i.id = k.order_item_id JOIN orders o ON o.id = i.order_id WHERE o.session_id = '${visit}'`);
++    const at = () => Number(sql(`SELECT version FROM kitchen_tasks WHERE id = '${task}'`));
++    expect((await call(kitchen, `/kitchen/tasks/${task}/start`, { expectedVersion: at() })).status).toBeLessThan(300);
++    expect((await call(kitchen, `/kitchen/tasks/${task}/ready`, { expectedVersion: at() })).status).toBeLessThan(300);
++    expect((await call(waiter, `/service/ready-items/${task}/serve`, { expectedVersion: at() })).status).toBeLessThan(300);
++    expect((await call(api, `/billing/sessions/${visit}/begin-checkout`, { expectedVersion: Number(sql(`SELECT version FROM dining_sessions WHERE id = '${visit}'`)) })).status).toBe(201);
++    const [bill, billVersion] = sql(`SELECT id || '|' || version FROM bills WHERE session_id = '${visit}'`).split('|');
++    expect((await call(api, `/billing/bills/${bill}/finalize`, { expectedVersion: Number(billVersion) })).status).toBe(201);
++    await page.getByRole('button', { name: `Select Table ${table} bill` }).first().click();
++    await page.getByRole('button', { name: 'External UPI', exact: true }).click();
++    await page.getByLabel(/I have verified full payment receipt/i).check();
++    await page.getByRole('button', { name: /Record verified external payment/i }).click();
++    const payment = await hold(page, '**/settle', arrives ? 'before the page' : 'before the server');
++    await page.getByRole('button', { name: /Confirm & issue receipt/i }).click();
++    await payment.arrived();
++    await signOut(page).click();
++    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
++    await payment.release();
++    const paid = () => sql(`SELECT count(*) FROM payments WHERE bill_id = '${bill}'`) + sql(`SELECT count(*) FROM receipts WHERE bill_id = '${bill}'`) + sql(`SELECT status FROM bills WHERE id = '${bill}'`);
++    await page.waitForTimeout(300);
++    expect(paid()).toBe(arrives ? '11SETTLED' : '00FINALIZED');
++    await signInAgain(page, 'cashier');
++    await page.waitForTimeout(300);
++    expect(paid(), 'nothing is repeated by itself').toBe(arrives ? '11SETTLED' : '00FINALIZED');
++    if (arrives) await page.getByRole('tab', { name: /^Transactions/ }).click();
++    await expect(page.getByRole('button', { name: `Select Table ${table} bill` }).first()).toBeVisible();
++    if (arrives) await expect(page.getByText(sql(`SELECT receipt_number FROM receipts WHERE bill_id = '${bill}'`)).first()).toBeVisible();
++    await page.getByRole('tab', { name: /^Checkout queue/ }).click();
++  }
++  expectNoProblems();
++});
++
++test('@people MF-30: two tabs, a late answer, another person, and the Back button', async ({ browser }) => {
++  test.setTimeout(120_000);
++  const visit = await openVisit(await signIn('waiter'), 'T2');
++  const page = await newPage(browser);
++  const context = page.context();
++  await login(page);
++  const other = await context.newPage();
++  await openPos(other, visit);
++  for (let round = 1; round <= 3; round++) {
++    await openPos(page, visit);
++    await add(page, 'Rasam');
++    await expect(dish(other, '1 × Rasam')).toBeVisible();
++    // "Who is signed in?" is asked just before, and answered long after.
++    const me = await hold(other, '**/auth/me', 'before the page', 'GET');
++    await other.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
++    await signOut(page).click();
++    for (const p of [page, other]) {
++      await expect(p.getByRole('button', { name: 'Sign in' })).toBeVisible();
++      expect(await stored(p, CART)).toEqual([]);
++    }
++    await me.release();
++    await other.waitForTimeout(300);
++    await expect(other.getByRole('button', { name: 'Sign in' })).toBeVisible();
++    await page.goBack().catch(() => {});
++    expect(await page.locator('body').innerText()).not.toMatch(/Rahul|Rasam|₹/);
++    // Somebody else at the same tablet.
++    await page.goto(`${BASE}/ops/login`);
++    await signInAgain(page, 'manager');
++    await other.reload();
++    await expect(signOut(other)).toBeVisible();
++    for (const p of [page, other]) expect(await p.locator('body').innerText()).not.toMatch(/Rahul Verma/);
++    expect(await stored(page, CART)).toEqual([]);
++    expect(activeSessions('manager')).toBe(1);
++    await signOut(other).click();
++    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
++    await signInAgain(page, 'waiter');
++    await other.goto(`${BASE}/ops/waiter`);
++    await openPos(other, visit);
++  }
++  expect(written(visit).orders).toBe(0);
++  expectNoProblems();
++});
+diff --git a/tests/e2e/m3f/support.ts b/tests/e2e/m3f/support.ts
+new file mode 100644
+index 0000000..15b3c11
+--- /dev/null
++++ b/tests/e2e/m3f/support.ts
+@@ -0,0 +1,70 @@
++/** M3F browser tests: the staff-order support of M3E, and a phone at the table. */
++import { expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test';
++import { BASE, sql } from '../m3e/pos-support.ts';
++
++export * from '../m3e/pos-support.ts';
++
++/** Page errors and server errors of every page opened here. An empty list only counts together with `answers`. */
++export const seen = { problems: [] as string[], answers: 0 };
++export function watch(context: BrowserContext) {
++  context.on('weberror', (e) => seen.problems.push(e.error().message));
++  context.on('response', (r) => {
++    if (!r.url().includes('/api/')) return;
++    seen.answers += 1;
++    if (r.status() >= 500) seen.problems.push(`${r.status()} ${r.url()}`);
++  });
++}
++export function expectNoProblems() {
++  expect(seen.answers, 'answers were really watched').toBeGreaterThan(5);
++  expect(seen.problems).toEqual([]);
++}
++export async function newPage(browser: Browser, width = 1280, height = 900) {
++  const context = await browser.newContext({ viewport: { width, height } });
++  watch(context);
++  return context.newPage();
++}
++export const tableAddress = (table: string) => `${BASE}/guest/table/${sql(`SELECT qr_identifier FROM restaurant_tables WHERE table_number = '${table}'`)}`;
++export async function startOrdering(page: Page) {
++  await page.getByRole('button', { name: 'Start Ordering' }).first().click();
++  await expect(page.getByText(/Verified table access active/).first()).toBeVisible();
++}
++export async function phoneAt(browser: Browser, table: string) {
++  const page = await newPage(browser, 390, 844);
++  await page.goto(tableAddress(table));
++  await startOrdering(page);
++  return page;
++}
++export async function putInCart(page: Page, dish: string) {
++  await page.getByPlaceholder(/Search/).first().fill(dish);
++  await page.getByRole('button', { name: `Customize and add ${dish}`, exact: true }).click();
++  await page.getByRole('button', { name: /Add to order/ }).click();
++}
++export const openCart = (page: Page) => page.getByRole('button', { name: /View cart/ }).click();
++export const submitOrder = (page: Page) => page.getByRole('button', { name: /Submit order/ });
++
++/** Requests wait before they reach the server, or their answers wait on the way back, until `release`. */
++export async function hold(page: Page, url: string | RegExp, where: 'before the server' | 'before the page', method = 'POST') {
++  const held: Array<() => Promise<unknown>> = [];
++  const texts: string[] = [];
++  let open = false; // removing the route instead would let go of what it holds
++  await page.route(url, async (route: Route) => {
++    if (open || route.request().method() !== method) return route.fallback();
++    if (where === 'before the server') {
++      held.push(() => route.continue());
++      return;
++    }
++    const response = await route.fetch();
++    texts.push(await response.text());
++    held.push(() => route.fulfill({ response }));
++  });
++  return {
++    arrived: (n = 1) => expect.poll(() => held.length).toBeGreaterThanOrEqual(n),
++    count: () => held.length,
++    /** What the held answers say. */
++    texts,
++    async release() {
++      open = true;
++      for (const go of held.splice(0)) await go();
++    },
++  };
++}

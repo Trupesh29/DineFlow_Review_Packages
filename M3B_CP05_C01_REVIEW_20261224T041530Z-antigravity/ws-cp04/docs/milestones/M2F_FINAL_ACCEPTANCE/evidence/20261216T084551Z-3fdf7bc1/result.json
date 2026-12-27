@@ -1,0 +1,34 @@
+{
+  "runId": "20261216T084551Z-3fdf7bc1",
+  "database": "dineflow_verify_m2fa_20261216t084551z_3fdf7bc1",
+  "observations": {
+    "A02": {
+      "cashierNoCharge": 403,
+      "unchangedSession": true,
+      "waiterNoCharge": 200,
+      "cashierMarkClean": 403
+    },
+    "A06": {
+      "validSameBill": true,
+      "crossBillCode": 1,
+      "crossBillConstraint": "bill_adjustments_restaurant_id_bill_id_bill_item_id_fkey",
+      "duplicateCode": 1,
+      "duplicateConstraint": "bill_adjustments_bill_item_id_key"
+    }
+  },
+  "error": "SQL failed: ERROR:  null value in column \"updated_at\" of relation \"service_requests\" violates not-null constraint\nDETAIL:  Failing row contains (a9bbc56d-6c28-4c00-93da-06e775699a69, c78cb10b-ad61-402b-8a9d-c19fb1b47974, bb53f3f5-e649-48be-8358-a4b7d9e17648, WATER, OPEN, null, null, 37f5d5ca-dd64-4e72-a8fb-759381756b23, null, null, null, null, null, null, null, 1, 2026-12-16 08:47:52.97, null).\n",
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fa_20261216t084551z_3fdf7bc1"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "execution": "INCOMPLETE"
+}

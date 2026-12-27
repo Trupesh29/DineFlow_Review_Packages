@@ -1,0 +1,34 @@
+{
+  "runId": "20261217T092435Z-182a534f",
+  "dbName": "dineflow_verify_m2fgap_20261217t092435z_182a534f",
+  "source": "5866b4aa430d6ae58779f9ce03b97ecbc94c609d",
+  "steps": [
+    {
+      "label": "migration",
+      "command": "pnpm --filter @dineflow/api prisma:migrate:deploy",
+      "code": 0,
+      "durationMs": 25046
+    },
+    {
+      "label": "realtime",
+      "command": "pnpm --filter @dineflow/api exec vitest run --no-file-parallelism src/realtime/tests/realtime-auth-revocation.int.test.ts",
+      "code": 1,
+      "durationMs": 54594
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fgap_20261217t092435z_182a534f"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "databaseAbsent": true,
+  "status": "FAIL"
+}

@@ -1,0 +1,51 @@
+$ node scripts/verification/verify-m2c-ramanam.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2cr_20261214t202506z_c3cc442e", schema "public" at "127.0.0.1:5435"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:57548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2c-ramanam-acceptance.spec.ts:14:3 › M2C Ramanam — Authentic South Indian Acceptance Scenario › Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, withdrawal, MRP check & browser isolation (2.4m)
+
+  1 passed (2.8m)
+[verify:m2c:ramanam] DB proof: {"orders" : 3, "tasks_queued" : 4, "bill_items" : 4, "bills" : 1, "subtotal_minor" : "71000", "cgst_minor" : "1775", "sgst_minor" : "1775", "total_minor" : "74550"}
+[verify:m2c:ramanam] Evidence: docs\evidence\verification-runs\M2C_RAMANAM\20261214T202506Z-c3cc442e | Final Status: PASS

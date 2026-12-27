@@ -1,0 +1,258 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 10 failed) 8137ms
+   ❯ a sign-out that works (2)
+     × MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 162ms
+     × the same page can sign in and out again 132ms
+   ❯ a sign-out that is not confirmed (11)
+     × MF-26: no network: hidden and said so, kept over a reload, and done with Try again 1053ms
+     × MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 1059ms
+     × MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 1044ms
+     × MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 1042ms
+     × MF-26: the network comes back: it is finished without anybody pressing 1058ms
+     × MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1065ms
+     × MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1060ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over 46ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  10 failed | 97 passed (107)
+   Start at  01:13:54
+   Duration  11.35s (tests 54%, environment 22%, import 22%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that works > MF-24: nothing but the sign-out is sent once it is pressed, however long it takes
+AssertionError: expected 'Rahul SecretT5 SecretSign outPay' not to match /Secret/
+
+- Expected:
+/Secret/
+
++ Received:
+"Rahul SecretT5 SecretSign outPay"
+
+ ❯ hidden src/features/auth/SignOut.test.tsx:66:60
+     64|   server.sent = [];
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+       |                                                            ^
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+     68|
+ ❯ src/features/auth/SignOut.test.tsx:95:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that works > the same page can sign in and out again
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Signing out…"
+
+Here are the accessible roles:
+
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  [36m<button />[39m
+
+  Name "Pay":
+  [36m<button />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<p>[39m
+        [0mRahul Secret[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0mT5 Secret[0m
+      [36m</p>[39m
+      [36m<button>[39m
+        [0mSign out[0m
+      [36m</button>[39m
+      [36m<button>[39m
+        [0mPay[0m
+      [36m</button>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/auth/SignOut.test.tsx:111:19
+    109|     expect(await screen.findByText('T5 Secret')).toBeInTheDocument();
+    110|     press('Sign out');
+    111|     expect(screen.getByRole('heading', { name: 'Signing out…' })).toBe…
+       |                   ^
+    112|     expect(await screen.findByRole('button', { name: 'Sign in' })).toB…
+    113|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:126:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the network comes back: it is finished without anybody pressing
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:179:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:194:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:221:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: another tab begins a sign-out: this one is empty at once, sends nothing, and follows when it is over
+AssertionError: expected 'Rahul SecretT5 SecretSign outPay' not to match /Secret/
+
+- Expected:
+/Secret/
+
++ Received:
+"Rahul SecretT5 SecretSign outPay"
+
+ ❯ hidden src/features/auth/SignOut.test.tsx:66:60
+     64|   server.sent = [];
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+       |                                                            ^
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+     68|
+ ❯ src/features/auth/SignOut.test.tsx:236:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

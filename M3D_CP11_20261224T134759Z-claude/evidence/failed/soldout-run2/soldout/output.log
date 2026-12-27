@@ -1,0 +1,56 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3d\guest-visit.spec.ts:301:1 › @soldout a cook takes a dish of their own station off the menu: phones, waiter and owner see it, orders under way go on (10.0s)
+
+
+  1) tests\e2e\m3d\guest-visit.spec.ts:301:1 › @soldout a cook takes a dish of their own station off the menu: phones, waiter and owner see it, orders under way go on 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('button', { name: 'Add Plain Dosa to POS order' })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('button', { name: 'Add Plain Dosa to POS order' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Add Plain Dosa to POS order' })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      358 |   await shot(guest, 'soldout-cart-375');
+      359 |   await waiter.getByPlaceholder(/Search/i).first().fill('Plain Dosa');
+    > 360 |   await expect(waiter.getByRole('button', { name: 'Add Plain Dosa to POS order' })).toHaveCount(0);
+          |                                                                                     ^
+      361 |   await owner.getByRole('button', { name: /^Menu/ }).first().click();
+      362 |   expect(await owner.evaluate(async (id) => ((await (await fetch('/api/v1/admin/menu')).json()) as { items: Array<{ id: string; available: boolean }> }).items.find((i) => i.id === id)?.available, dosa)).toBe(false);
+      363 |
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:360:85
+
+    Error: page errors, console errors and server errors
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 409 (Conflict)",
+    + ]
+
+      44 |   expect(opened.status).toBe(201);
+      45 | });
+    > 46 | test.afterEach(() => expect(problems, 'page errors, console errors and server errors').toEqual([]));
+         |                                                                                        ^
+      47 |
+      48 | async function newPage(browser: Browser, width: number) {
+      49 |   const context = await browser.newContext({ viewport: { width, height: 900 } });
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:46:88
+
+    Error Context: F:\DineFlow-Review-Packages\M3D_CP11_20261224T134759Z-claude\evidence\guest-visit-green\soldout\artifacts\m3d-guest-visit--soldout-a-edc5a-e-it-orders-under-way-go-on\error-context.md
+
+  1 failed
+    tests\e2e\m3d\guest-visit.spec.ts:301:1 › @soldout a cook takes a dish of their own station off the menu: phones, waiter and owner see it, orders under way go on 

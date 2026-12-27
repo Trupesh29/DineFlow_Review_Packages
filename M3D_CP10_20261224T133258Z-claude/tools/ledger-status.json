@@ -1,0 +1,291 @@
+{
+ "md": {
+  "MD-01": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/fresh-seed.json; CP08 package: evidence/prisma-gate/runs.json",
+   "Database part"
+  ],
+  "MD-02": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/upgrade.json",
+   ""
+  ],
+  "MD-03": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json; CP09 package: evidence/numbers/compatibility.json",
+   ""
+  ],
+  "MD-04": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/upgrade.json",
+   ""
+  ],
+  "MD-05": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-17": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-21": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/reconciliation.json",
+   ""
+  ],
+  "MD-22": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/numbers/compatibility.json",
+   "Integrated: M3C build beside new numbers and back"
+  ],
+  "MD-24": [
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/reconciliation.json; CANDIDATE_MANIFEST.json",
+   ""
+  ],
+  "MD-06": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/numbers/two-restaurants.json",
+   ""
+  ],
+  "MD-07": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-08": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-09": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json; CP09 package: evidence/numbers/two-processes-cp09.json",
+   "576 orders, 48 at once; plus 32 at once in the suite"
+  ],
+  "MD-10": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/numbers/two-processes-cp09.json",
+   "12 rounds; one process restarted halfway"
+  ],
+  "MD-11": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/numbers/two-restaurants.json",
+   ""
+  ],
+  "MD-12": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-13": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-14": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json; CP09 package: evidence/numbers/compatibility.json; CP09 package: evidence/error-surfaces.json",
+   ""
+  ],
+  "MD-15": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json",
+   ""
+  ],
+  "MD-16": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/deadlock/rep-A.txt; CP09 package: evidence/deadlock/rep-B.txt; CP09 package: evidence/deadlock/red-old-lock.json",
+   "20 of 20 repeats; deadlock reproduced first"
+  ],
+  "MD-18": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/integration.json; CP09 package: evidence/numbers/compatibility.json",
+   ""
+  ],
+  "MD-19": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/guest-visit-cp09/number/output.log",
+   "Seven digits, on four screens; repeated on the final candidate"
+  ],
+  "MD-20": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: evidence/essential-logs/financial.json; CP09 package: evidence/essential-logs/oracle.json",
+   "Repeated on the final candidate"
+  ],
+  "MD-23": [
+   "AUTHOR_VERIFIED",
+   "CP09 package: tools/mutants-cp09.json; CP09 package: evidence/retired-allocator.txt",
+   ""
+  ]
+ },
+ "extra": [
+  [
+   "CP08-01",
+   "Prisma 7.10.1 accepts the standalone sequence",
+   "M3-MIG-01",
+   "P1",
+   "No difference names the sequence; history equals database",
+   "Added column is reported; missing sequence is caught by the catalog check",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/prisma-gate/runs.json",
+   "29 checks"
+  ],
+  [
+   "CP08-02",
+   "The check before the migration cannot be left out",
+   "M3-MIG-01",
+   "P1",
+   "migrate deploy and dev stop before the database is reached",
+   "Hook removed: the test fails",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/essential-logs/mutant-no-hook.txt; CP08 package: evidence/essential-logs/harness.log",
+   "Going around it needs another configuration file or raw SQL"
+  ],
+  [
+   "CP08-03",
+   "Taken numbers and names are refused in any restaurant",
+   "M3-MIG-01",
+   "P1",
+   "Nothing changes, not even the history",
+   "Old-style numbers alone pass",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/upgrade.json",
+   "6 refusals"
+  ],
+  [
+   "CP08-04",
+   "Backup, restore and operator recovery",
+   "M3-MIG-02",
+   "P2",
+   "Next number is free",
+   "Restore without the position begins at 1",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/sequence.json",
+   ""
+  ],
+  [
+   "CP08-05",
+   "Rights of a separate application role",
+   "M3-MIG-01",
+   "P2",
+   "USAGE is needed and enough; setval denied",
+   "No USAGE: 42501",
+   "AUTHOR_VERIFIED",
+   "CP08 package: evidence/migration/sequence.json",
+   "Hosting obligation G06"
+  ],
+  [
+   "CP10-01",
+   "Tabs, search, categories, photos",
+   "M3-GST-01",
+   "P2",
+   "Seeded photo loads, missing one hidden",
+   "Photo answered with 404",
+   "AUTHOR_VERIFIED",
+   "evidence/guest-visit-green/menu/output.log",
+   ""
+  ],
+  [
+   "CP10-02",
+   "Cart per visit",
+   "M3-GST-02",
+   "P1",
+   "Only sent quantities removed; next party sees nothing",
+   "Turnover of the table",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/guest.log; evidence/guest-claim-existing/turnover/output.log",
+   ""
+  ],
+  [
+   "CP10-03",
+   "Refused by name",
+   "M3-GST-03",
+   "P1",
+   "409 or 422 with the name, no order",
+   "Dish set sold out",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/int-affected.json",
+   ""
+  ],
+  [
+   "CP10-04",
+   "Dish without a price",
+   "M3-GST-04",
+   "P2",
+   "Ask staff; cannot be added; tags as recorded",
+   "Dish without tags shows none",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/guest.log; evidence/guest-visit-green/states/output.log",
+   ""
+  ],
+  [
+   "CP10-05",
+   "Progress, notes, service, bill, receipt",
+   "M3-GST-05",
+   "P1",
+   "Every state, also after a lost connection; one request",
+   "CP09 page fails; staff note withheld",
+   "AUTHOR_VERIFIED",
+   "evidence/guest-visit-green/states/output.log; evidence/guest-visit-green/menu/output.log; evidence/mutants/mutants.json",
+   ""
+  ],
+  [
+   "CP10-06",
+   "Submission safety",
+   "M3-GST-06",
+   "P1",
+   "One order whatever is lost",
+   "Changed payload refused",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/int-affected.json; evidence/guest-claim-existing/lost/output.log",
+   ""
+  ],
+  [
+   "CP10-07",
+   "One rule for notes",
+   "M3-NOTE-01",
+   "P1",
+   "20 texts; guest equals POS; retry across versions",
+   "Rule removed: caught",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/api-unit.log; evidence/essential-logs/int-affected.json; evidence/notes/retry-across-versions.json",
+   ""
+  ],
+  [
+   "CP10-08",
+   "Notes make lines",
+   "M3-NOTE-03",
+   "P1",
+   "Two notes, two lines",
+   "Key without note: caught",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/guest.log; evidence/essential-logs/int-affected.json",
+   ""
+  ],
+  [
+   "CP10-09",
+   "Notes at their station, as text, free",
+   "M3-NOTE-04",
+   "P1",
+   "403 and no socket message for others; same bill",
+   "Station filter removed: caught",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/int-affected.json; evidence/guest-visit-green/notes/output.log",
+   ""
+  ],
+  [
+   "CP10-10",
+   "No allergy guarantee",
+   "M3-NOTE-05",
+   "P2",
+   "At the field and in the cart, for screen readers too",
+   "Link removed: caught; CP09 page fails",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/guest.log; evidence/guest-visit-green/notes/output.log",
+   ""
+  ]
+ ]
+}

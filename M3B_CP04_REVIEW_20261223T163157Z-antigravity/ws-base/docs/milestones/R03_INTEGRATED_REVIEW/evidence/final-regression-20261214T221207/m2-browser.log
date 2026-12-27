@@ -1,0 +1,51 @@
+$ node scripts/verification/verify-m2-browser.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2w_20261214t164431z_e39610eb", schema "public" at "127.0.0.1:5435"
+
+7 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 4 tests using 1 worker
+
+(node:68908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2a-owner-config.spec.ts:8:3 › M2A Owner Restaurant Domain Configuration › owner configures area, table, menu dish, station assignment, and persists across reload (4.0s)
+  ok 2 tests\e2e\m2a-owner-config.spec.ts:69:3 › M2A Owner Restaurant Domain Configuration › owner menu category, dish, variant and modifier persist to guest and POS catalogs with scoped authorization (5.1s)
+  ok 3 tests\e2e\m2b-sessions-guest.spec.ts:8:3 › M2B Dining Sessions, Waiter Floor & Guest QR Menu › waiter opens table, session persists across reload, guest browses active menu via QR, and invalid QR is rejected (3.7s)
+  ok 4 tests\e2e\m2c-ordering.spec.ts:9:3 › M2C Ordering Engine, Staff POS, Conflicts & Guest Isolation › Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and browser isolation (6.8s)
+
+  4 passed (20.7s)
+[verify:m2:browser] Evidence: docs\evidence\verification-runs\M2_BROWSER\20261214T164431Z-e39610eb | Final Status: PASS
+EXIT_CODE=0

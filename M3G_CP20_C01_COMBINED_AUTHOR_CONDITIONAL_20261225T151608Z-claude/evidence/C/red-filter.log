@@ -1,0 +1,101 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g21/apps/api
+
+ ❯ src/common/filters/http-exception.filter.test.ts (21 tests | 14 failed) 20ms
+   ❯ unexpected failures (21)
+     × a lock that was not free in time: one line with the reason, and the answer as before 8ms
+     × the same from a model call: one line with the reason, and the answer as before 1ms
+     × no free connection: one line with the reason, and the answer as before 1ms
+     × a deadlock: one line with the reason, and the answer as before 0ms
+     × a statement that took too long: one line with the reason, and the answer as before 1ms
+     × a transaction that took too long: one line with the reason, and the answer as before 1ms
+     × another database fault: one line with the reason, and the answer as before 0ms
+     × a fault in the program: one line with the reason, and the answer as before 0ms
+     × something that is no error: one line with the reason, and the answer as before 1ms
+     × nothing at all: one line with the reason, and the answer as before 1ms
+     × a failure the program declares itself: one line with the reason, and the answer as before 0ms
+     × only the exact known message means a full pool 2ms
+     × names at most five places in the own code, and never text of the error that looks like one 0ms
+     × answers even when the log cannot be written or the request is unusual 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > a lock that was not free in time: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > the same from a model call: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > no free connection: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > a deadlock: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > a statement that took too long: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > a transaction that took too long: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > another database fault: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > a fault in the program: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > something that is no error: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > nothing at all: one line with the reason, and the answer as before
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > a failure the program declares itself: one line with the reason, and the answer as before
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/common/filters/http-exception.filter.test.ts:42:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > only the exact known message means a full pool
+AssertionError: expected undefined to match object { reason: 'UNKNOWN' }
+
+- Expected:
+{
+  "reason": "UNKNOWN",
+}
+
++ Received:
+undefined
+
+ ❯ src/common/filters/http-exception.filter.test.ts:51:89
+     49|
+     50|   it('only the exact known message means a full pool', () => {
+     51|     expect(run(new Error('timeout exceeded when trying to connect to t…
+       |                                                                                         ^
+     52|     expect(answer.status).toBe(500);
+     53|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > names at most five places in the own code, and never text of the error that looks like one
+TypeError: Cannot destructure property 'at' of 'run(...)[0]' as it is undefined.
+ ❯ src/common/filters/http-exception.filter.test.ts:58:13
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/common/filters/http-exception.filter.test.ts > unexpected failures > answers even when the log cannot be written or the request is unusual
+AssertionError: expected undefined to match object { route: 'unknown' }
+
+- Expected:
+{
+  "route": "unknown",
+}
+
++ Received:
+undefined
+
+ ❯ src/common/filters/http-exception.filter.test.ts:77:40
+     75|     expect(answer.status).toBe(500);
+     76|     vi.mocked(console.log).mockImplementation((x: string) => void line…
+     77|     expect(run(new Error('x'), {})[0]).toMatchObject({ route: 'unknown…
+       |                                        ^
+     78|     const hostile = new Error('x');
+     79|     Object.defineProperty(hostile, 'stack', { get: () => { throw new E…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 7 passed (21)
+   Start at  21:20:03
+   Duration  1.08s (import 85%, transform 12%, tests 2%, worker 1%)
+

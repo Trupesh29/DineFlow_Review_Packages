@@ -1,0 +1,3 @@
+# bash history.sh <cp04 copy> <pre-C01 CP05 copy> <corrected copy> <out dir>  The identical 13 checks, one run per version, one after another (so that the database log lines belong to one run).
+T=$(cd "$(dirname "$0")" && pwd -W); D=$4; F=src/modules/orders/tests/order-number.int.test.ts; : > $D/test-file.sha256
+for x in "$1 cp04-frozen" "$2 cp05-candidate" "$3 corrected"; do set -- $x; tr -d '\r' < $1/apps/api/$F | sha256sum | sed "s/-/$2/" >> $D/test-file.sha256; node $T/int-order.mjs $1 $D/$2 $F > $D/$2.txt 2>&1; echo "exit $?" >> $D/$2.txt; node $T/pg-violations.mjs $D/$2.json $D/$2-postgres.txt >> $D/$2.txt; echo "== $2"; tail -3 $D/$2.txt; done; cat $D/test-file.sha256

@@ -1,0 +1,325 @@
+{
+ "migrationSha256": "c158a2d9e7334be58ef5f392794fe95623a4a8817b05688de267e0dc1e9d604c",
+ "config": "import { defineConfig } from 'prisma/config';\nexport default defineConfig({ schema: 'prisma/schema.prisma', migrations: { path: 'prisma/migrations' }, datasource: { url: process.env.DATABASE_URL!, shadowDatabaseUrl: process.env.GATE_SHADOW_URL! } });\n",
+ "checks": [
+  {
+   "check": "the migration is exactly the approved statement with LF",
+   "ok": true,
+   "seen": "c158a2d9e7334be58ef5f392794fe95623a4a8817b05688de267e0dc1e9d604c"
+  },
+  {
+   "check": "there are ten earlier migrations and this one",
+   "ok": true
+  },
+  {
+   "check": "ten migrations replay",
+   "ok": true,
+   "seen": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "status reports the pending migration",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\nFollowing migration have not yet been applied:\n20261224130000_m3d_order_display_number\n\nTo apply migrations in development run prisma migrate dev.\nTo apply migrations in production run prisma migrate deploy.\n"
+  },
+  {
+   "check": "the upgrade applies",
+   "ok": true,
+   "seen": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "eleven migrations replay on an empty database",
+   "ok": true,
+   "seen": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "check": "upgraded: exactly one sequence with the approved properties",
+   "ok": true,
+   "seen": [
+    {
+     "schema": "public",
+     "type": "bigint",
+     "start": "1",
+     "increment": "1",
+     "min": "1",
+     "max": "9223372036854775807",
+     "cache": "1",
+     "cycle": false,
+     "ownedByColumn": false
+    }
+   ]
+  },
+  {
+   "check": "upgraded: it has not been used",
+   "ok": true,
+   "seen": "1|false"
+  },
+  {
+   "check": "upgraded: history has 11 finished migrations",
+   "ok": true
+  },
+  {
+   "check": "upgraded: status is up to date",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nDatabase schema is up to date!\n"
+  },
+  {
+   "check": "upgraded: database to schema: no more difference than before the migration",
+   "ok": true,
+   "seen": {
+    "exit": 2,
+    "before": 2,
+    "sql": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n"
+   }
+  },
+  {
+   "check": "upgraded: the difference never names the sequence",
+   "ok": true,
+   "seen": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n"
+  },
+  {
+   "check": "upgraded: history equals the database",
+   "ok": true,
+   "seen": {
+    "exit": 0,
+    "out": "-- This is an empty migration.\n\n",
+    "err": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+   }
+  },
+  {
+   "check": "fresh: exactly one sequence with the approved properties",
+   "ok": true,
+   "seen": [
+    {
+     "schema": "public",
+     "type": "bigint",
+     "start": "1",
+     "increment": "1",
+     "min": "1",
+     "max": "9223372036854775807",
+     "cache": "1",
+     "cycle": false,
+     "ownedByColumn": false
+    }
+   ]
+  },
+  {
+   "check": "fresh: it has not been used",
+   "ok": true,
+   "seen": "1|false"
+  },
+  {
+   "check": "fresh: history has 11 finished migrations",
+   "ok": true
+  },
+  {
+   "check": "fresh: status is up to date",
+   "ok": true,
+   "seen": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_fresh\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nDatabase schema is up to date!\n"
+  },
+  {
+   "check": "fresh: database to schema: no more difference than before the migration",
+   "ok": true,
+   "seen": {
+    "exit": 2,
+    "before": 2,
+    "sql": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n"
+   }
+  },
+  {
+   "check": "fresh: the difference never names the sequence",
+   "ok": true,
+   "seen": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n"
+  },
+  {
+   "check": "fresh: history equals the database",
+   "ok": true,
+   "seen": {
+    "exit": 0,
+    "out": "-- This is an empty migration.\n\n",
+    "err": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+   }
+  },
+  {
+   "check": "the next generated migration would not touch the sequence",
+   "ok": true,
+   "seen": {
+    "exit": 2,
+    "sql": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n"
+   }
+  },
+  {
+   "check": "the probe neither dropped nor reset anything",
+   "ok": true,
+   "seen": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n"
+  },
+  {
+   "check": "the upgrade added the sequence and nothing else",
+   "ok": true,
+   "seen": [
+    "S order_display_number_seq"
+   ]
+  },
+  {
+   "check": "columns, constraints and indexes are unchanged",
+   "ok": true
+  },
+  {
+   "check": "fresh and upgraded have the same shape",
+   "ok": true
+  },
+  {
+   "check": "control: a wrong sequence is recognised",
+   "ok": true
+  },
+  {
+   "check": "control: a real change is reported",
+   "ok": true,
+   "seen": "-- AlterTable\nALTER TABLE \"public\".\"orders\" ADD COLUMN     \"gate_probe\" TEXT;\n"
+  },
+  {
+   "check": "control: the shape hash sees it",
+   "ok": true
+  },
+  {
+   "check": "control: the catalog check notices a missing sequence",
+   "ok": true
+  }
+ ],
+ "runs": [
+  {
+   "label": "ten migrations",
+   "command": "prisma migrate deploy --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 0,
+   "ms": 2411,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n10 migrations found in prisma/migrations\n\nApplying migration `20261212183405_m1b_foundation_init`\nApplying migration `20261212184924_m1c_identity_rbac_sessions`\nApplying migration `20261213121000_m2a_restaurant_menu_tables_f03`\nApplying migration `20261213140000_m2b_sessions_guest_credentials_bill`\nApplying migration `20261213153000_m2a_ramanam_pricing_tagline_order`\nApplying migration `20261213190000_m2c_ordering_engine`\nApplying migration `20261214090000_m2d_service_requests`\nApplying migration `20261215000000_m2e_billing_revisions_payments_receipts`\nApplying migration `20261216000000_m2f_exceptions_and_adjustments`\nApplying migration `20261216120000_m2f_adjustment_bill_fk`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261212183405_m1b_foundation_init/\n    └─ migration.sql\n  └─ 20261212184924_m1c_identity_rbac_sessions/\n    └─ migration.sql\n  └─ 20261213121000_m2a_restaurant_menu_tables_f03/\n    └─ migration.sql\n  └─ 20261213140000_m2b_sessions_guest_credentials_bill/\n    └─ migration.sql\n  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/\n    └─ migration.sql\n  └─ 20261213190000_m2c_ordering_engine/\n    └─ migration.sql\n  └─ 20261214090000_m2d_service_requests/\n    └─ migration.sql\n  └─ 20261215000000_m2e_billing_revisions_payments_receipts/\n    └─ migration.sql\n  └─ 20261216000000_m2f_exceptions_and_adjustments/\n    └─ migration.sql\n  └─ 20261216120000_m2f_adjustment_bill_fk/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "control: a database at ten compared with schema.prisma",
+   "command": "prisma migrate diff --from-config-datasource --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 2,
+   "ms": 1499,
+   "stdout": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "status with one pending",
+   "command": "prisma migrate status --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 1,
+   "ms": 1463,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\nFollowing migration have not yet been applied:\n20261224130000_m3d_order_display_number\n\nTo apply migrations in development run prisma migrate dev.\nTo apply migrations in production run prisma migrate deploy.\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "upgrade ten to eleven",
+   "command": "prisma migrate deploy --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 0,
+   "ms": 1519,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "fresh replay of eleven",
+   "command": "prisma migrate deploy --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_fresh",
+   "exit": 0,
+   "ms": 2251,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_fresh\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261212183405_m1b_foundation_init`\nApplying migration `20261212184924_m1c_identity_rbac_sessions`\nApplying migration `20261213121000_m2a_restaurant_menu_tables_f03`\nApplying migration `20261213140000_m2b_sessions_guest_credentials_bill`\nApplying migration `20261213153000_m2a_ramanam_pricing_tagline_order`\nApplying migration `20261213190000_m2c_ordering_engine`\nApplying migration `20261214090000_m2d_service_requests`\nApplying migration `20261215000000_m2e_billing_revisions_payments_receipts`\nApplying migration `20261216000000_m2f_exceptions_and_adjustments`\nApplying migration `20261216120000_m2f_adjustment_bill_fk`\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261212183405_m1b_foundation_init/\n    └─ migration.sql\n  └─ 20261212184924_m1c_identity_rbac_sessions/\n    └─ migration.sql\n  └─ 20261213121000_m2a_restaurant_menu_tables_f03/\n    └─ migration.sql\n  └─ 20261213140000_m2b_sessions_guest_credentials_bill/\n    └─ migration.sql\n  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/\n    └─ migration.sql\n  └─ 20261213190000_m2c_ordering_engine/\n    └─ migration.sql\n  └─ 20261214090000_m2d_service_requests/\n    └─ migration.sql\n  └─ 20261215000000_m2e_billing_revisions_payments_receipts/\n    └─ migration.sql\n  └─ 20261216000000_m2f_exceptions_and_adjustments/\n    └─ migration.sql\n  └─ 20261216120000_m2f_adjustment_bill_fk/\n    └─ migration.sql\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "upgraded: status",
+   "command": "prisma migrate status --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 0,
+   "ms": 1415,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nDatabase schema is up to date!\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "upgraded: database to schema.prisma",
+   "command": "prisma migrate diff --from-config-datasource --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 2,
+   "ms": 1452,
+   "stdout": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "upgraded: migration history to database (shadow replay)",
+   "command": "prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 0,
+   "ms": 2228,
+   "stdout": "-- This is an empty migration.\n\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "fresh: status",
+   "command": "prisma migrate status --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_fresh",
+   "exit": 0,
+   "ms": 1407,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_fresh\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nDatabase schema is up to date!\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "fresh: database to schema.prisma",
+   "command": "prisma migrate diff --from-config-datasource --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_fresh",
+   "exit": 2,
+   "ms": 1462,
+   "stdout": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "fresh: migration history to database (shadow replay)",
+   "command": "prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_fresh",
+   "exit": 0,
+   "ms": 2297,
+   "stdout": "-- This is an empty migration.\n\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "what the next generated migration would contain",
+   "command": "prisma migrate diff --from-migrations=prisma/migrations --to-schema=prisma/schema.prisma --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 2,
+   "ms": 2188,
+   "stdout": "-- RenameForeignKey\nALTER TABLE \"payment_method_corrections\" RENAME CONSTRAINT \"payment_method_corrections_payment_id_bill_id_restaurant_id_fke\" TO \"payment_method_corrections_payment_id_bill_id_restaurant_i_fkey\";\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "migrate dev --create-only on the disposable database",
+   "command": "prisma migrate dev --create-only --name gate_probe --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 0,
+   "ms": 3422,
+   "stdout": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_gate_up\", schema \"public\" at \"127.0.0.1:63704\"\n\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  },
+  {
+   "label": "control: real drift",
+   "command": "prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_fresh",
+   "exit": 2,
+   "ms": 2296,
+   "stdout": "-- AlterTable\nALTER TABLE \"public\".\"orders\" ADD COLUMN     \"gate_probe\" TEXT;\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  },
+  {
+   "label": "control: sequence missing",
+   "command": "prisma migrate diff --from-migrations=prisma/migrations --to-config-datasource --exit-code --script --config prisma.gate.config.ts",
+   "target": "dineflow_verify_m3b_22045d51_gate_up",
+   "exit": 0,
+   "ms": 2439,
+   "stdout": "-- This is an empty migration.\n\n",
+   "stderr": "Loaded Prisma config from prisma.gate.config.ts.\n\n"
+  }
+ ]
+}

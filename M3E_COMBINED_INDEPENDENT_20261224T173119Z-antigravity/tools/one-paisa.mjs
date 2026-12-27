@@ -1,0 +1,2 @@
+// node one-paisa.mjs <+1|-1>  Negative control: one payment in this run's own T5 copy is changed by one paisa, or changed back.
+import { assertOwned, psql, state } from './lib.mjs'; assertOwned(); const by = process.argv[2] === '-1' ? -1 : 1; psql(`${state.db}_t5`, `UPDATE payments SET amount_minor = amount_minor + (${by});`, { write: true, purpose: `negative control: T5 payment ${by} paisa` }); console.log('T5 payment', by, psql(`${state.db}_t5`, 'SELECT sum(amount_minor) FROM payments;'));

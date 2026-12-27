@@ -1,0 +1,53 @@
+{
+ "workspace": "ws",
+ "database": "dineflow_verify_int_20261223t174950z_9afdbd89",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 46,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 2
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/legacy-first-order.int.test.ts",
+   "startedAt": "2026-12-23T17:50:33.322Z",
+   "seconds": 46,
+   "exit": 0,
+   "passed": 20,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/sessions/tests/guest-claim.int.test.ts",
+   "startedAt": "2026-12-23T17:51:19.409Z",
+   "seconds": 96,
+   "exit": 1,
+   "passed": 26,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-03: only the visit the page shows, and only while it is open refuses during checkout, after closing, before opening and for the previous party",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-04: forged and incomplete requests refuses them all and writes nothing",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    }
+   ],
+   "timeouts": 2
+  }
+ ]
+}

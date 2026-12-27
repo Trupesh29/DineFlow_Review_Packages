@@ -1,0 +1,30 @@
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.7552ms)
+  ✔ missing OpenSSL everywhere throws (0.4495ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.401ms)
+  ✔ OpenSSL major version below 3 throws (0.3703ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.2877ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.2288ms)
+  ✔ version parser (0.7846ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (3.9499ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (213.8361ms)
+  ✔ the private key never appears in provenance (133.6441ms)
+  ✔ wrong SAN is rejected (111.9673ms)
+  ✔ missing localhost SAN is rejected (133.4888ms)
+  ✔ key mismatch is rejected (254.3187ms)
+  ✔ validity longer than 24h is rejected (105.9878ms)
+  ✔ RSA key below 2048 bits is rejected (105.1387ms)
+  ✔ expired (not currently valid) certificate is rejected (113.9214ms)
+  ✔ pin mismatch is rejected (272.2314ms)
+  ✔ a corrupted certificate is rejected (136.7107ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.9873ms)
+✔ M1 offline TLS: generation and independent validation (1582.846ms)
+ℹ tests 18
+ℹ suites 2
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1771.9691

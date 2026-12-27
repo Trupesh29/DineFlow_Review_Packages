@@ -1,0 +1,43 @@
+[
+ {
+  "name": "cursor without the id",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "tion) with 50 settled bills, going through the pages shows each exactly once, newest first | AssertionError: expected [ …(40) ] to deeply equal [ …(50) ]",
+   "tion) with 51 settled bills, going through the pages shows each exactly once, newest first | AssertionError: expected [ …(50) ] to deeply equal [ …(51) ]",
+   "ion) with 123 settled bills, going through the pages shows each exactly once, newest first | AssertionError: expected [ …(122) ] to deeply equal [ …(123) ]",
+   "someone goes through the pages is at the front after the next reload, and no other is lost | AssertionError: expected false to be true // Object.is equality",
+   "ration) more than 200 open bills: the first answer says so, and the next page has the rest | AssertionError: expected [ 200, 4 ] to deeply equal [ 200, 5 ]"
+  ],
+  "restored": true
+ },
+ {
+  "name": "summary only over the own page",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "e money at the top covers every bill and payment on every page of both views, to the paisa | AssertionError: ?view=active: expected { outstandingCount: 4, …(3) } to deeply equal { outstandingCount: 4, …(3) }"
+  ],
+  "restored": true
+ },
+ {
+  "name": "older pages silently get less",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "s complete up to 50 settled bills; above that it asks for a reload instead of showing less | AssertionError: expected [ 200, undefined ] to deeply equal [ 409, 'PAGE_RELOAD_REQUIRED' ]",
+   "ration) more than 200 open bills: the first answer says so, and the next page has the rest | AssertionError: expected [ 200, undefined ] to deeply equal [ 409, 'PAGE_RELOAD_REQUIRED' ]"
+  ],
+  "restored": true
+ },
+ {
+  "name": "bills of every restaurant",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "bills of the own restaurant, whatever cursor is sent, and only to those who may see bills | AssertionError: expected { bills: [ { …(31) }, …(49) ], …(2) } to match object { bills: [], nextCursor: null, …(1) }"
+  ],
+  "restored": true
+ }
+]

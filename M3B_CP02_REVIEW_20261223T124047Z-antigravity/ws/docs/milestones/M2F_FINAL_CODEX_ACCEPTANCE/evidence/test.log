@@ -1,0 +1,23 @@
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/guest test$ vitest run
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/operations test$ vitest run
+apps/api test:  RUN  v5.1.2 F:/DineFlow/apps/api
+apps/guest test:  RUN  v5.1.2 F:/DineFlow/apps/guest
+apps/operations test:  RUN  v5.1.2 F:/DineFlow/apps/operations
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  23:13:34
+apps/guest test:    Duration  6.58s (import 50%, environment 43%, transform 4%, tests 2%)
+apps/guest test: Done
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  23:13:34
+apps/api test:    Duration  7.01s (import 83%, tests 10%, transform 6%, worker 1%)
+apps/api test: Done
+apps/operations test:  Test Files  1 passed (1)
+apps/operations test:       Tests  1 passed (1)
+apps/operations test:    Start at  23:13:34
+apps/operations test:    Duration  7.01s (import 55%, environment 37%, transform 7%, tests 2%)
+apps/operations test: Done

@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\menu-live.spec.ts:48:1 › @price MF-18: a new price shows on the phone and in the staff order by itself, is accepted by hand, and changes nothing that was ordered (9.5s)
+
+
+  1) tests\e2e\m3f\menu-live.spec.ts:48:1 › @price MF-18: a new price shows on the phone and in the staff order by itself, is accepted by hand, and changes nothing that was ordered 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Rasam, note: less salt: ₹160 → ₹187')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Rasam, note: less salt: ₹160 → ₹187') with timeout 5000ms
+      - waiting for getByText('Rasam, note: less salt: ₹160 → ₹187')
+
+
+      69 |   staff.on('load', () => (loads.staff += 1));
+      70 |   await setPrice(owner, 187);
+    > 71 |   await expect(staff.getByText('Rasam, note: less salt: ₹160 → ₹187')).toBeVisible();
+         |                                                                        ^
+      72 |   await expect(staff.getByText('Food subtotal: ₹320 → ₹374')).toBeVisible();
+      73 |   await expect(confirm(staff)).toBeDisabled();
+      74 |   await expect(guest.getByText(/Menu pricing changed since you added items/)).toBeVisible();
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\menu-live.spec.ts:71:72
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP16_20261224T185033Z-claude\evidence\menu-live-red\price\artifacts\m3f-menu-live--price-MF-18-9dda4-es-nothing-that-was-ordered\error-context.md
+
+  1 failed
+    tests\e2e\m3f\menu-live.spec.ts:48:1 › @price MF-18: a new price shows on the phone and in the staff order by itself, is accepted by hand, and changes nothing that was ordered 

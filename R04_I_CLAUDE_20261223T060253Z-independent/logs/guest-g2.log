@@ -1,0 +1,17 @@
+PASS [lostTurnover] the next visit is not blocked or shown the previous one :: {"closed":200,"noBar":true,"next":{"orders":1,"lines":1,"qty":1,"tasks":0,"billQty":0,"subtotal":0,"audit":1,"outbox":1}}
+PASS [pos] a re-entered, larger order is blocked until the earlier one is checked :: {"orders":1,"lines":1,"qty":1,"tasks":1,"billQty":1,"subtotal":13000,"audit":0,"outbox":0}
+PASS [pos] two Dosas billed once each, subtotal 26000 :: {"orders":2,"lines":2,"qty":2,"tasks":2,"billQty":2,"subtotal":26000,"audit":0,"outbox":0}
+PASS [duplicates] three concurrent water requests create one :: {"statuses":[201,409,409],"count":"1"}
+PASS [duplicates] replayed request key returns the same request :: {"a":201,"b":201}
+PASS [duplicates] concurrent submissions with one key create one order :: {"before":1,"after":2}
+PASS [duplicates] both concurrent submissions get the same created order :: {"statuses":[201,201]}
+PASS [expiry] reload after the cookie expired clears the cart :: {"status":401}
+PASS [revocation] live revocation clears the cart :: {"status":200}
+PASS [revocation] no private orders remain on screen
+PASS [revocation] cart stays empty after reload
+PASS [revocation] old credential is refused by the server :: {"status":401}
+PASS [reconnect] still shows the old state while disconnected :: {"ack":201}
+PASS [reconnect] reconnect brings the acknowledged state
+PASS [legacy] a previous-release cart is dropped without a credential :: {"lines":0}
+PASS [legacy] a new first-visit cart survives the same answer :: {"lines":1}
+{"label":"g2","failed":0}

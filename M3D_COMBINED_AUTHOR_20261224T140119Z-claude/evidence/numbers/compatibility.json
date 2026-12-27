@@ -1,0 +1,168 @@
+[
+ {
+  "check": "new version: guest, POS and acceptance; the first two numbers",
+  "ok": true,
+  "seen": {
+   "statuses": [
+    201,
+    201,
+    200
+   ],
+   "numbers": [
+    "ORD-000001",
+    "ORD-000002"
+   ]
+  }
+ },
+ {
+  "check": "M3C build: reads the new numbers",
+  "ok": true,
+  "seen": {
+   "guest": [
+    "ORD-000001",
+    "ORD-000002"
+   ],
+   "staff": [
+    "ORD-000001",
+    "ORD-000002"
+   ]
+  }
+ },
+ {
+  "check": "M3C build: still takes guest and POS orders and accepts, with its own numbers",
+  "ok": true,
+  "seen": {
+   "before": {
+    "guest": [
+     "ORD-000001",
+     "ORD-000002"
+    ],
+    "staff": [
+     "ORD-000001",
+     "ORD-000002"
+    ]
+   },
+   "statuses": [
+    201,
+    201,
+    200
+   ],
+   "numbers": [
+    "ORD-140627-108",
+    "ORD-140627-673"
+   ],
+   "after": {
+    "guest": [
+     "ORD-000001",
+     "ORD-000002",
+     "ORD-140627-108",
+     "ORD-140627-673"
+    ],
+    "staff": [
+     "ORD-000001",
+     "ORD-000002",
+     "ORD-140627-108",
+     "ORD-140627-673"
+    ]
+   },
+   "kitchen": 404,
+   "bill": 404
+  }
+ },
+ {
+  "check": "M3C build: lists all four",
+  "ok": true,
+  "seen": {
+   "guest": [
+    "ORD-000001",
+    "ORD-000002",
+    "ORD-140627-108",
+    "ORD-140627-673"
+   ],
+   "staff": [
+    "ORD-000001",
+    "ORD-000002",
+    "ORD-140627-108",
+    "ORD-140627-673"
+   ]
+  }
+ },
+ {
+  "check": "M3C build does not touch the sequence",
+  "ok": true,
+  "seen": "2"
+ },
+ {
+  "check": "new version again: goes on at 3, nothing reused, all six listed",
+  "ok": true,
+  "seen": {
+   "statuses": [
+    201,
+    201,
+    200
+   ],
+   "numbers": [
+    "ORD-000003",
+    "ORD-000004"
+   ],
+   "list": {
+    "guest": [
+     "ORD-000001",
+     "ORD-000002",
+     "ORD-000003",
+     "ORD-000004",
+     "ORD-140627-108",
+     "ORD-140627-673"
+    ],
+    "staff": [
+     "ORD-000001",
+     "ORD-000002",
+     "ORD-000003",
+     "ORD-000004",
+     "ORD-140627-108",
+     "ORD-140627-673"
+    ]
+   }
+  }
+ },
+ {
+  "check": "six different numbers; twelve charges of the right amount",
+  "ok": true,
+  "seen": "6|6|100800"
+ },
+ {
+  "check": "a role without the right to the sequence: 503 for both, nothing stored, nothing told",
+  "ok": true,
+  "seen": {
+   "denied": [
+    [
+     503,
+     "ORDER_NUMBER_UNAVAILABLE",
+     false
+    ],
+    [
+     503,
+     "ORDER_NUMBER_UNAVAILABLE",
+     false
+    ]
+   ],
+   "was": "6|6|6|6|11|10",
+   "now": "6|6|6|6|11|10"
+  }
+ },
+ {
+  "check": "with USAGE it works, and needs no other right",
+  "ok": true,
+  "seen": {
+   "statuses": [
+    201,
+    201,
+    200
+   ],
+   "numbers": [
+    "ORD-000005",
+    "ORD-000006"
+   ]
+  }
+ }
+]

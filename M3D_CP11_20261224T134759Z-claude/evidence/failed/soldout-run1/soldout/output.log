@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3d\guest-visit.spec.ts:301:1 › @soldout a cook takes a dish of their own station off the menu: phones, waiter and owner see it, orders under way go on (3.1s)
+
+
+  1) tests\e2e\m3d\guest-visit.spec.ts:301:1 › @soldout a cook takes a dish of their own station off the menu: phones, waiter and owner see it, orders under way go on 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('ACCEPTED')
+    Expected: visible
+    Error: strict mode violation: getByText('ACCEPTED') resolved to 2 elements:
+        1) <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">…</span> aka getByText('ACCEPTED', { exact: true })
+        2) <span>Accepted food subtotal</span> aka getByText('Accepted food subtotal')
+
+    Call log:
+      - Expect "toBeVisible" getByText('ACCEPTED') with timeout 5000ms
+      - waiting for getByText('ACCEPTED')
+
+
+      315 |   await waiter.getByRole('button', { name: /^Orders\b/ }).first().click();
+      316 |   await waiter.getByRole('button', { name: 'Accept order', exact: true }).click();
+    > 317 |   await expect(guest.getByText('ACCEPTED')).toBeVisible();
+          |                                             ^
+      318 |   await guest.getByRole('button', { name: /^Menu/ }).first().click();
+      319 |   await add(guest, 'Plain Dosa'); // the next round, still in the cart
+      320 |
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:317:45
+
+    Error Context: F:\DineFlow-Review-Packages\M3D_CP11_20261224T134759Z-claude\evidence\guest-visit-green\soldout\artifacts\m3d-guest-visit--soldout-a-edc5a-e-it-orders-under-way-go-on\error-context.md
+
+  1 failed
+    tests\e2e\m3d\guest-visit.spec.ts:301:1 › @soldout a cook takes a dish of their own station off the menu: phones, waiter and owner see it, orders under way go on 

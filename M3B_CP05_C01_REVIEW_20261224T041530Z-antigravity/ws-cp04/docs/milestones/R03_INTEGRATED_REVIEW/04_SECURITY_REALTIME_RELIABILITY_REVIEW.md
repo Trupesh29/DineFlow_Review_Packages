@@ -1,0 +1,12 @@
+# Security, Realtime and Reliability Review
+
+> **Continuation update.** Actual browser sign-in succeeded for waiter, kitchen, owner, manager, and cashier on the disposable stack. Waiter direct navigation to kitchen/owner was denied; manager configuration was explicitly denied for missing `admin:manage`. Guest status updates and T1/T2 separation were observed during the connected restaurant workflow. These checks do not close the remaining manual expiry, recovery, race, or restart cases listed below.
+
+- Existing accepted G03–G05 and M2D suites provide connected guest/staff authorization, provisional vs approved isolation, replacement/revocation, station scoping, real Socket.IO clients, outbox positive controls and post-revocation queued-delivery assertions. The R03 integration run passed 36/36 on `dineflow_verify_int_20261214t114007z_6a3b541f`; these are API/integration checks, not a complete manual role attack walkthrough.
+- The gateway recurring poll invokes `pruneExpiredSockets()` (SOURCE INSPECTION). M2D connected expiry tests advance time deterministically (API/INTEGRATION EXECUTION in accepted suite), not 8 hours of wall-clock operation.
+- Account disablement/revocation is exercised by directly updating the test user and calling `revokeUserSessions`; no current owner staff-disable UI/API route was found in the operations module. This is not treated as an access bypass: HTTP/socket authorization checks current identity/session, and the repo does not expose an admin disable workflow in current route inventory.
+- Harness ownership safety: sandboxed invocation initially could not connect to Docker; authorized rerun passed 11/11, including live PostgreSQL forged-context probe. The R03 M2 browser and M2D runner each used unique owned DBs and report cleanup success.
+- Test reliability concern R03-F002: one complete integration run had timeouts, residue and an extra outbox retry under a slow run; subsequent clean complete suite passed 36/36. Preserve variance; do not claim all load conditions are stable.
+- Not independently exercised in R03: manual expired-session browser flow, staff role/permission changes over connected sockets, network restart/recovery, long-duration poll behavior, and browser-level cross-role direct-API probes. Existing source/tests support several but do not substitute for those walkthroughs.
+
+The fresh 36/36 integration run did not reproduce the earlier slow-run failure. Keep R03-F002 intermittent, not closed; see [10_CONTINUATION_RESULTS.md](10_CONTINUATION_RESULTS.md).

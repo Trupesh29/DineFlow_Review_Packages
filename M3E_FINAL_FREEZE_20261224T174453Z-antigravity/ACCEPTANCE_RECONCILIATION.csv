@@ -1,0 +1,13 @@
+requirement_id,status,classification,evidence_source,notes
+M3-POS-01,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: posCarts.test.ts 24/24, visitCarts 18/18, pos-carts.spec.ts 6/6","One cart per restaurant+staff+visit"
+M3-POS-02,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: pos-carts.spec.ts @turnover/@closing/@unknown, draftVisit 19/19","Explicit visit; closed/checkout read-only; OD-E1/OD-E3 switch assertion reconciled"
+M3-POS-03,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: pos-carts.spec.ts @late, posCarts.test.ts, lostAnswer 7/7","Response settles only its own order/lineIds"
+M3-POS-04,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: pos-notes.spec.ts @price/@keys/@reason, notes 21/21","Explicit price acceptance; keyboard/a11y; CP14-F-01 deferred"
+M3-POS-05,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: pos-orders.int.test.ts 21/21, idempotency 3/3, reconciliation 6/6","Server enforces role/tenant/CSRF/price/visit/race"
+M3-POS-07,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: pos-tabs.spec.ts 7/7 on http://192.168.56.1","Strict IndexedDB + dual TURN + 128-bit random ID; 20 simultaneous rounds"
+M3-NOTE-02,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity: pos-notes.spec.ts @kitchen, guest-notes 9/9, pos-orders privacy","Exact OD-E5 notice; 240/241; zero guest/cashier leakage"
+CROSS-VERSION-M3C-M3D-M3E,PASS,AUTHOR_VERIFIED,"M3E_COMBINED_AUTHOR_20261224T165922Z-claude/evidence/across/across-versions.json 30/30 + FRESH @old","Empty instructions omitted; pre-M3E record honored"
+FULL-API-INTEGRATION,PASS,AUTHOR_VERIFIED,"M3E_COMBINED_AUTHOR_20261224T165922Z-claude/evidence/essential-logs/integration.json 286/286 (23 files)","Focused 39/39 independently rerun"
+M3B-GATE,PASS,AUTHOR_VERIFIED,"M3E_COMBINED_AUTHOR_20261224T165922Z-claude/evidence/essential-logs/gate-console.log 557/557","All 31 gate requirements proven"
+FINANCIAL-T1-T8,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity/evidence/essential-logs/financial.json 8/8","8/8 equal CP03 & CP04; 256726 paise; 9 receipts"
+FINANCIAL-ORACLE-CONTROL,PASS,FRESH_INDEPENDENT,"M3E_COMBINED_INDEPENDENT_20261224T173119Z-antigravity/evidence/essential-logs/oracle.json & oracle-one-paisa.json","Clean EXACT; +1 paisa T5 DIFFERS"

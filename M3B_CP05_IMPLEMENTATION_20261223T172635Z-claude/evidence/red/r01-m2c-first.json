@@ -1,0 +1,93 @@
+{
+ "workspace": "b5",
+ "database": "dineflow_verify_int_20261223t172930z_b99fbe26",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 48,
+  "failed": 10,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/m2c.int.test.ts",
+   "startedAt": "2026-12-23T17:29:33.262Z",
+   "seconds": 9,
+   "exit": 0,
+   "passed": 5,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "startedAt": "2026-12-23T17:29:41.842Z",
+   "seconds": 16,
+   "exit": 1,
+   "passed": 43,
+   "failed": 10,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone phone released staff accept it, once",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone phone expired staff accept it, once",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone phone expired, already noticed staff accept it, once",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-S05: release against submission submission first: the order stays and can be decided",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order acceptance decided in time: a sweep that saw it waiting announces nothing",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order the deadline while acceptance waits for the visit one millisecond before is in time",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order the deadline while acceptance waits for the order one millisecond before is in time",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order the deadline while acceptance waits for the menu one millisecond before is in time",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order the deadline while acceptance waits for the bill one millisecond before is in time",
+     "message": "AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }",
+     "diff": []
+    },
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) D-H: withdrawal belongs to the visit but not one that staff accepted",
+     "message": "AssertionError: expected [ 500, undefined ] to deeply equal [ 201, 'PENDING' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

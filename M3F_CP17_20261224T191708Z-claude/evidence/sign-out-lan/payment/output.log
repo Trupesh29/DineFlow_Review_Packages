@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\sign-out.spec.ts:188:1 › @payment MF-29: signing out while a payment is on its way: it is stored once, or not at all, and the bill says which (9.1s)
+
+
+  1) tests\e2e\m3f\sign-out.spec.ts:188:1 › @payment MF-29: signing out while a payment is on its way: it is stored once, or not at all, and the bill says which 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1
+    Received:    0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       at m3f\support.ts:61
+
+      59 |   });
+      60 |   return {
+    > 61 |     arrived: (n = 1) => expect.poll(() => held.length).toBeGreaterThanOrEqual(n),
+         |                                                        ^
+      62 |     count: () => held.length,
+      63 |     /** What the held answers say. */
+      64 |     texts,
+        at Object.arrived (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\support.ts:61:56)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\sign-out.spec.ts:213:19
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP17_20261224T191708Z-claude\evidence\sign-out-lan\payment\artifacts\m3f-sign-out--payment-MF-2-87bab-all-and-the-bill-says-which\error-context.md
+
+  1 failed
+    tests\e2e\m3f\sign-out.spec.ts:188:1 › @payment MF-29: signing out while a payment is on its way: it is stored once, or not at all, and the bill says which 

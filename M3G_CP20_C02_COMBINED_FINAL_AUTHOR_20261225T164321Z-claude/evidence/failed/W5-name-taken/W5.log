@@ -1,0 +1,15 @@
+file:///F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools/lib.mjs:14
+  if (r.status !== 0 && !o.allowFail) throw new Error(`${purpose}: exit ${r.status} ${redact(r.stderr ?? r.error)}`.slice(0, 1500)); return r; }
+                                            ^
+
+Error: clone w5: exit 3 ERROR:  database "dineflow_verify_m3b_c5dee894_w5" already exists
+
+    at run (file:///F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools/lib.mjs:14:45)
+    at psql (file:///F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools/lib.mjs:15:42)
+    at makeClone (file:///F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools/runtime.mjs:6:54)
+    at open (file:///F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools/load/world.mjs:6:99)
+    at file:///F:/DineFlow-Review-Packages/M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude/tools/load/run.mjs:10:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v24.13.1
+watchdog {"status":"ENDED","exit":1,"signal":null,"seconds":1,"minBytes":3457134592,"minGiB":3.22,"readings":3,"longestGapMs":263,"leftBehind":[]}

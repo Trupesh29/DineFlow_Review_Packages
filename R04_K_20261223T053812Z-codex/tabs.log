@@ -1,0 +1,5 @@
+PASS [tabs] second tab cannot send a changed cart while the first is sending :: [{"state":"PENDING","kind":"ADDITIONAL","sessionId":"9d9e59d9-f8a5-40f9-b3f2-e12ea2a5c418","key":"1dc8aec0-569d-42b6-95a2-8a8e19469507","bootstrapCsrf":null,"payload":"[{\"menuItemId\":\"e36700f8-92cd-4060-a957-b59bd9f9e02f\",\"variantId\":null,\"modifierOptionIds\":[],\"quantity\":1,\"instructions\":null,\"expectedPricingVersion\":1}]","lines":[{"lineKey":"e36700f8-92cd-4060-a957-b59bd9f9e02f::BASE::::","name":"Plain Dosa","quantity":1}]}]
+PASS [tabs] second tab cannot settle an order that is still being sent :: {"busy":true}
+PASS [tabs] both tabs end with one extra order and only the unsent Dosa :: {"c":{"orders":2,"lines":2,"qty":2,"tasks":1,"billQty":1,"subtotal":13000,"audit":2,"outbox":2},"cart":"1"}
+PASS [tabs] simultaneous submits create exactly one order :: {"orders":3,"lines":3,"qty":3,"tasks":1,"billQty":1,"subtotal":13000,"audit":3,"outbox":3}
+{"label":"independent-tabs","failed":0}

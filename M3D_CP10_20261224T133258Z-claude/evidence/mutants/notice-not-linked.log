@@ -1,0 +1,32 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/dw/apps/guest
+
+ ❯ src/features/orders/GuestNotes.test.tsx (5 tests | 1 failed) 704ms
+   ❯ M3D CP10 notes on the phone (5)
+     × M3-NOTE-05: the field says that a note is no allergy guarantee, also to a screen reader, and is limited to 240 162ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  19:10:50
+   Duration  2.81s (import 36%, environment 31%, tests 27%, transform 6%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/orders/GuestNotes.test.tsx > M3D CP10 notes on the phone > M3-NOTE-05: the field says that a note is no allergy guarantee, also to a screen reader, and is limited to 240
+Error: expect(element).toHaveAccessibleDescription()
+
+Expected element to have accessible description:
+  /A note is a request to the kitchen, not an allergy guarantee/
+Received:
+
+ ❯ src/features/orders/GuestNotes.test.tsx:57:19
+     55|     renderGuest();
+     56|     const field = await write('no nuts');
+     57|     expect(field).toHaveAccessibleDescription(NOTICE);
+       |                   ^
+     58|     expect(field).toHaveAttribute('maxlength', '240');
+     59|     expect(within(screen.getByRole('dialog')).getByText(NOTICE)).toBeV…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

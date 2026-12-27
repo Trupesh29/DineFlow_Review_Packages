@@ -1,0 +1,7 @@
+# Resource safety and freeze boundary
+
+The final pre/post comparison is `evidence/final-resource-comparison.json`, with raw inventories in `evidence/pre-inventory.json` and `evidence/final-inventory.json`. Three PostgreSQL servers have identical database lists and protected table fingerprints before and after verification. That includes persistent `dineflow_dev`, `dineflow_ramanam`, `dineflow_test`, and `dineflow_m1a_spike`; no protected row fingerprints changed. Docker container identities, volumes and networks match. No verification listeners remain on the checked ports. All test and browser manifests report ownership-aware cleanup with `ok: true`.
+
+`evidence/historical-file-hashes.json` records the 120 initially untracked historical/user files, including `Ramanam_Menu.pdf` and earlier audit screenshots. The final comparator reports zero missing or changed files. Six earlier verified tag objects were unchanged. The older pre-existing disposable databases and unrelated Docker resources remain untouched. No global cleanup or destructive restoration was performed.
+
+The local `m2f-verified` annotated tag targets the exact tested source SHA `90210fbeebe683865931c1b26960edf82fb1b00c`. This package and the README status update are documentation-only changes committed after the source verification. No hosted CI was run, no remote push was made, and no M2G code or planning was started.

@@ -1,0 +1,25 @@
+[
+ {
+  "name": "MF-23-epoch-check-dropped",
+  "file": "apps/guest/src/lib/guestPrivacy.ts",
+  "cwd": "apps/guest",
+  "unit": [
+   "src"
+  ],
+  "expect": "",
+  "edits": [
+   [
+    "    if (getGuestPrivacyEpoch() !== startEpoch) {\n      queueMicrotask(() => removePrivateGuestQueries(qc));\n      return options.onStale();\n    }\n",
+    ""
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "does not put the CSRF token back after revocation 245ms",
+   "src/features/guest-access/pages/GuestCartPrivacy.test.tsx > a late answer cannot restore a revoked credential > does not put the CSRF token back after revocation"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

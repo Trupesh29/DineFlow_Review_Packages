@@ -1,0 +1,100 @@
+{
+ "capturedAt": "2026-12-23T15:22:43.844Z",
+ "priority1": {
+  "bootA": 200,
+  "initA": {
+   "status": 201,
+   "orderStatus": "PENDING",
+   "credStatus": "PROVISIONAL"
+  },
+  "provisionalChecks": {
+   "getOrders": {
+    "status": 200,
+    "count": 1
+   },
+   "postOrder": {
+    "status": 403,
+    "code": "GUEST_APPROVAL_REQUIRED"
+   },
+   "getBill": {
+    "status": 403,
+    "code": "GUEST_APPROVAL_REQUIRED"
+   },
+   "postService": {
+    "status": 403,
+    "code": "GUEST_APPROVAL_REQUIRED"
+   }
+  },
+  "claimB": {
+   "status": 200
+  },
+  "acceptWithoutVerify": {
+   "status": 409,
+   "code": "GUEST_VERIFICATION_REQUIRED"
+  },
+  "acceptWithVerify": {
+   "status": 409,
+   "code": "APPROVED_CREDENTIAL_EXISTS"
+  },
+  "kitchenTasksBeforeReject": 0,
+  "rejectA": {
+   "status": 200,
+   "decisionStatus": "REJECTED"
+  },
+  "bSessionAfterReject": {
+   "status": 200,
+   "credStatus": "APPROVED"
+  },
+  "bOrder": {
+   "status": 201,
+   "decisionStatus": "PENDING"
+  },
+  "legacyWhileClaimed": {
+   "status": 409,
+   "code": "CLAIM_REQUIRED"
+  }
+ },
+ "challenge4": {
+  "approvedView": {
+   "requiresReplacement": true,
+   "claimStatus": 409,
+   "claimCode": "TABLE_ALREADY_CLAIMED",
+   "claimMessage": "Another device is already ordering for this table. Please ask your waiter."
+  },
+  "expiredView": {
+   "requiresReplacement": true,
+   "claimStatus": 409,
+   "claimCode": "TABLE_ALREADY_CLAIMED",
+   "claimMessage": "Another device is already ordering for this table. Please ask your waiter."
+  },
+  "legacyWhileExpired": {
+   "status": 409,
+   "code": "CLAIM_REQUIRED"
+  },
+  "revokedView": {
+   "requiresReplacement": false,
+   "claimStatus": 200,
+   "claimCode": null,
+   "claimMessage": null
+  },
+  "approvedMatchesExpiredExactly": true
+ },
+ "challenge3": {
+  "note": "revokedHolder has own.bootstrapId matching a REVOKED row in guest_credentials; expected 409 (bypassing 10/min table limiter) instead of 429 after 10, still bounded by 40/min IP limiter",
+  "revokedHolder12Responses": [
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID",
+   "403:CSRF_INVALID"
+  ],
+  "all409TableAlreadyClaimed": false
+ }
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "name": "MF-33-release-told-to-phones-named-right",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-revoked-sync"
+  ],
+  "expect": "waiter, cashier, manager and owner",
+  "edits": [
+   [
+    "    if (ev.eventType === 'guest.revoked') {\n      // Staff screens only. The phone itself is told and cut off directly, and no other phone has any business knowing.\n      rooms.push(\n",
+    "    if (ev.eventType === 'guest.revoked') {\n      if (sessionId) rooms.push(`guest:session:${sessionId}`);\n      rooms.push(\n"
+   ]
+  ]
+ },
+ {
+  "name": "MF-32-told-to-both-stations",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "M3-S17",
+  "edits": [
+   [
+    "      if (stationId) rooms.push(`station:${stationId}`);\n",
+    "      if (stationId) rooms.push(`restaurant:${ev.restaurantId}:staff`);\n"
+   ]
+  ]
+ }
+]

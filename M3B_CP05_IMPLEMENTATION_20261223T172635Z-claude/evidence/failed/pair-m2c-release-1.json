@@ -1,0 +1,48 @@
+{
+ "workspace": "fin",
+ "database": "dineflow_verify_int_20261223t182637z_b18800f5",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 57,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/m2c.int.test.ts",
+   "startedAt": "2026-12-23T18:26:40.215Z",
+   "seconds": 7,
+   "exit": 0,
+   "passed": 5,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "startedAt": "2026-12-23T18:26:47.169Z",
+   "seconds": 15,
+   "exit": 1,
+   "passed": 52,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP04 release and waiting orders (PostgreSQL integration) M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order the deadline while acceptance waits for the bill one millisecond before is in time",
+     "message": "AssertionError: expected [ 500, undefined ] to deeply equal [ 201, 'PENDING' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

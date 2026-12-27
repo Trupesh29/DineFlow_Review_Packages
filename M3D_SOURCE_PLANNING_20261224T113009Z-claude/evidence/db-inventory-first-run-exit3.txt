@@ -1,0 +1,14 @@
+dineflow_ramanam read_only=on server=17.12 isolation=read committed
+dineflow_ramanam orders_total 0
+dineflow_ramanam restaurants 1
+dineflow_ramanam sequences 0 named order_display_number_seq 0
+dineflow_ramanam migrations finished 10 of 10 last 20261216120000_m2f_adjustment_bill_fk
+dineflow_ramanam role super=true owns_orders=true
+dineflow_dev read_only=on server=17.12 isolation=read committed
+ERROR:  relation "orders" does not exist
+LINE 1: ...| ' longest ' || max(length(display_number)) FROM orders GRO...
+                                                             ^
+dineflow_test read_only=on server=17.12 isolation=read committed
+ERROR:  relation "orders" does not exist
+LINE 1: ...| ' longest ' || max(length(display_number)) FROM orders GRO...
+                                                             ^

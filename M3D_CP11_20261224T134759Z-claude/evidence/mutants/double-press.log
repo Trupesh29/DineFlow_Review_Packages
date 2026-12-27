@@ -1,0 +1,27 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/dw/apps/operations
+
+ ❯ src/features/kitchen-menu/StationDishesPanel.test.tsx (8 tests | 1 failed) 588ms
+   ❯ sold-out control (8)
+     × sends a press only once even before the screen has caught up 66ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  19:27:41
+   Duration  2.38s (environment 38%, import 31%, tests 27%, transform 4%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/kitchen-menu/StationDishesPanel.test.tsx > sold-out control > sends a press only once even before the screen has caught up
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ src/features/kitchen-menu/StationDishesPanel.test.tsx:91:48
+     89|     });
+     90|     await waitFor(() => expect(button).toBeDisabled());
+     91|     expect(api.setKitchenMenuItemAvailability).toHaveBeenCalledTimes(1…
+       |                                                ^
+     92|   });
+     93|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

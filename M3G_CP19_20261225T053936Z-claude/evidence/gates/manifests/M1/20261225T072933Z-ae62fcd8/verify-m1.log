@@ -1,0 +1,13 @@
+[2026-12-25T07:29:33.283Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-25T07:29:33.283Z] $ node --test scripts/verification/harness-safety.test.mjs scripts/verification/m1-tls.test.mjs
+[2026-12-25T07:29:58.512Z] $ pnpm --filter @dineflow/contracts build
+[2026-12-25T07:30:00.044Z] $ pnpm --filter @dineflow/api-client build
+[2026-12-25T07:30:01.306Z] $ pnpm --filter @dineflow/ui build
+[2026-12-25T07:30:02.739Z] $ pnpm --filter @dineflow/api prisma:generate
+[2026-12-25T07:30:05.108Z] $ pnpm typecheck
+[2026-12-25T07:30:15.806Z] $ pnpm lint
+[2026-12-25T07:30:30.130Z] $ pnpm build
+[2026-12-25T07:30:50.598Z] $ pnpm test
+[2026-12-25T07:31:14.514Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s3_20261225t072933z_ae62fcd8 -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T07:31:14.614Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+[2026-12-25T07:31:17.814Z] $ pnpm test:int

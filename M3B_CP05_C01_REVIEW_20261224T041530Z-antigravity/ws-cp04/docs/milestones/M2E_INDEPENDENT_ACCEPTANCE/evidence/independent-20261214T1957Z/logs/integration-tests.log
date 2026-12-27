@@ -1,0 +1,522 @@
+$ pnpm --filter @dineflow/api test:int
+$ node ../../scripts/verification/run-int-tests.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261214t200522z_d7c583f9", schema "public" at "127.0.0.1:5435"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:15172) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"623d52a8-8582-47f6-977f-df27d50ef755","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":867}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"0b76a97f-e494-40d1-b39a-d52af7732852","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":506}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"83cc7e4e-1693-40b8-8bfa-394b84555b2f","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":471}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"abc6de64-72ef-40ee-8037-4a5533a3b5ab","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":453}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"43fbb518-0570-4dec-b2c2-7c2fc66755e1","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":436}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"7ea49271-7e74-4b0e-88ca-8605c2fd9db8","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":579}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"a717ddef-ce9c-47cb-9f9d-ed09414df80d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":755}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"34fc03d7-240b-4f9a-8a8b-fd5228a3c9a3","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":221}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"56693424-1961-41a0-86e0-a80a6dd59a26","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":2082}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"f54aa300-ff11-4e45-a4d0-be216347b3d9","method":"POST","path":"/api/v1/staff/orders/9a63c14f-2ec0-4ea2-a28d-440fd27d6a42/accept","statusCode":200,"durationMs":3031}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"41b681da-624b-401f-93bb-0ff815a7d5b5","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":598}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"ce417270-173e-4af7-8db4-2d12a914ede1","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1285}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"e1c2b584-c592-4cc3-a7fb-0b9fe34f69aa","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":130}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"25a7fc87-e3cf-4be4-a200-18a9b5909d1e","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":2049}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"4791781e-240a-4163-b024-58aa2e75decc","method":"POST","path":"/api/v1/staff/orders/4c447f5b-0b13-4249-8867-8271dac238dd/accept","statusCode":200,"durationMs":3053}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b09c2681-28bb-4f2e-aace-e0a9e0bf9f9f","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":551}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"e8830662-f64a-4593-b332-f4c0918672ce","method":"POST","path":"/api/v1/staff/sessions/1b4e280c-62bd-4f12-a441-e9ef8aef4ceb/pos-orders","statusCode":201,"durationMs":2329}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"17d91b04-4f14-4eae-baf2-5af0e854fe07","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":1995}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"cbf5f68a-1965-42e8-8f80-7d458aaf8805","method":"GET","path":"/api/v1/guest/bill","statusCode":200,"durationMs":586}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"95aed65c-e720-4182-897d-94463e315dcb","method":"GET","path":"/api/v1/guest/receipt","statusCode":404,"durationMs":134}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"4ec4f0ed-d095-46e1-82cc-bee533df3a7a","method":"POST","path":"/api/v1/staff/orders/ca000e6f-36d9-4596-bdc7-ff14f65dea74/accept","statusCode":200,"durationMs":2330}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"7dc7fa66-b0a9-44c2-b254-f9e121638627","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":1438}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"70ed8fc3-14c3-465e-a4f0-f556726e726f","method":"POST","path":"/api/v1/service/requests/9bce778e-632e-450b-b04d-9614931aa735/complete","statusCode":409,"durationMs":687}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"9a2fa6eb-532a-4bab-8a1a-d741fa996863","method":"POST","path":"/api/v1/billing/sessions/1b4e280c-62bd-4f12-a441-e9ef8aef4ceb/begin-checkout","statusCode":201,"durationMs":1817}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"3ba6f66d-697e-4a08-9d5f-ba8d85563d1a","method":"POST","path":"/api/v1/billing/bills/112634a7-2b24-4cc2-bf62-a5d64a51ed0a/finalize","statusCode":409,"durationMs":1240}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"14b18a7b-bba3-4247-8d5f-5e7776826b0d","method":"POST","path":"/api/v1/kitchen/tasks/67e87e91-1d90-46cb-8ea0-73cf181f4e48/start","statusCode":201,"durationMs":1964}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"9423f5e8-82ca-4084-be63-d0d209b30307","method":"POST","path":"/api/v1/kitchen/tasks/67e87e91-1d90-46cb-8ea0-73cf181f4e48/ready","statusCode":201,"durationMs":2031}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"0548e72c-2b02-48c2-bbe9-17c4b18ef764","method":"POST","path":"/api/v1/kitchen/tasks/046edf90-43d3-47ce-9197-8528a47fb58d/start","statusCode":201,"durationMs":1936}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"23a253d5-8320-4399-bd15-f9ed9095e4bd","method":"POST","path":"/api/v1/kitchen/tasks/046edf90-43d3-47ce-9197-8528a47fb58d/ready","statusCode":201,"durationMs":1414}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b3d94e67-7619-4e00-8d63-8227c4ab35c0","method":"POST","path":"/api/v1/kitchen/tasks/e1777d8f-d0c1-46ca-afaf-b0ead888984c/start","statusCode":201,"durationMs":503}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"a7a25a1b-5eb7-437a-8b4c-c2ee1082a820","method":"POST","path":"/api/v1/kitchen/tasks/e1777d8f-d0c1-46ca-afaf-b0ead888984c/ready","statusCode":201,"durationMs":2495}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"c934d889-01ef-45af-a440-bfdc4a4f37de","method":"POST","path":"/api/v1/kitchen/tasks/4dfc20a6-1d04-4158-a27e-6159d85a6e22/start","statusCode":201,"durationMs":2228}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"fff4b450-07b5-402e-80e7-a1ae38632c72","method":"POST","path":"/api/v1/kitchen/tasks/4dfc20a6-1d04-4158-a27e-6159d85a6e22/ready","statusCode":201,"durationMs":1878}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"c7e7d1a8-e225-4b58-b90f-a1b7e4336dcf","method":"GET","path":"/api/v1/billing/bills/112634a7-2b24-4cc2-bf62-a5d64a51ed0a","statusCode":200,"durationMs":924}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b7e8e277-6ecb-4a07-839b-bcb2ba0121af","method":"GET","path":"/api/v1/billing/bills/bb4ecd7e-4a71-450d-a16e-33a5791c9322","statusCode":200,"durationMs":782}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"7d170067-328b-430a-9b6a-a913b78514df","method":"POST","path":"/api/v1/service/ready-items/67e87e91-1d90-46cb-8ea0-73cf181f4e48/serve","statusCode":201,"durationMs":1259}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"2fa92b23-9828-462b-9619-4c08790e9200","method":"POST","path":"/api/v1/service/ready-items/046edf90-43d3-47ce-9197-8528a47fb58d/serve","statusCode":201,"durationMs":1246}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"2bf402b5-a885-4980-b77f-2fba10979740","method":"POST","path":"/api/v1/service/ready-items/e1777d8f-d0c1-46ca-afaf-b0ead888984c/serve","statusCode":201,"durationMs":1178}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"cf6c0608-8748-4933-8173-15b766d5fc6c","method":"POST","path":"/api/v1/service/ready-items/4dfc20a6-1d04-4158-a27e-6159d85a6e22/serve","statusCode":201,"durationMs":1227}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"0efd16ad-e56e-4dfa-9b78-0391ddda0af8","method":"GET","path":"/api/v1/billing/bills/112634a7-2b24-4cc2-bf62-a5d64a51ed0a","statusCode":200,"durationMs":722}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"026d5b6b-75fe-4e53-a3cb-157fdb68126d","method":"POST","path":"/api/v1/billing/bills/112634a7-2b24-4cc2-bf62-a5d64a51ed0a/finalize","statusCode":201,"durationMs":2753}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"3a39199a-b18d-4ab0-978e-b9a8b33cf890","method":"PATCH","path":"/api/v1/admin/menu/items/30f63565-6812-45a9-8649-6e31c586693b","statusCode":400,"durationMs":425}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b85e79c0-803f-4b7d-985c-ee89ebf4d2f3","method":"POST","path":"/api/v1/billing/bills/112634a7-2b24-4cc2-bf62-a5d64a51ed0a/settle","statusCode":201,"durationMs":2426}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"d0b7b775-4b38-45b6-9b14-de091500160c","method":"GET","path":"/api/v1/guest/receipt","statusCode":200,"durationMs":214}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"1be266db-a78f-4267-941b-3071ec4f3148","method":"GET","path":"/api/v1/billing/bills/bb4ecd7e-4a71-450d-a16e-33a5791c9322","statusCode":200,"durationMs":881}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"93caee24-b6e3-4816-8348-a4cb0909fd75","method":"POST","path":"/api/v1/kitchen/tasks/f17d08b9-5d93-42b7-b9d5-4817c048c6ac/start","statusCode":201,"durationMs":2072}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"8c7a94c8-14f1-4c94-931c-64e4317b3db0","method":"POST","path":"/api/v1/kitchen/tasks/f17d08b9-5d93-42b7-b9d5-4817c048c6ac/ready","statusCode":201,"durationMs":1990}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"76e7899a-8fdb-47ef-99f3-e6cd2d890579","method":"POST","path":"/api/v1/service/ready-items/f17d08b9-5d93-42b7-b9d5-4817c048c6ac/serve","statusCode":201,"durationMs":1363}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b64c53de-53c9-4943-9511-f3a565e5daae","method":"POST","path":"/api/v1/billing/sessions/772453b7-1d1a-4372-81d4-f3422583bd10/begin-checkout","statusCode":201,"durationMs":2145}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"72d9611d-7039-4e3c-96e5-53e918525da8","method":"POST","path":"/api/v1/billing/bills/bb4ecd7e-4a71-450d-a16e-33a5791c9322/finalize","statusCode":201,"durationMs":2686}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b5789b34-536b-4167-834b-730a89feb486","method":"POST","path":"/api/v1/billing/bills/bb4ecd7e-4a71-450d-a16e-33a5791c9322/settle","statusCode":201,"durationMs":2759}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"07986324-a70f-4880-b30a-334f7750603b","method":"GET","path":"/api/v1/billing/bills","statusCode":200,"durationMs":1174}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"67a3ca7a-abb6-4e94-b84c-09a0934a2d90","method":"GET","path":"/api/v1/billing/receipts/f80dea43-7820-44e6-9a04-956e2c70d242","statusCode":200,"durationMs":599}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"0545df81-27d9-4316-89c7-7fe9175e7b27","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":576}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"88a4f3a7-dbb4-4e1c-ab5b-b6f26c0c772c","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":538}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"d2b4fa4b-9e5b-4c09-bc6f-1d46d2d3cd0a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1171}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"35fb3215-6f1e-479e-af3d-41677ead90b2","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":170}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"6afe1ee1-7079-41c9-8289-97e50ca04280","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":1828}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"5df165d5-44ee-4e45-848e-a2dbc486aebd","method":"POST","path":"/api/v1/staff/orders/0e7c4e6e-2a58-450b-b778-09b3bb6c5378/accept","statusCode":200,"durationMs":2860}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"6ca773ea-e878-4490-b775-58a75afc0e6a","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":923}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"b4bbf4f1-c8ed-4fbc-aa64-80a5b5bb223e","method":"POST","path":"/api/v1/kitchen/tasks/48760663-1fb7-41c5-a97c-521ba15437cf/start","statusCode":201,"durationMs":2033}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"3e467e0c-97d1-447b-9ca6-1072a8673e84","method":"POST","path":"/api/v1/kitchen/tasks/48760663-1fb7-41c5-a97c-521ba15437cf/ready","statusCode":201,"durationMs":1973}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+{"level":"info","requestId":"f508cd96-c989-4169-99aa-517b60b5f37c","method":"POST","path":"/api/v1/service/ready-items/48760663-1fb7-41c5-a97c-521ba15437cf/serve","statusCode":201,"durationMs":1182}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"0fa05948-88d4-46cd-938d-d8e53e008512","method":"POST","path":"/api/v1/billing/sessions/27f55569-522d-4ae4-be78-947a88dc6382/begin-checkout","statusCode":201,"durationMs":2045}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"7fbd4fc7-27d4-4eae-b07a-7f42648b85f4","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":670}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"56b302e1-b8fd-4d35-b075-5195c2da50b6","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":553}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"39252fcd-2a25-4657-ba1e-b9b0d97f2dd2","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1488}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"d2b3e2fb-054d-4d67-8abc-32a579ef5cd7","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":103}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"9418466c-45a1-441b-a934-49f11ab29c31","method":"POST","path":"/api/v1/billing/bills/b40405b0-f722-4de4-89b2-6145998186e9/finalize","statusCode":201,"durationMs":2704}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"538ec6f1-eb1b-4077-ba11-50725ed6b58b","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":1703}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"8733dcce-0a84-428e-8113-450bd8b5ee81","method":"POST","path":"/api/v1/billing/bills/b40405b0-f722-4de4-89b2-6145998186e9/settle","statusCode":201,"durationMs":1841}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"8d942801-6961-4bdf-913f-30955bbe6c91","method":"POST","path":"/api/v1/staff/orders/f001a37e-6ed3-4527-ae3d-ada26c80686b/accept","statusCode":200,"durationMs":3434}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"84a46f48-254d-4b75-a9f8-54062c5053c3","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":590}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"7f662255-36d5-4132-95ef-971bc5a7c71b","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":580}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"ead2ebfc-f377-4306-9b52-64102cae3c51","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":565}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"483d3959-3ff5-41b8-9c6a-1ecf53ab996f","method":"GET","path":"/api/v1/billing/bills","statusCode":401,"durationMs":0}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"6f102731-a7e5-481e-8770-7ed05ae484c9","method":"GET","path":"/api/v1/billing/bills","statusCode":403,"durationMs":330}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"3c8b8861-8183-411a-84d3-5cded22ebc69","method":"GET","path":"/api/v1/billing/bills","statusCode":403,"durationMs":490}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"5f893593-4b1e-4a6d-8e75-8490b649b736","method":"GET","path":"/api/v1/billing/bills","statusCode":401,"durationMs":1}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"bb618de1-57d2-4dea-b87e-caed66d8f891","method":"GET","path":"/api/v1/guest/bill","statusCode":401,"durationMs":1}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"bfb950ef-1079-4f82-b51f-3d24d24fd0fd","method":"GET","path":"/api/v1/guest/bill","statusCode":401,"durationMs":38}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"cafc2e80-40d5-44b6-ba3a-c91c4e45ede9","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1258}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"efa50aca-3bb6-4a1f-9cdd-34c5577a40c5","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":157}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"839e2d7d-4d47-4636-901b-0c214d8ff28f","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":1860}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"51416d4d-dc9b-4a5f-b48c-77dd04af1db1","method":"GET","path":"/api/v1/guest/bill","statusCode":403,"durationMs":108}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"2bbd5d72-b006-45cf-b1e6-b639d84e15d9","method":"GET","path":"/api/v1/guest/receipt","statusCode":403,"durationMs":134}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"47f9c908-4304-4b30-b69f-2a9714b4a741","method":"POST","path":"/api/v1/billing/sessions/db5fd7f6-69bd-4919-8d66-3187dc243bae/begin-checkout","statusCode":403,"durationMs":368}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"02c3644e-4ff0-4e3a-8c6b-05d4ceeba21c","method":"POST","path":"/api/v1/billing/sessions/db5fd7f6-69bd-4919-8d66-3187dc243bae/begin-checkout","statusCode":403,"durationMs":0}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"66d9e1cf-5ce6-4319-bb31-d915a1506f80","method":"POST","path":"/api/v1/kitchen/tasks/8affb26e-1316-4a23-97c0-c3b46cdd3da6/start","statusCode":201,"durationMs":1742}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"3b9b0ee6-940f-4a1e-bfda-9973beacda24","method":"POST","path":"/api/v1/kitchen/tasks/8affb26e-1316-4a23-97c0-c3b46cdd3da6/ready","statusCode":201,"durationMs":2232}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"024327c4-e7ab-49a0-af96-a6b57956399c","method":"POST","path":"/api/v1/service/ready-items/8affb26e-1316-4a23-97c0-c3b46cdd3da6/serve","statusCode":201,"durationMs":1325}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"7d88a630-4d50-47d8-af49-8e6fee6328c0","method":"POST","path":"/api/v1/billing/sessions/db5fd7f6-69bd-4919-8d66-3187dc243bae/begin-checkout","statusCode":201,"durationMs":2022}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"4fe15f09-1fdd-48c4-b386-e1a1995174c4","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":409,"durationMs":903}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"e1a16bf2-cb9d-4309-8598-915c5758ae7e","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/finalize","statusCode":201,"durationMs":2603}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"6fae9d6c-2c32-41eb-aa2c-907b10c3b839","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":422,"durationMs":958}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"cb45fb1e-a9bc-440c-948c-4267f58fd4a1","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":422,"durationMs":1003}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"76ee61fa-561e-43b1-8fc3-60e17ef31414","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":400,"durationMs":411}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"78f3693f-1401-4576-afea-a21e66a3f65b","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":400,"durationMs":325}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"70c04cb8-f6fc-45d6-93da-676927e69575","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":422,"durationMs":796}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+{"level":"info","requestId":"4c1306bf-64cf-4a21-a147-53d539d33bd4","method":"POST","path":"/api/v1/billing/bills/41926704-cb95-46f6-b3fb-620526aa6595/settle","statusCode":422,"durationMs":387}
+
+ ❯ src/modules/billing/tests/m2e.int.test.ts (3 tests | 2 failed) 192090ms
+   ❯ M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) (3)
+     × executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation 90009ms
+     × enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial 30005ms
+(node:34276) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:19500) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts (5 tests | 1 failed) 66432ms
+   ❯ M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) (5)
+     × rejects invalid DINEFLOW_DATASET and seeds Ramanam idempotently while preserving configured MRP prices 30007ms
+(node:14200) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"d20c559d-9d2f-4530-a6ac-8162bf77af20","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":476}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"aea4a1ea-d1c9-4cc3-b570-e230905e5387","method":"GET","path":"/api/v1/guest/tables/tbl_K5gR4ZI5q7IHPPf0","statusCode":200,"durationMs":144}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"b10eb411-2b9c-4daf-9147-0eb1b14e7a4f","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":0}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"3f85cf22-530c-4a0f-b60d-366dad1076c4","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":0}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"423a15c7-fb11-473a-9352-ff7733ad1fbe","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1100}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"7ffc99e7-06ad-41c4-99cd-deb9dadf7d73","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":133}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"c454c261-cc9a-4774-8908-edd5c56f2cdb","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":409,"durationMs":125}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"f5d49dd8-e0a3-4781-a178-6cdd4f32292e","method":"GET","path":"/api/v1/staff/floor","statusCode":401,"durationMs":1}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"6484a1ca-dcae-4bce-b0e1-264a3e136842","method":"POST","path":"/api/v1/staff/sessions/e259e7d1-7840-47c8-afe2-9495b98b8e78/approve-guest","statusCode":422,"durationMs":886}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"4db949f6-0c74-46bb-bc6f-b8c6bb032bc5","method":"POST","path":"/api/v1/staff/sessions/e259e7d1-7840-47c8-afe2-9495b98b8e78/approve-guest","statusCode":200,"durationMs":951}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"05d8862d-b176-40d9-881c-57859800e8d8","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":465}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"6c890ac9-ebee-4e19-bfa7-57c01f5ecb00","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":457}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"8ae0178d-2616-4edb-8e48-97235df4ec47","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1169}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"db24979c-afb5-4335-9c4e-2979b5d4508d","method":"PATCH","path":"/api/v1/admin/tables/9b9599ca-22ac-4918-8241-f3d57a950458","statusCode":409,"durationMs":1227}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"9f2d92cd-84e4-46bf-89ba-c610e9c9348a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1042}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"b4978f03-4b19-4123-93b3-21bf286d9a1d","method":"PATCH","path":"/api/v1/admin/tables/7b947eb7-3c52-4b56-882c-cd0604743551","statusCode":409,"durationMs":1149}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+{"level":"info","requestId":"cf7cabfe-d748-4a32-9ede-eb0c4e18f18d","method":"PATCH","path":"/api/v1/admin/tables/4bec33aa-9154-4dbf-af3b-3612769f05c0","statusCode":200,"durationMs":809}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B03: redacts secrets from outbox last_error, reclaims expired leases, rejects stale acks, and reaches terminal FAILED
+{"level":"info","requestId":"b956ba65-6802-412f-a0cc-d0d2b1fea0bb","method":"POST","path":"/api/v1/staff/sessions","statusCode":422,"durationMs":1052}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B03: redacts secrets from outbox last_error, reclaims expired leases, rejects stale acks, and reaches terminal FAILED
+{"level":"info","requestId":"2c0d4cea-8398-41f1-a765-8b1d3c612569","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":793}
+
+ ❯ src/modules/sessions/tests/m2b.int.test.ts (6 tests | 3 failed) 51485ms
+   ❯ M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) (6)
+     × resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation 5763ms
+     × F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races 5813ms
+     × F-B03: redacts secrets from outbox last_error, reclaims expired leases, rejects stale acks, and reaches terminal FAILED 1716ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation
+TestTimeoutError: Test timed out in 90000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/billing/tests/m2e.int.test.ts:283:3
+    281|   }
+    282|
+    283|   it('executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CAR…
+       |   ^
+    284|     const waiter = await loginAs('waiter@ramanam.demo');
+    285|     const kitchen = await loginAs('kitchen@ramanam.demo');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/billing/tests/m2e.int.test.ts:734:3
+    732|   }, 90000);
+    733|
+    734|   it('enforces negative financial rules, RBAC, CSRF/Origin, guest isol…
+       |   ^
+    735|     const setup = await setupTableWithSingleDosa('T4');
+    736|     const cashier = await loginAs('cashier@ramanam.demo');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > rejects invalid DINEFLOW_DATASET and seeds Ramanam idempotently while preserving configured MRP prices
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts:337:3
+    335|   });
+    336|
+    337|   it('rejects invalid DINEFLOW_DATASET and seeds Ramanam idempotently …
+       |   ^
+    338|     const prevDataset = process.env.DINEFLOW_DATASET;
+    339|     const prevSeedEnabled = process.env.DEMO_SEED_ENABLED;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/m2b.int.test.ts:173:3
+
+    171|   });
+    172|
+    173|   it('resolves public QR without leaking private data and enforces ful…
+       |   ^
+    174|     const waiter = await loginAs('waiter@ramanam.demo');
+    175|     const ramanam = await prisma.restaurant.findUniqueOrThrow({ where:…
+ Test Files  3 failed | 4 passed (7)
+      Tests  6 failed | 33 passed (39)
+   Start at  01:35:48
+   Duration  522.10s (tests 95%, import 5%)
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B02: serializes table configuration and session activation with row locks across disable, move, and capacity shrink races
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/m2b.int.test.ts:387:3
+    385|   });
+    386|
+    387|   it('F-B02: serializes table configuration and session activation wit…
+       |   ^
+    388|     const waiter = await loginAs('waiter@ramanam.demo');
+    389|     const owner = await loginAs('owner@ramanam.demo');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > F-B03: redacts secrets from outbox last_error, reclaims expired leases, rejects stale acks, and reaches terminal FAILED
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/modules/sessions/tests/m2b.int.test.ts:519:24
+    517|       throw new Error(`Transport failed with ${sentinelBearer} and ${s…
+    518|     });
+    519|     expect(r1.retried).toBe(1);
+       |                        ^
+    520|     const afterFail = await prisma.eventOutbox.findUniqueOrThrow({ whe…
+    521|     expect(afterFail.lastError).toBe('OUTBOX_TRANSPORT_FAILED');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int: `node ../../scripts/verification/run-int-tests.mjs`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.

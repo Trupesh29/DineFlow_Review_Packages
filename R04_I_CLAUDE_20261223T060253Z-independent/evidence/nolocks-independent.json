@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "A no-locks (true): tab 2 resends the same cart under tab 1's key, one order",
+      "passed": true,
+      "detail": {
+        "noLocks": true,
+        "tab2SentSameKey": true,
+        "ordersAdded": 1,
+        "lateStatus": 201
+      }
+    },
+    {
+      "name": "B no-locks (true): check voids the in-flight key, late original refused, one order",
+      "passed": true,
+      "detail": {
+        "noLocks": true,
+        "outcome": "NOT_COMMITTED",
+        "resent": 201,
+        "newKey": true,
+        "late": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "SUBMISSION_VOIDED",
+              "message": "This order was checked and had not been received. Please submit it again.",
+              "requestId": "9a60e893-ee80-411a-8892-59060013165b"
+            }
+          }
+        },
+        "ordersAdded": 1
+      }
+    },
+    {
+      "name": "B tab 1 does not resend after its late refusal",
+      "passed": true,
+      "detail": {
+        "t1State": [],
+        "ordersAdded": 1
+      }
+    }
+  ],
+  "failed": 0
+}

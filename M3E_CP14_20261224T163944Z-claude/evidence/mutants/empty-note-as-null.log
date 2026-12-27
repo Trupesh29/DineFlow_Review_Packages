@@ -1,0 +1,449 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx (21 tests | 3 failed) 2811ms
+   ❯ a note for the kitchen (8)
+     × without one the request is exactly what M3D sent: no field, not null 228ms
+     × different notes are different entries; the same dish again joins the one without 163ms
+     × notes that differ only in blanks are one entry; taking a note away joins the plain one 153ms
+ ❯ src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx (18 tests | 1 failed) 3449ms
+   ❯ what the browser kept (6)
+     × an unanswered order that is repeated leaves nothing behind to send twice (recorded before M3E) 1051ms
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  4 failed | 85 passed (89)
+   Start at  22:22:15
+   Duration  6.42s (tests 45%, environment 29%, import 23%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > without one the request is exactly what M3D sent: no field, not null
+AssertionError: expected '[{"menuItemId":"m1","variantId":null,…' to be '[{"menuItemId":"m1","variantId":null,…' // Object.is equality
+
+Expected: "[{"menuItemId":"m1","variantId":null,"modifierOptionIds":[],"quantity":1,"expectedPricingVersion":1}]"
+Received: "[{"menuItemId":"m1","variantId":null,"modifierOptionIds":[],"quantity":1,"expectedPricingVersion":1,"instructions":null}]"
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:89:35
+     87|     await add();
+     88|     const { items } = await send();
+     89|     expect(JSON.stringify(items)).toBe('[{"menuItemId":"m1","variantId…
+       |                                   ^
+     90|   });
+     91|   it('is cleaned like a guest note, comes last, and is not sent before…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > different notes are different entries; the same dish again joins the one without
+AssertionError: expected [ [ 1, 'crisp' ], [ 2, null ] ] to deeply equal [ [ 1, 'crisp' ], [ 2, undefined ] ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+      1,
+      "crisp",
+    ],
+    [
+      2,
+-     undefined,
++     null,
+    ],
+  ]
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:127:75
+    125|     fireEvent.click(screen.getByRole('button', { name: 'Add Plain Dosa…
+    126|     await screen.findByText('2 × Plain Dosa');
+    127|     expect((await send()).items.map((i) => [i.quantity, i.instructions…
+       |                                                                           ^
+    128|   });
+    129|   it('notes that differ only in blanks are one entry; taking a note aw…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > a note for the kitchen > notes that differ only in blanks are one entry; taking a note away joins the plain one
+AssertionError: expected [ { menuItemId: 'm1', …(5) } ] to deeply equal [ { menuItemId: 'm1', …(4) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,9 @@
+  [
+    {
+      "expectedPricingVersion": 1,
++     "instructions": null,
+      "menuItemId": "m1",
+      "modifierOptionIds": [],
+      "quantity": 2,
+      "variantId": null,
+    },
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:141:34
+    139|     fireEvent.blur(noteFields()[0]!);
+    140|     await waitFor(() => expect(saved().lines[0]).not.toHaveProperty('n…
+    141|     expect((await send()).items).toEqual([{ menuItemId: 'm1', variantI…
+       |                                  ^
+    142|   });
+    143|   it('joining more than 20 of one dish is refused aloud and loses noth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx > what the browser kept > an unanswered order that is repeated leaves nothing behind to send twice (recorded before M3E)
+Error: expect(element).toBeEnabled()
+
+Received element is not enabled:
+  <button
+  aria-describedby="pos-confirm-reason"
+  class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"
+  disabled=""
+  style="background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"
+/>
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-4"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<h2[39m
+                [33mclass[39m=[32m"text-base font-bold"[39m
+              [36m>[39m
+                [0mNew table order[0m
+              [36m</h2>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mTable T5 · Main Hall · Active visit[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-xs font-semibold"[39m
+            [36m>[39m
+              [0mActive table[0m
+              [0m [0m
+              [36m<select[39m
+                [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"s2"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT2[0m
+                  [0m ([0m
+                  [0mMain Hall[0m
+                  [0m)[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"s5"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT5[0m
+                  [0m ([0m
+                  [0mMain Hall[0m
+                  [0m)[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Search POS menu"[39m
+              [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+              [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [33mtype[39m=[32m"search"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mAll[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+            [36m>[39m
+              [36m<section[39m
+                [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                  [36m>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"truncate font-bold"[39m
+                    [36m>[39m
+                      [0mPlain Dosa[0m
+                    [36m</p>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"text-sm font-semibold"[39m
+                        [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                      [36m>[39m
+                        [0m₹130[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                    [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                  [36m>[39m
+                    [0m+ Add[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</section>[39m
+              [36m<section[39m
+                [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                  [36m>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"truncate font-bold"[39m
+                    [36m>[39m
+                      [0mVada[0m
+                    [36m</p>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"text-sm font-semibold"[39m
+                        [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                      [36m>[39m
+                        [0m₹130[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<button[39m
+                    [33maria-label[39m=[32m"Add Vada to POS order"[39m
+                    [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                  [36m>[39m
+                    [0m+ Add[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</section>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-labelledby[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"text-base font-bold"[39m
+                [33mid[39m=[32m"pos-order-title"[39m
+              [36m>[39m
+                [0mCurrent order[0m
+              [36m</h3>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mTable T5 · Authorized staff entry[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"mt-3 space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"divide-y"[39m
+                  [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"py-2"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                      [36m>[39m
+                        [36m<p[39m
+                          [33mclass[39m=[32m"font-medium"[39m
+                        [36m>[39m
+                          [0m1[0m
+                          [0m × [0m
+                          [0mPlain Dosa[0m
+                        [36m</p>[39m
+                      [36m</div>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                      [36m>[39m
+                        [0m₹130[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-label[39m=[32m"One less Plain Dosa"[39m
+                        [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0m−[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        [33maria-label[39m=[32m"One more Plain Dosa"[39m
+                        [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0m+[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        [33maria-label[39m=[32m"Add note for Plain Dosa"[39m
+                        [33mclass[39m=[32m"min-h-9 rounded border px-2.5 py-0.5 text-xs font-semibold disabled:opacity-50"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mAdd note[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                  [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                  [36m>[39m
+                    [36m<span>[39m
+                      [0mFood subtotal[0m
+                    [36m</span>[39m
+                    [36m<span[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                    [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                  [36m>[39m
+                    [36m<span>[39m
+                      [0mEst. total incl. 5% demo tax[0m
+                    [36m</span>[39m
+                    [36m<span>[39m
+                      [0m₹136.50[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                    [33mid[39m=[32m"pos-confirm-reason"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"space-y-2"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+                        [33mrole[39m=[32m"status"[39m
+                        [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text); border-left-color: var(--df-warning-text);"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-4 w-4 shrink-0"[39m
+                          [33mfill[39m=[32m"none"[39m
+                          [33mheight[39m=[32m"24"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"2"[39m
+                          [33mviewBox[39m=[32m"0 0 24 24"[39m
+                          [33mwidth[39m=[32m"24"[39m
+                          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M12 9v4"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M12 17h.01"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                        [36m<span>[39m
+                          [0mAn order for this table was not confirmed (1 × Plain Dosa). It may already be in the kitchen.[0m
+                        [36m</span>[39m
+                      [36m</div>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                        [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                      [36m>[39m
+                        [0mCheck earlier order[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+                [36m>[39m
+                  [0mConfirm & send to kitchen[0m
+                [36m</button>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"text-center text-[11px]"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [0mAuthorized staff order entry. No guest credential is required.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx:34:41
+     32| const confirm = () => screen.getByRole('button', { name: /Confirm & se…
+     33| const send = async () => {
+     34|   await waitFor(() => expect(confirm()).toBeEnabled());
+       |                                         ^
+     35|   const before = requests.length;
+     36|   fireEvent.click(confirm());
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

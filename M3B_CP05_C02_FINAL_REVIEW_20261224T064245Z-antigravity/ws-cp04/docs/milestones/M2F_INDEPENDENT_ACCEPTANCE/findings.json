@@ -1,0 +1,43 @@
+[
+  {
+    "id": "M2F-A01",
+    "severity": "P1",
+    "status": "CONFIRMED",
+    "source": "apps/api/src/modules/billing/billing.service.ts:1847",
+    "evidence": "apps/api/src/modules/billing/tests/m2f.int.test.ts:409",
+    "correction": "Reject PAYMENT_REVERSED in reopen and preserve payable revision."
+  },
+  {
+    "id": "M2F-A02",
+    "severity": "P1",
+    "status": "CONFIRMED",
+    "source": "apps/api/src/modules/auth/auth.constants.ts:40",
+    "runId": "20261216T061032Z-4310283c",
+    "correction": "Remove cashier sessions:close and test denial."
+  },
+  {
+    "id": "M2F-A06",
+    "severity": "P1",
+    "status": "CONFIRMED_SQL_BOUNDARY",
+    "source": "apps/api/prisma/migrations/20261216000000_m2f_exceptions_and_adjustments/migration.sql",
+    "runId": "20261216T061637Z-f4604219",
+    "correction": "Enforce bill item membership in bill with composite foreign key."
+  },
+  {
+    "id": "M2F-UI-CANCEL",
+    "severity": "P1",
+    "status": "SOURCE_CONFIRMED",
+    "source": "apps/operations/src",
+    "correction": "Expose authorized cancellation controls with reason and browser coverage."
+  },
+  {
+    "id": "M2F-A07",
+    "status": "NOT_VERIFIED",
+    "correction": "Run populated M2E to M2F upgrade."
+  },
+  {
+    "id": "M2F-A04",
+    "status": "SOURCE_CONCERN",
+    "correction": "Verify unpaid closure rejects unresolved work and uncertain payment."
+  }
+]

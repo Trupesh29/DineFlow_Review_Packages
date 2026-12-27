@@ -1,0 +1,91 @@
+{
+ "workspace": "b5",
+ "database": "dineflow_verify_int_20261223t194806z_3f624866",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 1,
+  "failed": 12,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-23T19:48:09.301Z",
+   "seconds": 11,
+   "exit": 1,
+   "passed": 1,
+   "failed": 12,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) regression: guest and guest, two visits, one moment: both are placed, each with its own number",
+     "message": "AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) regression: guest and POS, two visits, one moment: both are placed, each with its own number",
+     "message": "AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) regression: POS and guest, two visits, one moment: both are placed, each with its own number",
+     "message": "AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) regression: POS and POS, two visits, one moment: both are placed, each with its own number",
+     "message": "AssertionError: expected [ 201, 500 ] to deeply equal [ 201, 201 ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) a number used on an earlier day is skipped and stays as it is",
+     "message": "AssertionError: expected undefined to be 'ORD-100500-551' // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) an order still being written is not waited for, and nothing is lost when it is given up",
+     "message": "AssertionError: expected null to deeply equal [ 201, 'ORD-100600-551' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) many at once, guests and POS, through two application instances: all placed, all different, all where they belong",
+     "message": "AssertionError: expected [ 500, 500, 500, 500, 201, 500, …(26) ] to deeply equal [ 201, 201, 201, 201, 201, 201, …(26) ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) a newly started application continues where the last one stopped",
+     "message": "AssertionError: expected undefined to be 'ORD-100800-551' // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) guest: a repeated request is the same order with the same number; another key is another order",
+     "message": "AssertionError: expected [ 500, undefined, false ] to deeply equal [ 201, 'ORD-100900-551', false ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) POS: a repeated request is the same order with the same number; another key is another order",
+     "message": "AssertionError: expected [ 500, undefined, false ] to deeply equal [ 201, 'ORD-101000-551', false ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) goes on into the next second when all 900 numbers of one are used",
+     "message": "AssertionError: expected [ 500, undefined ] to deeply equal [ 201, 'ORD-101101-550' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) says so, and stores nothing, when it finds no free number",
+     "message": "AssertionError: expected [ 500, 'INTERNAL_ERROR' ] to deeply equal [ 503, 'ORDER_NUMBER_UNAVAILABLE' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

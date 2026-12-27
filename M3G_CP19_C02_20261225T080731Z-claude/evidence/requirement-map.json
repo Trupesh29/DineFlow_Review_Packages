@@ -1,0 +1,850 @@
+{
+ "ok": true,
+ "gateRun": [
+  "20261225T080825Z-6ad9d109"
+ ],
+ "checks": 647,
+ "result": [
+  {
+   "id": "M3-QR-01",
+   "milestone": "M3B",
+   "title": "Each table keeps one permanent opaque QR locator, reused across visits",
+   "bound": [
+    "qr-management | M3-I-QR-01",
+    "visit-journey | @journey"
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-QR-02",
+   "milestone": "M3B",
+   "title": "Owner previews, copies, downloads PNG and SVG, and prints codes singly or in a batch",
+   "bound": [
+    "qr-management | @test",
+    "qr-management | @permanent",
+    "qr-management | @print",
+    "TablesAndAreasPanel | printing"
+   ],
+   "checks": 4,
+   "ok": true
+  },
+  {
+   "id": "M3-QR-03",
+   "milestone": "M3B",
+   "title": "A configurable HTTPS guest base address builds every QR URL; no LAN address or domain is written in the code",
+   "bound": [
+    "guest-address | guest address",
+    "qr-management | @missing",
+    "qr-management | gives no address, rather than a guessed"
+   ],
+   "checks": 19,
+   "ok": true
+  },
+  {
+   "id": "M3-QR-04",
+   "milestone": "M3B",
+   "title": "Rotation is exceptional, confirmed and audited, and the backend refuses it transactionally during an active visit",
+   "bound": [
+    "qr-management | M3-I-QR-02",
+    "qr-management | M3-I-QR-03",
+    "qr-management | @rotate",
+    "TablesAndAreasPanel | replacing a code"
+   ],
+   "checks": 10,
+   "ok": true
+  },
+  {
+   "id": "M3-QR-05",
+   "milestone": "M3B",
+   "title": "Invalid or disabled tables are blocked; inactive, checkout, paid and cleaning tables are browse-only",
+   "bound": [
+    "qr-management | @states",
+    "qr-management | blocks a disabled table"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-QR-06",
+   "milestone": "M3B",
+   "title": "Public browsing never reveals private visit data",
+   "bound": [
+    "qr-management | M3-I-QR-04"
+   ],
+   "checks": 1,
+   "ok": true
+  },
+  {
+   "id": "M3-QR-07",
+   "milestone": "M3B",
+   "title": "qrcode.react 4.2.0 is used only after compatibility, licence, dependency and scanning checks",
+   "bound": [
+    "dependency | "
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-01",
+   "milestone": "M3B",
+   "title": "Start Ordering explicitly claims the visit for one browser, with no waiter admission step",
+   "bound": [
+    "guest-claim | @claim",
+    "guest-claim | a successful claim",
+    "startOrdering | Start Ordering"
+   ],
+   "checks": 12,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-02",
+   "milestone": "M3B",
+   "title": "At most one authorized browser per active visit, enforced atomically by the database",
+   "bound": [
+    "guest-claim | M3-S03",
+    "guest-claim | @race"
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-03",
+   "milestone": "M3B",
+   "title": "The same browser keeps access across refresh, tabs and reopening",
+   "bound": [
+    "guest-claim | stays signed in across refreshes",
+    "guest-claim | @tabs",
+    "startOrdering | tabs of one browser"
+   ],
+   "checks": 8,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-04",
+   "milestone": "M3B",
+   "title": "A claim whose response is lost can be repeated safely",
+   "bound": [
+    "guest-claim | M3-I-ACC-02",
+    "guest-claim | @lost",
+    "startOrdering | an answer that was not seen"
+   ],
+   "checks": 7,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-05",
+   "milestone": "M3B",
+   "title": "Expiry denies access and never reassigns the visit without staff",
+   "bound": [
+    "guest-claim | M3-I-ACC-07",
+    "guest-claim | @expired"
+   ],
+   "checks": 3,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-06",
+   "milestone": "M3B",
+   "title": "Authorized staff release a device with a reason, audit and immediate revocation",
+   "bound": [
+    "release-pending-orders | M3-I-ACC-08",
+    "release-phone | @swap"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-07",
+   "milestone": "M3B",
+   "title": "Release or expiry changes no order, kitchen task, service request, bill, payment or reconciliation record, and pending orders stay confirmable",
+   "bound": [
+    "release-pending-orders | M3-I-ACC-09",
+    "release-phone | @decide"
+   ],
+   "checks": 13,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-08",
+   "milestone": "M3B",
+   "title": "Historical provisional credentials are never promoted automatically",
+   "bound": [
+    "guest-claim | M3-I-ACC-05 and 06",
+    "retired-admission | no other way in"
+   ],
+   "checks": 7,
+   "ok": true
+  },
+  {
+   "id": "M3-ACC-09",
+   "milestone": "M3C",
+   "title": "No credential resurrection and no cross-visit access",
+   "bound": [
+    "guest-revoked-sync | M3-ACC-09",
+    "staff-sync | @visits",
+    "guest-claim | @turnover"
+   ],
+   "checks": 7,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-01",
+   "milestone": "M3D",
+   "title": "Guest has Menu, Orders, Service and Bill with a contextual cart, search, categories, photos and details",
+   "bound": [
+    "guest-visit | @menu"
+   ],
+   "checks": 1,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-02",
+   "milestone": "M3D",
+   "title": "Cart is bound to QR and visit; only submitted quantities are cleared",
+   "bound": [
+    "GuestOrderSettlement | keeps items added while",
+    "visit-journey | @journey"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-03",
+   "milestone": "M3D",
+   "title": "Server pricing is authoritative; unavailable dishes are refused by name, never substituted",
+   "bound": [
+    "m2c | computes authoritative quotation",
+    "guest-notes | M3-I-GST-03"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-04",
+   "milestone": "M3D",
+   "title": "Price-required dishes offer staff assistance; only verified dietary data is shown",
+   "bound": [
+    "GuestNotes | M3-GST-04",
+    "guest-notes | M3-I-GST-03"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-05",
+   "milestone": "M3D",
+   "title": "Guests follow item-level progress, further rounds, service requests without duplicates, bill and receipt",
+   "bound": [
+    "guest-visit | @states",
+    "idempotency | records one service request",
+    "guest-visit | @menu"
+   ],
+   "checks": 3,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-06",
+   "milestone": "M3D",
+   "title": "R04 submission safety is kept: immutable attempt, reconcile, no automatic resend",
+   "bound": [
+    "GuestOrderRetry | retrying",
+    "GuestOrderSettlement | an edited cart",
+    "reconciliation | voids an unused key"
+   ],
+   "checks": 15,
+   "ok": true
+  },
+  {
+   "id": "M3-GST-07",
+   "milestone": "M3D",
+   "title": "Kitchen can mark its own station's dishes sold out (F-NEW-09)",
+   "bound": [
+    "kitchen-availability | M3-I-GST-06",
+    "StationDishesPanel | sold-out control",
+    "guest-visit | @soldout"
+   ],
+   "checks": 12,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-01",
+   "milestone": "M3E",
+   "title": "Each POS cart belongs to a visit id, not a table number, and is independent",
+   "bound": [
+    "WaiterPosPanel.visitCarts | one order for each visit",
+    "posCarts | who an order belongs to"
+   ],
+   "checks": 12,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-02",
+   "milestone": "M3E",
+   "title": "The target visit is explicit and can never change under a filled cart",
+   "bound": [
+    "WaiterPosPanel.visitCarts | which visit an order is for",
+    "WaiterPosPanel.draftVisit | F-NEW-01"
+   ],
+   "checks": 11,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-03",
+   "milestone": "M3E",
+   "title": "A delayed response affects only the visit that sent it",
+   "bound": [
+    "pos-carts | @late",
+    "WaiterPosPanel.visitCarts | a late answer takes out only"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-04",
+   "milestone": "M3E",
+   "title": "Fast search, category and quantity entry; unresolved-order warning always visible with the reason",
+   "bound": [
+    "WaiterPosPanel.notes | M3-POS-04",
+    "pos-notes | "
+   ],
+   "checks": 12,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-05",
+   "milestone": "M3E",
+   "title": "Authorized POS confirmation goes straight to the kitchen under the same rules as guest orders; no overrides",
+   "bound": [
+    "pos-orders | M3-I-POS-04"
+   ],
+   "checks": 11,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-07",
+   "milestone": "M3E",
+   "title": "A duplicate POS submission creates one order, also from two tabs",
+   "bound": [
+    "pos-orders | M3-S19",
+    "pos-tabs | @same",
+    "pos-tabs | @again"
+   ],
+   "checks": 4,
+   "ok": true
+  },
+  {
+   "id": "M3-POS-06",
+   "milestone": "M3B",
+   "title": "A filled POS cart can never be sent to a visit it was not built for (F-NEW-01, provisional P1)",
+   "bound": [
+    "pos-draft-visit | @path",
+    "WaiterPosPanel.draftVisit | F-NEW-01"
+   ],
+   "checks": 12,
+   "ok": true
+  },
+  {
+   "id": "M3-NOTE-01",
+   "milestone": "M3D",
+   "title": "Bounded optional notes are normalized the same way for guest and POS",
+   "bound": [
+    "note | M3-U-NOTE-01",
+    "guest-notes | M3-NOTE-01"
+   ],
+   "checks": 22,
+   "ok": true
+  },
+  {
+   "id": "M3-NOTE-02",
+   "milestone": "M3E",
+   "title": "POS staff can enter notes",
+   "bound": [
+    "pos-orders | M3-NOTE-02",
+    "pos-notes | @kitchen"
+   ],
+   "checks": 4,
+   "ok": true
+  },
+  {
+   "id": "M3-NOTE-03",
+   "milestone": "M3D",
+   "title": "Different notes make different lines and are part of the immutable payload",
+   "bound": [
+    "guest-notes | M3-NOTE-03",
+    "GuestNotes | M3-NOTE-03"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-NOTE-04",
+   "milestone": "M3D",
+   "title": "Notes reach only the assigned station, render as text and never change price",
+   "bound": [
+    "guest-notes | M3-NOTE-04",
+    "guest-visit | @notes"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-NOTE-05",
+   "milestone": "M3D",
+   "title": "Note fields state that a note is a request, not an allergy guarantee",
+   "bound": [
+    "GuestNotes | M3-NOTE-05",
+    "WaiterPosPanel.notes | the notice stands at the field"
+   ],
+   "checks": 3,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-01",
+   "milestone": "M3F",
+   "title": "One visit, order engine, kitchen routing, audit and outbox, and bill for guest and POS, with each order showing its source",
+   "bound": [
+    "pos-orders | ME-20",
+    "guest-visit | @number"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-02",
+   "milestone": "M3F",
+   "title": "Menu availability and price changes reach open guest and POS menus",
+   "bound": [
+    "menu-events | MF-15",
+    "menu-events | MF-16",
+    "menu-live | @price",
+    "GuestMenuLive | at once by the event"
+   ],
+   "checks": 13,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-03",
+   "milestone": "M3F",
+   "title": "Reconnect restores authoritative state and shows no stale protected data",
+   "bound": [
+    "menu-live | @reconnect",
+    "guest-visit | @states",
+    "staff-sync | @sync"
+   ],
+   "checks": 3,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-04",
+   "milestone": "M3C",
+   "title": "Staff screens update when a device is released",
+   "bound": [
+    "guest-revoked-sync | M3-SYNC-04",
+    "staff-sync | @sync"
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-05",
+   "milestone": "M3F",
+   "title": "Every race has a defined result in both commit orders",
+   "bound": [
+    "order-races | MF-09",
+    "order-races | MF-11",
+    "release-pending-orders | M3-I-SYNC-03",
+    "pos-orders | ME-09",
+    "checkout-payment | @race"
+   ],
+   "checks": 32,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-06",
+   "milestone": "M3D",
+   "title": "Concurrent orders for the same dishes cannot deadlock",
+   "bound": [
+    "shared-dishes | M3-S02"
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-SYNC-07",
+   "milestone": "M3D",
+   "title": "Order display numbers are allocated uniquely by the database; historical numbers are kept",
+   "bound": [
+    "order-number | regression",
+    "order-number | many at once"
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-SEC-01",
+   "milestone": "M3F",
+   "title": "Default deny, role and station scoping hold on every route and room",
+   "bound": [
+    "route-access | "
+   ],
+   "checks": 5,
+   "ok": true
+  },
+  {
+   "id": "M3-SEC-02",
+   "milestone": "M3B",
+   "title": "Claim is protected by bootstrap, CSRF, origin check, rate limit and the secure cookie policy",
+   "bound": [
+    "guest-claim | M3-I-ACC-04",
+    "guest-claim | M3-I-ACC-11",
+    "guest-claim-limits | limits"
+   ],
+   "checks": 13,
+   "ok": true
+  },
+  {
+   "id": "M3-SEC-03",
+   "milestone": "M3F",
+   "title": "Self sign-out starts no protected request; external revocation still clears the screen",
+   "bound": [
+    "SignOut | MF-24",
+    "SignOut | MF-26",
+    "sign-out | @quiet",
+    "sign-out | @failed"
+   ],
+   "checks": 13,
+   "ok": true
+  },
+  {
+   "id": "M3-SEC-04",
+   "milestone": "M3B",
+   "title": "The copied-QR risk is recorded as accepted and staff can always recover a table",
+   "bound": [
+    "release-pending-orders | release is open to",
+    "release-phone | @swap"
+   ],
+   "checks": 4,
+   "ok": true
+  },
+  {
+   "id": "M3-FIN-01",
+   "milestone": "M3D",
+   "title": "Guest and POS lines form one bill in integer paise with component half-up tax",
+   "bound": [
+    "pos-orders | ME-20",
+    "m2c | consolidated bill"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-FIN-02",
+   "milestone": "M3F",
+   "title": "One effective payment and one receipt; duplicates replay or are refused",
+   "bound": [
+    "receipt-number | MF-05",
+    "receipt-number | F-NEW-08",
+    "checkout-payment | "
+   ],
+   "checks": 13,
+   "ok": true
+  },
+  {
+   "id": "M3-FIN-03",
+   "milestone": "M3F",
+   "title": "Cash tender and change, UPI, card, historical unpaid and NO_CHARGE keep their meaning",
+   "bound": [
+    "receipt-number | M3-I-FIN-02"
+   ],
+   "checks": 1,
+   "ok": true
+  },
+  {
+   "id": "M3-MIG-01",
+   "milestone": "M3D",
+   "title": "One additive migration; applied migrations untouched; historical rows unchanged",
+   "bound": [
+    "order-sequence-preflight | the migration is the approved statement"
+   ],
+   "checks": 1,
+   "ok": true
+  },
+  {
+   "id": "M3-MIG-02",
+   "milestone": "M3D",
+   "title": "The previous application still works on the new schema, so rollback is possible",
+   "bound": [
+    "guest-notes | first sent to the version before M3D",
+    "pos-tabs | @old"
+   ],
+   "checks": 3,
+   "ok": true
+  },
+  {
+   "id": "M3-MIG-03",
+   "milestone": "M3B",
+   "title": "The move to direct claim needs zero open visits, checked by a preflight that fails closed",
+   "bound": [
+    "claim-transition-preflight | is ready only with no open visit",
+    "claim-transition-preflight | refuses while an order waits"
+   ],
+   "checks": 2,
+   "ok": true
+  },
+  {
+   "id": "M3-REG-02",
+   "milestone": "M3F",
+   "title": "Role accents on shared white and ivory surfaces; semantic colours separate; Manager unchanged",
+   "bound": [
+    "roleColours | MF-35",
+    "role-colours | "
+   ],
+   "checks": 14,
+   "ok": true
+  },
+  {
+   "id": "M3-RES-01",
+   "milestone": "M3B",
+   "title": "Protected databases, files, refs and containers are unchanged by every run",
+   "bound": [
+    "reconciliation | are unchanged"
+   ],
+   "checks": 1,
+   "ok": true
+  },
+  {
+   "id": "M3-RES-02",
+   "milestone": "M3B",
+   "title": "M3 extends the M2 harness; missing, stale or skipped evidence fails the run",
+   "bound": [
+    "verify-m3b | "
+   ],
+   "checks": 10,
+   "ok": true
+  }
+ ],
+ "control": [
+  {
+   "taken": "M3-QR-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-QR-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-QR-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-QR-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-QR-05",
+   "noticed": true
+  },
+  {
+   "taken": "M3-QR-06",
+   "noticed": true
+  },
+  {
+   "taken": "M3-QR-07",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-05",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-06",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-07",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-08",
+   "noticed": true
+  },
+  {
+   "taken": "M3-ACC-09",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-05",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-06",
+   "noticed": true
+  },
+  {
+   "taken": "M3-GST-07",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-05",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-07",
+   "noticed": true
+  },
+  {
+   "taken": "M3-POS-06",
+   "noticed": true
+  },
+  {
+   "taken": "M3-NOTE-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-NOTE-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-NOTE-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-NOTE-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-NOTE-05",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-05",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-06",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SYNC-07",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SEC-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SEC-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SEC-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-SEC-04",
+   "noticed": true
+  },
+  {
+   "taken": "M3-FIN-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-FIN-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-FIN-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-MIG-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-MIG-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-MIG-03",
+   "noticed": true
+  },
+  {
+   "taken": "M3-REG-02",
+   "noticed": true
+  },
+  {
+   "taken": "M3-RES-01",
+   "noticed": true
+  },
+  {
+   "taken": "M3-RES-02",
+   "noticed": true
+  }
+ ],
+ "emptyEvidenceRefused": true
+}

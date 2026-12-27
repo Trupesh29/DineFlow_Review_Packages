@@ -1,0 +1,89 @@
+api:modules/billing/tests/m2e.int.test.ts tests 5 touched 5 outside 3
+api:modules/billing/tests/m2f.int.test.ts tests 5 touched 2 outside 0
+api:modules/billing/tests/r04h.int.test.ts tests 4 touched 4 outside 3
+api:modules/kitchen/tests/m2d.int.test.ts tests 4 touched 4 outside 3
+api:modules/orders/tests/idempotency.int.test.ts tests 3 touched 3 outside 1
+api:modules/orders/tests/m2c.int.test.ts tests 5 touched 4 outside 0
+api:modules/orders/tests/reconciliation.int.test.ts tests 6 touched 6 outside 5
+api:modules/orders/tests/release-pending-orders.int.test.ts tests 30 touched 1 outside 0
+api:modules/sessions/tests/guest-claim.int.test.ts tests 27 touched 3 outside 1
+api:modules/sessions/tests/m2b.int.test.ts tests 6 touched 2 outside 0
+api:realtime/tests/realtime-auth-revocation.int.test.ts tests 10 touched 1 outside 0
+apps/guest/src/features/cart/GuestOrderRetry.test.tsx tests 6 touched 5 outside 5
+apps/guest/src/features/cart/GuestOrderSettlement.test.tsx tests 22 touched 8 outside 8
+apps/guest/src/features/guest-access/pages/GuestCartPrivacy.test.tsx tests 17 touched 0 outside 4
+apps/guest/src/lib/startOrdering.test.tsx tests 20 touched 5 outside 2
+apps/operations/src/features/waiter-floor/ReleasePhoneForm.test.tsx tests 15 touched 1 outside 0
+tests/e2e/m2c-ordering.spec.ts tests 1 touched 1 outside 0
+tests/e2e/m2c-ramanam-acceptance.spec.ts tests 1 touched 1 outside 0
+tests/e2e/m2d-operations.spec.ts tests 1 touched 1 outside 0
+tests/e2e/m2e-billing-settlement.spec.ts tests 1 touched 1 outside 0
+tests/e2e/m2f-exceptions-recovery-closure.spec.ts tests 4 touched 2 outside 0
+tests/e2e/m2g/actors/actor-harness.ts tests 0 touched 0 outside 2
+tests/e2e/m2g/scenarios/scenarios.ts tests 0 touched 0 outside 1
+tests/e2e/m3b/guest-claim.spec.ts tests 8 touched 2 outside 0
+tests/e2e/m2g/m2g-master.spec.ts tests 1 touched 1 outside 0
+m2e.int.test.ts:304-753 A53 [200 201 404 409] executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and conn {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":1,"PROMOTE":1,"call setupTableWithSingleDosa":2}
+m2e.int.test.ts:755-934 A19 [201 401 403 404] enforces negative financial rules, RBAC, CSRF/Origin, guest isolation, and cross-restaurant denial {"ROUTE_FIRST_ORDER":1,"STATE_PROVISIONAL":1,"call setupTableWithSingleDosa":1}
+m2e.int.test.ts:936-1172 A20 [409 500] enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial con {"call setupTableWithSingleDosa":2}
+m2e.int.test.ts:1174-1309 A27 [200 201 409] M2E-F01 & V04: rejects empty/zero-total begin-checkout and finalization with zero side effects, and clears blockers af {"call setupTableWithSingleDosa":1}
+m2e.int.test.ts:1311-1684 A87 [200 201 409] M2E-F01: rejects empty guest BILL requests without side effects and safely continues through positive checkout {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":1,"PROMOTE":1}
+m2f.int.test.ts:761-1010 A20 [200 201 401 409] A04, A05, A09, A10: closure invariants, no-charge empty/zero-after-checkout, connected guest socket revocation, Family {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":1,"PROMOTE":2}
+m2f.int.test.ts:1012-1723 A50 [200 201 401 409 500] F01 & F02: UNPAID_EXCEPTION rejects OPEN/ACKNOWLEDGED service requests and concurrent request/closure race {"ROUTE_FIRST_ORDER":2,"STAFF_VERIFY":2,"PROMOTE":2}
+r04h.int.test.ts:278-414 A54 [200 201 401 409 500] L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request a {"call guestVisit":2}
+r04h.int.test.ts:416-443 A9 [201 409] L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is u {"call guestVisit":2}
+r04h.int.test.ts:445-472 A7 [201] L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request {"call guestVisit":1}
+r04h.int.test.ts:474-546 A25 [200 201 400 401 409] FIN-01: zero-value visit (13000 cancellation + 6000 waiver) closes as NO_CHARGE with zero tax, no payment, turnover an {"call guestVisit":2}
+m2d.int.test.ts:243-370 A21 [200 403 409] enforces station-scoped kitchen authorization, state machine transitions, serving separation, and concurrency locks {"call openTableAndPlaceAcceptedOrders":1}
+m2d.int.test.ts:372-670 A50 [201 409] enforces ServiceRequest lifecycle, duplicate prevention, concurrency, and BILL -> CLOSING handoff {"call openTableAndPlaceAcceptedOrders":1}
+m2d.int.test.ts:672-890 A14 [200 201] enforces live Socket.IO authentication, room isolation, and connected-socket revocation {"STAFF_VERIFY":1,"PROMOTE":1,"REPLACEMENT_REQUEST":1,"call openTableAndPlaceAcceptedOrders":1}
+m2d.int.test.ts:892-1104 A9 [201] enforces guest/staff expiry, provisional isolation, account disablement, and post-revocation queued delivery {"ROUTE_FIRST_ORDER":1,"call openTableAndPlaceAcceptedOrders":1}
+idempotency.int.test.ts:239-366 A8 [201 401] treats concurrent same-key requests as one request across the whole visit {"ROUTE_FIRST_ORDER":2,"STAFF_VERIFY":2,"call promote":1}
+idempotency.int.test.ts:368-401 A4 [200 201] records one replacement request and one service request for concurrent same-key submissions {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":1,"REPLACEMENT_REQUEST":1,"call promote":1}
+idempotency.int.test.ts:404-432 A11 [200 201 401] lets a browser that lost the first answer repeat it and recover its credential, with one order {"ROUTE_FIRST_ORDER":2}
+m2c.int.test.ts:313-496 A19 [200 201 401 403 409] enforces G03 first-order guest security, recovery, isolation, and promotion {"ROUTE_FIRST_ORDER":5}
+m2c.int.test.ts:498-653 A15 [200 201 409] executes full QR accept, additional guest order, Staff POS, consolidated bill, and rejects menu-edit snapshot mutation {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":2,"PROMOTE":1}
+m2c.int.test.ts:655-755 A8 [200 500] rolls back cleanly on failure injection and prevents duplicate acceptance under concurrency {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":3}
+m2c.int.test.ts:757-953 A10 [200 201 401 403 409] rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races {"ROUTE_FIRST_ORDER":2,"STAFF_VERIFY":2,"PROMOTE":2,"REPLACEMENT_REQUEST":1}
+reconciliation.int.test.ts:186-203 A7 [200 201] reports a committed additional order as it now stands and writes nothing {"call approvedVisit":1}
+reconciliation.int.test.ts:205-219 A7 [200 201 409] voids an unused key so the late original can never create an order {"call approvedVisit":1}
+reconciliation.int.test.ts:221-238 A1 [] settles a submit and a check that arrive together one way only {"call approvedVisit":1}
+reconciliation.int.test.ts:240-262 A8 [200 201 409] does the same for the first order, on the browser bootstrap, without issuing a credential {"ROUTE_FIRST_ORDER":2}
+reconciliation.int.test.ts:264-284 A9 [201 400 401 403 409] answers only the credential that sent it, and nothing after the table turns over {"call approvedVisit":1}
+reconciliation.int.test.ts:286-309 A9 [200 201 403 409] settles a staff POS order the same way, per staff member {"call approvedVisit":1}
+release-pending-orders.int.test.ts:393-408 A1 [] an order of a phone nobody ever approved gains nothing when that phone is %s {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":1,"STATE_PROVISIONAL":1}
+guest-claim.int.test.ts:551-562 A0 [] is closed for a visit that was ever claimed, also after expiry and release {"call firstOrder":3}
+guest-claim.int.test.ts:564-582 A9 [200 201 403 409] never turns an unverified credential into access, and its stored answer and check still work after a claim {"ROUTE_FIRST_ORDER":1,"ROUTE_FIRST_ORDER_RECONCILE":2,"PROMOTE":1,"STATE_PROVISIONAL":2,"call firstOrder":1}
+guest-claim.int.test.ts:654-674 A2 [] notices the changes these checks rely on noticing {"STATE_PROVISIONAL":1}
+m2b.int.test.ts:176-346 A23 [200 201 401 409 422] resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socke {"ISSUE_PROVISIONAL":1,"STAFF_VERIFY":6,"PROMOTE":2,"REPLACEMENT_REQUEST":1}
+m2b.int.test.ts:565-681 A11 [200 201 403 409] enforces atomic session activation rollback, idempotency conflict, and guest security negative cases {"ISSUE_PROVISIONAL":1,"STAFF_VERIFY":1}
+realtime-auth-revocation.int.test.ts:482-862 A25 [200 201] closes guest RT-01 paths: session closure mid-handshake, credential expiry mid-handshake, and promotion/replacement mi {"ROUTE_FIRST_ORDER":1,"STAFF_VERIFY":2,"PROMOTE":3,"REPLACEMENT_REQUEST":1,"call createApprovedGuestForTable":2}
+GuestOrderRetry.test.tsx:94-101 A3 [] reuses the key and bootstrap, then recovers the credential the lost answer carried {"call expectSameRequestRepeated":1}
+GuestOrderRetry.test.tsx:103-108 A0 [] does so after the cart was closed and reopened {"call expectSameRequestRepeated":1}
+GuestOrderRetry.test.tsx:110-117 A0 [] does so after a page reload {"call expectSameRequestRepeated":1}
+GuestOrderRetry.test.tsx:119-137 A4 [] ignores a 401 from the replaced credential while recovering {"STATE_PROVISIONAL":1}
+GuestOrderRetry.test.tsx:139-149 A1 [] uses a new key for the next order after one succeeded {"METHOD_FIRST_ORDER":1,"call initialCalls":1}
+GuestOrderSettlement.test.tsx:241-250 A4 [] is checked on its bootstrap, signs the guest back in and asks about extras {"METHOD_FIRST_ORDER":2,"METHOD_FIRST_ORDER_RECONCILE":1,"call initialLost":1}
+GuestOrderSettlement.test.tsx:252-264 A3 [] takes over the credential of the unanswered order even when an older one still works {"METHOD_FIRST_ORDER":1,"METHOD_FIRST_ORDER_RECONCILE":1,"STATE_PROVISIONAL":1}
+GuestOrderSettlement.test.tsx:266-283 A4 [] still confirms the order when the phone can no longer be signed back in {"METHOD_FIRST_ORDER_RECONCILE":1}
+GuestOrderSettlement.test.tsx:285-297 A5 [] asks the guest to see staff when the bootstrap has expired, and never resends by itself {"METHOD_FIRST_ORDER":2,"call initialLost":1}
+GuestOrderSettlement.test.tsx:320-324 A1 [] has the order on record before anything is awaited {"call startSlowFirstOrder":1}
+GuestOrderSettlement.test.tsx:326-332 A2 [] leaves no doubt when the set-up fails, since nothing was sent {"call startSlowFirstOrder":1}
+GuestOrderSettlement.test.tsx:334-344 A2 [] does not send if another tab has taken the order over meanwhile {"METHOD_FIRST_ORDER":1,"call startSlowFirstOrder":1}
+GuestOrderSettlement.test.tsx:346-360 A4 [] after the browser closed there, a check needs no server: nothing had been sent {"METHOD_FIRST_ORDER":1,"METHOD_FIRST_ORDER_RECONCILE":1,"call startSlowFirstOrder":1}
+startOrdering.test.tsx:85-96 A7 [] signs this browser in, keeps the cart and sends nothing by itself {"METHOD_FIRST_ORDER":1}
+startOrdering.test.tsx:98-112 A5 [] comes before Submit order in the cart, and the order then uses the ordinary route {"METHOD_FIRST_ORDER":1}
+startOrdering.test.tsx:297-307 A4 [] is checked on its own bootstrap before a new one replaces it {"METHOD_FIRST_ORDER_RECONCILE":2}
+startOrdering.test.tsx:309-320 A3 [] stops there when that order exists: its own access is used and nothing is claimed {"METHOD_FIRST_ORDER_RECONCILE":1,"STATE_PROVISIONAL":1}
+startOrdering.test.tsx:322-329 A3 [] is neither dropped nor skipped when it cannot be checked now {"METHOD_FIRST_ORDER_RECONCILE":1}
+ReleasePhoneForm.test.tsx:152-158 A2 [] has nothing to release when the phone is already gone {"STATE_PROVISIONAL":1}
+m2c-ordering.spec.ts:9-167 A29 [] Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and brow {"UI_TEXT":2}
+m2c-ramanam-acceptance.spec.ts:14-222 A43 [] Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, with {"UI_TEXT":2}
+m2d-operations.spec.ts:9-299 A63 [] Full Ramanam M2D lifecycle: M2C ₹745.50 setup, station KDS, live Socket.IO updates, serving, water request, BILL -> CL {"UI_TEXT":4}
+m2e-billing-settlement.spec.ts:32-349 A65 [] Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNA {"UI_TEXT":6}
+m2f-exceptions-recovery-closure.spec.ts:493-584 A17 [401] A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, an {"UI_TEXT":2}
+m2f-exceptions-recovery-closure.spec.ts:586-820 A56 [401] A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, for {"UI_TEXT":2}
+guest-claim.spec.ts:99-136 A17 [] @claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order {"UI_TEXT":1}
+guest-claim.spec.ts:203-230 A5 [] @r04 an unanswered first order is settled before Start Ordering can replace its bootstrap {"ROUTE_FIRST_ORDER":1,"ROUTE_FIRST_ORDER_RECONCILE":1,"UI_TEXT":1,"STATE_PROVISIONAL":1}
+m2g-master.spec.ts:32-741 A71 [200 403 404] CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepa {} harness 11
+total touched 63 assertions 1075

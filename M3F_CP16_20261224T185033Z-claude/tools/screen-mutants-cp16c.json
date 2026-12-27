@@ -1,0 +1,31 @@
+[
+ {
+  "name": "MF-23-no-protection-of-the-visit-at-all",
+  "app": "guest",
+  "spec": "menu-live",
+  "tag": "old",
+  "expect": "old answers|Start Ordering|toContain|Verified",
+  "edits": [
+   [
+    "apps/guest/src/lib/guestPrivacy.ts",
+    "    if (getGuestPrivacyEpoch() !== startEpoch) {\n      queueMicrotask(() => removePrivateGuestQueries(qc));\n      return options.onStale();\n    }\n",
+    ""
+   ],
+   [
+    "apps/guest/src/features/guest-access/pages/GuestTablePage.tsx",
+    "          if (res.observedSessionId !== observedSessionId) {\n            removePrivateGuestQueries(qc);\n            return null;\n          }\n",
+    ""
+   ],
+   [
+    "apps/guest/src/features/guest-access/pages/GuestTablePage.tsx",
+    "queryKey: ['guest', 'session', observedSessionId]",
+    "queryKey: ['guest', 'session']"
+   ],
+   [
+    "apps/guest/src/features/guest-access/pages/GuestTablePage.tsx",
+    "queryKey: ['guest', 'orders', observedSessionId]",
+    "queryKey: ['guest', 'orders']"
+   ]
+  ]
+ }
+]

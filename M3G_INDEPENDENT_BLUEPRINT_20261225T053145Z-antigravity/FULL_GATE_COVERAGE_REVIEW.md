@@ -1,0 +1,8 @@
+# CP19 — Full Gate Coverage, External Isolation Adapter & T3 Plan Review
+
+- **Embedded M1 confirmed:** `scripts/verification/verify-m2.mjs:391` executes full `pnpm verify:m1` inside stage `m1_foundation_complete`. Using `--profile full` disables reuse so `m2f_upgrade` runs fresh for the first time with the M3D migration.
+- **120 historical files confirmed:** `verify-m2.mjs:301, 477` calls `captureResourceSnapshot(ROOT, { includeHistoricalFiles: true })`. Clean clone must copy and SHA-256-verify all 120 files prior to execution.
+- **M2G committed-code constraint:** M2G builds API via `git archive` from `HEAD`. Because M3G is verification-only (no product edits), testing frozen `74c0753` is exact. Any later product fix requires an owner-approved candidate commit strategy.
+- **External isolation adapter:** Must use a fail-closed allowlist redirecting ports `5433`/`5435`, `docker exec` (list and string forms), `docker compose up`, `docker inspect`/`stats`, and `docker network connect` to owned disposable resources, while forcing read-only on protected database fingerprints. **`MG-41` must prove distinct `system_identifier` values and refused writable protected targets before any gate starts.**
+- **T3 causal hypothesis (`RAM-UPG-F01` / `M3-G-REG-04`):** Old 5s gateway idle cutoff is a **plausible hypothesis**, not proven root cause. Require **20 full unmodified T3 runs** on current corrected config + **10 diagnostic runs** on old 5s config with socket/reset/idle-time instrumentation. Never report `"resolved"` without proven equivalence.
+- **T12:** Runs inside `verify:m2 --profile full` as `m2g_concurrent_master` (8 tables, 2 areas, 4 stations, 6 roles, ledger discrepancy `0`).

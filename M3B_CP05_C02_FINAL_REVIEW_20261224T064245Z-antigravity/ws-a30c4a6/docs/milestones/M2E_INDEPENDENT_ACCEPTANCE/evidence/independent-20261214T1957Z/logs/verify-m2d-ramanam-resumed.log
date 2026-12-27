@@ -1,0 +1,51 @@
+$ node scripts/verification/verify-m2d-ramanam.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2dr_20261215t060538z_e5258f5d", schema "public" at "127.0.0.1:5435"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:80020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2d-operations.spec.ts:9:3 › M2D Ramanam — Kitchen Preparation, Serving, Service Requests & Connected Operations › Full Ramanam M2D lifecycle: M2C ₹745.50 setup, station KDS, live Socket.IO updates, serving, water request, BILL -> CLOSING, and responsive checks (12.3s)
+
+  1 passed (14.3s)
+[verify:m2d:ramanam] DB proof: {"orders" : 4, "tasks_ready_served" : 5, "ready_unserved" : 0, "bill_items" : 5, "bills" : 2, "tables" : [{"table" : "T1", "sessionStatus" : "CLOSING", "billStatus" : "DRAFT", "subtotalMinor" : "71000", "cgstMinor" : "1775", "sgstMinor" : "1775", "totalMinor" : "74550", "acceptedOrders" : 3, "servedTasks" : 4, "billItems" : 4}, {"table" : "T2", "sessionStatus" : "CLOSING", "billStatus" : "DRAFT", "subtotalMinor" : "17000", "cgstMinor" : "425", "sgstMinor" : "425", "totalMinor" : "17850", "acceptedOrders" : 1, "servedTasks" : 1, "billItems" : 1}], "water_completed" : 1, "bill_open" : 2}
+[verify:m2d:ramanam] Evidence: docs\evidence\verification-runs\M2D_RAMANAM\20261215T060538Z-e5258f5d | Final Status: PASS

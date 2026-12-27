@@ -1,0 +1,44 @@
+{
+ "notRun": "See the CP15 to CP17 packages, or belongs to the final run",
+ "ledger": {
+  "MF-34": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/release-phone-accepted/swap/output.log; evidence/staff-sync-accepted/sync/output.log",
+   "five states as unit test; six accepted expectations with the new words, nine browser tests"
+  ],
+  "MF-35": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/role-colours-local/at390/colours-390.json; evidence/role-colours-local/at1440/colours-1440.json",
+   "three runs; about 1,700 texts measured each, lowest 5.12 to 1"
+  ],
+  "MF-36": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/red-first/colours.log",
+   ""
+  ]
+ },
+ "controls": {
+  "MF-34": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-35": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   "sage on its tint, peach as text, peach button without an edge"
+  ],
+  "MF-36": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ]
+ },
+ "handoff": "Pictures of all five workspaces at 390 and 1440 pixels are in `evidence/role-colours-local`.\n\nThe browser test does not trust the token file: it measures every visible text against what is really behind it, opacity included.",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3F CP18: words and colours\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **\"No phone yet\"** replaces \"Not yet verified\". One line; the state, the buttons and the other two texts are unchanged.\n- **Role colours** as approved in Q-01: kitchen brown, cashier green, waiter sage, owner peach with dark text and an edge. **Manager, guests and the sign-in page keep brick red.** Everybody shares white and ivory.\n- **Readable:** lowest measured text 5.12 to 1, on five workspaces at two widths.\n- **Seven colour names without a value** now have one.\n\nResults: units 78, 100, 170; harness 134; colour browser tests three runs; nine accepted floor tests.",
+  "SOURCE_DEPENDENCY_MAP.md": "# Measured values\n\n| Role | Fill | Text on it | Accent as text | Lowest accent text |\n|---|---|---|---|---|\n| Kitchen | #604731 | white, 8.60 | #604731 | 6.97 |\n| Cashier | #244238 | white, 10.99 | #244238 | 8.78 |\n| Waiter | #52765c | white, 5.12 | #3d5944 | 5.74 on its tint #d9e1ca |\n| Owner | #efdfd2 with edge #95877b | #292521, 11.70 | #292521 | 11.70 |\n| Manager | #7a2e2e | white, 9.30 | #7a2e2e | 7.45 |\n\nThe edge of the owner's button is 3.48 to 1 on white and 3.21 on ivory.\n\n| File | Change |\n|---|---|\n| `tokens.css` | Role blocks, three new names for fill, text and edge, seven missing names, ivory for staff pages |\n| `Button.tsx` | Text and edge from names; the same as before without a role |\n| `WorkspaceShellFrame.tsx` | Marks the role of the person, not of the page |\n| Six screens | Accent as text or line uses the text name |\n| `WaiterFloorPanel.tsx` | The words |",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | State |\n|---|---|\n| C06-F-06 | Done |\n| F-NEW-11, M3F-N-05 | Done, all seven names |\n\n## Decisions taken\n\n- The approved list names fills and tints. Supporting colours are mine: darker sage for text, light tints for kitchen and cashier, darker shades for pressing.\n- Sage text on its tint (3.79) and peach as text (1.30) would not be readable, so fill and text have two names.\n- Staff pages change from #f7f5f2 to the shared ivory #f9f5ef, for the manager too. The manager's accent is unchanged.\n- `--df-danger-border` keeps the value it had as fallback.\n\n## Changed accepted tests\n\nSix expectations in three files have the new words. Nothing else in them changed.",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R3. No layout, type, spacing, movement or behaviour changed.\n\nColours of status (done, waiting, error) are unchanged and always come with words or an icon. Dark mode does not exist in this app."
+ }
+}

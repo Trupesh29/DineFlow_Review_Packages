@@ -1,0 +1,109 @@
+$ node scripts/verification/m2g/verify-m2g-ramanam.mjs
+[verify:m2g:ramanam] Stage 1/2: Running M2G ownership & cleanup negative tests...
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (14.0944ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.7294ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (3017.9676ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3223.3414
+[verify:m2g:ramanam] Stage 2/2: Provisioning shared owned Ramanam environment for Concurrent Master Simulation...
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_master_20261218t080707z_5eab", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:20760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy (48.3s)
+
+
+  1) tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy 
+
+    TimeoutError: locator.click: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for locator('section').filter({ hasText: /Table T3(?!\d)/ }).filter({ hasText: 'Rasam' }).filter({ has: getByRole('button', { name: 'Start preparing' }) }).last().getByRole('button', { name: 'Start preparing' })
+        - locator resolved to <button disabled aria-disabled="true" class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 min-h-12 w-full">Start preparing</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        38 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+       at m2g\actors\actor-harness.ts:296
+
+      294 |     .last();
+      295 |   await expect(startCard).toBeVisible({ timeout: 12_000 });
+    > 296 |   await startCard.getByRole('button', { name: 'Start preparing' }).click();
+          |                                                                    ^
+      297 |
+      298 |   const readyCard = kitchenPage
+      299 |     .locator('section')
+        at kitchenCompleteStationTaskForTable (F:\DineFlow\tests\e2e\m2g\actors\actor-harness.ts:296:68)
+        at F:\DineFlow\tests\e2e\m2g\m2g-master.spec.ts:378:7
+
+    Error Context: docs\evidence\verification-runs\M2G_RAMANAM\20261218T080707Z-5eab68b6\playwright-artifacts\m2g-m2g-master-M2G-Ramanam-ae66c--Zero-Financial-Discrepancy\error-context.md
+
+  1 failed
+    tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy 
+[verify:m2g:ramanam] MASTER FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-master.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261218T080707Z-5eab68b6\playwright-artifacts"
+[verify:m2g:ramanam] Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261218T080707Z-5eab68b6 | Final Status: FAIL
+[verify:m2g:ramanam] FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-master.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261218T080707Z-5eab68b6\playwright-artifacts"
+[ELIFECYCLE] Command failed with exit code 1.

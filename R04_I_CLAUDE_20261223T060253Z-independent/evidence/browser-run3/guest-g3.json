@@ -1,0 +1,68 @@
+{
+  "label": "g3",
+  "failed": 0,
+  "results": {
+    "init": [
+      {
+        "name": "late first-visit 401 keeps the cart",
+        "ok": true,
+        "detail": {
+          "status": 401,
+          "lines": 1
+        }
+      },
+      {
+        "name": "tab return keeps the cart",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      },
+      {
+        "name": "reload keeps the cart",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      },
+      {
+        "name": "no page errors",
+        "ok": true,
+        "detail": []
+      }
+    ],
+    "requests": [
+      {
+        "name": "new request visible while the first read is still held",
+        "ok": true
+      },
+      {
+        "name": "older answer does not hide it",
+        "ok": true
+      },
+      {
+        "name": "double click created one request",
+        "ok": true,
+        "detail": {
+          "count": "1"
+        }
+      }
+    ],
+    "promotion": [
+      {
+        "name": "old-cookie 401 after rotation keeps the unsent cart",
+        "ok": true,
+        "detail": {
+          "promoteStatus": 200,
+          "staleStatus": 401,
+          "isVerified": true,
+          "lines": 1
+        }
+      },
+      {
+        "name": "exactly one order exists",
+        "ok": true
+      }
+    ]
+  }
+}

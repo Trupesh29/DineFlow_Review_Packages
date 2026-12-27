@@ -1,0 +1,370 @@
+{
+ "rule": "only admission steps change; every price, status, receipt, privacy and closure assertion is untouched",
+ "files": [
+  {
+   "file": "tests/e2e/m2c-ordering.spec.ts",
+   "substitutions": [
+    {
+     "line": 77,
+     "old": "await guestPageA.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPageA);",
+      "await guestPageA.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    },
+    {
+     "line": 78,
+     "old": "await expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guestPageA.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 79,
+     "old": "const rawRefText = await guestPageA.locator('text=/DF-[A-Z0-9]{4}/').first().textContent();",
+     "new": []
+    },
+    {
+     "line": 80,
+     "old": "const refMatch = rawRefText?.match(/DF-[A-Z0-9]{4}/);",
+     "new": []
+    },
+    {
+     "line": 81,
+     "old": "expect(refMatch).toBeTruthy();",
+     "new": []
+    },
+    {
+     "line": 82,
+     "old": "const refCode = refMatch![0];",
+     "new": []
+    },
+    {
+     "line": 87,
+     "old": "await expect(waiterPage.getByText(refCode)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(waiterPage.getByText(/Match the reference/)).toHaveCount(0);"
+     ]
+    },
+    {
+     "line": 90,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    },
+    {
+     "line": 104,
+     "old": "await guestPageA.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPageA);",
+      "await guestPageA.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    },
+    {
+     "line": 129,
+     "old": "await guestPageA.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPageA);",
+      "await guestPageA.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": false
+  },
+  {
+   "file": "tests/e2e/m2c-ramanam-acceptance.spec.ts",
+   "substitutions": [
+    {
+     "line": 96,
+     "old": "await guestPage.getByRole('button', { name: /Submit order · ₹441\\.00/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order · ₹441\\.00/ }).click();"
+     ]
+    },
+    {
+     "line": 97,
+     "old": "await expect(guestPage.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guestPage.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guestPage.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 98,
+     "old": "const rawRefText = await guestPage.locator('text=/DF-[A-Z0-9]{4}/').first().textContent();",
+     "new": []
+    },
+    {
+     "line": 99,
+     "old": "const refCode = rawRefText!.match(/DF-[A-Z0-9]{4}/)![0];",
+     "new": []
+    },
+    {
+     "line": 104,
+     "old": "await expect(waiterPage.getByText(refCode)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(waiterPage.getByText(/Match the reference/)).toHaveCount(0);"
+     ]
+    },
+    {
+     "line": 109,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    },
+    {
+     "line": 149,
+     "old": "await guestPage.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    },
+    {
+     "line": 171,
+     "old": "await guestPage.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    },
+    {
+     "line": 215,
+     "old": "await guestPage.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": true
+  },
+  {
+   "file": "tests/e2e/m2d-operations.spec.ts",
+   "substitutions": [
+    {
+     "line": 94,
+     "old": "await guestPage.getByRole('button', { name: /Submit order · ₹441\\.00/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order · ₹441\\.00/ }).click();"
+     ]
+    },
+    {
+     "line": 95,
+     "old": "await expect(guestPage.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guestPage.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guestPage.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 99,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    },
+    {
+     "line": 118,
+     "old": "await guestPage.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    },
+    {
+     "line": 234,
+     "old": "await guestT2Page.getByRole('button', { name: /Submit order · ₹178\\.50/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestT2Page);",
+      "await guestT2Page.getByRole('button', { name: /Submit order · ₹178\\.50/ }).click();"
+     ]
+    },
+    {
+     "line": 235,
+     "old": "await expect(guestT2Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guestT2Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guestT2Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 238,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": false
+  },
+  {
+   "file": "tests/e2e/m2e-billing-settlement.spec.ts",
+   "substitutions": [
+    {
+     "line": 94,
+     "old": "await guest1Page.getByRole('button', { name: /Submit order · ₹441\\.00/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guest1Page);",
+      "await guest1Page.getByRole('button', { name: /Submit order · ₹441\\.00/ }).click();"
+     ]
+    },
+    {
+     "line": 95,
+     "old": "await expect(guest1Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guest1Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guest1Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 103,
+     "old": "await guest2Page.getByRole('button', { name: /Submit order · ₹178\\.50/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guest2Page);",
+      "await guest2Page.getByRole('button', { name: /Submit order · ₹178\\.50/ }).click();"
+     ]
+    },
+    {
+     "line": 104,
+     "old": "await expect(guest2Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guest2Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guest2Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 112,
+     "old": "await guest3Page.getByRole('button', { name: /Submit order · ₹178\\.50/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guest3Page);",
+      "await guest3Page.getByRole('button', { name: /Submit order · ₹178\\.50/ }).click();"
+     ]
+    },
+    {
+     "line": 113,
+     "old": "await expect(guest3Page.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });",
+     "new": [
+      "await expect(guest3Page.getByText('PENDING').first()).toBeVisible({ timeout: 10000 });",
+      "await expect(guest3Page.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 117,
+     "old": "await expect(waiterPage.getByRole('button', { name: 'Verify & accept' })).toHaveCount(3, { timeout: 10000 });",
+     "new": [
+      "await expect(waiterPage.getByRole('button', { name: 'Accept order' })).toHaveCount(3, { timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 119,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    },
+    {
+     "line": 120,
+     "old": "await expect(waiterPage.getByRole('button', { name: 'Verify & accept' })).toHaveCount(2 - i, { timeout: 10000 });",
+     "new": [
+      "await expect(waiterPage.getByRole('button', { name: 'Accept order' })).toHaveCount(2 - i, { timeout: 10000 });"
+     ]
+    },
+    {
+     "line": 143,
+     "old": "await guest1Page.getByRole('button', { name: /Submit order/ }).click();",
+     "new": [
+      "await startOrderingIfAsked(guest1Page);",
+      "await guest1Page.getByRole('button', { name: /Submit order/ }).click();"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": true
+  },
+  {
+   "file": "tests/e2e/m2f-exceptions-recovery-closure.spec.ts",
+   "substitutions": [
+    {
+     "line": 522,
+     "old": "await guestPageA.getByRole('button', { name: /Submit order/i }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPageA);",
+      "await guestPageA.getByRole('button', { name: /Submit order/i }).click();"
+     ]
+    },
+    {
+     "line": 523,
+     "old": "await expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10_000 });",
+     "new": [
+      "await expect(guestPageA.getByText('PENDING').first()).toBeVisible({ timeout: 10_000 });",
+      "await expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10_000 });"
+     ]
+    },
+    {
+     "line": 527,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    },
+    {
+     "line": 628,
+     "old": "await guestPageA.getByRole('button', { name: /Submit order/i }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPageA);",
+      "await guestPageA.getByRole('button', { name: /Submit order/i }).click();"
+     ]
+    },
+    {
+     "line": 629,
+     "old": "await expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10_000 });",
+     "new": [
+      "await expect(guestPageA.getByText('PENDING').first()).toBeVisible({ timeout: 10_000 });",
+      "await expect(guestPageA.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 10_000 });"
+     ]
+    },
+    {
+     "line": 632,
+     "old": "await waiterPage.getByRole('button', { name: 'Verify & accept' }).first().click();",
+     "new": [
+      "await waiterPage.getByRole('button', { name: 'Accept order' }).first().click();"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": true
+  },
+  {
+   "file": "tests/e2e/m2g/actors/actor-harness.ts",
+   "substitutions": [
+    {
+     "line": 226,
+     "old": "await guestPage.getByRole('button', { name: /Submit order/i }).click();",
+     "new": [
+      "await startOrderingIfAsked(guestPage);",
+      "await guestPage.getByRole('button', { name: /Submit order/i }).click();"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": false
+  },
+  {
+   "file": "tests/e2e/m2g/scenarios/scenarios.ts",
+   "substitutions": [
+    {
+     "line": 59,
+     "old": "await expect(guestPage.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 12_000 });",
+     "new": [
+      "await expect(guestPage.getByText('PENDING').first()).toBeVisible({ timeout: 12_000 });",
+      "await expect(guestPage.getByText(/Verified table access active/i).first()).toBeVisible({ timeout: 12_000 });"
+     ]
+    }
+   ],
+   "redirectedToOwnedDatabase": false
+  }
+ ]
+}

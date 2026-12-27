@@ -1,0 +1,5 @@
+# bash run-repeats.sh <workspace> <log> <counter file>  The race tests, each 20 times, in a scratch copy of the test file.
+# A failed repeat fails the test. Every execution writes its name to the counter file, so the number of runs is evidence.
+W=$1; export RACE_COUNTER=$3; : > "$3"; T=$W/apps/api/src/modules/orders/tests/release-pending-orders.int.test.ts; cp $T $T.keep
+sed -i "s/describe('M3-S05: release against submission', () =>/describe('M3-S05: release against submission', { repeats: 19 }, () =>/;s/describe('M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order', () =>/describe('M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order', { repeats: 19 }, () =>/;s/  beforeEach(() => sessions.resetRateLimiter());/  beforeEach(async ({ task }) => { sessions.resetRateLimiter(); (await import('node:fs')).appendFileSync(process.env.RACE_COUNTER!, \`\${task.suite?.name} | \${task.name}\\\\n\`); });/" $T
+echo "blocks repeated: $(grep -c 'repeats: 19' $T), counter: $(grep -c RACE_COUNTER $T)"; bash "$(dirname "$0")/int.sh" $W $2 src/modules/orders/tests/release-pending-orders.int.test.ts; e=$?; mv $T.keep $T; exit $e

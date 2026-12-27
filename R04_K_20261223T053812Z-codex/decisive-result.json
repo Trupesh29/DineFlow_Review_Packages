@@ -1,0 +1,115 @@
+{
+  "candidate": "469ebadd5271a622ea0c83f8c7517f015b1380f7",
+  "startedAt": "2026-12-23T05:44:04.111Z",
+  "checks": [
+    {
+      "name": "owned visit opened",
+      "passed": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "name": "initial order pending",
+      "passed": true,
+      "detail": {
+        "status": "PENDING"
+      }
+    },
+    {
+      "name": "initial order accepted",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "lost answer followed committed order",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "firstQty": 1
+      }
+    },
+    {
+      "name": "staff accepted unanswered order",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "changed cart cannot submit yet",
+      "passed": true,
+      "detail": {
+        "orders": 2,
+        "quantity": 2,
+        "tasks": 2,
+        "billQuantity": 2,
+        "subtotalMinor": 26000,
+        "payments": 0,
+        "audit": 2,
+        "outbox": 2
+      }
+    },
+    {
+      "name": "reconciliation reports committed and leaves one unsent item",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "outcome": "COMMITTED",
+        "qty": [
+          1
+        ],
+        "afterCheck": {
+          "orders": 2,
+          "quantity": 2,
+          "tasks": 2,
+          "billQuantity": 2,
+          "subtotalMinor": 26000,
+          "payments": 0,
+          "audit": 2,
+          "outbox": 2
+        }
+      }
+    },
+    {
+      "name": "explicit additional order is distinct and one line",
+      "passed": true,
+      "detail": {
+        "status": 201,
+        "sameKey": false,
+        "firstQty": 1,
+        "laterQty": 1
+      }
+    },
+    {
+      "name": "intentional extra accepted",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "exact finance, kitchen and event deltas",
+      "passed": true,
+      "detail": {
+        "orders": 3,
+        "quantity": 3,
+        "tasks": 3,
+        "billQuantity": 3,
+        "subtotalMinor": 39000,
+        "payments": 0,
+        "audit": 3,
+        "outbox": 3
+      }
+    },
+    {
+      "name": "no page exception",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "completedAt": "2026-12-23T05:44:09.038Z",
+  "acceptance": "PASS_FOCUSED_PATH"
+}

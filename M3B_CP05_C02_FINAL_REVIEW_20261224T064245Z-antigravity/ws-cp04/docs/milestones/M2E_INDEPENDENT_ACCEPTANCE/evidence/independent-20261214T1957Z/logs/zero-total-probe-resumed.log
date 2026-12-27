@@ -1,0 +1,65 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2ei_20261215t061200z_6acf9ac9", schema "public" at "127.0.0.1:5435"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+ RUN  v5.1.2 F:/DineFlow/docs/milestones/M2E_INDEPENDENT_ACCEPTANCE/evidence/independent-20261214T1957Z/probes
+
+ ❯ zero-total.int.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  zero-total.int.test.ts [ zero-total.int.test.ts ]
+Error: Cannot find package 'reflect-metadata' imported from F:/DineFlow/docs/milestones/M2E_INDEPENDENT_ACCEPTANCE/evidence/independent-20261214T1957Z/probes/zero-total.int.test.ts
+ ❯ zero-total.int.test.ts:1:1
+      1| import 'reflect-metadata';
+       | ^
+      2| import type { INestApplication } from '@nestjs/common';
+      3| import { Test } from '@nestjs/testing';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  11:42:07
+   Duration  248ms (worker 97%, environment 3%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --no-file-parallelism --root "F:\DineFlow\docs\milestones\M2E_INDEPENDENT_ACCEPTANCE\evidence\independent-20261214T1957Z\probes" zero-total.int.test.ts
+[m2e-int-probe] {"runId":"20261215T061200Z-6acf9ac9","database":"dineflow_verify_m2ei_20261215t061200z_6acf9ac9","suite":"../../docs/milestones/M2E_INDEPENDENT_ACCEPTANCE/evidence/independent-20261214T1957Z/probes/zero-total.int.test.ts","migration":"PASS","tests":"NOT_RUN","cleanup":{"ok":true,"errors":[],"cleaned":{"processes":0,"containers":[],"networks":[],"databases":["dineflow_verify_m2ei_20261215t061200z_6acf9ac9"],"absentDatabases":[]}},"finalStatus":"FAIL","error":"Command failed: pnpm --filter @dineflow/api exec vitest run --no-file-parallelism --root \"F:\\DineFlow\\docs\\milestones\\M2E_INDEPENDENT_ACCEPTANCE\\evidence\\independent-20261214T1957Z\\probes\" zero-total.int.test.ts"}

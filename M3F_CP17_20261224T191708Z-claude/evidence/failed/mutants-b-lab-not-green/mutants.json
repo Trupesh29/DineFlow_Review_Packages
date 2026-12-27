@@ -1,0 +1,47 @@
+[
+ {
+  "name": "MF-33-release-told-to-phones-named-right",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-revoked-sync"
+  ],
+  "expect": "waiter, cashier, manager and owner",
+  "edits": [
+   [
+    "    if (ev.eventType === 'guest.revoked') {\n      // Staff screens only. The phone itself is told and cut off directly, and no other phone has any business knowing.\n      rooms.push(\n",
+    "    if (ev.eventType === 'guest.revoked') {\n      if (sessionId) rooms.push(`guest:session:${sessionId}`);\n      rooms.push(\n"
+   ]
+  ],
+  "failed": 2,
+  "passed": 14,
+  "by": [
+   "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told an unknown event reaches nobody, and asking for a room by name grants nothing",
+   "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) told only what is true an event that comes late, and again, after another phone took over: names the old phone, changes nothing, and leaves the new one alone"
+  ],
+  "ran": true,
+  "caught": false,
+  "restored": true
+ },
+ {
+  "name": "MF-32-told-to-both-stations",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "guest-notes"
+  ],
+  "expect": "M3-S17",
+  "edits": [
+   [
+    "      if (stationId) rooms.push(`station:${stationId}`);\n",
+    "      if (stationId) rooms.push(`restaurant:${ev.restaurantId}:staff`);\n"
+   ]
+  ],
+  "failed": 1,
+  "passed": 8,
+  "by": [
+   "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-S17, M3-NOTE-04: a cook gets neither task nor note of another station, by request or by socket"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

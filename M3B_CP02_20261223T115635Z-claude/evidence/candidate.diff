@@ -1,0 +1,645 @@
+diff --git a/.env.example b/.env.example
+index 7a14783..9adf66e 100644
+--- a/.env.example
++++ b/.env.example
+@@ -13,6 +13,11 @@ TEST_DATABASE_URL="postgresql://dineflow_test:dineflow_local_test@127.0.0.1:5435
+ # CORS / Reverse-proxy origins
+ CORS_ORIGINS="http://127.0.0.1:5175,http://127.0.0.1:5174,http://localhost:5175,http://localhost:5174,http://127.0.0.1:8080"
+ 
++# Public address of the guest site, printed in every table QR code. No codes are shown until it is set.
++# Must be https (http only on this computer). Codes are marked TEST ONLY until the address is declared permanent.
++# GUEST_PUBLIC_BASE_URL="https://guest.example.com"
++# GUEST_PUBLIC_ADDRESS_PERMANENT=false
++
+ # M1C staff session & rate-limit defaults (proposed configurable defaults)
+ STAFF_SESSION_TTL_SECONDS=28800
+ LOGIN_RATE_LIMIT_MAX=10
+diff --git a/apps/api/package.json b/apps/api/package.json
+index 8d34e37..f7453ae 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -12,9 +12,9 @@
+     "build": "tsc -p tsconfig.build.json",
+     "typecheck": "tsc -p tsconfig.json --noEmit",
+     "start:prod": "node dist/main.js",
+-    "test": "vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
++    "test": "vitest run src/config/guest-address.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/src/config/env.ts b/apps/api/src/config/env.ts
+index d8be2f4..f904e00 100644
+--- a/apps/api/src/config/env.ts
++++ b/apps/api/src/config/env.ts
+@@ -37,6 +37,51 @@ export function parseTrustProxySetting(raw: string): false | string | string[] {
+   return peers.length === 1 ? peers[0]! : peers;
+ }
+ 
++export interface GuestAddress {
++  baseUrl: string;
++  /** Printed codes carry a "test only" mark until the owner declares the address permanent. */
++  testOnly: boolean;
++}
++
++/**
++ * The public address of the guest site, used in every table QR code. Returns null when none is configured:
++ * nothing may guess one. Messages never repeat the value, which could hold credentials.
++ */
++export function parseGuestAddress(env: {
++  [key: string]: unknown;
++  GUEST_PUBLIC_BASE_URL?: string;
++  GUEST_PUBLIC_ADDRESS_PERMANENT?: string;
++  NODE_ENV?: string;
++}): GuestAddress | null {
++  const raw = env.GUEST_PUBLIC_BASE_URL?.trim() ?? '';
++  const flag = env.GUEST_PUBLIC_ADDRESS_PERMANENT?.trim() || 'false';
++  if (flag !== 'true' && flag !== 'false') throw new Error('GUEST_PUBLIC_ADDRESS_PERMANENT must be true or false');
++  const permanent = flag === 'true';
++  if (!raw) {
++    if (permanent) throw new Error('GUEST_PUBLIC_ADDRESS_PERMANENT needs GUEST_PUBLIC_BASE_URL');
++    return null;
++  }
++  if (!/^https?:\/\//i.test(raw) || !URL.canParse(raw)) {
++    throw new Error('GUEST_PUBLIC_BASE_URL must be a full address such as https://guest.example.com');
++  }
++  const url = new URL(raw);
++  if (url.username || url.password || raw.includes('?') || raw.includes('#')) {
++    throw new Error('GUEST_PUBLIC_BASE_URL must not contain credentials, a query or a fragment');
++  }
++  if (/[^/]/.test(url.pathname)) {
++    throw new Error('GUEST_PUBLIC_BASE_URL must not contain a path: the guest site is served from the root');
++  }
++  const host = url.hostname.replace(/^\[|\]$/g, '');
++  const loopback = host === 'localhost' || host === '::1' || /^127\./.test(host);
++  if (url.protocol !== 'https:' && !(loopback && env.NODE_ENV !== 'production')) {
++    throw new Error('GUEST_PUBLIC_BASE_URL must use https: ordering does not work on phones over http');
++  }
++  if (permanent && (loopback || isIP(host) !== 0 || !host.includes('.') || host.endsWith('.local'))) {
++    throw new Error('GUEST_PUBLIC_ADDRESS_PERMANENT needs a public domain name, not a local name or IP address');
++  }
++  return { baseUrl: url.origin, testOnly: !permanent };
++}
++
+ const envSchema = z.object({
+   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+   HOST: z.string().default('127.0.0.1'),
+@@ -70,6 +115,14 @@ const envSchema = z.object({
+       },
+       { message: 'TRUST_PROXY must be false, loopback, or comma-separated explicit IPs/narrow CIDRs' },
+     ),
++  GUEST_PUBLIC_BASE_URL: z.string().optional(),
++  GUEST_PUBLIC_ADDRESS_PERMANENT: z.string().optional(),
++}).superRefine((env, ctx) => {
++  try {
++    parseGuestAddress(env);
++  } catch (err) {
++    ctx.addIssue({ code: 'custom', path: ['GUEST_PUBLIC_BASE_URL'], message: (err as Error).message });
++  }
+ });
+ 
+ export type AppEnv = z.infer<typeof envSchema>;
+diff --git a/apps/api/src/modules/restaurant/restaurant.controller.ts b/apps/api/src/modules/restaurant/restaurant.controller.ts
+index 4a69266..0fabac7 100644
+--- a/apps/api/src/modules/restaurant/restaurant.controller.ts
++++ b/apps/api/src/modules/restaurant/restaurant.controller.ts
+@@ -4,7 +4,7 @@ import {
+   createDiningAreaSchema,
+   createKitchenStationSchema,
+   createTableSchema,
+-  expectedVersionSchema,
++  rotateTableQrSchema,
+   updateDiningAreaSchema,
+   updateKitchenStationSchema,
+   updateRestaurantTaxSchema,
+@@ -13,7 +13,7 @@ import {
+   type CreateDiningAreaInput,
+   type CreateKitchenStationInput,
+   type CreateTableInput,
+-  type ExpectedVersionInput,
++  type RotateTableQrInput,
+   type StaffIdentityDto,
+   type UpdateDiningAreaInput,
+   type UpdateKitchenStationInput,
+@@ -106,10 +106,10 @@ export class RestaurantController {
+   rotateTableQr(
+     @CurrentStaff() staff: StaffIdentityDto,
+     @Param('id') id: string,
+-    @Body(new ZodValidationPipe(expectedVersionSchema)) body: ExpectedVersionInput,
++    @Body(new ZodValidationPipe(rotateTableQrSchema)) body: RotateTableQrInput,
+     @Req() req: ReqWithId,
+   ) {
+-    return this.restaurantService.rotateTableQr(staff, id, body.expectedVersion, req.requestId);
++    return this.restaurantService.rotateTableQr(staff, id, body, req.requestId);
+   }
+ 
+   @Post('stations')
+diff --git a/apps/api/src/modules/restaurant/restaurant.service.ts b/apps/api/src/modules/restaurant/restaurant.service.ts
+index 6cc38ee..164d1dc 100644
+--- a/apps/api/src/modules/restaurant/restaurant.service.ts
++++ b/apps/api/src/modules/restaurant/restaurant.service.ts
+@@ -15,8 +15,10 @@ import type {
+   CreateKitchenStationInput,
+   CreateTableInput,
+   DiningAreaDto,
++  GuestAddressDto,
+   RestaurantConfigDto,
+   RestaurantTableDto,
++  RotateTableQrInput,
+   StaffIdentityDto,
+   UpdateDiningAreaInput,
+   UpdateKitchenStationInput,
+@@ -24,6 +26,7 @@ import type {
+   UpdateStaffStationsInput,
+   UpdateTableInput,
+ } from '@dineflow/contracts';
++import { parseGuestAddress } from '../../config/env.js';
+ import { PrismaService } from '../../database/prisma.service.js';
+ import { Prisma } from '../../generated/prisma/client.js';
+ import { PERMISSIONS } from '../auth/auth.constants.js';
+@@ -37,6 +40,29 @@ function generateQrIdentifier(): string {
+   return `tbl_${randomBytes(12).toString('base64url')}`;
+ }
+ 
++function toTableDto(
++  table: Prisma.RestaurantTableGetPayload<{ include: { area: true } }>,
++  guestAddress = parseGuestAddress(process.env),
++): RestaurantTableDto {
++  const qrPath = `/guest/table/${encodeURIComponent(table.qrIdentifier)}`;
++  return {
++    id: table.id,
++    restaurantId: table.restaurantId,
++    areaId: table.areaId,
++    areaName: table.area.name,
++    tableNumber: table.tableNumber,
++    capacity: table.capacity,
++    qrIdentifier: table.qrIdentifier,
++    qrPath,
++    qrUrl: guestAddress && `${guestAddress.baseUrl}${qrPath}`,
++    operationalStatus: table.operationalStatus,
++    active: table.active,
++    gridX: table.gridX,
++    gridY: table.gridY,
++    version: table.version,
++  };
++}
++
+ @Injectable()
+ export class RestaurantService {
+   constructor(
+@@ -51,7 +77,9 @@ export class RestaurantService {
+     stations: AdminKitchenStationDto[];
+     staff: AdminStaffMemberDto[];
+     recentAudit: AdminAuditEntryDto[];
++    guestAddress: GuestAddressDto | null;
+   }> {
++    const guestAddress = parseGuestAddress(process.env);
+     const [restaurant, areas, tables, stations, users, audits] = await Promise.all([
+       this.prisma.restaurant.findUniqueOrThrow({ where: { id: staff.restaurantId } }),
+       this.prisma.diningArea.findMany({
+@@ -103,21 +131,8 @@ export class RestaurantService {
+         active: a.active,
+         version: a.version,
+       })),
+-      tables: tables.map((t) => ({
+-        id: t.id,
+-        restaurantId: t.restaurantId,
+-        areaId: t.areaId,
+-        areaName: t.area.name,
+-        tableNumber: t.tableNumber,
+-        capacity: t.capacity,
+-        qrIdentifier: t.qrIdentifier,
+-        qrPath: `/guest/table/${t.qrIdentifier}`,
+-        operationalStatus: t.operationalStatus,
+-        active: t.active,
+-        gridX: t.gridX,
+-        gridY: t.gridY,
+-        version: t.version,
+-      })),
++      guestAddress,
++      tables: tables.map((t) => toTableDto(t, guestAddress)),
+       stations: stations.map((s) => ({
+         id: s.id,
+         restaurantId: s.restaurantId,
+@@ -339,21 +354,7 @@ export class RestaurantService {
+         });
+         return created;
+       });
+-      return {
+-        id: table.id,
+-        restaurantId: table.restaurantId,
+-        areaId: table.areaId,
+-        areaName: table.area.name,
+-        tableNumber: table.tableNumber,
+-        capacity: table.capacity,
+-        qrIdentifier: table.qrIdentifier,
+-        qrPath: `/guest/table/${table.qrIdentifier}`,
+-        operationalStatus: table.operationalStatus,
+-        active: table.active,
+-        gridX: table.gridX,
+-        gridY: table.gridY,
+-        version: table.version,
+-      };
++      return toTableDto(table);
+     } catch (err) {
+       if (isUniqueViolation(err)) {
+         throw new ConflictException({
+@@ -460,21 +461,7 @@ export class RestaurantService {
+         });
+         return updated;
+       });
+-      return {
+-        id: table.id,
+-        restaurantId: table.restaurantId,
+-        areaId: table.areaId,
+-        areaName: table.area.name,
+-        tableNumber: table.tableNumber,
+-        capacity: table.capacity,
+-        qrIdentifier: table.qrIdentifier,
+-        qrPath: `/guest/table/${table.qrIdentifier}`,
+-        operationalStatus: table.operationalStatus,
+-        active: table.active,
+-        gridX: table.gridX,
+-        gridY: table.gridY,
+-        version: table.version,
+-      };
++      return toTableDto(table);
+     } catch (err) {
+       if (isUniqueViolation(err)) {
+         throw new ConflictException({
+@@ -485,19 +472,36 @@ export class RestaurantService {
+     }
+   }
+ 
++  /**
++   * Retires a table's printed code. Guests of an active visit order through that code, so the visit must end first.
++   * The table row is locked before looking, as opening a visit does: the two can never overlap.
++   */
+   async rotateTableQr(
+     staff: StaffIdentityDto,
+     tableId: string,
+-    expectedVersion: number,
++    { expectedVersion, reason }: RotateTableQrInput,
+     requestId?: string,
+   ): Promise<RestaurantTableDto> {
+     const table = await this.prisma.$transaction(async (tx) => {
+-      const existing = await tx.restaurantTable.findFirst({
+-        where: { id: tableId, restaurantId: staff.restaurantId },
+-      });
+-      if (!existing) {
++      const locked = await tx.$queryRaw<Array<{ id: string }>>`
++        SELECT id FROM restaurant_tables
++        WHERE id = ${tableId} AND restaurant_id = ${staff.restaurantId}
++        FOR UPDATE
++      `;
++      if (locked.length === 0) {
+         throw new NotFoundException({ error: { code: 'TABLE_NOT_FOUND', message: 'Table not found.' } });
+       }
++      const activeVisits = await tx.diningSession.count({
++        where: { tableId, restaurantId: staff.restaurantId, status: { in: ['OPEN', 'CLOSING'] } },
++      });
++      if (activeVisits > 0) {
++        throw new ConflictException({
++          error: {
++            code: 'TABLE_HAS_ACTIVE_VISIT',
++            message: 'This table has an active visit. Its QR code can be replaced after the visit is closed.',
++          },
++        });
++      }
+       const nextQr = generateQrIdentifier();
+       const res = await tx.restaurantTable.updateMany({
+         where: { id: tableId, restaurantId: staff.restaurantId, version: expectedVersion },
+@@ -521,26 +525,12 @@ export class RestaurantService {
+           targetType: 'restaurant_table',
+           targetId: updated.id,
+           requestId: requestId ?? null,
+-          details: { tableNumber: updated.tableNumber },
++          details: { tableNumber: updated.tableNumber, ...(reason ? { reason } : {}) },
+         },
+       });
+       return updated;
+     });
+-    return {
+-      id: table.id,
+-      restaurantId: table.restaurantId,
+-      areaId: table.areaId,
+-      areaName: table.area.name,
+-      tableNumber: table.tableNumber,
+-      capacity: table.capacity,
+-      qrIdentifier: table.qrIdentifier,
+-      qrPath: `/guest/table/${table.qrIdentifier}`,
+-      operationalStatus: table.operationalStatus,
+-      active: table.active,
+-      gridX: table.gridX,
+-      gridY: table.gridY,
+-      version: table.version,
+-    };
++    return toTableDto(table);
+   }
+ 
+   async createStation(
+diff --git a/apps/operations/package.json b/apps/operations/package.json
+index 2f5b58f..70d3cbe 100644
+--- a/apps/operations/package.json
++++ b/apps/operations/package.json
+@@ -17,6 +17,7 @@
+     "@dineflow/ui": "workspace:*",
+     "@tanstack/react-query": "5.108.7",
+     "lucide-react": "1.91.0",
++    "qrcode.react": "4.2.0",
+     "react": "19.3.1",
+     "react-dom": "19.3.1",
+     "react-router": "8.5.4",
+diff --git a/apps/operations/src/features/owner-config/TablesAndAreasPanel.tsx b/apps/operations/src/features/owner-config/TablesAndAreasPanel.tsx
+index 9c539c3..3063824 100644
+--- a/apps/operations/src/features/owner-config/TablesAndAreasPanel.tsx
++++ b/apps/operations/src/features/owner-config/TablesAndAreasPanel.tsx
+@@ -1,17 +1,20 @@
+ import { useState } from 'react';
+ import { useMutation, useQueryClient } from '@tanstack/react-query';
+ import { QrCode, RefreshCw } from 'lucide-react';
+-import type { DiningAreaDto, RestaurantTableDto } from '@dineflow/contracts';
++import type { DiningAreaDto, GuestAddressDto, RestaurantTableDto } from '@dineflow/contracts';
+ import { Button, Panel, StateBanner, StatusPill } from '@dineflow/ui';
+ import { opsApi } from '../../lib/api.ts';
+ import { tableStatusPresentation } from '../../lib/tableStatus.ts';
++import { isPrintable, PrintCodesButton, TableQrCode } from './TableQrCode.tsx';
+ 
+ export function TablesAndAreasPanel({
+   areas,
+   tables,
++  guestAddress,
+ }: {
+   areas: DiningAreaDto[];
+   tables: RestaurantTableDto[];
++  guestAddress: GuestAddressDto | null;
+ }) {
+   const qc = useQueryClient();
+   const [selectedTableId, setSelectedTableId] = useState<string>(tables[0]?.id ?? '');
+@@ -21,6 +24,8 @@ export function TablesAndAreasPanel({
+   const [tableCapacity, setTableCapacity] = useState('4');
+   const [editCapacity, setEditCapacity] = useState('');
+   const [confirmRotateId, setConfirmRotateId] = useState<string | null>(null);
++  const [rotateReason, setRotateReason] = useState('');
++  const [rotateFeedback, setRotateFeedback] = useState<{ tone: 'success' | 'danger'; message: string } | null>(null);
+   const [feedback, setFeedback] = useState<{ tone: 'success' | 'danger'; message: string } | null>(null);
+ 
+   const selectedTable = tables.find((t) => t.id === selectedTableId) ?? tables[0] ?? null;
+@@ -70,13 +75,21 @@ export function TablesAndAreasPanel({
+   });
+ 
+   const rotateQrMut = useMutation({
+-    mutationFn: (table: RestaurantTableDto) => opsApi.rotateTableQr(table.id, table.version),
++    mutationFn: (table: RestaurantTableDto) =>
++      opsApi.rotateTableQr(table.id, { expectedVersion: table.version, reason: rotateReason.trim() }),
+     onSuccess: (updated) => {
+       setConfirmRotateId(null);
+-      setFeedback({ tone: 'success', message: `QR identifier rotated for ${updated.tableNumber}.` });
++      setRotateReason('');
++      setRotateFeedback({
++        tone: 'success',
++        message: `Table ${updated.tableNumber} has a new QR code. The old one no longer works: print and place the new one.`,
++      });
++      void invalidate();
++    },
++    onError: (err: Error) => {
++      setRotateFeedback({ tone: 'danger', message: err.message });
+       void invalidate();
+     },
+-    onError: (err: Error) => setFeedback({ tone: 'danger', message: err.message }),
+   });
+ 
+   return (
+@@ -93,6 +106,9 @@ export function TablesAndAreasPanel({
+                   {tables.length} tables across {areas.length} dining areas · Permanent QR locators (not proof of presence)
+                 </p>
+               </div>
++              <PrintCodesButton tables={tables} testOnly={guestAddress?.testOnly ?? true}>
++                Print all QR codes ({tables.filter(isPrintable).length})
++              </PrintCodesButton>
+             </div>
+ 
+             {areas.length === 0 ? (
+@@ -122,6 +138,8 @@ export function TablesAndAreasPanel({
+                                   setSelectedTableId(t.id);
+                                   setEditCapacity(String(t.capacity));
+                                   setConfirmRotateId(null);
++                                  setRotateReason('');
++                                  setRotateFeedback(null);
+                                 }}
+                                 className="rounded-xl border p-3 text-left transition-colors"
+                                 style={{
+@@ -239,14 +257,12 @@ export function TablesAndAreasPanel({
+             </p>
+           ) : (
+             <div className="mt-3 space-y-4">
+-              <div className="rounded-lg border p-3 text-xs" style={{ borderColor: 'var(--df-border-subtle)' }}>
++              <div className="space-y-3 rounded-lg border p-3 text-xs" style={{ borderColor: 'var(--df-border-subtle)' }}>
+                 <div className="flex items-center gap-1.5 font-semibold">
+                   <QrCode className="h-4 w-4" aria-hidden="true" />
+-                  <span>Permanent QR destination</span>
++                  <span>Permanent QR code</span>
+                 </div>
+-                <p className="mt-1 break-all font-mono text-[11px]" style={{ color: 'var(--df-text-secondary)' }}>
+-                  {`${window.location.origin}${selectedTable.qrPath}`}
+-                </p>
++                <TableQrCode key={selectedTable.id} table={selectedTable} guestAddress={guestAddress} />
+               </div>
+ 
+               <div className="space-y-2">
+@@ -287,17 +303,13 @@ export function TablesAndAreasPanel({
+                   {selectedTable.active ? 'Disable table' : 'Re-enable table'}
+                 </Button>
+ 
+-                {confirmRotateId === selectedTable.id ? (
+-                  <Button
+-                    disabled={rotateQrMut.isPending}
+-                    onClick={() => rotateQrMut.mutate(selectedTable)}
+-                  >
+-                    Confirm QR rotation
+-                  </Button>
+-                ) : (
++                {confirmRotateId !== selectedTable.id && (
+                   <Button
+                     variant="secondary"
+-                    onClick={() => setConfirmRotateId(selectedTable.id)}
++                    onClick={() => {
++                      setConfirmRotateId(selectedTable.id);
++                      setRotateFeedback(null);
++                    }}
+                     className="gap-1.5"
+                   >
+                     <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+@@ -305,6 +317,45 @@ export function TablesAndAreasPanel({
+                   </Button>
+                 )}
+               </div>
++
++              {confirmRotateId === selectedTable.id && (
++                <form
++                  className="space-y-2 rounded-lg border p-3"
++                  style={{ borderColor: 'var(--df-border-subtle)' }}
++                  onSubmit={(e) => {
++                    e.preventDefault();
++                    rotateQrMut.mutate(selectedTable);
++                  }}
++                >
++                  <StateBanner
++                    tone="warning"
++                    message={`Every printed code for Table ${selectedTable.tableNumber} stops working at once. Do this only if a code was lost, copied or misused.`}
++                  />
++                  <label className="block text-xs font-semibold" htmlFor="rotate-reason">
++                    Reason
++                  </label>
++                  <input
++                    id="rotate-reason"
++                    type="text"
++                    required
++                    minLength={3}
++                    maxLength={200}
++                    value={rotateReason}
++                    onChange={(e) => setRotateReason(e.target.value)}
++                    className="w-full rounded-lg border px-3 py-2 text-sm"
++                    style={{ borderColor: 'var(--df-border-control)' }}
++                  />
++                  <div className="flex flex-wrap gap-2">
++                    <Button type="submit" disabled={rotateQrMut.isPending || rotateReason.trim().length < 3}>
++                      Confirm QR rotation
++                    </Button>
++                    <Button type="button" variant="secondary" disabled={rotateQrMut.isPending} onClick={() => setConfirmRotateId(null)}>
++                      Keep the current code
++                    </Button>
++                  </div>
++                </form>
++              )}
++              {rotateFeedback && <StateBanner tone={rotateFeedback.tone} message={rotateFeedback.message} />}
+             </div>
+           )}
+         </Panel>
+diff --git a/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx b/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx
+index 1fd1840..300559b 100644
+--- a/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx
++++ b/apps/operations/src/workspaces/owner/OwnerWorkspace.tsx
+@@ -100,7 +100,11 @@ export function OwnerWorkspace() {
+       ) : configQuery.data && menuQuery.data ? (
+         <>
+           {activeTab === 'tables' && (
+-            <TablesAndAreasPanel areas={configQuery.data.areas} tables={configQuery.data.tables} />
++            <TablesAndAreasPanel
++              areas={configQuery.data.areas}
++              tables={configQuery.data.tables}
++              guestAddress={configQuery.data.guestAddress}
++            />
+           )}
+           {activeTab === 'menu' && (
+             <MenuCatalogPanel
+diff --git a/packages/api-client/src/client/api-client.ts b/packages/api-client/src/client/api-client.ts
+index 50c9de1..de8b4c2 100644
+--- a/packages/api-client/src/client/api-client.ts
++++ b/packages/api-client/src/client/api-client.ts
+@@ -65,11 +65,13 @@ import type {
+   UnblockKitchenTaskInput,
+   OrderDto,
+   OrderQuotationDto,
++  GuestAddressDto,
+   PublicMenuResponseDto,
+   PublicTableResolutionDto,
+   ReadyItemsResponseDto,
+   RestaurantConfigDto,
+   RestaurantTableDto,
++  RotateTableQrInput,
+   ServeReadyItemInput,
+   ServiceRequestActionInput,
+   ServiceRequestDto,
+@@ -205,6 +207,7 @@ export class DineFlowApiClient {
+     stations: AdminKitchenStationDto[];
+     staff: AdminStaffMemberDto[];
+     recentAudit: AdminAuditEntryDto[];
++    guestAddress: GuestAddressDto | null;
+   }> {
+     return this.request('/admin/config');
+   }
+@@ -235,10 +238,10 @@ export class DineFlowApiClient {
+     });
+   }
+ 
+-  rotateTableQr(id: string, expectedVersion: number): Promise<RestaurantTableDto> {
++  rotateTableQr(id: string, input: RotateTableQrInput): Promise<RestaurantTableDto> {
+     return this.request(`/admin/tables/${encodeURIComponent(id)}/rotate-qr`, {
+       method: 'POST',
+-      body: JSON.stringify({ expectedVersion }),
++      body: JSON.stringify(input),
+     });
+   }
+ 
+diff --git a/packages/contracts/src/restaurant/index.ts b/packages/contracts/src/restaurant/index.ts
+index f3ce03d..ecfc834 100644
+--- a/packages/contracts/src/restaurant/index.ts
++++ b/packages/contracts/src/restaurant/index.ts
+@@ -82,6 +82,18 @@ export const expectedVersionSchema = z
+   .strict();
+ export type ExpectedVersionInput = z.infer<typeof expectedVersionSchema>;
+ 
++/** The reason is kept in the audit record. */
++export const rotateTableQrSchema = expectedVersionSchema
++  .extend({ reason: z.string().trim().min(3, 'Give a short reason').max(200).optional() })
++  .strict();
++export type RotateTableQrInput = z.infer<typeof rotateTableQrSchema>;
++
++/** Where the guest site is reached. Codes for a test address must be marked as such. */
++export interface GuestAddressDto {
++  baseUrl: string;
++  testOnly: boolean;
++}
++
+ export interface RestaurantTableDto {
+   id: string;
+   restaurantId: string;
+@@ -91,6 +103,8 @@ export interface RestaurantTableDto {
+   capacity: number;
+   qrIdentifier: string;
+   qrPath: string;
++  /** The full address for the printed code, or null while no guest address is configured. */
++  qrUrl: string | null;
+   operationalStatus: TableOperationalStatusDto;
+   active: boolean;
+   gridX: number | null;
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index bf1820d..0b0e6d7 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -187,6 +187,9 @@ importers:
+       lucide-react:
+         specifier: 1.91.0
+         version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
++      qrcode.react:
++        specifier: 4.2.0
++        version: 4.2.0(react@19.3.1)
+       react:
+         specifier: 19.3.1
+         version: 19.3.1
+@@ -2314,6 +2317,11 @@ packages:
+     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
+     engines: {node: '>=20'}
+ 
++  qrcode.react@4.2.0:
++    resolution: {integrity: sha512-QpgqWi8rD9DsS9EP3z7BT+5lY5SFhsqGjpgW5DY/i3mK4M9DTBNz3ErMi8BWYEfI3L0d8GIbGmcdFAS1uIRGjA==}
++    peerDependencies:
++      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
++
+   qs@6.17.2:
+     resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
+     engines: {node: '>=0.6'}
+@@ -4819,6 +4827,10 @@ snapshots:
+     dependencies:
+       hookified: 2.2.0
+ 
++  qrcode.react@4.2.0(react@19.3.1):
++    dependencies:
++      react: 19.3.1
++
+   qs@6.17.2:
+     dependencies:
+       es-define-property: 1.0.1

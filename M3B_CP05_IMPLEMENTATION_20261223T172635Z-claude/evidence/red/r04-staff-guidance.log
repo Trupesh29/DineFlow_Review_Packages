@@ -1,0 +1,1287 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/b5/apps/operations
+
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx (7 tests | 6 failed) 3975ms
+   ❯ an order from a phone that was never verified (7)
+     × refused with APPROVED_CREDENTIAL_EXISTS: staff are told to reject it first, not to enter it yet 145ms
+     × refused with GUEST_CREDENTIAL_INVALID: staff are told to reject it first, not to enter it yet 60ms
+     × suggests POS only once the rejection is on record 1174ms
+     × whose rejection got no answer: waits for the server before suggesting anything 189ms
+     × that expired meanwhile: says so, and only then suggests POS 1170ms
+     × that a colleague accepted after all: warns against entering it again 1173ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx > an order from a phone that was never verified > refused with APPROVED_CREDENTIAL_EXISTS: staff are told to reject it first, not to enter it yet
+TestingLibraryElementError: Unable to find an element with the text: /never verified, so it cannot be accepted\. Reject it first/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"status"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text); border-left-color: var(--df-warning-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 9v4"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 17h.01"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mAPPROVED_CREDENTIAL_EXISTS[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:64:19
+     62|     vi.mocked(opsApi.acceptStaffOrder).mockRejectedValue(refusal(code)…
+     63|     await press('Verify & accept');
+     64|     expect(screen.getByText(REJECT_FIRST)).toBeInTheDocument();
+       |                   ^
+     65|     expect(screen.getByText(NOT_IN_POS)).toBeInTheDocument();
+     66|     expect(screen.queryByText(ENTER_IN_POS)).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx > an order from a phone that was never verified > refused with GUEST_CREDENTIAL_INVALID: staff are told to reject it first, not to enter it yet
+TestingLibraryElementError: Unable to find an element with the text: /never verified, so it cannot be accepted\. Reject it first/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"status"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text); border-left-color: var(--df-warning-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 9v4"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 17h.01"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mGUEST_CREDENTIAL_INVALID[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"space-y-3"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-2 border-b pb-3"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex flex-wrap items-center gap-2"[39m
+              [36m>[39m
+                [36m<h3[39m
+                  [33mclass[39m=[32m"text-base font-bold"[39m
+                [36m>[39m
+                  [0mTable [0m
+                  [0mT1[0m
+                [36m</h3>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"h-1.5 w-1.5 rounded-full"[39m
+                    [33mstyle[39m=[32m"background-color: var(--df-warning-text);"[39m
+                  [36m/>[39m
+                  [0mPENDING[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-xs"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mMain Hall[0m
+                [0m · [0m
+                [0mQR order[0m
+                [0m · [0m
+                [0mORD-101[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0m05:30 pm[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 rounded-xl p-3 text-center"[39m
+            [33mstyle[39m=[32m"background-color: var(--df-warning-surface); color: var(--df-warning-text);"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs font-medium"[39m
+            [36m>[39m
+              [0mMatch the reference on the guest's phone[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-0.5 text-xl font-extrabold tracking-widest"[39m
+            [36m>[39m
+              [0mDF-AAAA[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 flex items-center justify-between border-t pt-2.5 text-sm font-bold"[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0mFood subtotal[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+            [36m>[39m
+              [0m₹160[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-3 space-y-2.5"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-2"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+              [36m>[39m
+                [0mReject order[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 flex-1"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mVerify & accept[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"text-center"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"text-xs font-semibold underline"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mVerify browser separately[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:64:19
+     62|     vi.mocked(opsApi.acceptStaffOrder).mockRejectedValue(refusal(code)…
+     63|     await press('Verify & accept');
+     64|     expect(screen.getByText(REJECT_FIRST)).toBeInTheDocument();
+       |                   ^
+     65|     expect(screen.getByText(NOT_IN_POS)).toBeInTheDocument();
+     66|     expect(screen.queryByText(ENTER_IN_POS)).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx > an order from a phone that was never verified > suggests POS only once the rejection is on record
+TestingLibraryElementError: Unable to find an element with the text: /you can now enter it in POS/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"status"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-success-surface); color: var(--df-success-text); border-left-color: var(--df-success-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-check lucide-check-circle-2 h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m16 9-5.5 5.5L8 12"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mOrder ORD-101 rejected (zero kitchen tasks or bill charges created).[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"status"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-info-surface); color: var(--df-info-text); border-left-color: var(--df-info-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mNo pending QR orders awaiting confirmation.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"status"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-success-surface); color: var(--df-success-text); border-left-color: var(--df-success-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-check lucide-check-circle-2 h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"m16 9-5.5 5.5L8 12"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mOrder ORD-101 rejected (zero kitchen tasks or bill charges created).[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"status"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-info-surface); color: var(--df-info-text); border-left-color: var(--df-info-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mNo pending QR orders awaiting confirmation.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:73:25
+     71|     await press('Verify & accept');
+     72|     await reject();
+     73|     expect(await screen.findByText(ENTER_IN_POS)).toBeInTheDocument();
+       |                         ^
+     74|     expect(screen.queryByText(NOT_IN_POS)).not.toBeInTheDocument();
+     75|     await press('Done');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx > an order from a phone that was never verified > whose rejection got no answer: waits for the server before suggesting anything
+TestingLibraryElementError: Unable to find an element with the text: /Do not enter it in POS/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"alert"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12"[39m
+            [33my1[39m=[32m"8"[39m
+            [33my2[39m=[32m"12"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12.01"[39m
+            [33my1[39m=[32m"16"[39m
+            [33my2[39m=[32m"16"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mFailed to fetch[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m1[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"alert"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"8"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12.01"[39m
+              [33my1[39m=[32m"16"[39m
+              [33my2[39m=[32m"16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mFailed to fetch[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:88:19
+     86|     await reject();
+     87|     expect(screen.queryByText(ENTER_IN_POS)).not.toBeInTheDocument();
+     88|     expect(screen.getByText(NOT_IN_POS)).toBeInTheDocument();
+       |                   ^
+     89|     reachable = true;
+     90|     await press('Refresh');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx > an order from a phone that was never verified > that expired meanwhile: says so, and only then suggests POS
+TestingLibraryElementError: Unable to find an element with the text: /ORD-101 .*has expired/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"alert"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12"[39m
+            [33my1[39m=[32m"8"[39m
+            [33my2[39m=[32m"12"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12.01"[39m
+            [33my1[39m=[32m"16"[39m
+            [33my2[39m=[32m"16"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mThis order has already expired.[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"status"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-info-surface); color: var(--df-info-text); border-left-color: var(--df-info-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mNo pending QR orders awaiting confirmation.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"alert"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12"[39m
+            [33my1[39m=[32m"8"[39m
+            [33my2[39m=[32m"12"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12.01"[39m
+            [33my1[39m=[32m"16"[39m
+            [33my2[39m=[32m"16"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mThis order has already expired.[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"status"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-info-surface); color: var(--df-info-text); border-left-color: var(--df-info-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mNo pending QR orders awaiting confirmation.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:99:25
+     97|     vi.mocked(opsApi.rejectStaffOrder).mockRejectedValue(refusal('ORDE…
+     98|     await reject();
+     99|     expect(await screen.findByText(/ORD-101 .*has expired/i)).toBeInTh…
+       |                         ^
+    100|     expect(screen.getByText(ENTER_IN_POS)).toBeInTheDocument();
+    101|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx > an order from a phone that was never verified > that a colleague accepted after all: warns against entering it again
+TestingLibraryElementError: Unable to find an element with the text: /was accepted.*Do not enter it in POS/i. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"alert"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12"[39m
+            [33my1[39m=[32m"8"[39m
+            [33my2[39m=[32m"12"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12.01"[39m
+            [33my1[39m=[32m"16"[39m
+            [33my2[39m=[32m"16"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mOrder is already accepted.[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"status"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-info-surface); color: var(--df-info-text); border-left-color: var(--df-info-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mNo pending QR orders awaiting confirmation.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+        [33mrole[39m=[32m"alert"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"2"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12"[39m
+            [33my1[39m=[32m"8"[39m
+            [33my2[39m=[32m"12"[39m
+          [36m/>[39m
+          [36m<line[39m
+            [33mx1[39m=[32m"12"[39m
+            [33mx2[39m=[32m"12.01"[39m
+            [33my1[39m=[32m"16"[39m
+            [33my2[39m=[32m"16"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<span>[39m
+          [0mOrder is already accepted.[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-2"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex gap-2"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+          [36m>[39m
+            [0mPending ([0m
+            [0m0[0m
+            [0m)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+            [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+          [36m>[39m
+            [0mAll orders[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+        [36m>[39m
+          [0mRefresh[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"status"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-info-surface); color: var(--df-info-text); border-left-color: var(--df-info-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-info h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 16v-4"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 8h.01"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mNo pending QR orders awaiting confirmation.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx:108:25
+    106|     vi.mocked(opsApi.rejectStaffOrder).mockRejectedValue(refusal('ORDE…
+    107|     await reject();
+    108|     expect(await screen.findByText(/was accepted.*Do not enter it in P…
+       |                         ^
+    109|     expect(screen.queryByText(ENTER_IN_POS)).not.toBeInTheDocument();
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  23:07:48
+   Duration  6.09s (tests 67%, environment 17%, import 14%, transform 3%)
+

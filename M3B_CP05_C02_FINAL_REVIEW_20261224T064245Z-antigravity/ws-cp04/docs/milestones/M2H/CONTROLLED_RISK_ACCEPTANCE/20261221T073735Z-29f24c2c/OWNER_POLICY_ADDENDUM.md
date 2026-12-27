@@ -1,0 +1,17 @@
+# M2H controlled F-H01 residual-risk policy — version 1
+
+Recorded 2026-12-21T07:37:35Z, before the candidate commit or default acceptance invocation. Authority: the owner's attached **DineFlow M2H — Controlled residual-risk acceptance** instruction in this conversation. This addendum applies only to the candidate descended from reviewed application `b557f417e8d34db0f647b8cfeef67c7614dbb4d7` on `feat/m2f-exceptions-closure`. Exact committed candidate SHA will be filled in the final evidence package; this file's content is the advance policy record.
+
+## Narrow exception
+
+The owner approves Option B for **F-H01 only**. The historical intermittent proxied Kitchen station-tasks HTTP 504 remains **P1 OPEN — RESIDUAL RISK, OWNER POLICY EXCEPTION APPROVED**. Its root-cause reproduction and correction are no longer a prerequisite to *attempt* technical acceptance of this candidate. This is neither a defect fix nor a PASS claim for the historical incident. It does not change the controller's machine PASS/FAIL semantics, waive any test, grant new evidence reuse, reduce severity, or authorize an M2 freeze.
+
+The previous independent failure `20261221T044301Z-0ac6f4d0`, the correction evidence index (84 artifacts) and the extended diagnostic index (163 artifacts) remain preserved. The extended window sampled 270 Kitchen GETs and 1,195 API arrivals/finishes with no unexpected browser-path 5xx, but did not establish a 504 cause or statistical guarantee. The B predecessor environments exercised topology transitions without replaying the full predecessor suites. Docker telemetry gaps and the late middleware-arrival hook limit that evidence.
+
+## Eligibility and fail-closed trigger
+
+Technical eligibility under this policy requires all of the following: validated extended evidence within that scope; reviewed and committed authorized changes; verified F-H02 coverage correction; opt-in request correlation and safe retained diagnostics; one **complete default** `pnpm verify:m2` invocation on that exact commit; every mandatory stage PASS or legitimately reused under existing source/evidence rules; zero unexpected browser-path 5xx or new material defect; truthful 52-row requirements coverage; independently checked fresh finance; and clean owned cleanup/protected-resource reconciliation. Separate independent review and a later explicit owner freeze are still required for M2 acceptance.
+
+Any new HTTP 504 or other unexpected browser-path 5xx in the default run **fails the run and suspends eligibility**. Preserve its request ID, sanitized route, proxy upstream timings/error, API arrival/finish/abort, socket and adjacent health records. Do not retry to green, filter browser errors, inflate timeouts, or bypass the proxy. Missing/malformed evidence, mandatory stage failure, unsafe ownership, incomplete execution, or resource discrepancy also blocks technical eligibility. The accepted `G05-REQ-11` M4 deferral and `M2-UX-02` physical-phone/LAN pre-presentation manual gate remain separate; no other deferral is added.
+
+The controller must retain its actual machine verdict. If it cannot express this owner policy exception, the disposition belongs in this addendum and the final report, not in a fabricated passing stage or requirement row. F-H01 stays visible in the risk register for future verification and manual product audit. No `m2-verified` or `m2h-verified` tag, push, deployment, M3 work, or automatic freeze is authorized.

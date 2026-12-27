@@ -1,0 +1,217 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 9 failed) 8588ms
+   ❯ a sign-out that is not confirmed (11)
+     × MF-26: no network: hidden and said so, kept over a reload, and done with Try again 1082ms
+     × MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 1056ms
+     × MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 1061ms
+     × MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 1059ms
+     × MF-27: a failed sign-out keeps its security token (M3F-N-03) 4ms
+     × MF-26: the network comes back: it is finished without anybody pressing 1065ms
+     × MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1063ms
+     × MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts 1060ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away 75ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  9 failed | 98 passed (107)
+   Start at  01:08:06
+   Duration  12.58s (tests 50%, environment 24%, import 22%, transform 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:126:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:126:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-27: a failed sign-out keeps its security token (M3F-N-03)
+DineFlowApiError: no token
+ ❯ OperationsApi.request ../../packages/api-client/dist/client/api-client.js:37:19
+     35|                 // Non-JSON error response; fall back to HTTP status m…
+     36|             }
+     37|             throw new DineFlowApiError(res.status, envelope?.error?.co…
+       |                   ^
+     38|         }
+     39|         if (res.status === 204) {
+ ❯ OperationsApi.logoutStaff ../../packages/api-client/dist/client/api-client.js:65:13
+ ❯ src/features/auth/SignOut.test.tsx:148:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the network comes back: it is finished without anybody pressing
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:179:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:194:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: localStorage fell back to before the sign-out, as after a crash: the note on disk still counts
+TestingLibraryElementError: Unable to find role="heading" and name "Sign-out is not confirmed"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0mSign in[0m
+    [36m</button>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ notConfirmed src/features/auth/SignOut.test.tsx:67:35
+     65| }
+     66| const hidden = () => expect(document.body.textContent).not.toMatch(/Se…
+     67| const notConfirmed = () => screen.findByRole('heading', { name: 'Sign-…
+       |                                   ^
+     68|
+     69| beforeEach(() => {
+ ❯ src/features/auth/SignOut.test.tsx:221:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/features/auth/SignOut.test.tsx:271:26
+    269|     act(() => void window.dispatchEvent(new Event('online')));
+    270|     expect(await screen.findByRole('button', { name: 'Sign in' })).toB…
+    271|     expect(first.signal!.aborted).toBe(true);
+       |                          ^
+    272|   });
+    273|   it('MF-29: a payment that waited for the network is not sent after a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

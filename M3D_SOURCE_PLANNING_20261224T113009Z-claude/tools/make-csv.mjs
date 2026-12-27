@@ -1,0 +1,80 @@
+// node make-csv.mjs <repo> <outdir>  Writes the two CSV files. Every inventory row is checked against the committed line first.
+import { execFileSync } from 'node:child_process'; import { writeFileSync } from 'node:fs';
+const [repo, out] = process.argv.slice(2);
+const csv = (rows) => rows.map((r) => r.map((c) => `"${String(c).replaceAll('"', '""')}"`).join(',')).join('\n') + '\n';
+const A = 'apps/api/src/modules/', G = 'apps/guest/src/', O = 'apps/operations/src/features/', K = 'packages/contracts/src/';
+const inv = [
+ [A+'orders/orders.service.ts',305,'createNumberedOrder','runtime writer','Guest order, first or additional','CP09: new allocator, same place'],
+ [A+'orders/order-acceptance.service.ts',243,'createNumberedOrder','runtime writer','Staff POS order','CP09: new allocator, same place'],
+ [A+'orders/order-number.ts',28,'createNumberedOrder','allocator','Only allocator in the runtime','CP08 adds, CP09 replaces'],
+ [A+'orders/order-number.ts',37,'pg_try_advisory_xact_lock','allocator','Claim per candidate number','CP09 removes'],
+ [A+'orders/order-number.ts',45,'ORDER_NUMBER_UNAVAILABLE','allocator','503 when no number is found','Keep code for a missing or exhausted sequence'],
+ ['apps/api/prisma/schema.prisma',649,'display_number','schema','Order.displayNumber String','None'],
+ ['apps/api/prisma/schema.prisma',670,'@@unique([restaurantId, displayNumber])','schema','Uniqueness per restaurant','Keep'],
+ ['apps/api/prisma/migrations/20261213190000_m2c_ordering_engine/migration.sql',21,'"display_number" TEXT NOT NULL','migration','TEXT, no length limit','Immutable'],
+ ['apps/api/prisma/migrations/20261213190000_m2c_ordering_engine/migration.sql',146,'orders_restaurant_id_display_number_key','migration','Unique index','Immutable; last guard'],
+ [A+'orders/orders.service.ts',133,'displayNumber','runtime reader','Order DTO','None'],
+ [A+'orders/orders.service.ts',353,'displayNumber','runtime reader','Audit: guest order placed','None'],
+ [A+'orders/orders.service.ts',564,'displayNumber','runtime reader','Audit: order withdrawn','None'],
+ [A+'orders/orders.service.ts',799,'displayNumber','runtime reader','Audit: order rejected','None'],
+ [A+'orders/order-acceptance.service.ts',436,'orderDisplayNumber','runtime reader','Audit: order accepted','None'],
+ [A+'billing/billing.service.ts',447,'orderDisplayNumber','runtime reader','Bill line label','None'],
+ [A+'kitchen/kitchen.service.ts',155,'orderDisplayNumber','runtime reader','Kitchen task label','None'],
+ [A+'service/service.service.ts',130,'orderDisplayNumber','runtime reader','Serving task label','None'],
+ [K+'orders/index.ts',163,'displayNumber: string','contract','Order','None'],
+ [K+'billing/index.ts',152,'orderDisplayNumber: z.string()','contract','Bill line; no pattern or length','None'],
+ [K+'kitchen/index.ts',61,'orderDisplayNumber: string','contract','Kitchen task','None'],
+ [K+'kitchen/index.ts',97,'orderDisplayNumber: string','contract','Serving task','None'],
+ [G+'features/orders/GuestOrdersView.tsx',98,'displayNumber','screen','Guest orders','Text only'],
+ [G+'features/cart/orderSubmission.ts',78,'displayNumber','screen','Saved outcome of an earlier order','Text only'],
+ [G+'features/cart/EarlierOrderNotice.tsx',81,'orderNumber','screen','Earlier order notice','Text only'],
+ [O+'waiter-floor/WaiterFloorPanel.tsx',532,'displayNumber','screen','Waiter floor','Text only'],
+ [O+'waiter-floor/ReleasePhoneForm.tsx',134,'displayNumber','screen','Release phone form','Text only'],
+ [O+'waiter-orders/WaiterOrderInboxPanel.tsx',192,'displayNumber','screen','Waiter inbox','Text only'],
+ [O+'waiter-orders/UnverifiedOrderNotice.tsx',28,'displayNumber','screen','Unverified order notice','Text only'],
+ [O+'waiter-pos/WaiterPosPanel.tsx',178,'displayNumber','screen','POS confirmation','Text only'],
+ [O+'waiter-serving/WaiterServingPanel.tsx',78,'orderDisplayNumber','screen','Serving list','Text only'],
+ [O+'cashier-billing/CashierBillingFeature.tsx',688,'orderDisplayNumber','screen','Cashier bill lines','Text only'],
+ ['apps/operations/src/workspaces/kitchen/KitchenWorkspace.tsx',185,'orderDisplayNumber','screen','Kitchen ticket','Text only; check width with 7 or more digits'],
+ [A+'orders/tests/order-number.int.test.ts',24,'FORMAT','test','Expects the old form','CP09 rewrites'],
+ [A+'orders/tests/order-number.int.test.ts',295,'INSERT INTO orders','test writer','Blocks numbers of one second','CP09 rewrites'],
+ ['apps/api/src/testing/guest-admission.ts',70,'OLD-','test writer','Order from before M3B','Keep'],
+ ['tests/e2e/m3b/historical-order.ts',24,'OLD-','test writer','Order from before M3B','Keep'],
+ ['scripts/verification/verify-m2f-upgrade.mjs',128,'DF-M2E-1','test writer','M2E history','Keep'],
+ ['scripts/verification/m3/m3b-registry.mjs',46,'order-number.int.test.ts','test registry','13 checks registered','CP08 and CP09 update'],
+ ['scripts/verification/m3/claim-transition-preflight.test.mjs',91,'MIGRATIONS.length, 10','test','Migration count','CP08: 11'],
+ ['scripts/verification/m3/claim-transition-preflight.mjs',102,'_prisma_migrations','operations tool','Requires exactly this version\'s migrations','Runbook order changes'],
+ ['apps/api/src/database/seed.ts',231,'restaurant.upsert','runtime','Only creator of a restaurant; creates no orders','None'],
+];
+const cache = {}; let bad = 0;
+for (const [p, n, want] of inv) { const L = cache[p] ??= execFileSync('git', ['-C', repo, 'show', `HEAD:${p}`], { encoding: 'utf8', maxBuffer: 1e8 }).split(/\r?\n/); if (!L[n - 1]?.includes(want)) { bad++; console.log('MISMATCH', p, n, want, '|', L[n - 1]); } }
+writeFileSync(`${out}/SOURCE_INVENTORY.csv`, csv([['path', 'line', 'text_checked', 'class', 'consumer', 'impact'], ...inv]));
+const I = 'order-sequence.int.test.ts', N = 'order-number.int.test.ts', U = 'verify-m3d-upgrade.mjs';
+const L = [
+ ['MD-01','Fresh migration','M3-MIG-01','P1',U,'Empty disposable database','11 migrations finished; sequence BIGINT, start 1, no cycle; seed 8 tables, 2 areas, 16 categories, 106 entries, 104 fixed, 2 price required, 4 stations','Leave out the migration: check fails','CP08'],
+ ['MD-02','Upgrade from M3C with history','M3-MIG-01','P1',U,'10 migrations, seed, old-form orders, bills, payments, receipts','Row counts and content hashes of all tables identical','Change one row before the second hash','CP08'],
+ ['MD-03','Historical numbers unchanged','M3-SYNC-07','P1',U,'As MD-02','Ordered list of (id, number) identical','Mutation: renumber one old order','CP08'],
+ ['MD-04','Relationships intact','M3-MIG-01','P1',U,'As MD-02','No orphan in lines, tasks, bills, payments, receipts','Orphan query finds a planted orphan','CP08'],
+ ['MD-05','Initialization','M3-SYNC-07','P1',I,'No sequential history; then a planted ORD-000005','First number ORD-000001; deployment check stops on the planted value','Mutation: wrong start','CP08; OD-1'],
+ ['MD-06','New restaurant','M3-SYNC-07','P1',I,'Second restaurant in a disposable database','Its first order is numbered without set-up','Remove the sequence: 503','CP08; OD-1'],
+ ['MD-07','Guest order','M3-SYNC-07','P1',N,'Claimed phone','201; new form; stored once; matching audit','Old allocator in place: format check fails','CP09'],
+ ['MD-08','POS order','M3-SYNC-07','P1',N,'Open visit','201; new form; kitchen tasks and bill as before','Same','CP09'],
+ ['MD-09','Concurrent uniqueness','M3-SYNC-07','P1',N,'20 workers x 10, guest and POS mixed, barrier','200 orders, 200 numbers, no 5xx. No order-of-time assertion','Mutations: MAX+1 allocation; unique index removed','CP09'],
+ ['MD-10','Several processes','M3-SYNC-07','P1','two-process tool, new-form copy','Two application processes, one database','All placed, all different','Mutation: number kept in process memory','CP09'],
+ ['MD-11','Restaurant isolation','M3-SYNC-07','P1',N,'Two restaurants at once','Each order belongs to its own restaurant; the other cannot read it','Swap the restaurant in the fixture','CP09; OD-1'],
+ ['MD-12','Replay, same key at once, lost answer','M3-GST-06','P1',N,'20 identical requests; answer dropped, then reconcile','One order, one number; sequence advanced by one','Mutation: allocate before the idempotency lookup','CP09'],
+ ['MD-13','Rollback','M3-SYNC-07','P1',N,'Failure after allocation','Nothing stored; next order succeeds; a gap is allowed','Mutation: order written outside the transaction','CP09'],
+ ['MD-14','Allocator failure','M3-SYNC-07','P1',I,'Sequence missing, forbidden, at its maximum','503 ORDER_NUMBER_UNAVAILABLE; no order, line, task, audit, outbox or key','Error swallowed: order stored without a number fails the check','CP08, CP09'],
+ ['MD-15','Refused request uses no number','M3-SYNC-07','P1',N,'Revoked phone, wrong visit, closed visit, missing permission, unavailable dish','Refused as before; sequence position unchanged','Mutation: allocate first','CP09'],
+ ['MD-16','Lock order and deadlocks','M3-SYNC-06; M3-SYNC-07','P2',N,'Second session holds an allocated number uncommitted','Second order is not made to wait. The shared-dish deadlock is judged under M3-SYNC-06 only','Mutation: counter row makes it wait','CP09; OD-2'],
+ ['MD-17','Width and overflow','M3-SYNC-07','P1',I,'Positions 999999, 1000000, 9007199254740993, BIGINT maximum','ORD-999999, ORD-1000000, exact digits, then 503','Mutations: lpad; Number()','CP08'],
+ ['MD-18','Historical lookup','M3-SYNC-07','P1',N,'Old and new orders in one visit','Both listed, unchanged text','Pattern filter hides the old one','CP09'],
+ ['MD-19','Guest, kitchen, waiter, cashier screens','M3-FIN-01; M3-GST-05','P1','tests/e2e/m3b, tests/e2e/m3c','Browser, isolated stack','New number shown the same on every screen; seven digits fit','Wrong expected number','CP09'],
+ ['MD-20','T1 to T8 and money','M3-FIN-01','P0','T1 to T8, unadapted','Fresh isolated Ramanam copy','Gross 301500, adjustments 57000, net 244500, CGST 6113, SGST 6113, payable and paid 256726 paise; 9 receipts; 0 unsettled; cash tender 125000, change 14750','Expected total changed by 1 paisa','CP09'],
+ ['MD-21','Protected resources','M3-MIG-01','P0','provenance and database fingerprints','Protected databases and containers','Identical before and after','Fingerprint of a changed copy differs','CP08, CP09'],
+ ['MD-22','Migration failure and recovery','M3-MIG-01; M3-MIG-02','P1',U,'Sequence name already taken; old build on new schema','Fails without partial change; recovers; old build still places orders','Skip the recovery step: deploy refused','CP08'],
+ ['MD-23','Old allocator retired','M3-SYNC-07','P1','source search and lock observation','CP09 candidate','No clock, random or advisory claim in the order path','Search run on b2ae031 finds them','CP09'],
+ ['MD-24','Provenance','M3-MIG-01','P1','provenance.sh','Candidate','Base b2ae031, exact file list, 10 old migration hashes unchanged','Changed hash is detected','CP08, CP09'],
+].map((r) => { const cmd = r[4] === U ? 'node scripts/verification/m3/' + U : r[4] === I || r[4] === N ? 'node scripts/verification/run-int-tests.mjs (full) or this suite' : r[4]; const f = r[4] === U ? 'scripts/verification/m3/' + U : r[4] === I || r[4] === N ? A + 'orders/tests/' + r[4] : r[4]; const reps = { 'MD-09': 'at least 20', 'MD-10': '10', 'MD-12': '10', 'MD-13': '3 to 5', 'MD-14': '3 to 5', 'MD-16': 'at least 20' }[r[0]] ?? '1'; return [r[0], 'proposed test ID', r[1], r[2], r[3], f, cmd, r[5], reps, r[6], r[7], 'NOT_RUN', r[8]]; });
+writeFileSync(`${out}/ACCEPTANCE_LEDGER.csv`, csv([['id', 'id_status', 'title', 'registry_requirement', 'risk', 'test_file', 'command', 'fixture', 'repetitions', 'oracle', 'negative_control', 'evidence_label', 'gate'], ...L]));
+console.log('inventory rows', inv.length, 'mismatches', bad, '| ledger rows', L.length, 'NOT_RUN', L.filter((r) => r[11] === 'NOT_RUN').length); process.exit(bad ? 1 : 0);

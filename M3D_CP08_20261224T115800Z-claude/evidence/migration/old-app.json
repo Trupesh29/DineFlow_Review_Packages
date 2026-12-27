@@ -1,0 +1,50 @@
+{
+ "checks": [
+  {
+   "check": "T1 played with the M3C build on the upgraded schema",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "T1: old numbers, sequence unused",
+   "ok": true,
+   "seen": [
+    "ORD-130042-201"
+   ]
+  },
+  {
+   "check": "T3 played with the M3C build on the upgraded schema",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "T3: old numbers, sequence unused",
+   "ok": true,
+   "seen": [
+    "ORD-130042-910",
+    "ORD-130043-284"
+   ]
+  },
+  {
+   "check": "M3C preflight: ready at 10",
+   "ok": true,
+   "seen": "0 READY: nothing in progress, all migrations and database rules in place, nothing else connected"
+  },
+  {
+   "check": "M3C preflight refuses 11, by name (expected: an exact match is its purpose)",
+   "ok": true,
+   "seen": "1 REFUSED: migration 20261224130000_m3d_order_display_number is not part of this version"
+  },
+  {
+   "check": "new preflight refuses 10, by name",
+   "ok": true,
+   "seen": "1 REFUSED: migration 20261224130000_m3d_order_display_number has not been applied"
+  },
+  {
+   "check": "new preflight: ready at 11",
+   "ok": true,
+   "seen": "0 READY: nothing in progress, all migrations and database rules in place, nothing else connected"
+  }
+ ],
+ "runs": []
+}

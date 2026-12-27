@@ -1,0 +1,1964 @@
+{
+  "checkedAt": "2026-12-21T04:53:30.715Z",
+  "sourceCandidate": "b557f417e8d34db0f647b8cfeef67c7614dbb4d7",
+  "testedHead": "f20c5e96543d15d16e1b1f528cff6925ef415b45",
+  "runId": "20261221T042529Z-8e58b14d",
+  "parentStatus": "FAIL",
+  "machineClaim": {
+    "VERIFIED_FRESH": 50,
+    "VERIFIED_REUSED": 0,
+    "PARTIAL": 0,
+    "FAILED": 0,
+    "DEFERRED_APPROVED": 1,
+    "MANUAL_PENDING": 1,
+    "NOT_VERIFIED": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "independentSummary": {
+    "VERIFIED_MIXED": 2,
+    "VERIFIED_FRESH": 46,
+    "DEFERRED_APPROVED": 1,
+    "PARTIAL": 2,
+    "MANUAL_PENDING": 1
+  },
+  "rows": [
+    {
+      "id": "M2-CFG-01",
+      "title": "Ramanam dataset integrity, tables, categories, fixed/PRICE_REQUIRED items, stations and owner admin config",
+      "domain": "config",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "AGENTS.md",
+        "section": "Rule 16 & M2_SCOPE_AND_REQUIREMENTS.md §1"
+      },
+      "acceptanceConditions": "16 categories, 106 menu entries (104 fixed-price + 2 PRICE_REQUIRED blocked until priced), 4 kitchen stations, 8 tables across 2 dining areas, pricingVersion bump & F-03 composite assignment constraint",
+      "implementationPaths": [
+        "apps/api/prisma/seed-data/ramanam/",
+        "apps/api/src/modules/restaurant/",
+        "apps/api/src/modules/menu/"
+      ],
+      "exactTestIds": [
+        "m2a.int.test.ts",
+        "m2a-owner-config.spec.ts",
+        "ramanam-seed"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_MIXED",
+      "freshness": "fresh integration/seed/master plus historical owner browser",
+      "limitation": "Owner configuration browser test was accepted earlier; current fresh M2A integration and Ramanam master cover the unchanged data/config source."
+    },
+    {
+      "id": "M2-REQ-06",
+      "title": "F-03 same-restaurant station assignment integrity in app transactions and composite DB foreign keys",
+      "domain": "config",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-06"
+      },
+      "acceptanceConditions": "Cross-restaurant kitchen station assignments rejected by service logic and composite PostgreSQL FK constraint",
+      "implementationPaths": [
+        "apps/api/prisma/migrations/20261213121000_m2a_restaurant_menu_tables_f03/",
+        "apps/api/src/modules/restaurant/"
+      ],
+      "exactTestIds": [
+        "m2a.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M1-SEC-01",
+      "title": "Staff opaque Argon2id/SHA-256 auth, fail-closed RBAC, CSRF, origin validation, proxy-aware rate limiting and spoof rejection",
+      "domain": "identity_rbac",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/planning/M2/M2_PERMISSION_MATRIX.md",
+        "section": "§1 Staff Permissions & M1C Security"
+      },
+      "acceptanceConditions": "Every controller route declares explicit auth metadata; CSRF/Origin enforced; X-Forwarded-For spoofing ignored directly and trusted per hop; 403 cross-role/cross-restaurant/station scope denied",
+      "implementationPaths": [
+        "apps/api/src/modules/auth/",
+        "apps/api/src/common/"
+      ],
+      "exactTestIds": [
+        "auth.unit.test.ts",
+        "auth.int.test.ts",
+        "auth-m1c.spec.ts",
+        "https-m1fc.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-01",
+      "title": "Permanent opaque table QR identifiers with admin disable/rotation and zero secret inference",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-01"
+      },
+      "acceptanceConditions": "Disabled or rotated table QR returns 404; public QR payload exposes restaurant/table metadata only",
+      "implementationPaths": [
+        "apps/api/src/modules/restaurant/",
+        "apps/api/src/modules/sessions/"
+      ],
+      "exactTestIds": [
+        "m2a.int.test.ts",
+        "m2g-master.spec.ts#CP06"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-02",
+      "title": "Staff-activated dining sessions with single active OPEN/CLOSING visit per physical table",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-02"
+      },
+      "acceptanceConditions": "Only authorized staff open sessions; concurrent double activation serialized/blocked by partial unique index",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/prisma/migrations/20261213140000_m2b_sessions_guest_credentials_bill/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2g-master.spec.ts#CP02"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-03",
+      "title": "Public browse-only mode for unactivated/disabled QR tables blocking ordinary ordering",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-03"
+      },
+      "acceptanceConditions": "Public QR on unactivated table shows Ramanam menu only (0 add buttons); deactivated table returns 404; ordering returns 409",
+      "implementationPaths": [
+        "apps/api/src/modules/menu/",
+        "apps/guest/src/features/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2g-master.spec.ts#CP06"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-04",
+      "title": "Zero-friction guest browser menu, cart and server quotation without OTP, PIN or login",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "MEDIUM",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-04"
+      },
+      "acceptanceConditions": "Guest adds items to local cart and requests authoritative quote without account registration",
+      "implementationPaths": [
+        "apps/guest/src/features/",
+        "apps/api/src/modules/orders/"
+      ],
+      "exactTestIds": [
+        "m2c.int.test.ts",
+        "m2g-master.spec.ts#CP03"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-05",
+      "title": "Provisional guest isolation restricting visibility to own pending submission only",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-05"
+      },
+      "acceptanceConditions": "Provisional credential denied 403/401 on session orders, bill, service requests and session-wide WS room; sees only own submission",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/realtime/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2c.int.test.ts",
+        "realtime-auth-revocation.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-06",
+      "title": "Human-readable physical correlation reference displayed identically on guest and waiter screens",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-06"
+      },
+      "acceptanceConditions": "Matching reference code displayed on guest phone and waiter inbox card before approval",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/operations/src/features/waiter-orders/",
+        "apps/guest/"
+      ],
+      "exactTestIds": [
+        "m2c-ramanam-acceptance.spec.ts",
+        "m2g-master.spec.ts#CP03"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-07",
+      "title": "Distinct server approval vs order acceptance allowing browser approval even if order fails validation",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-07"
+      },
+      "acceptanceConditions": "Separate approve-guest and accept order endpoints work independently",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/modules/orders/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2c.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-08",
+      "title": "Approved guest session tracking, additional submissions, service requests, bill and receipt access",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-08"
+      },
+      "acceptanceConditions": "Promoted guest tracks accepted orders, creates WATER/BILL requests, views running bill and settled receipt",
+      "implementationPaths": [
+        "apps/guest/src/features/",
+        "apps/api/src/modules/sessions/"
+      ],
+      "exactTestIds": [
+        "m2g-master.spec.ts",
+        "m2e-billing-settlement.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-09",
+      "title": "Single APPROVED guest credential uniqueness enforced by partial unique index",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-09"
+      },
+      "acceptanceConditions": "Second browser cannot submit ordinary competing first order once APPROVED browser exists; DB index blocks two usable APPROVED rows",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/prisma/migrations/20261213140000_m2b_sessions_guest_credentials_bill/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-10",
+      "title": "Atomic staff-authorized guest browser replacement revoking prior credential immediately",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-10"
+      },
+      "acceptanceConditions": "Replacement promotion revokes prior APPROVED credential immediately across HTTP (401) and Socket.IO while keeping session/bill intact",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/realtime/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "realtime-auth-revocation.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-11",
+      "title": "Credential TTLs (15m provisional/window, 8h approved) and immediate revocation on session closure",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-11"
+      },
+      "acceptanceConditions": "Closure immediately revokes credentials, clears private cache/localStorage cart, returns 401 on cookies and blocks WS",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/guest/src/features/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2f-exceptions-recovery-closure.spec.ts#A10",
+        "m2g-master.spec.ts#CP06"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-12",
+      "title": "Opaque 32-byte guest token security, SHA-256 storage, HttpOnly/CSRF/Origin and single-use promotion",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-12"
+      },
+      "acceptanceConditions": "Promotion consumes promotionConsumedAt once; replays fail; tokens stored hashed only; HttpOnly cookies isolated from staff",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/modules/auth/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-13",
+      "title": "Bootstrap idempotency retry & observedSessionId stale-tab rejection across table turnover",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-13"
+      },
+      "acceptanceConditions": "Stale observedSessionId rejected 409; old-family requests held across turnover never pollute new family cache",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/guest/src/features/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2g-master.spec.ts#CP06"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-14",
+      "title": "Bounded submission abuse limits and uninterrupted staff POS fallback",
+      "domain": "sessions_privacy",
+      "mandatory": true,
+      "risk": "MEDIUM",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-14"
+      },
+      "acceptanceConditions": "Pending cap, qty limits and rate limits enforced while staff POS remains usable",
+      "implementationPaths": [
+        "apps/api/src/modules/orders/"
+      ],
+      "exactTestIds": [
+        "m2c.int.test.ts",
+        "m2g-master.spec.ts#CP03"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G03-REQ-15",
+      "title": "Authorized guest Socket.IO subscription & immediate post-revocation notification blocking",
+      "domain": "realtime_concurrency",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G03_GUEST_ACCESS.md",
+        "section": "§2 G03-REQ-15"
+      },
+      "acceptanceConditions": "Revocation/closure/replacement/expiry mid-handshake or post-admission blocks df:ready and private event delivery",
+      "implementationPaths": [
+        "apps/api/src/realtime/"
+      ],
+      "exactTestIds": [
+        "realtime-auth-revocation.int.test.ts",
+        "m2b.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-01",
+      "title": "One logical consolidated Bill per dining session combining QR and POS orders with single current BillRevision",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-01"
+      },
+      "acceptanceConditions": "QR and POS orders accumulate on one Bill per session; partial unique index permits one payable current BillRevision",
+      "implementationPaths": [
+        "apps/api/src/modules/orders/",
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2c.int.test.ts",
+        "m2e.int.test.ts",
+        "m2g-master.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-02",
+      "title": "Immutable accepted OrderItem/BillItem price and modifier snapshots insulated from later menu price edits",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-02"
+      },
+      "acceptanceConditions": "Accepted BillItem retains historical acceptedUnitPriceMinor even if admin alters menu price afterward",
+      "implementationPaths": [
+        "apps/api/src/modules/orders/"
+      ],
+      "exactTestIds": [
+        "m2c.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-03",
+      "title": "Server authoritative quotation validation rejecting stale pricingVersion or unavailable items",
+      "domain": "ordering",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-03"
+      },
+      "acceptanceConditions": "Quote validates variants/modifiers/availability; stale expectedPricingVersion returns 409/412; replay idempotency key returns identical order",
+      "implementationPaths": [
+        "apps/api/src/modules/orders/"
+      ],
+      "exactTestIds": [
+        "m2c.int.test.ts",
+        "m2g-master.spec.ts#CP03"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-04",
+      "title": "Charge inclusion/exclusion (exclude draft carts, PENDING/REJECTED/EXPIRED/WITHDRAWN and valid BillAdjustments)",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-04"
+      },
+      "acceptanceConditions": "Draft carts, pending/rejected submissions excluded; finalized bill excludes waived/cancelled lines accurately",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts",
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-05",
+      "title": "INR integer minor-unit paise BigInt arithmetic prohibiting float math",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-05"
+      },
+      "acceptanceConditions": "Integer minor unit math passes unit edge bounds & independent master BigInt reconciliation (256726 paise, 0 discrepancy)",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2e.unit.test.ts",
+        "m2e.int.test.ts",
+        "m2g-master.spec.ts#CP09"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-06",
+      "title": "Snapshotted non-fiscal 5% demo tax policy (250 bps CGST + 250 bps SGST) at session open",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-06"
+      },
+      "acceptanceConditions": "250+250 bps snapshotted on session/bill; guest cart discloses demo tax; non-tax-invoice notice displayed",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/modules/billing/",
+        "apps/guest/src/"
+      ],
+      "exactTestIds": [
+        "m2e.unit.test.ts",
+        "m2e.int.test.ts",
+        "m2g-master.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-07",
+      "title": "Consolidated bill-level half-up tax formula & single adjustment deduction",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-07"
+      },
+      "acceptanceConditions": "T6-B 13500 -> 338+338 = 14176 half-up; T3 73000-57000=16000 -> 400+400=16800; regression example 96000-16000 -> 84000",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2e.unit.test.ts",
+        "m2g-master.spec.ts#CP07"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-08",
+      "title": "Controlled checkout workflow (begin-checkout, CLOSING blocks new food, fulfillment blockers, immutable BillRevision)",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-08"
+      },
+      "acceptanceConditions": "Partial prep blocks finalization; CLOSING rejects new food; begin-checkout resolves BILL request atomically; generic complete/dismiss on BILL blocked",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/",
+        "apps/api/src/modules/service/"
+      ],
+      "exactTestIds": [
+        "m2d.int.test.ts",
+        "m2e.int.test.ts",
+        "m2g-master.spec.ts#CP05"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-09",
+      "title": "Manual CASH (tender/change), UPI_EXTERNAL and CARD_EXTERNAL settlement recording",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-09"
+      },
+      "acceptanceConditions": "All 3 manual methods record exact payable amounts and CASH changeMinor accurately without gateway claims",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/",
+        "apps/operations/src/features/cashier-billing/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts",
+        "m2g-master.spec.ts#CP07"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-10",
+      "title": "Settlement uniqueness (one EFFECTIVE payment per bill), idempotency key fidelity and amount match",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-10"
+      },
+      "acceptanceConditions": "Dual concurrent settlements cannot both succeed; exact revision & amount validated; idempotent retries preserve response",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-11",
+      "title": "Immutable demonstration receipts with unique receiptNumber, REVERSED watermark on reversal, no public URL",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-11"
+      },
+      "acceptanceConditions": "9 receipts in master ledger; guest views receipt before closure & loses access after closure; reversed receipt marked REVERSED",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts",
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-12",
+      "title": "Excluded payment gateway/split/promo/tip features enforced out of scope",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "LOW",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-12"
+      },
+      "acceptanceConditions": "Partial payment amounts rejected; full revision settlement enforced",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G04-REQ-13",
+      "title": "Financial reporting semantics separating tender, effective collection, unpaid exception and no-charge",
+      "domain": "finance",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G04_FINANCIAL_POLICY.md",
+        "section": "§2 G04-REQ-13"
+      },
+      "acceptanceConditions": "Cashier summary & DB ledger distinguish collected revenue from cash tender/change and unpaid/reversed records",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/",
+        "apps/operations/src/features/cashier-billing/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts",
+        "m2g-master.spec.ts#CP09"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M2-REQ-01",
+      "title": "Waiter POS direct atomic acceptance validating price, availability and OPEN session",
+      "domain": "ordering",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-01"
+      },
+      "acceptanceConditions": "POS orders create OrderItem, KitchenTask, BillItem and Bill totals atomically without guest credential; replay/version conflict enforced",
+      "implementationPaths": [
+        "apps/api/src/modules/orders/",
+        "apps/operations/src/features/waiter-pos/"
+      ],
+      "exactTestIds": [
+        "m2c.int.test.ts",
+        "m2g-master.spec.ts#CP03"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M2-REQ-02",
+      "title": "Station-based kitchen task routing and strict per-station authorization",
+      "domain": "kitchen",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-02"
+      },
+      "acceptanceConditions": "Each accepted OrderItem creates one KitchenTask; station staff denied 403 on unassigned stations; station reassignment fenced through commit",
+      "implementationPaths": [
+        "apps/api/src/modules/kitchen/",
+        "apps/api/src/realtime/",
+        "apps/operations/src/workspaces/kitchen/"
+      ],
+      "exactTestIds": [
+        "m2d.int.test.ts",
+        "realtime-auth-revocation.int.test.ts",
+        "m2g-master.spec.ts#CP04"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M2-REQ-03",
+      "title": "Explicit waiter serving confirmation (SERVED) distinct from kitchen READY",
+      "domain": "waiter_service",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-03"
+      },
+      "acceptanceConditions": "READY items cannot finalize checkout until explicitly marked SERVED; per-row pending isolation keeps sibling ready rows interactive",
+      "implementationPaths": [
+        "apps/api/src/modules/service/",
+        "apps/operations/src/features/waiter-serving/"
+      ],
+      "exactTestIds": [
+        "m2d.int.test.ts",
+        "WaiterPanels.perRowPending.test.tsx",
+        "m2g-master.spec.ts#CP05"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M2-REQ-04",
+      "title": "Hybrid waiter coordination recording responsible actorId on shared actions",
+      "domain": "waiter_service",
+      "mandatory": true,
+      "risk": "MEDIUM",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-04"
+      },
+      "acceptanceConditions": "Sessions record primaryWaiterId while authorized waiters can assist and audit logs track acting userId",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/modules/service/"
+      ],
+      "exactTestIds": [
+        "m2b.int.test.ts",
+        "m2d.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M2-REQ-05",
+      "title": "Session-scoped service requests (WATER, NAPKINS, ASSISTANCE, BILL) and close blockers",
+      "domain": "waiter_service",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-05"
+      },
+      "acceptanceConditions": "OPEN/ACKNOWLEDGED Water requests block session closure (409) in both lock orders until completed; BILL transition guarded",
+      "implementationPaths": [
+        "apps/api/src/modules/service/",
+        "apps/api/src/modules/sessions/"
+      ],
+      "exactTestIds": [
+        "m2d.int.test.ts",
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts#CP05"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "M2-REQ-07",
+      "title": "NestJS modular monolith + transactional outbox + single-instance Socket.IO invalidation",
+      "domain": "realtime_concurrency",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/planning/M2/M2_SCOPE_AND_REQUIREMENTS.md",
+        "section": "§2 M2-REQ-07"
+      },
+      "acceptanceConditions": "Outbox lease, retry backoff, secret redaction, terminal FAILED state and late-rollback zero-emission verified",
+      "implementationPaths": [
+        "apps/api/src/modules/outbox/",
+        "apps/api/src/realtime/"
+      ],
+      "exactTestIds": [
+        "outbox.dispatcher.unit.test.ts",
+        "m2b.int.test.ts",
+        "m2f.int.test.ts",
+        "realtime-auth-revocation.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-01",
+      "title": "Role separation and immutable history for exceptions with structured ExceptionRecords",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-01"
+      },
+      "acceptanceConditions": "High-impact exceptions denied to Waiter/Cashier (403); historical orders/bills/payments/receipts never deleted",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/",
+        "apps/api/src/modules/sessions/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts#CP04"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-02",
+      "title": "Routine waiter QUEUED cancellation, manager post-start cancellation, and served waiver",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-02"
+      },
+      "acceptanceConditions": "Waiter cancels QUEUED line; waiter 403 on PREPARING; Manager cancels PREPARING & waives SERVED line; bill recalculated once",
+      "implementationPaths": [
+        "apps/api/src/modules/orders/",
+        "apps/api/src/modules/billing/",
+        "apps/operations/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts#CP04"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-03",
+      "title": "Pre-acceptance unavailability rejection and post-acceptance kitchen blocked/unblocked task flow",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-03"
+      },
+      "acceptanceConditions": "Blocked task returns 409 on ready attempt; unblock restores progress cleanly; unaffected items proceed",
+      "implementationPaths": [
+        "apps/api/src/modules/kitchen/"
+      ],
+      "exactTestIds": [
+        "m2d.int.test.ts",
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts#CP04"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-04",
+      "title": "Auditable BillAdjustment records referencing matching Bill's BillItem only",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-04"
+      },
+      "acceptanceConditions": "DB composite FK prevents cross-bill BillAdjustment; duplicate adjustment on same BillItem rejected",
+      "implementationPaths": [
+        "apps/api/prisma/migrations/20261216120000_m2f_adjustment_bill_fk/",
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-05",
+      "title": "Checkout reopening, finalized unpaid bill revision superseding and blocked reopening after settlement reversal",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-05"
+      },
+      "acceptanceConditions": "Manager reopens finalized bill cleanly; PAYMENT_REVERSED bill cannot resume ordinary ordering",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-06",
+      "title": "Payment uncertainty (PAYMENT_UNCERTAIN) blocking further settlement until resolved CONFIRMED or FAILED",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-06"
+      },
+      "acceptanceConditions": "UNCERTAIN blocks additional payments; FAILED keeps FINALIZED unpaid for retry or departure closure",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts#CP06"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-07",
+      "title": "Manager settlement reversal & metadata correction preserving audit trail without revenue duplication",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-07"
+      },
+      "acceptanceConditions": "Reversed payment + REVERSED receipt retained immutably; metadata correction updates method cleanly",
+      "implementationPaths": [
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-08",
+      "title": "Abandoned/adjusted-zero NO_CHARGE visit closure without fake zero-rupee payments",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-08"
+      },
+      "acceptanceConditions": "Zero payable bill closes NO_CHARGE cleanly with 0 fake payments and moves table to CLEANING",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-09",
+      "title": "Manager UNPAID_EXCEPTION closure, isolated table reuse and historical Manager settlement (G05-A03)",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-09 & G05-A03"
+      },
+      "acceptanceConditions": "Cashier 403 on unpaid close & historical settle; new visit isolates completely; Manager settles historical bill preserving closed outcome",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/api/src/modules/billing/"
+      ],
+      "exactTestIds": [
+        "m2f.int.test.ts",
+        "m2g-master.spec.ts#CP06",
+        "m2g-master.spec.ts#CP08"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261221T043708Z-4d4ec3b8",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/altorder_integration.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-10",
+      "title": "Independent Session / Bill / Table (CLEANING -> AVAILABLE) lifecycles & stale close fencing",
+      "domain": "exceptions",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-10 & G05-A08"
+      },
+      "acceptanceConditions": "Settlement keeps table OCCUPIED until closed & marked clean; stale close responses never overwrite newer table visit",
+      "implementationPaths": [
+        "apps/api/src/modules/sessions/",
+        "apps/operations/src/features/waiter-floor/"
+      ],
+      "exactTestIds": [
+        "m2e.int.test.ts",
+        "m2f-exceptions-recovery-closure.spec.ts#F04",
+        "m2g-master.spec.ts#CP06"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261221T043902Z-9fa27860",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_concurrent_master.log"
+        }
+      ],
+      "disposition": "VERIFIED_FRESH",
+      "freshness": "fresh bound checks",
+      "limitation": null
+    },
+    {
+      "id": "G05-REQ-11",
+      "title": "Exception workspace UI deferred cleanly to M4 (OPEN UNPAID_DEPARTURE record preserved)",
+      "domain": "exceptions",
+      "mandatory": false,
+      "risk": "LOW",
+      "origin": {
+        "path": "docs/decisions/G05_EXCEPTION_POLICY.md",
+        "section": "§2 G05-REQ-11"
+      },
+      "acceptanceConditions": "Approved deferral to M4; ExceptionRecord preserved without building unapproved workflow engine",
+      "implementationPaths": [
+        "docs/planning/M2/M2_IMPLEMENTATION_PLAN.md"
+      ],
+      "exactTestIds": [
+        "m2g-master.spec.ts#CP09"
+      ],
+      "boundStages": [],
+      "disposition": "DEFERRED_APPROVED",
+      "freshness": "not applicable",
+      "limitation": null
+    },
+    {
+      "id": "M2-UX-01",
+      "title": "Six-role responsive UI, keyboard focus/labels baseline, per-row pending isolation and reconnect convergence",
+      "domain": "product_experience",
+      "mandatory": true,
+      "risk": "HIGH",
+      "origin": {
+        "path": "docs/planning/M2/M2_FRONTEND_MAPPING.md",
+        "section": "6-Role Workspaces & AGENTS.md #14"
+      },
+      "acceptanceConditions": "24 role/viewport pairs pass overflow/focus/contrast/a11y baseline; zero console/page/5xx errors; Modern Hospitality tokens intact",
+      "implementationPaths": [
+        "apps/guest/src/",
+        "apps/operations/src/",
+        "packages/design-tokens/",
+        "packages/ui/"
+      ],
+      "exactTestIds": [
+        "m2g-responsive.spec.ts",
+        "WaiterPanels.perRowPending.test.tsx",
+        "responsive-m1d.spec.ts"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        },
+        {
+          "id": "m2g_responsive_and_a11y",
+          "status": "PASS",
+          "runId": "20261221T044047Z-385d8a55",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2g_responsive_and_a11y.log"
+        }
+      ],
+      "disposition": "PARTIAL",
+      "freshness": "fresh",
+      "limitation": "24 role/viewport checks passed, but a separate isolated T1 Kitchen GET returned a browser-visible HTTP 504. The 390px last guest category requires explicit strip scrolling for full visibility."
+    },
+    {
+      "id": "M2-UX-02",
+      "title": "Physical smartphone QR scan and live LAN Wi-Fi rehearsal prior to SGP presentation",
+      "domain": "product_experience",
+      "mandatory": false,
+      "risk": "LOW",
+      "origin": {
+        "path": "docs/demonstrations/DEMO_VERIFICATION_REPORT.md",
+        "section": "§2 Physical Device Boundary"
+      },
+      "acceptanceConditions": "Manual presentation-day prerequisite on actual phones; not a software freeze blocker",
+      "implementationPaths": [
+        "scripts/verification/m2g/demo-ramanam-start.mjs"
+      ],
+      "exactTestIds": [
+        "manual-lan-rehearsal"
+      ],
+      "boundStages": [],
+      "disposition": "MANUAL_PENDING",
+      "freshness": "not run",
+      "limitation": null
+    },
+    {
+      "id": "M1-INF-01",
+      "title": "Migrations, frozen Node 24.24.0 Alpine build, restart session persistence, DB health 503 and M1A spike compatibility",
+      "domain": "infrastructure_persistence",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/planning/M2/M2_ACCEPTANCE_TESTS.md",
+        "section": "§2 & verify:m1 Stages 1-7"
+      },
+      "acceptanceConditions": "Complete pnpm verify:m1 passes all stages including Alpine Node 24.24.0, restart persistence, 503 health and M1A compatibility",
+      "implementationPaths": [
+        "apps/api/prisma/migrations/",
+        "infrastructure/",
+        "scripts/verification/verify-m1.mjs"
+      ],
+      "exactTestIds": [
+        "verify-m1.mjs",
+        "health.int.test.ts",
+        "m2f-upgrade"
+      ],
+      "boundStages": [
+        {
+          "id": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261221T042536Z-1b5ad52b",
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m1_foundation_complete.log"
+        }
+      ],
+      "disposition": "VERIFIED_MIXED",
+      "freshness": "fresh M1 plus validated reused populated upgrade",
+      "limitation": "M2F populated-upgrade manifest was independently matched byte-for-byte to its committed M2G evidence snapshot with zero relevant source diff."
+    },
+    {
+      "id": "M2-VER-01",
+      "title": "Unified verify:m2 orchestration, cryptographic ownership, report contracts, storage preflight, EI-01..EI-12 negative controls and resource reconciliation",
+      "domain": "verification_integrity",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "origin": {
+        "path": "docs/planning/M2/M2_ACCEPTANCE_TESTS.md",
+        "section": "Harness Rule & M2H Verification Architecture"
+      },
+      "acceptanceConditions": "pnpm verify:m2 enforces profiles, fails closed on missing/invalid/colliding/tampered/unsafe/unreconciled runs, verifies EI-01..EI-12 and leaves zero orphaned resources",
+      "implementationPaths": [
+        "scripts/verification/verify-m2.mjs",
+        "scripts/verification/m2h/",
+        "scripts/verification/harness-lib.mjs"
+      ],
+      "exactTestIds": [
+        "harness-safety.test.mjs",
+        "verify-m2g-ownership.test.mjs",
+        "report-contract.test.mjs",
+        "m2h-negative-controls.test.mjs"
+      ],
+      "boundStages": [
+        {
+          "id": "m2_unit_and_negative_controls",
+          "status": "PASS",
+          "runId": null,
+          "log": "docs/evidence/verification-runs/M2/20261221T042529Z-8e58b14d/logs/m2_unit_and_negative_controls.log"
+        },
+        {
+          "id": "post_run_reconciliation",
+          "status": "PASS",
+          "runId": null,
+          "log": null
+        }
+      ],
+      "disposition": "PARTIAL",
+      "freshness": "fresh",
+      "limitation": "Negative controls and final resource reconciliation passed, while the complete committed pnpm verify:m2 command exited 1 at isolated T1. Its machine coverage matrix omits that mandatory stage from all 52 requirement bindings."
+    }
+  ],
+  "note": "Per-requirement statuses describe scoped evidence. The full acceptance remains conditional because isolated T1 failed and T2-T8 were not executed. Fresh stage bindings alone do not make a full command PASS."
+}

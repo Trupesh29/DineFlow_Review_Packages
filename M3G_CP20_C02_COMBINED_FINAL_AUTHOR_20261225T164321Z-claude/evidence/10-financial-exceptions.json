@@ -1,0 +1,275 @@
+{
+ "result": "PASS",
+ "error": null,
+ "steps": [
+  {
+   "who": "waiter",
+   "note": "waiter opens visit",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter places POS order",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter refused kitchen action",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "FORBIDDEN"
+  },
+  {
+   "who": "kitchen",
+   "note": "kitchen start",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "kitchen",
+   "note": "kitchen ready",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter serves",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter refused checkout",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "FORBIDDEN"
+  },
+  {
+   "who": "cashier",
+   "note": "cashier begins checkout",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier reopens checkout (new grant)",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "visit is OPEN again",
+   "got": "OPEN",
+   "want": "OPEN",
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier begins checkout again",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier finalizes",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "finalized payable",
+   "got": 33600,
+   "want": 33600,
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier refused reopening a finalized bill",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "MANAGER_AUTHORITY_REQUIRED"
+  },
+  {
+   "who": "manager",
+   "note": "manager reopens finalized bill",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier begins checkout after reopen",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier finalizes",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "bill revisions",
+   "got": "1 SUPERSEDED,2 CURRENT",
+   "want": "1 SUPERSEDED,2 CURRENT",
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier settles in cash",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "note": "change",
+   "got": 5000,
+   "want": 5000,
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "second settlement refused",
+   "status": 409,
+   "want": 409,
+   "ok": true,
+   "code": "BILL_ALREADY_SETTLED"
+  },
+  {
+   "who": "cashier",
+   "note": "cashier refused method correction",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "FORBIDDEN"
+  },
+  {
+   "who": "manager",
+   "note": "manager corrects payment method (new table)",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "correction row",
+   "got": "CASH>UPI_EXTERNAL",
+   "want": "CASH>UPI_EXTERNAL",
+   "ok": true
+  },
+  {
+   "who": "manager",
+   "note": "manager reverses settlement",
+   "status": 201,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "receipt after reversal",
+   "got": "REVERSED",
+   "want": "REVERSED",
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier settles again by card",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "note": "payments",
+   "got": "EFFECTIVE 33600,REVERSED 33600",
+   "want": "EFFECTIVE 33600,REVERSED 33600",
+   "ok": true
+  },
+  {
+   "note": "receipts",
+   "got": "EFFECTIVE,REVERSED",
+   "want": "EFFECTIVE,REVERSED",
+   "ok": true
+  },
+  {
+   "who": "cashier",
+   "note": "cashier refused closing visit",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "FORBIDDEN"
+  },
+  {
+   "who": "waiter",
+   "note": "waiter closes visit (new grant)",
+   "status": 200,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "kitchen",
+   "note": "kitchen refused cleaning",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "FORBIDDEN"
+  },
+  {
+   "who": "waiter",
+   "note": "waiter marks table clean (new grant)",
+   "status": 200,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter opens visit",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter closes an empty visit",
+   "status": 200,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "closure outcomes",
+   "got": "SETTLED,NO_CHARGE",
+   "want": "SETTLED,NO_CHARGE",
+   "ok": true
+  },
+  {
+   "note": "NO_CHARGE made no payment",
+   "got": "2",
+   "want": "2",
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter marks table clean again",
+   "status": 200,
+   "want": 200,
+   "ok": true
+  },
+  {
+   "note": "all tables available",
+   "got": "8",
+   "want": "8",
+   "ok": true
+  }
+ ]
+}

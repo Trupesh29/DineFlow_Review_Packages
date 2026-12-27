@@ -1,0 +1,113 @@
+# M1D Final Repository Tree
+
+**Milestone:** M1D  
+**Root:** `F:\DineFlow`  
+**Date:** December 13, 2026  
+
+---
+
+```text
+.env.example
+.gitignore
+.node-version
+.nvmrc
+AGENTS.md
+README.md
+compose.yaml
+eslint.config.mjs
+package.json
+playwright.config.ts
+pnpm-lock.yaml
+pnpm-workspace.yaml
+tsconfig.base.json
+.github/
+  workflows/
+    ci.yml
+apps/
+  api/
+    package.json
+    prisma.config.ts
+    tsconfig.build.json
+    tsconfig.json
+    prisma/
+      migrations/
+        20261212183405_m1b_foundation_init/
+        20261212184924_m1c_identity_rbac_sessions/
+    src/
+      common/
+      config/
+      database/
+      modules/
+        auth/
+        health/
+        operations/
+      realtime/
+  guest/
+    index.html
+    package.json
+    tsconfig.json
+    vite.config.ts
+    vitest.config.ts
+    src/
+      app/
+      features/
+      layouts/
+      lib/
+      styles/
+  operations/
+    index.html
+    package.json
+    tsconfig.json
+    vite.config.ts
+    vitest.config.ts
+    src/
+      app/
+      features/
+      layouts/
+      lib/
+      styles/
+      workspaces/
+docs/
+  README.md
+  architecture/
+    DEPENDENCY_RULES.md
+    FEATURE_DEVELOPMENT_GUIDE.md
+    FILE_NAMING_CONVENTIONS.md
+    REPOSITORY_STRUCTURE.md
+  blueprint/
+    v0.1/
+    v0.2/
+  decisions/
+  design/
+    visual-atlas.html
+    experience-design/
+    frontend-handoff/
+  evidence/
+  milestones/
+    M1A/
+    M1B/
+    M1C/
+    M1D/
+    REPOSITORY_REFINEMENT/
+  planning/
+    M0_EXECUTION_BASELINE.md
+  research/
+engineering/
+  spikes/m1a/ (excluded from production pnpm workspace)
+infrastructure/
+  nginx.conf
+packages/
+  api-client/
+  contracts/
+  design-tokens/
+  ui/
+scripts/
+  verify-foundation.mjs
+tests/
+  e2e/
+    auth-m1c.spec.ts
+    foundation.spec.ts
+    responsive-m1d.spec.ts
+tools/
+  ai-skills/
+```

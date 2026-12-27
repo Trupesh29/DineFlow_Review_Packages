@@ -1,0 +1,138 @@
+{
+  "milestone": "M2E",
+  "audit": "independent_acceptance",
+  "applicationCommit": "f13b6096d35b9bb5b7006e71af72cd7b90066536",
+  "verdict": "M2E CONDITIONAL — Specific reproducible material acceptance blockers or essential verification gaps remain.",
+  "findings": [
+    {
+      "id": "M2E-F01",
+      "category": "financial_lifecycle",
+      "severity": "P1",
+      "status": "open",
+      "title": "Zero-total bill can be finalized into an unrecoverable state",
+      "source": [
+        "apps/api/src/modules/billing/billing.service.ts:637-706",
+        "apps/api/src/modules/billing/billing.service.ts:950-960"
+      ],
+      "reproduction": {
+        "runId": "20261215T061510Z-ede61028",
+        "database": "dineflow_verify_m2ei_20261215t061510z_ede61028",
+        "evidence": "evidence/independent-20261214T1957Z/probes/zero-total-20261215T061510Z-ede61028.json",
+        "observed": {
+          "sessionOpenHttpStatus": 201,
+          "beginCheckoutHttpStatus": 201,
+          "finalizeHttpStatus": 201,
+          "billStatus": "FINALIZED",
+          "totalMinor": "0",
+          "zeroSettlementHttpStatus": 400,
+          "payments": 0,
+          "receipts": 0,
+          "cleanup": "PASS"
+        }
+      },
+      "impact": "M2E cannot settle zero and exposes no reopen or close path; the visit remains stranded until future M2F capabilities.",
+      "requiredCorrection": "Prevent an empty zero-total bill from being finalized until an approved and reachable no-charge/recovery flow exists. Keep manager policy implementation in M2F."
+    },
+    {
+      "id": "V01",
+      "category": "financial_summary",
+      "severity": null,
+      "status": "not_reproduced",
+      "title": "Previously reported queue/collected total discrepancy",
+      "evidence": "M2E browser run 20261215T052655Z-77ce5b73 and screenshots/cashier-queue-1440.png",
+      "observed": "Current queue and collected values matched the run-owned database and table-level totals."
+    },
+    {
+      "id": "V02",
+      "category": "cashier_feedback",
+      "severity": "P2",
+      "status": "reproduced",
+      "title": "Finalize success message precedes refreshed bill detail",
+      "source": "apps/operations/src/features/cashier-billing/CashierBillingFeature.tsx:108-119",
+      "evidence": "screenshots/finalize-toast-before-refresh-1440.png",
+      "impact": "The success toast can coexist briefly with stale DRAFT detail."
+    },
+    {
+      "id": "V03",
+      "category": "cashier_feedback",
+      "severity": "P2",
+      "status": "reproduced_transient",
+      "title": "Settlement success message precedes refreshed queue",
+      "source": "apps/operations/src/features/cashier-billing/CashierBillingFeature.tsx:125-136",
+      "evidence": "screenshots/settlement-toast-before-refresh-1440.png",
+      "impact": "Queue remains temporarily FINALIZED while bill detail has settled; later refresh reconciles the state."
+    },
+    {
+      "id": "V04",
+      "category": "billing_status",
+      "severity": "P2",
+      "status": "reproduced",
+      "title": "Finalized and settled bills show irrelevant blocker badges",
+      "source": "apps/api/src/modules/billing/billing.service.ts:68-95",
+      "evidence": "screenshots/settled-bill-blocker-count-1440.png",
+      "impact": "Two lifecycle conditions are presented as actionable blockers after finalization/settlement."
+    },
+    {
+      "id": "V05",
+      "category": "guest_receipt",
+      "severity": "P2",
+      "status": "reproduced",
+      "title": "Checkout-preparation banner remains above settled receipt",
+      "source": "apps/guest/src/features/guest-access/pages/GuestTablePage.tsx:289-292,366",
+      "evidence": "screenshots/guest-settled-preparation-banner-390.png",
+      "impact": "Guest is told bill preparation is underway after payment and receipt issuance."
+    },
+    {
+      "id": "M2E-F02",
+      "category": "manager_workspace",
+      "severity": "P2",
+      "status": "open",
+      "title": "Manager defaults to Owner-only configuration pane",
+      "source": "apps/operations/src/workspaces/owner/OwnerWorkspace.tsx:22-24,53-67",
+      "runId": "20261215T062355Z-3b4cd23a",
+      "evidence": "screenshots/manager-default-20261215T062355Z-3b4cd23a.png",
+      "impact": "A billing-authorized manager lands on an Owner-only message before selecting Billing & Checkout; backend authorization remains enforced."
+    },
+    {
+      "id": "M2E-F03",
+      "category": "audit_documentation",
+      "severity": "P3",
+      "status": "open",
+      "title": "Verification prose drifts from current permission and enum names",
+      "evidence": "M2E implementation and migration verification documents compared with runtime constants, role matrix and schema",
+      "impact": "Audit evidence names billing:finalize although runtime uses billing:settle, and some database prose lists stale payment/receipt enums."
+    },
+    {
+      "id": "M2E-G01",
+      "category": "verification_gap",
+      "severity": "essential",
+      "status": "unverified",
+      "title": "No financial action was executed at mobile viewport",
+      "evidence": "390px M2E screenshots plus seven-width R03 responsive run",
+      "impact": "Layout/responsiveness was checked, but mobile tender/payment control reachability and interaction were not demonstrated."
+    },
+    {
+      "id": "M2E-G02",
+      "category": "verification_gap",
+      "severity": "non_blocking",
+      "status": "unverified",
+      "title": "Print-media receipt output was not captured",
+      "evidence": "screenshots/cashier-receipt-1440.png",
+      "impact": "Receipt display and print control were observed; saved/printed output was not independently checked."
+    }
+  ],
+  "preservedAcceptances": [
+    "M1",
+    "M2B",
+    "M2C",
+    "M2D",
+    "R03",
+    "F-B02",
+    "F-B03"
+  ],
+  "scope": {
+    "applicationSourceModified": false,
+    "persistentDatabaseMutated": false,
+    "m2fStarted": false
+  }
+}

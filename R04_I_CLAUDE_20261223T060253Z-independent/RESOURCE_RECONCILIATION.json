@@ -1,0 +1,40 @@
+{
+  "candidate": { "sha": "469ebadd5271a622ea0c83f8c7517f015b1380f7", "tree": "284ee972d84b48176e9d109fd016647cebba7f14", "branch": "fix/r04-h-correction", "trackedDirty": 0, "staged": 0 },
+  "tags": { "count": 10, "annotated": true, "unchanged": true },
+  "untrackedFiles": { "expected": 1118, "atStart": 1118, "atEnd": 1118, "contentHashesChanged": 0, "note": "Count matches the mandate exactly; gate evidence under docs/evidence/verification-runs is git-ignored and does not alter the untracked set." },
+  "diskFreeAtStartGB": { "C": 56, "D": 58, "F": 54, "requiredGiB": { "C": 8, "D": 5, "F": 10 }, "ok": true },
+  "baselines": {
+    "before": "evidence/preflight/before.json (06:04Z, R04_K runtime still live)",
+    "afterRestore": "evidence/preflight/after-restore.json (fresh baseline after owner-authorised stop-only and restore)",
+    "preGate": "evidence/preflight/pre-gate.json",
+    "final": "evidence/preflight/final.json"
+  },
+  "finalComparison": {
+    "against": "after-restore",
+    "protectedDatabases": "no difference (dineflow_ramanam, dineflow_dev @5434; dineflow_test @5435; dineflow_m1a_spike @5433: data dual fingerprints + columns, indexes, constraints, sequences, ACLs, triggers, functions, enums)",
+    "otherDatabases": "no difference (12)",
+    "roles": "no difference", "clusters": "no difference", "containers": "no difference", "volumes": "no difference (18)",
+    "networks": "no difference (6)", "listeners": "no difference (5433, 5434, 5435)", "refs": "no difference",
+    "historicalFiles": "120 checked, 0 mismatches", "priorReviewPackages": "no difference (9 packages incl. R04_K)",
+    "buildOutput": "restored from own backup; identical to the original 176 files",
+    "rawResult": "logs/compare-final.json"
+  },
+  "concurrentRuntimeR04K": {
+    "authorisation": "Owner message, Option C: controlled stop-only",
+    "ownershipEvidence": ["container + volume label dineflow.r04k.run=20261223T054100Z-r04k matches R04_K runtime/state.json", "PID 928 cmd apps/api/dist/main.js listening 127.0.0.1:3048; PID 41676 cmd R04_K tools/web-proxy.mjs listening 127.0.0.1:8098; both created 05:42:28Z by parent 14752 (exited)", "container created 05:42:18Z, after R04_K package start 05:38:12Z"],
+    "actions": ["Stop-Process 928", "Stop-Process 41676", "docker stop dineflow-r04k-pg-0541"],
+    "retained": ["container dineflow-r04k-pg-0541 (Exited)", "volume dineflow_r04k_pgdata_0541", "package R04_K_20261223T053812Z-codex incl. dist-backup, runtime, evidence"],
+    "buildRestore": "R04_K dist-backup matched R04_K before.json, R04_I before-resume and R04_I after-resume (176/176 SHA-256); restored; R04_K's live candidate build preserved at evidence/r04k-live-dist-before-restore",
+    "otherAgents": "none found (no node/pnpm/playwright/vitest processes; one git worktree); codex-windows-sandbox-service.exe system service present, no session",
+    "log": "logs/r04k-stop-only.log"
+  },
+  "ownedDisposableResources": {
+    "label": "dineflow.r04iclaude.run=20261223T061500Z-r04iclaude",
+    "perCycle": ["container dineflow-r04ic-pg-0615", "volume dineflow_r04ic_pgdata_0615", "API process (loopback 3058)", "web proxy (loopback 8108)", "Postgres 127.0.0.1:5458, role dineflow_r04ic_rt NOSUPERUSER"],
+    "cycles": 6,
+    "cleanup": "runtime.mjs down after each cycle: cleanupOk true (cycles 1, 2 and final logged in logs/runtime-down-*.log; cycles 3-5 reported cleanupOk true on console); final snapshot shows no residue",
+    "secrets": "ephemeral runtime/secrets.json removed after teardown"
+  },
+  "gateOwnedResources": { "run": "20261223T062045Z-6d4ad1f4", "resourceReconciliation": "passed, 0 diffs", "cleanupError": null },
+  "notPerformed": ["git commit/push/tag", "deployment", "Docker/system settings change", "global prune", "deletion of any pre-existing resource", "M3 work"]
+}

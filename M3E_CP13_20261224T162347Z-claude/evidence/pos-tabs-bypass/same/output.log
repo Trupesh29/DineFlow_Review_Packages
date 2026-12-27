@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3e\pos-tabs.spec.ts:34:1 › @same both tabs confirm the same order at the same moment, 20 times (3.3s)
+
+
+  1) tests\e2e\m3e\pos-tabs.spec.ts:34:1 › @same both tabs confirm the same order at the same moment, 20 times 
+
+    Error: round 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      46 |     await Promise.all((round % 2 ? [page, other] : [other, page]).map((p) => pressAt(p, at)));
+      47 |     await settled(page, other);
+    > 48 |     expect(written(visit).orders, `round ${round}`).toBe(round);
+         |                                                     ^
+      49 |   }
+      50 |   const keys = [...here, ...there].map((r) => r.key);
+      51 |   record('same', { requestsByTab: [here.length, there.length], keys: new Set(keys).size, written: written(visit) });
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3e\pos-tabs.spec.ts:48:53
+
+    Error Context: F:\DineFlow-Review-Packages\M3E_CP13_20261224T162347Z-claude\evidence\pos-tabs-bypass\same\artifacts\m3e-pos-tabs--same-both-ta-2fb1a-at-the-same-moment-20-times\error-context.md
+
+  1 failed
+    tests\e2e\m3e\pos-tabs.spec.ts:34:1 › @same both tabs confirm the same order at the same moment, 20 times 

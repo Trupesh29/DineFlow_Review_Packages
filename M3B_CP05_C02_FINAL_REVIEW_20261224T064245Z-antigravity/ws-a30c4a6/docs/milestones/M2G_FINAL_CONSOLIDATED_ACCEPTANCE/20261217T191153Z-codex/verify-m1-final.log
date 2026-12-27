@@ -1,0 +1,659 @@
+$ node scripts/verification/verify-m1.mjs
+[2026-12-18T04:51:39.513Z] === STAGE 1: PREFLIGHT ===
+[2026-12-18T04:51:39.514Z] $ git rev-parse HEAD
+[2026-12-18T04:51:40.027Z] $ pnpm -v
+[2026-12-18T04:51:45.172Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-18T04:51:47.341Z] $ docker context show
+[2026-12-18T04:51:48.228Z] Run ID: 20261218T045138Z-334a654f | Git SHA: 9dd719354ad068f3ad8416561786d8ef1cd1e3ad | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.5.3 (desktop-linux)
+[2026-12-18T04:51:48.229Z] $ docker compose up -d --wait
+ Container dineflow-postgres-test Running 
+ Container dineflow-postgres-dev Running 
+ Container dineflow-postgres-test Waiting 
+ Container dineflow-postgres-dev Waiting 
+ Container dineflow-postgres-test Healthy 
+ Container dineflow-postgres-dev Healthy 
+[2026-12-18T04:52:01.320Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-18T04:52:04.030Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-18T04:52:04.812Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-18T04:52:04.913Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-18T04:52:04.914Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-18T04:52:04.914Z] $ git ls-files
+[2026-12-18T04:52:15.574Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/clean-src-20261218T045138Z-334a654f:/src:ro" -v "F:/DineFlow/.verification-cache/pnpm-store:/pnpm-store" -v "F:/DineFlow/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (554 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 517, reused 0, downloaded 0, added 0
+Progress: resolved 517, reused 6, downloaded 0, added 0
+Progress: resolved 517, reused 10, downloaded 0, added 0
+Progress: resolved 517, reused 11, downloaded 0, added 0
+Progress: resolved 517, reused 12, downloaded 0, added 0
+Progress: resolved 517, reused 15, downloaded 0, added 0
+Progress: resolved 517, reused 17, downloaded 0, added 0
+Progress: resolved 517, reused 19, downloaded 0, added 0
+Progress: resolved 517, reused 21, downloaded 0, added 0
+Progress: resolved 517, reused 22, downloaded 0, added 0
+Progress: resolved 517, reused 25, downloaded 0, added 0
+Progress: resolved 517, reused 27, downloaded 0, added 0
+Progress: resolved 517, reused 30, downloaded 0, added 0
+Progress: resolved 517, reused 31, downloaded 0, added 0
+Progress: resolved 517, reused 34, downloaded 0, added 0
+Progress: resolved 517, reused 36, downloaded 0, added 0
+Progress: resolved 517, reused 39, downloaded 0, added 0
+Progress: resolved 517, reused 44, downloaded 0, added 0
+Progress: resolved 517, reused 49, downloaded 0, added 0
+Progress: resolved 517, reused 56, downloaded 0, added 0
+[WARN] Request took 15119ms: https://registry.npmjs.org/@radix-ui%2Fprimitive
+Progress: resolved 517, reused 67, downloaded 0, added 0
+Progress: resolved 517, reused 71, downloaded 0, added 0
+Progress: resolved 517, reused 74, downloaded 0, added 0
+Progress: resolved 517, reused 77, downloaded 0, added 0
+[WARN] Request took 18302ms: https://registry.npmjs.org/@radix-ui%2Freact-use-controllable-state
+Progress: resolved 517, reused 81, downloaded 0, added 0
+Progress: resolved 517, reused 86, downloaded 0, added 0
+Progress: resolved 517, reused 89, downloaded 0, added 0
+Progress: resolved 517, reused 94, downloaded 0, added 0
+Progress: resolved 517, reused 97, downloaded 0, added 0
+Progress: resolved 517, reused 105, downloaded 0, added 0
+Progress: resolved 517, reused 108, downloaded 0, added 0
+[WARN] Request took 26099ms: https://registry.npmjs.org/@radix-ui%2Freact-slot
+Progress: resolved 517, reused 111, downloaded 0, added 0
+Progress: resolved 517, reused 112, downloaded 0, added 0
+Progress: resolved 517, reused 113, downloaded 0, added 0
+Progress: resolved 517, reused 117, downloaded 0, added 0
+Progress: resolved 517, reused 118, downloaded 0, added 0
+[WARN] Request took 32326ms: https://registry.npmjs.org/@radix-ui%2Freact-primitive
+Progress: resolved 517, reused 123, downloaded 0, added 0
+[WARN] Request took 32672ms: https://registry.npmjs.org/@radix-ui%2Freact-toggle
+Progress: resolved 517, reused 132, downloaded 0, added 0
+[WARN] Request took 17403ms: https://registry.npmjs.org/es-toolkit
+Progress: resolved 517, reused 138, downloaded 0, added 0
+[WARN] Request took 34942ms: https://registry.npmjs.org/@playwright%2Ftest
+[WARN] Request took 19103ms: https://registry.npmjs.org/electron-to-chromium
+Progress: resolved 517, reused 141, downloaded 0, added 0
+[WARN] Request took 11939ms: https://registry.npmjs.org/playwright
+[WARN] Request took 12587ms: https://registry.npmjs.org/playwright-core
+Progress: resolved 517, reused 142, downloaded 0, added 0
+[WARN] Request took 13836ms: https://registry.npmjs.org/prisma
+Progress: resolved 517, reused 146, downloaded 0, added 0
+Progress: resolved 517, reused 153, downloaded 0, added 0
+Progress: resolved 517, reused 160, downloaded 0, added 0
+Progress: resolved 517, reused 166, downloaded 0, added 0
+Progress: resolved 517, reused 173, downloaded 0, added 0
+Progress: resolved 517, reused 177, downloaded 0, added 0
+Progress: resolved 517, reused 194, downloaded 0, added 0
+Progress: resolved 517, reused 204, downloaded 0, added 0
+Progress: resolved 517, reused 208, downloaded 0, added 0
+Progress: resolved 517, reused 216, downloaded 0, added 0
+Progress: resolved 517, reused 221, downloaded 0, added 0
+Progress: resolved 517, reused 229, downloaded 0, added 0
+Progress: resolved 517, reused 247, downloaded 0, added 0
+✓ Lockfile passes supply-chain policies (554 entries in 1m 0.3s)
+Progress: resolved 517, reused 259, downloaded 0, added 0
+Progress: resolved 517, reused 271, downloaded 0, added 0
+Progress: resolved 517, reused 276, downloaded 0, added 0
+Progress: resolved 517, reused 279, downloaded 0, added 0
+Progress: resolved 517, reused 284, downloaded 0, added 0
+Progress: resolved 517, reused 289, downloaded 0, added 0
+Progress: resolved 517, reused 291, downloaded 0, added 0
+Progress: resolved 517, reused 292, downloaded 0, added 0
+Progress: resolved 517, reused 293, downloaded 0, added 0
+Progress: resolved 517, reused 297, downloaded 0, added 0
+Progress: resolved 517, reused 298, downloaded 0, added 0
+Progress: resolved 517, reused 299, downloaded 0, added 0
+Progress: resolved 517, reused 302, downloaded 0, added 0
+Progress: resolved 517, reused 303, downloaded 0, added 0
+Progress: resolved 517, reused 307, downloaded 0, added 0
+Progress: resolved 517, reused 311, downloaded 0, added 0
+Progress: resolved 517, reused 314, downloaded 0, added 0
+Progress: resolved 517, reused 320, downloaded 0, added 0
+Progress: resolved 517, reused 325, downloaded 0, added 0
+Progress: resolved 517, reused 330, downloaded 0, added 0
+Progress: resolved 517, reused 331, downloaded 0, added 0
+Progress: resolved 517, reused 333, downloaded 0, added 0
+Progress: resolved 517, reused 334, downloaded 0, added 0
+Progress: resolved 517, reused 337, downloaded 0, added 0
+Progress: resolved 517, reused 346, downloaded 0, added 0
+Progress: resolved 517, reused 362, downloaded 0, added 0
+Progress: resolved 517, reused 391, downloaded 0, added 0
+Progress: resolved 517, reused 406, downloaded 0, added 0
+Progress: resolved 517, reused 415, downloaded 0, added 0
+Progress: resolved 517, reused 420, downloaded 0, added 0
+Progress: resolved 517, reused 424, downloaded 0, added 0
+Progress: resolved 517, reused 428, downloaded 0, added 0
+Progress: resolved 517, reused 433, downloaded 0, added 0
+Progress: resolved 517, reused 436, downloaded 0, added 0
+Progress: resolved 517, reused 439, downloaded 0, added 0
+Progress: resolved 517, reused 443, downloaded 0, added 0
+Progress: resolved 517, reused 449, downloaded 0, added 0
+Progress: resolved 517, reused 454, downloaded 0, added 0
+Progress: resolved 517, reused 455, downloaded 0, added 0
+Progress: resolved 517, reused 456, downloaded 0, added 0
+Progress: resolved 517, reused 461, downloaded 0, added 0
+Progress: resolved 517, reused 465, downloaded 0, added 0
+Progress: resolved 517, reused 478, downloaded 0, added 0
+Progress: resolved 517, reused 479, downloaded 0, added 0
+Progress: resolved 517, reused 482, downloaded 0, added 0
+Progress: resolved 517, reused 490, downloaded 0, added 0
+Progress: resolved 517, reused 499, downloaded 0, added 0
+Progress: resolved 517, reused 504, downloaded 0, added 0
+Progress: resolved 517, reused 508, downloaded 0, added 0
+Progress: resolved 517, reused 510, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 517, reused 511, downloaded 0, added 2
+Progress: resolved 517, reused 511, downloaded 0, added 3
+Progress: resolved 517, reused 511, downloaded 0, added 5
+Progress: resolved 517, reused 512, downloaded 0, added 7
+Progress: resolved 517, reused 512, downloaded 0, added 8
+Progress: resolved 517, reused 512, downloaded 0, added 9
+Progress: resolved 517, reused 512, downloaded 0, added 12
+Progress: resolved 517, reused 512, downloaded 0, added 13
+Progress: resolved 517, reused 513, downloaded 0, added 13
+Progress: resolved 517, reused 513, downloaded 0, added 14
+Progress: resolved 517, reused 513, downloaded 0, added 15
+Progress: resolved 517, reused 513, downloaded 0, added 16
+Progress: resolved 517, reused 514, downloaded 0, added 16
+Progress: resolved 517, reused 514, downloaded 0, added 17
+Progress: resolved 517, reused 514, downloaded 0, added 18
+Progress: resolved 517, reused 514, downloaded 0, added 19
+Progress: resolved 517, reused 514, downloaded 0, added 20
+Progress: resolved 517, reused 514, downloaded 0, added 21
+Progress: resolved 517, reused 514, downloaded 0, added 22
+Progress: resolved 517, reused 514, downloaded 0, added 23
+Progress: resolved 517, reused 514, downloaded 0, added 24
+Progress: resolved 517, reused 514, downloaded 0, added 25
+Progress: resolved 517, reused 514, downloaded 0, added 27
+Progress: resolved 517, reused 514, downloaded 0, added 28
+Progress: resolved 517, reused 514, downloaded 0, added 29
+Progress: resolved 517, reused 514, downloaded 0, added 30
+Progress: resolved 517, reused 514, downloaded 0, added 31
+Progress: resolved 517, reused 514, downloaded 0, added 33
+Progress: resolved 517, reused 514, downloaded 0, added 34
+Progress: resolved 517, reused 514, downloaded 0, added 36
+Progress: resolved 517, reused 514, downloaded 0, added 39
+Progress: resolved 517, reused 514, downloaded 0, added 40
+Progress: resolved 517, reused 514, downloaded 0, added 42
+Progress: resolved 517, reused 514, downloaded 0, added 43
+Progress: resolved 517, reused 514, downloaded 0, added 45
+Progress: resolved 517, reused 514, downloaded 0, added 46
+Progress: resolved 517, reused 515, downloaded 0, added 46
+Progress: resolved 517, reused 515, downloaded 0, added 47
+Progress: resolved 517, reused 515, downloaded 0, added 48
+Progress: resolved 517, reused 516, downloaded 0, added 48
+Progress: resolved 517, reused 516, downloaded 0, added 49
+Progress: resolved 517, reused 516, downloaded 0, added 50
+Progress: resolved 517, reused 516, downloaded 0, added 51
+Progress: resolved 517, reused 516, downloaded 0, added 52
+Progress: resolved 517, reused 516, downloaded 0, added 53
+Progress: resolved 517, reused 516, downloaded 0, added 55
+Progress: resolved 517, reused 516, downloaded 0, added 61
+Progress: resolved 517, reused 516, downloaded 0, added 64
+Progress: resolved 517, reused 516, downloaded 0, added 65
+Progress: resolved 517, reused 516, downloaded 0, added 67
+Progress: resolved 517, reused 516, downloaded 0, added 69
+Progress: resolved 517, reused 516, downloaded 0, added 70
+Progress: resolved 517, reused 516, downloaded 0, added 71
+Progress: resolved 517, reused 516, downloaded 0, added 72
+Progress: resolved 517, reused 516, downloaded 0, added 73
+Progress: resolved 517, reused 516, downloaded 0, added 74
+Progress: resolved 517, reused 516, downloaded 0, added 75
+Progress: resolved 517, reused 516, downloaded 0, added 78
+Progress: resolved 517, reused 516, downloaded 0, added 81
+Progress: resolved 517, reused 516, downloaded 0, added 83
+Progress: resolved 517, reused 516, downloaded 0, added 84
+Progress: resolved 517, reused 517, downloaded 0, added 84
+Progress: resolved 517, reused 517, downloaded 0, added 85
+Progress: resolved 517, reused 517, downloaded 0, added 87
+Progress: resolved 517, reused 517, downloaded 0, added 88
+Progress: resolved 517, reused 517, downloaded 0, added 90
+Progress: resolved 517, reused 517, downloaded 0, added 91
+Progress: resolved 517, reused 517, downloaded 0, added 92
+Progress: resolved 517, reused 517, downloaded 0, added 93
+Progress: resolved 517, reused 517, downloaded 0, added 94
+Progress: resolved 517, reused 517, downloaded 0, added 95
+Progress: resolved 517, reused 517, downloaded 0, added 97
+Progress: resolved 517, reused 517, downloaded 0, added 98
+Progress: resolved 517, reused 517, downloaded 0, added 102
+Progress: resolved 517, reused 517, downloaded 0, added 105
+Progress: resolved 517, reused 517, downloaded 0, added 106
+Progress: resolved 517, reused 517, downloaded 0, added 107
+Progress: resolved 517, reused 517, downloaded 0, added 108
+Progress: resolved 517, reused 517, downloaded 0, added 109
+Progress: resolved 517, reused 517, downloaded 0, added 110
+Progress: resolved 517, reused 517, downloaded 0, added 114
+Progress: resolved 517, reused 517, downloaded 0, added 116
+Progress: resolved 517, reused 517, downloaded 0, added 120
+Progress: resolved 517, reused 517, downloaded 0, added 122
+Progress: resolved 517, reused 517, downloaded 0, added 128
+Progress: resolved 517, reused 517, downloaded 0, added 130
+Progress: resolved 517, reused 517, downloaded 0, added 131
+Progress: resolved 517, reused 517, downloaded 0, added 132
+Progress: resolved 517, reused 517, downloaded 0, added 136
+Progress: resolved 517, reused 517, downloaded 0, added 137
+Progress: resolved 517, reused 517, downloaded 0, added 138
+Progress: resolved 517, reused 517, downloaded 0, added 139
+Progress: resolved 517, reused 517, downloaded 0, added 140
+Progress: resolved 517, reused 517, downloaded 0, added 141
+Progress: resolved 517, reused 517, downloaded 0, added 142
+Progress: resolved 517, reused 517, downloaded 0, added 143
+Progress: resolved 517, reused 517, downloaded 0, added 144
+Progress: resolved 517, reused 517, downloaded 0, added 146
+Progress: resolved 517, reused 517, downloaded 0, added 147
+Progress: resolved 517, reused 517, downloaded 0, added 148
+Progress: resolved 517, reused 517, downloaded 0, added 149
+Progress: resolved 517, reused 517, downloaded 0, added 150
+Progress: resolved 517, reused 517, downloaded 0, added 151
+Progress: resolved 517, reused 517, downloaded 0, added 152
+Progress: resolved 517, reused 517, downloaded 0, added 153
+Progress: resolved 517, reused 517, downloaded 0, added 154
+Progress: resolved 517, reused 517, downloaded 0, added 155
+Progress: resolved 517, reused 517, downloaded 0, added 156
+Progress: resolved 517, reused 517, downloaded 0, added 157
+Progress: resolved 517, reused 517, downloaded 0, added 158
+Progress: resolved 517, reused 517, downloaded 0, added 160
+Progress: resolved 517, reused 517, downloaded 0, added 163
+Progress: resolved 517, reused 517, downloaded 0, added 164
+Progress: resolved 517, reused 517, downloaded 0, added 165
+Progress: resolved 517, reused 517, downloaded 0, added 166
+Progress: resolved 517, reused 517, downloaded 0, added 167
+Progress: resolved 517, reused 517, downloaded 0, added 169
+Progress: resolved 517, reused 517, downloaded 0, added 172
+Progress: resolved 517, reused 517, downloaded 0, added 175
+Progress: resolved 517, reused 517, downloaded 0, added 176
+Progress: resolved 517, reused 517, downloaded 0, added 178
+Progress: resolved 517, reused 517, downloaded 0, added 179
+Progress: resolved 517, reused 517, downloaded 0, added 180
+Progress: resolved 517, reused 517, downloaded 0, added 181
+Progress: resolved 517, reused 517, downloaded 0, added 183
+Progress: resolved 517, reused 517, downloaded 0, added 184
+Progress: resolved 517, reused 517, downloaded 0, added 185
+Progress: resolved 517, reused 517, downloaded 0, added 187
+Progress: resolved 517, reused 517, downloaded 0, added 189
+Progress: resolved 517, reused 517, downloaded 0, added 191
+Progress: resolved 517, reused 517, downloaded 0, added 192
+Progress: resolved 517, reused 517, downloaded 0, added 193
+Progress: resolved 517, reused 517, downloaded 0, added 196
+Progress: resolved 517, reused 517, downloaded 0, added 197
+Progress: resolved 517, reused 517, downloaded 0, added 198
+Progress: resolved 517, reused 517, downloaded 0, added 199
+Progress: resolved 517, reused 517, downloaded 0, added 200
+Progress: resolved 517, reused 517, downloaded 0, added 201
+Progress: resolved 517, reused 517, downloaded 0, added 202
+Progress: resolved 517, reused 517, downloaded 0, added 204
+Progress: resolved 517, reused 517, downloaded 0, added 206
+Progress: resolved 517, reused 517, downloaded 0, added 207
+Progress: resolved 517, reused 517, downloaded 0, added 208
+Progress: resolved 517, reused 517, downloaded 0, added 209
+Progress: resolved 517, reused 517, downloaded 0, added 210
+Progress: resolved 517, reused 517, downloaded 0, added 211
+Progress: resolved 517, reused 517, downloaded 0, added 212
+Progress: resolved 517, reused 517, downloaded 0, added 213
+Progress: resolved 517, reused 517, downloaded 0, added 215
+Progress: resolved 517, reused 517, downloaded 0, added 216
+Progress: resolved 517, reused 517, downloaded 0, added 219
+Progress: resolved 517, reused 517, downloaded 0, added 220
+Progress: resolved 517, reused 517, downloaded 0, added 223
+Progress: resolved 517, reused 517, downloaded 0, added 224
+Progress: resolved 517, reused 517, downloaded 0, added 226
+Progress: resolved 517, reused 517, downloaded 0, added 232
+Progress: resolved 517, reused 517, downloaded 0, added 239
+Progress: resolved 517, reused 517, downloaded 0, added 244
+Progress: resolved 517, reused 517, downloaded 0, added 248
+Progress: resolved 517, reused 517, downloaded 0, added 253
+Progress: resolved 517, reused 517, downloaded 0, added 256
+Progress: resolved 517, reused 517, downloaded 0, added 262
+Progress: resolved 517, reused 517, downloaded 0, added 268
+Progress: resolved 517, reused 517, downloaded 0, added 273
+Progress: resolved 517, reused 517, downloaded 0, added 275
+Progress: resolved 517, reused 517, downloaded 0, added 276
+Progress: resolved 517, reused 517, downloaded 0, added 277
+Progress: resolved 517, reused 517, downloaded 0, added 278
+Progress: resolved 517, reused 517, downloaded 0, added 279
+Progress: resolved 517, reused 517, downloaded 0, added 280
+Progress: resolved 517, reused 517, downloaded 0, added 281
+Progress: resolved 517, reused 517, downloaded 0, added 282
+Progress: resolved 517, reused 517, downloaded 0, added 283
+Progress: resolved 517, reused 517, downloaded 0, added 285
+Progress: resolved 517, reused 517, downloaded 0, added 286
+Progress: resolved 517, reused 517, downloaded 0, added 287
+Progress: resolved 517, reused 517, downloaded 0, added 289
+Progress: resolved 517, reused 517, downloaded 0, added 290
+Progress: resolved 517, reused 517, downloaded 0, added 291
+Progress: resolved 517, reused 517, downloaded 0, added 292
+Progress: resolved 517, reused 517, downloaded 0, added 293
+Progress: resolved 517, reused 517, downloaded 0, added 295
+Progress: resolved 517, reused 517, downloaded 0, added 296
+Progress: resolved 517, reused 517, downloaded 0, added 297
+Progress: resolved 517, reused 517, downloaded 0, added 298
+Progress: resolved 517, reused 517, downloaded 0, added 299
+Progress: resolved 517, reused 517, downloaded 0, added 300
+Progress: resolved 517, reused 517, downloaded 0, added 301
+Progress: resolved 517, reused 517, downloaded 0, added 302
+Progress: resolved 517, reused 517, downloaded 0, added 303
+Progress: resolved 517, reused 517, downloaded 0, added 306
+Progress: resolved 517, reused 517, downloaded 0, added 310
+Progress: resolved 517, reused 517, downloaded 0, added 311
+Progress: resolved 517, reused 517, downloaded 0, added 313
+Progress: resolved 517, reused 517, downloaded 0, added 314
+Progress: resolved 517, reused 517, downloaded 0, added 315
+Progress: resolved 517, reused 517, downloaded 0, added 316
+Progress: resolved 517, reused 517, downloaded 0, added 317
+Progress: resolved 517, reused 517, downloaded 0, added 318
+Progress: resolved 517, reused 517, downloaded 0, added 319
+Progress: resolved 517, reused 517, downloaded 0, added 320
+Progress: resolved 517, reused 517, downloaded 0, added 321
+Progress: resolved 517, reused 517, downloaded 0, added 322
+Progress: resolved 517, reused 517, downloaded 0, added 323
+Progress: resolved 517, reused 517, downloaded 0, added 324
+Progress: resolved 517, reused 517, downloaded 0, added 327
+Progress: resolved 517, reused 517, downloaded 0, added 328
+Progress: resolved 517, reused 517, downloaded 0, added 329
+Progress: resolved 517, reused 517, downloaded 0, added 330
+Progress: resolved 517, reused 517, downloaded 0, added 331
+Progress: resolved 517, reused 517, downloaded 0, added 332
+Progress: resolved 517, reused 517, downloaded 0, added 333
+Progress: resolved 517, reused 517, downloaded 0, added 334
+Progress: resolved 517, reused 517, downloaded 0, added 335
+Progress: resolved 517, reused 517, downloaded 0, added 337
+Progress: resolved 517, reused 517, downloaded 0, added 338
+Progress: resolved 517, reused 517, downloaded 0, added 339
+Progress: resolved 517, reused 517, downloaded 0, added 340
+Progress: resolved 517, reused 517, downloaded 0, added 341
+Progress: resolved 517, reused 517, downloaded 0, added 342
+Progress: resolved 517, reused 517, downloaded 0, added 344
+Progress: resolved 517, reused 517, downloaded 0, added 346
+Progress: resolved 517, reused 517, downloaded 0, added 347
+Progress: resolved 517, reused 517, downloaded 0, added 349
+Progress: resolved 517, reused 517, downloaded 0, added 350
+Progress: resolved 517, reused 517, downloaded 0, added 352
+Progress: resolved 517, reused 517, downloaded 0, added 353
+Progress: resolved 517, reused 517, downloaded 0, added 354
+Progress: resolved 517, reused 517, downloaded 0, added 355
+Progress: resolved 517, reused 517, downloaded 0, added 357
+Progress: resolved 517, reused 517, downloaded 0, added 359
+Progress: resolved 517, reused 517, downloaded 0, added 360
+Progress: resolved 517, reused 517, downloaded 0, added 362
+Progress: resolved 517, reused 517, downloaded 0, added 363
+Progress: resolved 517, reused 517, downloaded 0, added 365
+Progress: resolved 517, reused 517, downloaded 0, added 367
+Progress: resolved 517, reused 517, downloaded 0, added 369
+Progress: resolved 517, reused 517, downloaded 0, added 370
+Progress: resolved 517, reused 517, downloaded 0, added 371
+Progress: resolved 517, reused 517, downloaded 0, added 372
+Progress: resolved 517, reused 517, downloaded 0, added 375
+Progress: resolved 517, reused 517, downloaded 0, added 377
+Progress: resolved 517, reused 517, downloaded 0, added 381
+Progress: resolved 517, reused 517, downloaded 0, added 384
+Progress: resolved 517, reused 517, downloaded 0, added 387
+Progress: resolved 517, reused 517, downloaded 0, added 392
+Progress: resolved 517, reused 517, downloaded 0, added 395
+Progress: resolved 517, reused 517, downloaded 0, added 398
+Progress: resolved 517, reused 517, downloaded 0, added 400
+Progress: resolved 517, reused 517, downloaded 0, added 403
+Progress: resolved 517, reused 517, downloaded 0, added 406
+Progress: resolved 517, reused 517, downloaded 0, added 408
+Progress: resolved 517, reused 517, downloaded 0, added 409
+Progress: resolved 517, reused 517, downloaded 0, added 412
+Progress: resolved 517, reused 517, downloaded 0, added 417
+Progress: resolved 517, reused 517, downloaded 0, added 423
+Progress: resolved 517, reused 517, downloaded 0, added 427
+Progress: resolved 517, reused 517, downloaded 0, added 433
+Progress: resolved 517, reused 517, downloaded 0, added 439
+Progress: resolved 517, reused 517, downloaded 0, added 444
+Progress: resolved 517, reused 517, downloaded 0, added 448
+Progress: resolved 517, reused 517, downloaded 0, added 452
+Progress: resolved 517, reused 517, downloaded 0, added 454
+Progress: resolved 517, reused 517, downloaded 0, added 460
+Progress: resolved 517, reused 517, downloaded 0, added 465
+Progress: resolved 517, reused 517, downloaded 0, added 472
+Progress: resolved 517, reused 517, downloaded 0, added 473
+Progress: resolved 517, reused 517, downloaded 0, added 474
+Progress: resolved 517, reused 517, downloaded 0, added 475
+Progress: resolved 517, reused 517, downloaded 0, added 476
+Progress: resolved 517, reused 517, downloaded 0, added 477
+Progress: resolved 517, reused 517, downloaded 0, added 478
+Progress: resolved 517, reused 517, downloaded 0, added 479
+Progress: resolved 517, reused 517, downloaded 0, added 480
+Progress: resolved 517, reused 517, downloaded 0, added 482
+Progress: resolved 517, reused 517, downloaded 0, added 484
+Progress: resolved 517, reused 517, downloaded 0, added 485
+Progress: resolved 517, reused 517, downloaded 0, added 486
+Progress: resolved 517, reused 517, downloaded 0, added 487
+Progress: resolved 517, reused 517, downloaded 0, added 489
+Progress: resolved 517, reused 517, downloaded 0, added 490
+Progress: resolved 517, reused 517, downloaded 0, added 491
+Progress: resolved 517, reused 517, downloaded 0, added 492
+Progress: resolved 517, reused 517, downloaded 0, added 495
+Progress: resolved 517, reused 517, downloaded 0, added 497
+Progress: resolved 517, reused 517, downloaded 0, added 498
+Progress: resolved 517, reused 517, downloaded 0, added 499
+Progress: resolved 517, reused 517, downloaded 0, added 500
+Progress: resolved 517, reused 517, downloaded 0, added 501
+Progress: resolved 517, reused 517, downloaded 0, added 502
+Progress: resolved 517, reused 517, downloaded 0, added 503
+Progress: resolved 517, reused 517, downloaded 0, added 505
+Progress: resolved 517, reused 517, downloaded 0, added 506
+Progress: resolved 517, reused 517, downloaded 0, added 507
+Progress: resolved 517, reused 517, downloaded 0, added 508
+Progress: resolved 517, reused 517, downloaded 0, added 509
+Progress: resolved 517, reused 517, downloaded 0, added 510
+Progress: resolved 517, reused 517, downloaded 0, added 511
+Progress: resolved 517, reused 517, downloaded 0, added 512
+Progress: resolved 517, reused 517, downloaded 0, added 513
+Progress: resolved 517, reused 517, downloaded 0, added 514
+Progress: resolved 517, reused 517, downloaded 0, added 515
+Progress: resolved 517, reused 517, downloaded 0, added 516
+Progress: resolved 517, reused 517, downloaded 0, added 517
+Progress: resolved 517, reused 517, downloaded 0, added 517, done
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../node_modules/prisma preinstall: Done
+.../argon2@0.45.3/node_modules/argon2 install: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (554 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.29.0.
+Changelog: https://pnpm.io/v/12.29.0
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+[WARN] Request took 37471ms: https://registry.npmjs.org/@playwright%2Ftest
+[WARN] Request took 11274ms: https://registry.npmjs.org/playwright
+✓ Lockfile passes supply-chain policies (554 entries in 1m 0.2s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 1m 12.8s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 2.43s
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+$ eslint apps packages
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2390 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.28 kB
+dist/assets/index-fruPlTZF.css   20.94 kB │ gzip:   5.03 kB
+dist/assets/index-Cb-6FrhX.js   409.73 kB │ gzip: 122.83 kB
+
+✓ built in 5.13s
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2504 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-YCvaIiyp.css   21.77 kB │ gzip:   5.23 kB
+dist/assets/index-Cj3XNqfW.js   592.69 kB │ gzip: 166.13 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.66s
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/guest test$ vitest run
+apps/operations test$ vitest run
+apps/api test:  RUN  v5.1.2 /work/apps/api
+apps/operations test:  RUN  v5.1.2 /work/apps/operations
+apps/guest test:  RUN  v5.1.2 /work/apps/guest
+apps/api test:  ✓ src/database/test-db-guard.unit.test.ts (5 tests) 119ms
+apps/api test:  ✓ src/modules/outbox/tests/outbox.dispatcher.unit.test.ts (2 tests) 120ms
+apps/api test:  ✓ src/modules/billing/tests/m2f.unit.test.ts (4 tests) 45ms
+apps/api test:  ✓ src/modules/billing/tests/m2e.unit.test.ts (3 tests) 51ms
+apps/api test:  ✓ src/modules/orders/tests/m2c.unit.test.ts (4 tests) 49ms
+apps/api test:  ✓ src/modules/health/tests/health.unit.test.ts (5 tests) 144ms
+apps/guest test:  ✓ src/app/App.test.tsx (1 test) 542ms
+apps/guest test:    ✓ Guest Foundation Shell (1)
+apps/guest test:      ✓ renders public root shell and verifies API readiness state 531ms
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  05:23:19
+apps/guest test:    Duration  17.92s (environment 53%, import 32%, transform 12%, tests 3%)
+apps/guest test: Done
+apps/operations test:  ✓ src/features/waiter-serving/WaiterPanels.perRowPending.test.tsx (3 tests) 3068ms
+apps/operations test:    ✓ Waiter per-row pending isolation (3)
+apps/operations test:      ✓ disables only the active ready item when Mark served is in flight 1329ms
+apps/operations test:      ✓ disables only the clicked service request row when Acknowledge is in flight 603ms
+apps/operations test:      ✓ disables only the active incoming order card when Accept order is in flight 1116ms
+apps/operations test:  ✓ src/app/App.test.tsx (1 test) 650ms
+apps/operations test:    ✓ Operations Auth & Shell Foundation (1)
+apps/operations test:      ✓ redirects unauthenticated /ops/ to Sign in to DineFlow without flashing protected content 644ms
+apps/operations test:  Test Files  2 passed (2)
+apps/operations test:       Tests  4 passed (4)
+apps/operations test:    Start at  05:23:19
+apps/operations test:    Duration  18.76s (environment 52%, import 27%, tests 11%, transform 10%)
+apps/operations test: Done
+apps/api test:  ✓ src/modules/auth/tests/auth.unit.test.ts (11 tests) 5416ms
+apps/api test:    ✓ M1C Auth & Security (unit) (11)
+apps/api test:      ✓ hashes and verifies passwords with Argon2id 2816ms
+apps/api test:      ✓ auto-discovers all registered NestJS controllers and enforces unambiguous authorization policies 2480ms
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  05:23:19
+apps/api test:    Duration  21.45s (import 67%, transform 23%, tests 9%, worker 1%)
+apps/api test: Done
+[2026-12-18T05:24:33.940Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-18T05:24:33.954Z] $ node --test scripts/verification/harness-safety.test.mjs
+(node:112964) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (16.1837ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.6548ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (11.2802ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.5758ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (2.4065ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (9.6334ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.3606ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.525ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (1.1815ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.6514ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (25946.453ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (20786.0265ms)
+✖ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (216167.8707ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263249.3302
+
+✖ failing tests:
+
+test at scripts\verification\harness-safety.test.mjs:418:1
+✖ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (216167.8707ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /run\/database mismatch/i. Input:
+  
+  '\n' +
+    ' RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test\n' +
+    '\n' +
+    ' ❯ src/test-records.int.test.ts (3 tests | 3 skipped) 10951ms\n' +
+    '\n' +
+    ' Test Files  1 failed (1)\n' +
+    '      Tests  3 skipped (3)\n' +
+    '   Start at  10:58:22\n' +
+    '   Duration  30.17s (import 61%, tests 38%, transform 1%)\n' +
+    '\n' +
+    'F:\\DineFlow\\engineering\\spikes\\m1a\\apps\\api-test:\r\n' +
+    '[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api-test@0.0.1 test:int: `vitest run src/test-records.int.test.ts`\n' +
+    'Exit status 1\n' +
+    '\n' +
+    '$ vitest run src/test-records.int.test.ts\n' +
+    '\n' +
+    '⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n' +
+    '\n' +
+    ' FAIL  src/test-records.int.test.ts > M1A API + PostgreSQL Integration\n' +
+    'HookTimeoutError: Hook timed out in 10000ms.\n' +
+    'If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".\n' +
+    ' ❯ src/test-records.int.test.ts:86:3\n' +
+    '     84|   let baseUrl: string;\n' +
+    '     85|\n' +
+    '     86|   beforeAll(async () => {\n' +
+    '       |   ^\n' +
+    '     87|     const claim = assertM1aOwnershipEnv();\n' +
+    '     88|     const moduleRef = await Test.createTestingModule({\n' +
+    '\n' +
+    '⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n' +
+    '\n'
+  
+      at TestContext.<anonymous> (file:///F:/DineFlow/scripts/verification/harness-safety.test.mjs:543:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '\n RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test\n\n ❯ src/test-records.int.test.ts (3 tests | 3 skipped) 10951ms\n\n Test Files  1 failed (1)\n      Tests  3 skipped (3)\n   Start at  10:58:22\n   Duration  30.17s (import 61%, tests 38%, transform 1%)\n\nF:\\DineFlow\\engineering\\spikes\\m1a\\apps\\api-test:\r\n[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api-test@0.0.1 test:int: `vitest run src/test-records.int.test.ts`\nExit status 1\n\n$ vitest run src/test-records.int.test.ts\n\n⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  src/test-records.int.test.ts > M1A API + PostgreSQL Integration\nHookTimeoutError: Hook timed out in 10000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".\n ❯ src/test-records.int.test.ts:86:3\n     84|   let baseUrl: string;\n     85|\n     86|   beforeAll(async () => {\n       |   ^\n     87|     const claim = assertM1aOwnershipEnv();\n     88|     const moduleRef = await Test.createTestingModule({\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n',
+    expected: /run\/database mismatch/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+[2026-12-18T05:28:57.751Z] VERIFICATION FAILED: Command failed: node --test scripts/verification/harness-safety.test.mjs
+[2026-12-18T05:28:57.822Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261218T045138Z-334a654f | Final Status: FAIL
+[ELIFECYCLE] Command failed with exit code 1.

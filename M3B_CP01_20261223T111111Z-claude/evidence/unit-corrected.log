@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 F:/DineFlow/apps/operations
+
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > path 1: the chosen visit starts checkout while another table is open 195ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > repeats the same request while the order is unchanged 277ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > path 1: the chosen visit disappears while another table is open 114ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > path 2: no table was chosen and an earlier one opens 133ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > path 3: the last visit closes and another table opens 131ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > will not send a changed order until the earlier one is checked, then asks about the rest 310ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > path 3: the same table gets a new visit 160ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > remembers the unanswered order after leaving the panel 239ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > the visit changes between pressing Confirm and the request leaving 94ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > staff move to another table while the request waits for the network 94ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > remembers it per table 133ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > F-NEW-01 reproduction: a filled POS order never changes table visit > the visit changes while dish options are being chosen 115ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > sends to the visit the order was built for while it stays open 121ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > sends freely once the server says it never arrived 269ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > lets an empty order follow the floor as before 125ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > does not let another staff member settle it under their own name 225ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > starts clean for another table only after the dishes are discarded 204ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx > staff POS after a lost answer > forgets a plainly refused order 228ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > keeps the dishes visible when no visit is open at all 124ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > allows the order again if checkout is reopened for the same visit 161ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > asks for no quote for a visit that is no longer open 105ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > what staff can still do > shows the visit has closed when the server refuses the order first 104ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > an unanswered order whose visit then closes > stays with its own visit, is checked under its own key and is never resent 138ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > an unanswered order whose visit then closes > is not forgotten when the dishes are discarded 126ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > an unanswered order whose visit then closes > does not stop staff from serving another table afterwards 193ms
+ ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx > a late answer for another visit > does not change the order now being built 99ms
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  17:07:28
+   Duration  4.33s (tests 56%, environment 21%, import 20%, transform 2%)
+

@@ -1,0 +1,206 @@
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/verify-m2g-ownership.test.mjs scripts/verification/m2g/report-contract.test.mjs scripts/verification/m2g/actor-diagnostics.test.mjs scripts/verification/m2g/verify-m2g-scenario-contract.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/m1-tls.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (4.8241ms)
+✔ test configuration never inherits the persistent development database URL (1.8919ms)
+✔ production configuration is never supplemented from the local env file (1.7302ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (49.7556ms)
+✔ normalizes /ops to the operations base path (10.3915ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (1.1948ms)
+✔ seed wrapper propagates a child failure exit code (0.158ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.8011
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.9627ms)
+  ✔ missing OpenSSL everywhere throws (0.6648ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.563ms)
+  ✔ OpenSSL major version below 3 throws (0.6614ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.4257ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.4069ms)
+  ✔ version parser (1.0296ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (5.871ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (268.5167ms)
+  ✔ the private key never appears in provenance (245.0172ms)
+  ✔ wrong SAN is rejected (272.5429ms)
+  ✔ missing localhost SAN is rejected (110.3997ms)
+  ✔ key mismatch is rejected (249.1975ms)
+  ✔ validity longer than 24h is rejected (144.9337ms)
+  ✔ RSA key below 2048 bits is rejected (102.1827ms)
+  ✔ expired (not currently valid) certificate is rejected (126.4078ms)
+  ✔ pin mismatch is rejected (288.3481ms)
+  ✔ a corrupted certificate is rejected (209.2992ms)
+  ✔ generation fails closed when OpenSSL generation errors (1.0008ms)
+✔ M1 offline TLS: generation and independent validation (2018.7177ms)
+(node:73624) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (1.6719ms)
+✔ report directory is required, owned, canonical and paired with screenshots (44.4919ms)
+✔ valid observed report contracts and post-cleanup finalization (35.2687ms)
+✔ missing, malformed and incomplete reports fail closed (23.9035ms)
+✔ console error and missing checkpoint fail closed (27.5012ms)
+✔ cleanup failure cannot finalize PASS (14.5394ms)
+[verify:m2g:scenario] Shared API runtime cleanup: PASS ["dineflow-m2g-apirt-t"]
+[verify:m2g:scenario] Shared API runtime cleanup: FAIL []
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (5.4596ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.6615ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (2315.013ms)
+✔ 4. container DATABASE_URL is derived only from a validated run-owned 5435 target (0.8748ms)
+✔ 5. API trusted-proxy range must be one private run-network CIDR (/16../30) (0.7254ms)
+✔ 6. only run-owned verification resource names are accepted; protected names are refused (0.5154ms)
+✔ 7. container API environment is an explicit allow-list and never inherits arbitrary host variables (0.2258ms)
+✔ 8. registry removes containers before volumes before networks and reports volume failures (0.7827ms)
+✔ 9. API runtime volume is registered for cleanup before any build step can fail (0.7872ms)
+✔ 10. scenario CLI always removes the shared runtime and fails closed on runtime cleanup failure (7.5974ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-und38T\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (197.6951ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (2.5487ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (2.8206ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (0.92ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (3.4199ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (0.6076ms)
+✔ O01-O08: valid complete synthetic record, finalization, and deterministic index verification (108.027ms)
+✔ O02: legitimate partial timeout record preserves unknown action timing without inventing cause (0.4986ms)
+✔ OBS-F01: integrity failure, same-size tamper, incomplete PRESENT, and absent/empty index cannot yield PASS (19.3357ms)
+✔ OBS-F02: identity mismatch between metadata, artifactIndex, and entries is rejected (15.0174ms)
+✔ OBS-F03: cleanup fail-closed matrix across all primary and cleanup outcomes (29.3344ms)
+✔ OBS-F04: finalization contract, fault injection at boundaries, and collision preservation (138.7831ms)
+✔ OBS-F05: invocation isolation, Windows unsafe segments, and symlink/junction rejection (4.9631ms)
+✔ OBS-F06: privacy contract rejects freeform note/label and secret sentinels without echoing (0.6928ms)
+✔ OBS-F07: timing, real calendar dates, duration hierarchy, and outcome consistency (1.6659ms)
+✔ O04: separate invented HTTP/HTTPS labels maintain independent namespaces without network activity (49.8777ms)
+✔ O03/O07: RESTRICTED and NOT_COLLECTED remain explicit and cannot be promoted to PASS (3.113ms)
+✔ OBS-R01: stale cached indexVerification is ignored; fresh rootDir verification or blocking INCOMPLETE required (14.7061ms)
+✔ OBS-R02: authoritative reader rejects artifact tamper/deletion and contradictory summary, preserves valid FAIL/INCOMPLETE (175.1952ms)
+✔ OBS-R03: case-insensitive reserved constituent names and case-only duplicate paths are rejected (9.8284ms)
+✔ OBS-R04: timing hierarchy enforces all known pairs including action <= stage when test is null (0.8093ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (5.7033ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (18.935ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (3.903ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (2204.2003ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (94.4269ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (0.9892ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (227.0187ms)
+✔ IC03: distinct valid run/invocation identity and duplicate/mismatched rejection (4.9621ms)
+✔ IC04: invented HTTP/HTTPS labels produce independent namespaces with no cross-invocation artifact reuse (145.1121ms)
+✔ IC05: synthetic complete primary/evidence/cleanup PASS produces finalized authoritative PASS (79.7616ms)
+✔ IC06: synthetic primary FAIL/ERROR remains failure even if evidence complete; evidence error does not erase primary (68.2505ms)
+✔ IC07: synthetic TIMEOUT remains failure; unknown action timing null and no invented cause (77.3267ms)
+✔ IC08: required absent/empty/missing evidence cannot PASS under REQUIRE_INDEX (44.3874ms)
+✔ IC09: same-size tampered or deleted synthetic artifact cannot PASS; authoritative read rejects (78.7287ms)
+✔ IC10 & IC11: cleanup FAIL, UNKNOWN, and NOT_RUN block PASS (173.9106ms)
+✔ IC12: missing finalization record is rejected; partial package not authoritative (46.091ms)
+✔ IC13: duplicate invocation/collision rejected and original bytes preserved (57.8244ms)
+✔ IC14: sensitive sentinel is not echoed in shared metadata, summaries, or errors (1.4956ms)
+✔ IC15: unauthorized diagnostic collection request rejected or represented RESTRICTED (60.5236ms)
+✔ IC16: unexecuted invocation accurately represented with null timings and no fabricated PASS (57.8928ms)
+✔ R01-R04: resolveIntegratedOverallStatus enforces fail-closed outcome integration (0.5487ms)
+✔ R05: explicit foreign artifact invocation identity rejected; absent identity assigned (58.4174ms)
+✔ R06-R08: same-size mutation, deletion/resize, and caller descriptor mutation after completion rejected/isolated (68.2735ms)
+✔ R09-R11: duplicate completion, unexecuted-to-completed, early failure, and outside-scope selection (175.8174ms)
+✔ RR13 & RR17: both expected HTTP/HTTPS executed PASS with standard timing reports and cleanup PASS yield overall PASS (153.0441ms)
+✔ RR14 & RR18 & RR19: missing expected invocation, duplicate/wrong ID, or tampered timing-report.json blocks PASS (84.5681ms)
+✔ RR15 & RR16 & RR22: observation exceptions never replace primary error, skip command, or block cleanup; unauthorized detailed collection stays RESTRICTED (46.3038ms)
+✔ RT-F02: clock, start/end, and reporting callback faults isolate primary command, preserve falsy/sentinel errors, and reach caller cleanup (2.0434ms)
+✔ RR05 & RR09 & RR10: genuine command boundary observations yield validated timing-report.json with null test/action (22.692ms)
+✔ RR06 & RR07: missing, empty, or arbitrary hashed timing-report.json is rejected semantically (10.456ms)
+✔ RR08: disallowed fields and secret sentinels are rejected without echoing (0.73ms)
+✔ RR11: invalid UTC calendar dates, negative/nonfinite durations, and contradictory hierarchy rejected (0.7985ms)
+✔ RR12: unexecuted invocation cannot contain fabricated timings or emit PRESENT timing-report.json (1.706ms)
+✔ RT-F01: terminal completed outcomes require valid endedAtUtc across validator, emitter, and reader (14.9562ms)
+ℹ tests 89
+ℹ suites 2
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2770.1432
+
+[verify:m2] >>> Stage "m1_foundation_complete": pnpm verify:m1
+$ node scripts/verification/verify-m1.mjs
+[2026-12-25T05:52:37.249Z] === STAGE 1: PREFLIGHT ===
+[2026-12-25T05:52:37.249Z] $ git rev-parse HEAD
+[2026-12-25T05:52:37.286Z] $ pnpm -v
+[2026-12-25T05:52:37.740Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-25T05:52:37.805Z] $ docker context show
+[2026-12-25T05:52:37.850Z] Run ID: 20261225T055237Z-8fff8a77 | Git SHA: 74c0753fde932b77abf9ebde396745a9d883c6dc | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-25T05:52:37.881Z] TLS toolkit: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026) at C:\Program Files\Git\mingw64\bin\openssl.exe (path) sha256=3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6
+[2026-12-25T05:52:37.881Z] $ docker compose up -d --wait
+[2026-12-25T05:52:38.012Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T05:52:38.113Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-25T05:52:38.219Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-25T05:52:38.237Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-25T05:52:38.237Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-25T05:52:38.237Z] $ git ls-files
+[2026-12-25T05:52:46.113Z] $ docker run --rm -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/clean-src-20261225T055237Z-8fff8a77:/src:ro" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/pnpm-store:/pnpm-store" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (555 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 518, reused 0, downloaded 0, added 0
+Progress: resolved 518, reused 0, downloaded 7, added 0
+Progress: resolved 518, reused 0, downloaded 10, added 0
+Progress: resolved 518, reused 0, downloaded 21, added 0
+Progress: resolved 518, reused 0, downloaded 32, added 0
+Progress: resolved 518, reused 0, downloaded 41, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 518, reused 0, downloaded 44, added 1
+Progress: resolved 518, reused 0, downloaded 45, added 1
+Progress: resolved 518, reused 0, downloaded 46, added 1
+[WARN] Request took 10117ms: https://registry.npmjs.org/@prisma%2Fdriver-adapter-utils
+Progress: resolved 518, reused 0, downloaded 47, added 1
+Progress: resolved 518, reused 0, downloaded 49, added 4
+Progress: resolved 518, reused 0, downloaded 54, added 4
+[WARN] Request took 12469ms: https://registry.npmjs.org/@prisma%2Fadapter-pg
+Progress: resolved 518, reused 0, downloaded 56, added 4
+[WARN] Request took 13628ms: https://registry.npmjs.org/@playwright%2Ftest
+[WARN] Request took 14066ms: https://registry.npmjs.org/@prisma%2Fengines-version
+[WARN] Request took 11678ms: https://registry.npmjs.org/@typescript-eslint%2Futils
+Progress: resolved 518, reused 0, downloaded 59, added 4
+[WARN] Request took 11909ms: https://registry.npmjs.org/@typescript-eslint%2Ftype-utils
+[WARN] Request took 12491ms: https://registry.npmjs.org/@typescript-eslint%2Ftypes
+[WARN] Request took 12665ms: https://registry.npmjs.org/@typescript-eslint%2Fvisitor-keys
+Progress: resolved 518, reused 0, downloaded 60, added 4
+[WARN] Request took 13203ms: https://registry.npmjs.org/@typescript-eslint%2Fscope-manager
+[WARN] Request took 13578ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+[WARN] Request took 13644ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+[WARN] Request took 16478ms: https://registry.npmjs.org/@prisma%2Fengines
+[WARN] Request took 14256ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+Progress: resolved 518, reused 0, downloaded 61, added 4
+[WARN] Request took 17857ms: https://registry.npmjs.org/@prisma%2Fget-platform
+Progress: resolved 518, reused 0, downloaded 62, added 4
+[WARN] Request took 18136ms: https://registry.npmjs.org/@prisma%2Fdebug
+[WARN] Request took 18440ms: https://registry.npmjs.org/@prisma%2Ffetch-engine
+Progress: resolved 518, reused 0, downloaded 67, added 4
+[WARN] Request took 20276ms: https://registry.npmjs.org/@prisma%2Fclient
+Progress: resolved 518, reused 0, downloaded 69, added 4
+Progress: resolved 518, reused 0, downloaded 71, added 4
+Progress: resolved 518, reused 0, downloaded 77, added 4
+Progress: resolved 518, reused 0, downloaded 79, added 4
+Progress: resolved 518, reused 0, downloaded 80, added 4
+✓ Lockfile passes supply-chain policies (555 entries in 27.3s)
+Progress: resolved 518, reused 0, downloaded 88, added 4
+Progress: resolved 518, reused 0, downloaded 96, added 5
+Progress: resolved 518, reused 0, downloaded 99, added 5
+Progress: resolved 518, reused 0, downloaded 101, added 5
+Progress: resolved 518, reused 0, downloaded 105, added 8
+Progress: resolved 518, reused 0, downloaded 111, added 8
+Progress: resolved 518, reused 0, downloaded 115, added 8
+Progress: resolved 518, reused 0, downloaded 118, added 8
+Progress: resolved 518, reused 0, downloaded 121, added 8
+Progress: resolved 518, reused 0, downloaded 126, added 8
+Progress: resolved 518, reused 0, downloaded 134, added 8

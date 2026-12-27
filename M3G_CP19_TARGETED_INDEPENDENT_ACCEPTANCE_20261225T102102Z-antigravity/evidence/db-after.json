@@ -1,0 +1,724 @@
+{
+  "capturedAt": "2026-12-25T10:22:17.594Z",
+  "readOnly": true,
+  "totalTables": 95,
+  "testContainerDbCount": 12,
+  "testContainerDbs": [
+    "dineflow_test",
+    "dineflow_verify_int_20261216t070428z_1cee86a1",
+    "dineflow_verify_int_20261216t071002z_5ba5d7fb",
+    "dineflow_verify_int_20261216t071553z_9ef0b487",
+    "dineflow_verify_int_20261216t072147z_5e7b54d7",
+    "dineflow_verify_m2fr_20261215t203954z_16b91e4f",
+    "dineflow_verify_m2fr_20261215t212635z_2d23e475",
+    "dineflow_verify_ram_20261213t153346z_74068f49",
+    "dineflow_verify_ram_20261213t160546z_13bc1895",
+    "dineflow_verify_ui_20261214t151937z_017758e1",
+    "dineflow_verify_ui_20261214t152225z_060cefa5",
+    "postgres"
+  ],
+  "dbs": [
+    {
+      "container": "dineflow-postgres-dev",
+      "db": "dineflow_ramanam",
+      "tableCount": 39,
+      "publicSequences": [],
+      "migrationsCount": 10,
+      "migrations": [
+        {
+          "name": "20261212183405_m1b_foundation_init",
+          "checksum": "34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b"
+        },
+        {
+          "name": "20261212184924_m1c_identity_rbac_sessions",
+          "checksum": "61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b"
+        },
+        {
+          "name": "20261213121000_m2a_restaurant_menu_tables_f03",
+          "checksum": "3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54"
+        },
+        {
+          "name": "20261213140000_m2b_sessions_guest_credentials_bill",
+          "checksum": "2a14059efcac36188261207bbdf6e1773d93cab845017fe39dd1fe2d68144c98"
+        },
+        {
+          "name": "20261213153000_m2a_ramanam_pricing_tagline_order",
+          "checksum": "8f264cca08a2a0065d387a416585748aa4f729762f51f740bd6fe41b6117d3c9"
+        },
+        {
+          "name": "20261213190000_m2c_ordering_engine",
+          "checksum": "19a466cff30ace594e6d1583c711a48175b4eee52736f33dc378e7576b140a3f"
+        },
+        {
+          "name": "20261214090000_m2d_service_requests",
+          "checksum": "682ae89007957e20fc714b56c4eda347f59cbd6d98979418765adc0db8bca42a"
+        },
+        {
+          "name": "20261215000000_m2e_billing_revisions_payments_receipts",
+          "checksum": "d2fbee346d987b9dd13b633703e68e28d53b86c40fbd932cd1d1d21d12c5f604"
+        },
+        {
+          "name": "20261216000000_m2f_exceptions_and_adjustments",
+          "checksum": "97763735ab64fed1b528f55cfd58d16156388c86b03be0afdea3ff8a3367f567"
+        },
+        {
+          "name": "20261216120000_m2f_adjustment_bill_fk",
+          "checksum": "b2749a7f27b64b409df46593bdea789659d2ab1bdd6e31cdf8fd6a0349b2a8bc"
+        }
+      ],
+      "tables": [
+        {
+          "schema": "public",
+          "name": "_prisma_migrations",
+          "count": 10,
+          "hash": "030511159b0865856df89bc40584f42d"
+        },
+        {
+          "schema": "public",
+          "name": "audit_logs",
+          "count": 3,
+          "hash": "3ec30237a1b2869018c6c2ac9f8b7c40"
+        },
+        {
+          "schema": "public",
+          "name": "bill_adjustments",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "bill_items",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "bill_revisions",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "bills",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "dining_areas",
+          "count": 2,
+          "hash": "eda285c037bb5dbb8dc87a10fc8e1050"
+        },
+        {
+          "schema": "public",
+          "name": "dining_sessions",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "event_outbox",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "exception_records",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "foundation_baselines",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "guest_bootstraps",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "guest_credentials",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "idempotency_records",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_staff_assignments",
+          "count": 4,
+          "hash": "b767366961396448df92ea262239fbb6"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_stations",
+          "count": 4,
+          "hash": "4478c933f51931b572cedd3e322dc954"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_tasks",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "menu_categories",
+          "count": 16,
+          "hash": "c3fa2d738d473e960b83cc014898d6b7"
+        },
+        {
+          "schema": "public",
+          "name": "menu_items",
+          "count": 106,
+          "hash": "8ad95e0531ff1a654b5573c538565888"
+        },
+        {
+          "schema": "public",
+          "name": "menu_variants",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "modifier_groups",
+          "count": 9,
+          "hash": "c3cc9ea99dee8f54d6b92a037f38abbf"
+        },
+        {
+          "schema": "public",
+          "name": "modifier_options",
+          "count": 25,
+          "hash": "966773189f64a50e1cede7318a793f78"
+        },
+        {
+          "schema": "public",
+          "name": "operational_events",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "order_item_modifiers",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "order_items",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "orders",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "payment_method_corrections",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "payments",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "permissions",
+          "count": 19,
+          "hash": "ced97941bde4fd68f6e973bc1889faa7"
+        },
+        {
+          "schema": "public",
+          "name": "receipts",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "restaurant_tables",
+          "count": 8,
+          "hash": "cefd0014d9f7c81fbb73b5c601f7a9a3"
+        },
+        {
+          "schema": "public",
+          "name": "restaurants",
+          "count": 1,
+          "hash": "d9428eb74f4ca51bdf65cbb0a54cc1e9"
+        },
+        {
+          "schema": "public",
+          "name": "role_permissions",
+          "count": 45,
+          "hash": "063d636cc3238c0170e278bb42ed2061"
+        },
+        {
+          "schema": "public",
+          "name": "roles",
+          "count": 5,
+          "hash": "5bd796b0e56b34c833e7a1641ece9c0b"
+        },
+        {
+          "schema": "public",
+          "name": "service_requests",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "staff_sessions",
+          "count": 3,
+          "hash": "c53f5edd51af3d1da2d2c6269823187c"
+        },
+        {
+          "schema": "public",
+          "name": "user_roles",
+          "count": 5,
+          "hash": "49d5930297f9d053f67ca0ad353e6a30"
+        },
+        {
+          "schema": "public",
+          "name": "users",
+          "count": 5,
+          "hash": "5985ea005bbe6b3ca2cc11b22c046004"
+        },
+        {
+          "schema": "public",
+          "name": "waiter_assignments",
+          "count": 0,
+          "hash": "EMPTY"
+        }
+      ]
+    },
+    {
+      "container": "dineflow-postgres-dev",
+      "db": "dineflow_dev",
+      "tableCount": 27,
+      "publicSequences": [],
+      "migrationsCount": 6,
+      "migrations": [
+        {
+          "name": "20261212183405_m1b_foundation_init",
+          "checksum": "34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b"
+        },
+        {
+          "name": "20261212184924_m1c_identity_rbac_sessions",
+          "checksum": "61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b"
+        },
+        {
+          "name": "20261213121000_m2a_restaurant_menu_tables_f03",
+          "checksum": "3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54"
+        },
+        {
+          "name": "20261213140000_m2b_sessions_guest_credentials_bill",
+          "checksum": "bab77ab14e620133a03c02e856b77e580f491e973529d80eb21dd401b6bd19d0"
+        },
+        {
+          "name": "20261213140000_m2b_sessions_guest_credentials_bill",
+          "checksum": "2a14059efcac36188261207bbdf6e1773d93cab845017fe39dd1fe2d68144c98"
+        },
+        {
+          "name": "20261213153000_m2a_ramanam_pricing_tagline_order",
+          "checksum": "8f264cca08a2a0065d387a416585748aa4f729762f51f740bd6fe41b6117d3c9"
+        }
+      ],
+      "tables": [
+        {
+          "schema": "public",
+          "name": "_prisma_migrations",
+          "count": 6,
+          "hash": "301ca0c322ce42103c858fbcf6e48941"
+        },
+        {
+          "schema": "public",
+          "name": "audit_logs",
+          "count": 183,
+          "hash": "f1be37e43a52fee7f24e384b5297d9d3"
+        },
+        {
+          "schema": "public",
+          "name": "bills",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "dining_areas",
+          "count": 2,
+          "hash": "bedfcb1ee21a9072643b7751068a425e"
+        },
+        {
+          "schema": "public",
+          "name": "dining_sessions",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "event_outbox",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "foundation_baselines",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "guest_bootstraps",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "guest_credentials",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "idempotency_records",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_staff_assignments",
+          "count": 1,
+          "hash": "7e3d802ab3196fd89ad52e7714c51e92"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_stations",
+          "count": 3,
+          "hash": "880ade862eb1ffb72725ab8ae435fa92"
+        },
+        {
+          "schema": "public",
+          "name": "menu_categories",
+          "count": 4,
+          "hash": "2138f0e83a567cc99c4b361bbf0c6582"
+        },
+        {
+          "schema": "public",
+          "name": "menu_items",
+          "count": 10,
+          "hash": "a9be4b848a4384ccf864b3c3f286ddad"
+        },
+        {
+          "schema": "public",
+          "name": "menu_variants",
+          "count": 4,
+          "hash": "04715b890271dd3e4bb339f5701dea85"
+        },
+        {
+          "schema": "public",
+          "name": "modifier_groups",
+          "count": 4,
+          "hash": "8d76e00b0de31e3c8b584ab7f5baac7a"
+        },
+        {
+          "schema": "public",
+          "name": "modifier_options",
+          "count": 10,
+          "hash": "6a6b474ad804803da637159f89e02813"
+        },
+        {
+          "schema": "public",
+          "name": "operational_events",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "permissions",
+          "count": 9,
+          "hash": "32a776ae72c4d0e2447a00a2f97c6355"
+        },
+        {
+          "schema": "public",
+          "name": "restaurant_tables",
+          "count": 8,
+          "hash": "80feed093e188ba3613d133f1477fd7c"
+        },
+        {
+          "schema": "public",
+          "name": "restaurants",
+          "count": 1,
+          "hash": "f9d3579ecba6e10851bf2b520cc19c4d"
+        },
+        {
+          "schema": "public",
+          "name": "role_permissions",
+          "count": 21,
+          "hash": "b1986077a2c54eda5ebcdf8b453338bb"
+        },
+        {
+          "schema": "public",
+          "name": "roles",
+          "count": 5,
+          "hash": "2b14c5c017a0e5ab36c59094dac92c43"
+        },
+        {
+          "schema": "public",
+          "name": "staff_sessions",
+          "count": 63,
+          "hash": "9e02a0a65d9adf05bcfc830db0834851"
+        },
+        {
+          "schema": "public",
+          "name": "user_roles",
+          "count": 5,
+          "hash": "b7efc2d6e0e9a69df7d3dbd6e5542c30"
+        },
+        {
+          "schema": "public",
+          "name": "users",
+          "count": 5,
+          "hash": "52e2aead10d29fc51a6aff8d871d2c98"
+        },
+        {
+          "schema": "public",
+          "name": "waiter_assignments",
+          "count": 0,
+          "hash": "EMPTY"
+        }
+      ]
+    },
+    {
+      "container": "dineflow-postgres-test",
+      "db": "dineflow_test",
+      "tableCount": 27,
+      "publicSequences": [],
+      "migrationsCount": 5,
+      "migrations": [
+        {
+          "name": "20261212183405_m1b_foundation_init",
+          "checksum": "34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b"
+        },
+        {
+          "name": "20261212184924_m1c_identity_rbac_sessions",
+          "checksum": "61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b"
+        },
+        {
+          "name": "20261213121000_m2a_restaurant_menu_tables_f03",
+          "checksum": "3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54"
+        },
+        {
+          "name": "20261213140000_m2b_sessions_guest_credentials_bill",
+          "checksum": "2a14059efcac36188261207bbdf6e1773d93cab845017fe39dd1fe2d68144c98"
+        },
+        {
+          "name": "20261213153000_m2a_ramanam_pricing_tagline_order",
+          "checksum": "8f264cca08a2a0065d387a416585748aa4f729762f51f740bd6fe41b6117d3c9"
+        }
+      ],
+      "tables": [
+        {
+          "schema": "public",
+          "name": "_prisma_migrations",
+          "count": 5,
+          "hash": "28005c28a0e628dce7774bfdaf4ea927"
+        },
+        {
+          "schema": "public",
+          "name": "audit_logs",
+          "count": 1636,
+          "hash": "11b95a7eadf1efa796b27a45c7f8eeab"
+        },
+        {
+          "schema": "public",
+          "name": "bills",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "dining_areas",
+          "count": 7,
+          "hash": "524044c3c939d1c41e5719e2d714ef72"
+        },
+        {
+          "schema": "public",
+          "name": "dining_sessions",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "event_outbox",
+          "count": 1,
+          "hash": "0a0f3bd73eed8dafc7bbe59cea4ea300"
+        },
+        {
+          "schema": "public",
+          "name": "foundation_baselines",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "guest_bootstraps",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "guest_credentials",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "idempotency_records",
+          "count": 0,
+          "hash": "EMPTY"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_staff_assignments",
+          "count": 5,
+          "hash": "777a4202a03dde30da85142b1a7e713d"
+        },
+        {
+          "schema": "public",
+          "name": "kitchen_stations",
+          "count": 9,
+          "hash": "6db1d741595a20862f7bbb0044c4d636"
+        },
+        {
+          "schema": "public",
+          "name": "menu_categories",
+          "count": 20,
+          "hash": "0cbc018a1fb165cede564bae3af6e3d1"
+        },
+        {
+          "schema": "public",
+          "name": "menu_items",
+          "count": 127,
+          "hash": "5a5a5368976db7285678e335e6694d0c"
+        },
+        {
+          "schema": "public",
+          "name": "menu_variants",
+          "count": 4,
+          "hash": "435c43e7448c4e33cf07aa8a7a81ea4f"
+        },
+        {
+          "schema": "public",
+          "name": "modifier_groups",
+          "count": 14,
+          "hash": "7b6136590145c225e47a59f9904e7f5c"
+        },
+        {
+          "schema": "public",
+          "name": "modifier_options",
+          "count": 38,
+          "hash": "1894ab130bb78c86cb33d7b3b5c3ef77"
+        },
+        {
+          "schema": "public",
+          "name": "operational_events",
+          "count": 1,
+          "hash": "8f85dece0fda2ea69b81ff7e09d83d33"
+        },
+        {
+          "schema": "public",
+          "name": "permissions",
+          "count": 9,
+          "hash": "706c4242f9fca1fe08b6b63a24780241"
+        },
+        {
+          "schema": "public",
+          "name": "restaurant_tables",
+          "count": 18,
+          "hash": "90ee985806c0e3940ebd50b72dbf8cfa"
+        },
+        {
+          "schema": "public",
+          "name": "restaurants",
+          "count": 4,
+          "hash": "f215f3c3e25e3f4188ea02261d591676"
+        },
+        {
+          "schema": "public",
+          "name": "role_permissions",
+          "count": 21,
+          "hash": "435e0aed2a1cd834d6cc9775405bcefe"
+        },
+        {
+          "schema": "public",
+          "name": "roles",
+          "count": 5,
+          "hash": "452c8ff82e3bb40d689508e348260289"
+        },
+        {
+          "schema": "public",
+          "name": "staff_sessions",
+          "count": 576,
+          "hash": "75d86f907a3f4e856a2c448c4ab88d98"
+        },
+        {
+          "schema": "public",
+          "name": "user_roles",
+          "count": 10,
+          "hash": "6d70f7b7aaea5aaeac5c03f6525395c6"
+        },
+        {
+          "schema": "public",
+          "name": "users",
+          "count": 10,
+          "hash": "d6299687ebe396e5bd57126eacc78086"
+        },
+        {
+          "schema": "public",
+          "name": "waiter_assignments",
+          "count": 0,
+          "hash": "EMPTY"
+        }
+      ]
+    },
+    {
+      "container": "dineflow-m1a-postgres",
+      "db": "dineflow_m1a_spike",
+      "tableCount": 2,
+      "publicSequences": [],
+      "migrationsCount": 1,
+      "migrations": [
+        {
+          "name": "20261212180809_init",
+          "checksum": "8bca802cc022c82030f9effbf58497a1d41fff345882e50c66580253713dd990"
+        }
+      ],
+      "tables": [
+        {
+          "schema": "public",
+          "name": "_prisma_migrations",
+          "count": 1,
+          "hash": "8275515ac328e8ff2c6f04926209d6f8"
+        },
+        {
+          "schema": "public",
+          "name": "test_records",
+          "count": 4,
+          "hash": "06ce8ee7789786dacf05c9c92c927cd5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "T8",
+ "result": "PASS",
+ "seconds": 9,
+ "redirectedReads": 4,
+ "database": {
+  "visits": null,
+  "bills": null,
+  "payments": null,
+  "receipts": 0,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [
+   "[T8-Public] /api/v1/guest/tables/tbl_7JK_j3T7Ilvl2q2P Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "expectedConsoleErrors": 6,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T8",
+  "name": "Availability & Access Control (Unactivated Browse & Disabled Table Guard)",
+  "tableNumber": "T8",
+  "status": "PASS",
+  "durationMs": 1654,
+  "positiveControls": [
+   "Unactivated T8 public menu browseable (200)",
+   "Disabled table restored cleanly"
+  ],
+  "negativeControls": [
+   "No + Add UI controls on unactivated T8",
+   "409/404 bootstrap denied",
+   "401 guest orders",
+   "409 TABLE_DISABLED activation",
+   "404 INVALID_QR when disabled"
+  ],
+  "invariantsVerified": [
+   "INV-01",
+   "INV-04",
+   "INV-05",
+   "INV-09"
+  ],
+  "expectedFinancial": {
+   "key": "T8",
+   "tableNumber": "T8",
+   "partyLabel": "T8 Availability & Access Control",
+   "lines": [],
+   "adjustments": [],
+   "grossAcceptedMinor": "0",
+   "adjustmentMinor": "0",
+   "adjustedSubtotalMinor": "0",
+   "cgstMinor": "0",
+   "sgstMinor": "0",
+   "payableMinor": "0",
+   "paymentMethod": null,
+   "cashTenderMinor": null,
+   "changeMinor": null,
+   "closureOutcome": null,
+   "settledHistorical": false,
+   "effectiveReceiptCount": 0
+  },
+  "observedFinancial": null,
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3E_COMBINED_AUTHOR_20261224T165922Z-claude/evidence/workflows/T8/t8-disabled-qr-390.png"
+  ]
+ }
+}

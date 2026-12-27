@@ -1,0 +1,4 @@
+# Read-only ref and resource reconciliation
+Branch feat/m2f-exceptions-closure; HEAD 9ce0f7cb9c58f40bed19a528541814d0b3d4ce38; tree 8023bcff56342fc6e915d89029cc731645b17080; accepted parent a781987bf0d9f4871066c6e7a63ba2244891cc6d; parent tree 073a7a579953442a29c322191efa550532a17cc6. Tracked/staged changes 0. Untracked 1118; compared with prior byte/SHA-256 inventory: 0 missing, 0 added, 0 changed. Ten of ten tag object/peel pairs match. Prior evidence index: 80/80 artifacts match bytes and hashes.
+
+Read-only remote advertisements at beginning and end showed only main at 4847e4e1901eb54d047f73e8db36dd0b60525823. Proposed branch and tags were absent. No remote mutation occurred. Origin remains the previously validated canonical URL. No DB, Docker or application resource was touched. Only the unique external PUB-04D2 package was written.

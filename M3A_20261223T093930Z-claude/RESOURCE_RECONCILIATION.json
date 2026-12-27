@@ -1,0 +1,148 @@
+{
+ "result": "NO_DRIFT_IN_CHECKED_RESOURCES",
+ "before": "2026-12-23T09:41:33.137Z",
+ "after": "2026-12-23T10:06:05.813Z",
+ "comparisons": {
+  "trackedPaths": true,
+  "trackedContents": true,
+  "untrackedPaths": true,
+  "untrackedContents": true,
+  "git.head": true,
+  "git.tree": true,
+  "git.branch": true,
+  "git.dirty": true,
+  "git.staged": true,
+  "git.refs": true,
+  "git.worktrees": true,
+  "git.stash": true,
+  "containers": true,
+  "volumes": true,
+  "networks": true,
+  "listeners": true,
+  "dist": true,
+  "packages": true,
+  "historicalFiles": true
+ },
+ "drift": [],
+ "diskFreeGiB": {
+  "before": [
+   "C=53.24",
+   "D=57.66",
+   "F=53.8"
+  ],
+  "after": [
+   "C=53.27",
+   "D=57.66",
+   "F=53.8"
+  ],
+  "minimums": {
+   "C": 8,
+   "D": 5,
+   "F": 10
+  }
+ },
+ "containers": [
+  "/dineflow-local-proxy|6f8174dbbb7fc3224304be0c25248a01c00ee8f8364828637af9e5ff1e758d07|nginx:alpine|exited|2026-12-14T13:41:12.45884155Z|no|bind:F:\\DineFlow\\.verification-cache\\R03\\local-proxy.conf>/etc/nginx/conf.d/default.conf,bind:F:\\DineFlow\\apps\\guest\\dist>/usr/share/nginx/html/guest,bind:F:\\DineFlow\\apps\\operations\\dist>/usr/share/nginx/html/ops,",
+  "/dineflow-m1a-postgres|8c6a0d2f5894b4f08f4b8582c8517bc60c760d78949f346db2a77049ef72b66f|postgres:17-alpine|running|2026-12-23T04:25:07.291874693Z|unless-stopped|volume:dineflow-m1a-spike_dineflow_m1a_pgdata>/var/lib/postgresql/data,",
+  "/dineflow-postgres-dev|1022fc7f18916ab2ecc9bacc4ca6c4801309e49352c2b955e6e05703c7447837|postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|running|2026-12-23T04:25:07.287702571Z|unless-stopped|volume:dineflow-platform_dineflow_pgdata_dev>/var/lib/postgresql/data,",
+  "/dineflow-postgres-test|238b293806e27d7b0edf78e388280d8d16814432f3606b4c6f491df9ea20e596|postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|running|2026-12-23T04:25:07.289917998Z|unless-stopped|volume:dineflow-platform_dineflow_pgdata_test>/var/lib/postgresql/data,",
+  "/dineflow-r04env-pg-0656|5a63e49a0a45111bfe374fa806fd46e0f29d46051fc3b6de1d41d5712b51a723|postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|exited|2026-12-23T06:59:17.007507433Z|no|volume:dineflow_r04env_pgdata_0656>/var/lib/postgresql/data,",
+  "/dineflow-r04k-pg-0541|e20db128cfa2fd3aeb3f88cae018bbc62609032c3e22178ba8c37f1a261e2eea|postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73|exited|2026-12-23T05:42:18.910005682Z|no|volume:dineflow_r04k_pgdata_0541>/var/lib/postgresql/data,"
+ ],
+ "databases": {
+  "status": "MATCHES_R04",
+  "evidence": "evidence/databases.json",
+  "capturedAt": "2026-12-23T10:01:28.248Z",
+  "against": "R04 final acceptance after-a13.json",
+  "r04CapturedAt": "2026-12-23T08:31:45.336Z",
+  "diffs": [],
+  "protectedTables": {
+   "dineflow-postgres-dev/dineflow_dev": 27,
+   "dineflow-postgres-dev/dineflow_ramanam": 33,
+   "dineflow-postgres-test/dineflow_test": 27,
+   "dineflow-m1a-postgres/dineflow_m1a_spike": 2
+  },
+  "protectedTableTotal": 89,
+  "otherDatabaseTables": {
+   "dineflow-postgres-test/dineflow_verify_int_20261216t070428z_1cee86a1": 39,
+   "dineflow-postgres-test/dineflow_verify_int_20261216t071002z_5ba5d7fb": 39,
+   "dineflow-postgres-test/dineflow_verify_int_20261216t071553z_9ef0b487": 39,
+   "dineflow-postgres-test/dineflow_verify_int_20261216t072147z_5e7b54d7": 39,
+   "dineflow-postgres-test/dineflow_verify_m2fr_20261215t203954z_16b91e4f": 39,
+   "dineflow-postgres-test/dineflow_verify_m2fr_20261215t212635z_2d23e475": 39,
+   "dineflow-postgres-test/dineflow_verify_ram_20261213t153346z_74068f49": 27,
+   "dineflow-postgres-test/dineflow_verify_ram_20261213t160546z_13bc1895": 27,
+   "dineflow-postgres-test/dineflow_verify_ui_20261214t151937z_017758e1": 33,
+   "dineflow-postgres-test/dineflow_verify_ui_20261214t152225z_060cefa5": 33,
+   "dineflow-m1a-postgres/dineflow_verify_m1a_20261213t132527z_02ea452a": 2,
+   "dineflow-m1a-postgres/dineflow_verify_m1a_20261216t151000z_f05real1": 3
+  },
+  "catalogs": 4,
+  "method": "R04 queries through the existing administrator login, sessions forced read-only (owner approved D-01)",
+  "ramanamMigrations": {
+   "files": [
+    {
+     "migration": "20261212183405_m1b_foundation_init",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261212184924_m1c_identity_rbac_sessions",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261213121000_m2a_restaurant_menu_tables_f03",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261213140000_m2b_sessions_guest_credentials_bill",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261213153000_m2a_ramanam_pricing_tagline_order",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261213190000_m2c_ordering_engine",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261214090000_m2d_service_requests",
+     "state": "APPLIED_CHECKSUM_MATCH"
+    },
+    {
+     "migration": "20261215000000_m2e_billing_revisions_payments_receipts",
+     "state": "NOT_APPLIED"
+    },
+    {
+     "migration": "20261216000000_m2f_exceptions_and_adjustments",
+     "state": "NOT_APPLIED"
+    },
+    {
+     "migration": "20261216120000_m2f_adjustment_bill_fk",
+     "state": "NOT_APPLIED"
+    }
+   ],
+   "appliedWithoutFile": []
+  },
+  "note": "One capture in this audit, compared with the R04 manifest."
+ },
+ "againstEarlierRecords": {
+  "R04 final acceptance manifest (2026-12-23T08:31:45Z)": "Untracked contents: 0 changed, 0 added, 2 files since committed as R04 documents. 120 historical files: 0 mismatches. Volumes, networks, build output and 11 earlier packages: no difference.",
+  "M3-PRE": "Path-list hash 6944461c... matches. M3-PRE did not hash contents."
+ },
+ "updateAfterD17": {
+  "recordedAt": "2026-12-23T10:37:24.109Z",
+  "note": "The values in this file describe the M3A audit, before the Ramanam upgrade. They are kept as history.",
+  "authoritativeBaseline": {
+   "protectedTables": 95,
+   "file": "F:/DineFlow-Review-Packages/RAMANAM_ORIGINAL_UPGRADE_20261223T102323Z-claude/POST_UPGRADE_BASELINE.json",
+   "toolReference": "evidence/databases-95.json"
+  },
+  "historicalBaseline": {
+   "protectedTables": 89,
+   "status": "PRESERVED"
+  },
+  "decision": "D-17 ACCEPTED",
+  "limitation": "RAM-UPG-F01 open, non-blocking"
+ }
+}

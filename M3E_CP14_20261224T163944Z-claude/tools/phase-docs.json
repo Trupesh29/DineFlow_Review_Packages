@@ -1,0 +1,109 @@
+{
+ "notRun": "See the CP12 and CP13 packages, or belongs to the final run",
+ "ledger": {
+  "ME-22": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-notes-lan/kitchen/output.log; evidence/pos-notes-lan/keys/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-23": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-notes-lan/kitchen/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-24": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json",
+   "three runs"
+  ],
+  "ME-25": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json",
+   "three runs"
+  ],
+  "ME-26": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json; evidence/pos-notes-lan/kitchen/output.log",
+   "three runs; other stations: accepted M3D check M3-S17, repeated in the full suite"
+  ],
+  "ME-27": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-28": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-notes-lan/reason/output.log; evidence/mutants/mutants.json",
+   "three runs, five widths"
+  ],
+  "ME-29": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/mutants/mutants.json",
+   "three runs, eight causes and the changed price"
+  ],
+  "ME-30": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-notes-lan/keys/output.log; evidence/essential-logs/operations.log",
+   "three runs"
+  ],
+  "ME-31": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/int/pos-orders-3.json; evidence/pos-notes-lan/price/output.log; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-32": [
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-carts-lan/unknown/output.log",
+   "repeated on the CP14 panel"
+  ]
+ },
+ "extra": [
+  [
+   "PF-01",
+   "M3-POS-04",
+   "R2",
+   "A changed price is shown old and new, accepted by a press, never sent by itself",
+   "Taken silently",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-notes-lan/price/output.log",
+   ""
+  ],
+  [
+   "PF-04",
+   "M3-POS-04",
+   "R2",
+   "The options dialog has a name, takes and keeps the focus, closes with Escape",
+   "Escape ignored",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/pos-notes-lan/keys/output.log",
+   ""
+  ],
+  [
+   "PF-06",
+   "M3-POS-04",
+   "R2",
+   "Every button names what it does to which dish",
+   "Name removed",
+   "AUTHOR_VERIFIED",
+   "evidence/essential-logs/operations.log; evidence/mutants/mutants.json",
+   ""
+  ],
+  [
+   "CP14-X1",
+   "M3-POS-01; M3-POS-07",
+   "R1",
+   "CP12 and CP13 browser tests and the nine accepted ones on the CP14 panel",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/pos-carts-lan/late/output.log; evidence/pos-tabs-lan/same/output.log; evidence/pos-draft-visit-accepted/path1/output.log",
+   "22 of 22"
+  ]
+ ],
+ "handoff": "Pictures of every screen state are in `evidence/pos-notes-lan/*/`. The notice text is in one place: `LineNote.tsx`.\n\nWorth a close look: `toItems` in `posSubmission.ts` (a line without a note must read exactly as before) and `changeNote` with `confirm` in `WaiterPosPanel.tsx` (a note typed just before the press).",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3E CP14: notes for the kitchen, changed prices, faster entry\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **Notes.** Each dish can carry one. Same cleaning and same 240 limit as for guests. Different notes are different lines and tickets. The approved notice stands under the field and is read out with it. A note typed right before Confirm is sent with the order, or the order is held.\n- **Without a note the request is unchanged**, byte for byte, so older orders can still be repeated.\n- **Privacy.** The note reaches floor staff and the assigned station. Guest pages, guest messages, bills, events and audit entries do not contain it.\n- **Changed prices (PF-01).** Old and new price and total are shown. Nothing is sent until staff accept, and accepting sends nothing by itself. Quantity and note stay.\n- **The reason why Confirm is off** stands directly above it, at 320 to 1440 pixels, and is read out with the button.\n- **Without a mouse (PF-04, PF-06)** an order can be entered from search to Confirm.\n\nResults: operations units 135, guest 100, API units 78, harness 134; server file 21 checks, three runs; new browser tests 4, three runs; the 22 earlier POS browser tests repeated on this panel. Eight deliberate breaks, all caught. 20 of 21 new screen checks failed on the CP13 code first; the other one guards the unchanged request.",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | Finding | State |\n|---|---|---|\n| CP14-F-01 | **The server tells no screen about a changed price.** Only availability sends a live event. Staff see the new price with the next change of the order, or when the server refuses the old one. Nothing is ever charged at a price that was not shown. | Open. A server change, not allowed here. Proposed for M3F or M3G |\n| CP14-F-02 | My first version would have sent an order without its note if the note was refused in the same moment. | Corrected before any run, with a test and a deliberate break |\n| CP14-F-03 | Three browser expectations were wrong at first: the live price event above, a request counted before the test had received it, and the kitchen page opened at another station. | Corrected; the failed runs are in the run list |\n\n## Changed accepted tests\n\n`draftVisit` and `lostAnswer`: the + button is found by its new name, and the made-up price answer now has the two fields the real one has. No expectation was changed.\n\n## Decisions taken\n\n- The note field stays open after typing, so that Confirm does not move under the finger.\n- Notes are not part of the price question and leave the browser only with Confirm.\n- Joining two lines above 20 is refused aloud instead of cutting the quantity.",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R2, privacy R1. Operations app and tests only.\n\nOn the device a note stays in the unsent order until it is sent, discarded or the person signs out, and in an unanswered order until that is settled.\n\nCarried forward unchanged: see the CP12 package, plus CP14-F-01.",
+  "REUSE_DECISIONS.md": "# Reuse\n\n`normalizeNote` and `NOTE_MAX_LENGTH` from the contracts are used as they are, as on the guest page. The server already stored, cleaned and protected staff notes (M3D). No new dependency."
+ }
+}

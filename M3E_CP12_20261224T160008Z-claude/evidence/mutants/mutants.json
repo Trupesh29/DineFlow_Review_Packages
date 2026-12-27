@@ -1,0 +1,27 @@
+[
+ {
+  "name": "old-sign-in-may-write-corrected",
+  "file": "apps/operations/src/features/waiter-pos/posCarts.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "removes the orders",
+  "edits": [
+   [
+    "  const owner = state.get<Owner>(OWNER);\n  if (!current || !owner || owner.epoch !== current.epoch || owner.staffId !== who.staffId || owner.restaurantId !== who.restaurantId) {",
+    "  if (who.staffId === state.get<string>('never')) {"
+   ]
+  ],
+  "failed": 4,
+  "by": [
+   "another person removes the orders and keeps the unanswered one 11ms",
+   "the same person elsewhere removes the orders and keeps the unanswered one 2ms",
+   "src/features/waiter-pos/posCarts.test.ts > who an order belongs to > another person removes the orders and keeps the unanswered one",
+   "src/features/waiter-pos/posCarts.test.ts > who an order belongs to > the same person elsewhere removes the orders and keeps the unanswered one"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

@@ -1,0 +1,51 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t133523z_e79e4642",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 5,
+  "failed": 4,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/guest-notes.int.test.ts",
+   "startedAt": "2026-12-24T13:35:26.681Z",
+   "seconds": 9,
+   "exit": 1,
+   "passed": 5,
+   "failed": 4,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-NOTE-01: guest: a note is stored clean, the same way for both; an empty one is none",
+     "message": "AssertionError: {\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"An unexpected error occurred.\",\"requestId\":\"39943053-16bb-4380-9eca-d94646ccb8f0\"}}: expected 500 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-NOTE-01: POS: a note is stored clean, the same way for both; an empty one is none",
+     "message": "AssertionError: {\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"An unexpected error occurred.\",\"requestId\":\"445b7eae-fd8b-493f-976b-cabadc5eb8bb\"}}: expected 500 to be 201 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-S17, M3-NOTE-04: a cook gets neither task nor note of another station, by request or by socket",
+     "message": "AssertionError: expected 201 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-GST-05: guests read the notes of the orders sent from the table, never what staff wrote for the kitchen; other visits and stale phones read nothing",
+     "message": "AssertionError: expected [ [ 'POS', …(1) ], …(1) ] to deeply equal [ [ 'POS', null ], …(1) ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

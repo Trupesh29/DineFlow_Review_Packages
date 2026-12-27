@@ -1,0 +1,19 @@
+commit 6795f6fa6ed4837d9c455ed21f38303cc2e14b8a
+Author: Trupesh29 <trupeshhingrajiya599@gmail.com>
+Date:   Fri Dec 25 13:38:03 2026 +0530
+
+    test(api): rotate the code of a table no earlier file leaves open (throw-away copy only)
+
+diff --git a/apps/api/src/modules/restaurant/tests/m2a.int.test.ts b/apps/api/src/modules/restaurant/tests/m2a.int.test.ts
+index 1d3c269..00f4860 100644
+--- a/apps/api/src/modules/restaurant/tests/m2a.int.test.ts
++++ b/apps/api/src/modules/restaurant/tests/m2a.int.test.ts
+@@ -222,7 +222,7 @@ describe('M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integrat
+       tables: Array<{ id: string; tableNumber: string; qrIdentifier: string; version: number }>;
+     };
+     // The seeded T1 by name: earlier files may leave tables with open visits, and some of those sort before it.
+-    const t1 = cfg.tables.find((t) => t.tableNumber === 'T1')!;
++    const t1 = cfg.tables.find((t) => t.tableNumber === 'T8')!;
+     const rotRes = await fetch(`${baseUrl}/api/v1/admin/tables/${t1.id}/rotate-qr`, {
+       method: 'POST',
+       headers: {

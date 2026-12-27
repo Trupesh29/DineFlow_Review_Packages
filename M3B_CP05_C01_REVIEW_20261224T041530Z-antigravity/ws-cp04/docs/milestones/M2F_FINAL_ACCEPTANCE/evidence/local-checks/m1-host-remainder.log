@@ -1,0 +1,317 @@
+$ node scripts/verification/verify-m1.mjs --skip-node24
+[2026-12-16T10:04:42.725Z] === STAGE 1: PREFLIGHT ===
+[2026-12-16T10:04:42.725Z] $ git rev-parse HEAD
+[2026-12-16T10:04:42.947Z] $ pnpm -v
+[2026-12-16T10:04:43.545Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-16T10:04:44.000Z] $ docker context show
+[2026-12-16T10:04:44.196Z] Run ID: 20261216T100442Z-2df4ee1a | Git SHA: 775a525402915b85fab1b1454509f747c7dbfbf2 | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.5.3 (desktop-linux)
+[2026-12-16T10:04:44.197Z] $ docker compose up -d --wait
+ Container dineflow-postgres-dev Running
+ Container dineflow-postgres-test Running
+ Container dineflow-postgres-dev Waiting
+ Container dineflow-postgres-test Waiting
+ Container dineflow-postgres-test Healthy
+ Container dineflow-postgres-dev Healthy
+[2026-12-16T10:04:48.097Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T10:04:49.773Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T10:04:51.259Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-16T10:04:51.284Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-16T10:04:51.284Z] === STAGE 2: SKIPPED BY --skip-node24 ===
+[2026-12-16T10:04:51.284Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-16T10:04:51.284Z] $ node --test scripts/verification/harness-safety.test.mjs
+✔ 1. rejects persistent development database before mutation (2.0122ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.3601ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (1.0718ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.3672ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (1.3596ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (3.9708ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (1.1362ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.3759ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (1.8704ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.3631ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (16741.365ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16926.625
+[2026-12-16T10:05:08.386Z] $ pnpm --filter @dineflow/contracts build
+$ tsc -p tsconfig.json
+[2026-12-16T10:05:10.631Z] $ pnpm --filter @dineflow/api-client build
+$ tsc -p tsconfig.json
+[2026-12-16T10:05:13.380Z] $ pnpm --filter @dineflow/ui build
+$ tsc -p tsconfig.json
+[2026-12-16T10:05:15.529Z] $ pnpm --filter @dineflow/api prisma:generate
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 331ms
+
+[2026-12-16T10:05:20.352Z] $ pnpm typecheck
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/contracts typecheck: Done
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/api typecheck: Done
+apps/operations typecheck: Done
+[2026-12-16T10:05:33.271Z] $ pnpm lint
+$ eslint apps packages
+[2026-12-16T10:05:55.330Z] $ pnpm build
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2389 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.28 kB
+dist/assets/index-DGH06e-P.css   20.37 kB │ gzip:   4.91 kB
+dist/assets/index-XYJuy03z.js   407.45 kB │ gzip: 122.09 kB
+
+✓ built in 1.43s
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2503 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-YCvaIiyp.css   21.77 kB │ gzip:   5.23 kB
+dist/assets/index-Dc6lqLmU.js   588.57 kB │ gzip: 164.96 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.46s
+[2026-12-16T10:06:28.568Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/operations test$ vitest run
+apps/guest test$ vitest run
+apps/api test:  RUN  v5.1.2 F:/DineFlow/apps/api
+apps/operations test:  RUN  v5.1.2 F:/DineFlow/apps/operations
+apps/guest test:  RUN  v5.1.2 F:/DineFlow/apps/guest
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  15:36:31
+apps/api test:    Duration  5.09s (import 90%, tests 6%, transform 3%, worker 2%)
+apps/api test: Done
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  15:36:31
+apps/guest test:    Duration  6.24s (environment 49%, import 46%, transform 3%, tests 1%)
+apps/guest test: Done
+apps/operations test:  Test Files  1 passed (1)
+apps/operations test:       Tests  1 passed (1)
+apps/operations test:    Start at  15:36:31
+apps/operations test:    Duration  9.39s (import 53%, environment 44%, transform 2%, tests 1%)
+apps/operations test: Done
+[2026-12-16T10:06:45.683Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s3_20261216t100442z_2df4ee1a -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T10:06:47.496Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s3_20261216t100442z_2df4ee1a", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-16T10:07:22.616Z] $ pnpm test:int
+$ pnpm --filter @dineflow/api test:int
+$ node ../../scripts/verification/run-int-tests.mjs
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+ ❯ src/modules/kitchen/tests/m2d.int.test.ts (4 tests | 4 skipped) 60153ms
+ ❯ src/modules/billing/tests/m2e.int.test.ts (5 tests | 5 skipped) 60986ms
+ ❯ src/modules/orders/tests/m2c.int.test.ts (5 tests | 5 skipped) 31479ms
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts (5 tests | 5 skipped) 30142ms
+ ❯ src/modules/auth/tests/auth.int.test.ts (13 tests | 13 skipped) 30094ms
+(node:75076) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"dfa51721-44c1-4d06-892d-faa8c281dece","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":739}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"427f6f6f-b737-4224-910c-130508d9e02d","method":"GET","path":"/api/v1/guest/tables/tbl_YsQqSAMfDCfEz1To","statusCode":200,"durationMs":228}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"a954fafd-1c5c-4e55-909d-17936d164ada","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":1}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"8c47da5c-b544-4580-bdba-ef37ca73aeff","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":1}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"0b78531d-d912-4327-b3b5-a833718ffd4f","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1815}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"2b03d439-8e39-4d6c-b443-d0f81300d247","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":344}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"d20bcdbf-57ab-4443-80f0-333c57504b40","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":409,"durationMs":131}
+
+stdout | src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+{"level":"info","requestId":"758bc7ba-efa0-4586-84ec-a78f7dbca416","method":"GET","path":"/api/v1/staff/floor","statusCode":401,"durationMs":1}
+
+ ❯ src/modules/sessions/tests/m2b.int.test.ts (6 tests | 1 failed) 100155ms
+   ❯ M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) (6)
+     × resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation 6361ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/auth/tests/auth.int.test.ts > M1C Staff Auth, RBAC, Scope & Security (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/auth/tests/auth.int.test.ts:34:3
+     32|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     33|
+     34|   beforeAll(async () => {
+       |   ^
+     35|     if (!process.env.TEST_DATABASE_URL) {
+     36|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/modules/kitchen/tests/m2d.int.test.ts > M2D Kitchen Preparation, Serving, ServiceRequests & Realtime Security (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 60000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/kitchen/tests/m2d.int.test.ts:60:3
+     58|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     59|
+     60|   beforeAll(async () => {
+       |   ^
+     61|     if (!process.env.TEST_DATABASE_URL) {
+     62|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 60000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/billing/tests/m2e.int.test.ts:66:3
+     64|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     65|
+     66|   beforeAll(async () => {
+       |   ^
+     67|     if (!process.env.TEST_DATABASE_URL) {
+     68|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts:33:3
+     31|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     32|
+     33|   beforeAll(async () => {
+       |   ^
+     34|     if (!process.env.TEST_DATABASE_URL) {
+     35|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/orders/tests/m2c.int.test.ts:41:3
+     39|   const demoPass = '[REDACTED DEMO PASSWORD]';
+     40|
+     41|   beforeAll(async () => {
+       |   ^
+     42|     if (!process.env.TEST_DATABASE_URL) {
+     43|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/sessions/tests/m2b.int.test.ts > M2B Dining Sessions, Guest Access, Security & Outbox (PostgreSQL integration) > resolves public QR without leaking private data and enforces full G03 promotion, replacement, recovery, expiry & socket isolation
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/m2b.int.test.ts:176:3
+    174|   }, 30_000);
+    175|
+    176|   it('resolves public QR without leaking private data and enforces ful…
+       |   ^
+    177|     const waiter = await loginAs('waiter@ramanam.demo');
+    178|     const ramanam = await prisma.restaurant.findUniqueOrThrow({ where:…
+
+
+ Test Files  6 failed | 2 passed (8)
+      Tests  1 failed | 12 passed | 32 skipped (45)
+   Start at  15:37:26
+   Duration  637.32s (tests 90%, import 10%)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int: `node ../../scripts/verification/run-int-tests.mjs`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.
+[2026-12-16T10:18:04.478Z] VERIFICATION FAILED: Command failed: pnpm test:int
+[2026-12-16T10:18:10.500Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261216T100442Z-2df4ee1a | Final Status: FAIL
+[ELIFECYCLE] Command failed with exit code 1.
+END exit=1

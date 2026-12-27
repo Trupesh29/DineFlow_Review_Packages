@@ -1,0 +1,5 @@
+Development only; the frozen candidate had one verification cycle, and every step passed at its first run.
+about 10:00  New tests, first run on CP06: 9 of 16 fail as wanted, but one of them for the wrong reason (an empty answer to signing out was read as JSON). Kind: test.
+about 10:01  First run on the new code: 15 of 16. "No kitchen" caught the ordinary "visit opened" event, because older events were delivered after the kitchen connected. Now delivered before. Kind: test.
+about 10:02  16 of 16 checks passed but the file ended with exit 1: my clean-up could not delete the neighbour restaurant while its events existed. Events are deleted first. Kind: test clean-up.
+No product correction was needed after the first implementation.

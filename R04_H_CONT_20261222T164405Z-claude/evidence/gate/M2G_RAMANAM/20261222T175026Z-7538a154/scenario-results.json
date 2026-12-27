@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "sourceSha": "72d1af49202b814451f3815f0b3b934964ded3cd",
+  "runId": "20261222T175026Z-7538a154",
+  "observedAt": "2026-12-22T17:54:33.714Z",
+  "runType": "CONCURRENT_MASTER_SIMULATION",
+  "status": "PASS",
+  "totalDurationMs": 65074,
+  "checkpoints": [
+    {
+      "id": "CP01",
+      "title": "Role authentication & dual-station isolation",
+      "status": "PASS",
+      "durationMs": 2007,
+      "notes": "All 6 roles + secondary Waiter ready"
+    },
+    {
+      "id": "CP02",
+      "title": "Concurrent activation T1–T7 & T8 AVAILABLE",
+      "status": "PASS",
+      "durationMs": 1795,
+      "notes": "7 simultaneous active dining sessions"
+    },
+    {
+      "id": "CP03",
+      "title": "Concurrent QR confirmations, POS & idempotency",
+      "status": "PASS",
+      "durationMs": 6035,
+      "notes": "All Wave 1 orders accepted across T1..T7"
+    },
+    {
+      "id": "CP04",
+      "title": "Cross-station guards & T3 prep exceptions",
+      "status": "PASS",
+      "durationMs": 2443,
+      "notes": "Blocked ready 409, waiter post-prep 403, manager waiver & unblock pass"
+    },
+    {
+      "id": "CP05",
+      "title": "4-station preparation, serving & service requests",
+      "status": "PASS",
+      "durationMs": 6825,
+      "notes": "Partial-serve blocker, served waiver & Water lifecycle pass"
+    },
+    {
+      "id": "CP06",
+      "title": "T8 guards, T4-A UNPAID_EXCEPTION & T6-A privacy flush",
+      "status": "PASS",
+      "durationMs": 13172,
+      "notes": "Privacy & held stale responses blocked under active dining load"
+    },
+    {
+      "id": "CP07",
+      "title": "Multi-table settlement, T4-B/T6-B & T7 reconnect",
+      "status": "PASS",
+      "durationMs": 6956,
+      "notes": "T1..T7, T4-B & T6-B settled under concurrent load"
+    },
+    {
+      "id": "CP08",
+      "title": "Full floor clean turnover & T4-A historical recovery",
+      "status": "PASS",
+      "durationMs": 13062,
+      "notes": "9th effective receipt issued via Manager recovery"
+    },
+    {
+      "id": "CP09",
+      "title": "Exact minor-unit financial reconciliation & diagnostics",
+      "status": "PASS",
+      "durationMs": 11348,
+      "notes": "Payable=256726, discrepancy=0"
+    }
+  ],
+  "screenshots": [
+    "F:\\DineFlow\\docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261222T175026Z-7538a154\\screenshots/master-cp02-waiter-floor-7occupied-1440.png",
+    "F:\\DineFlow\\docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261222T175026Z-7538a154\\screenshots/master-cp04-kitchen-main-multi-table-1440.png",
+    "F:\\DineFlow\\docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261222T175026Z-7538a154\\screenshots/master-cp07-cashier-queue-before-t4a-recovery-1440.png",
+    "F:\\DineFlow\\docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261222T175026Z-7538a154\\screenshots/master-cp08-manager-recovered-t4a-1440.png",
+    "F:\\DineFlow\\docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261222T175026Z-7538a154\\screenshots/master-cp09-final-floor-all-available-1440.png"
+  ]
+}

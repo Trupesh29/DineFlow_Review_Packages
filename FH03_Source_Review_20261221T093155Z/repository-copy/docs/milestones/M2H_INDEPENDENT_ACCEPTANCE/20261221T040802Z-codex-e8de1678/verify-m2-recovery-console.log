@@ -1,0 +1,1388 @@
+$ node scripts/verification/verify-m2.mjs
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/verify-m2g-ownership.test.mjs scripts/verification/m2g/report-contract.test.mjs scripts/verification/m2g/actor-diagnostics.test.mjs scripts/verification/m2g/verify-m2g-scenario-contract.test.mjs scripts/verification/m2h/*.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (3.5126ms)
+✔ test configuration never inherits the persistent development database URL (1.4799ms)
+✔ production configuration is never supplemented from the local env file (1.7935ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (50.742ms)
+✔ normalizes /ops to the operations base path (10.5253ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (1.5539ms)
+✔ seed wrapper propagates a child failure exit code (0.9656ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.673
+(node:22432) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/DineFlow/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to F:\DineFlow\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (0.8569ms)
+✔ report directory is required, owned, canonical and paired with screenshots (38.5666ms)
+✔ valid observed report contracts and post-cleanup finalization (22.2787ms)
+✔ missing, malformed and incomplete reports fail closed (14.3168ms)
+✔ console error and missing checkpoint fail closed (17.0962ms)
+✔ cleanup failure cannot finalize PASS (7.267ms)
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (4.0698ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (0.9219ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (1767.4083ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-yU8ggj\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (87.9381ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (2.3241ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (10.5403ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (1.8595ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (1617.4325ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (110.287ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (1.1759ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (169.2115ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2051.7873
+
+[verify:m2] >>> Stage "m1_foundation_complete": pnpm verify:m1
+$ node scripts/verification/verify-m1.mjs
+[2026-12-21T04:25:36.087Z] === STAGE 1: PREFLIGHT ===
+[2026-12-21T04:25:36.087Z] $ git rev-parse HEAD
+[2026-12-21T04:25:36.126Z] $ pnpm -v
+[2026-12-21T04:25:36.552Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-21T04:25:36.626Z] $ docker context show
+[2026-12-21T04:25:36.688Z] Run ID: 20261221T042536Z-1b5ad52b | Git SHA: f20c5e96543d15d16e1b1f528cff6925ef415b45 | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-21T04:25:36.688Z] $ docker compose up -d --wait
+ Container dineflow-postgres-test Recreate 
+ Container dineflow-postgres-dev Recreate 
+ Container dineflow-postgres-test Recreated 
+ Container dineflow-postgres-dev Recreated 
+ Container dineflow-postgres-test Starting 
+ Container dineflow-postgres-dev Starting 
+ Container dineflow-postgres-test Started 
+ Container dineflow-postgres-dev Started 
+ Container dineflow-postgres-test Waiting 
+ Container dineflow-postgres-dev Waiting 
+ Container dineflow-postgres-test Healthy 
+ Container dineflow-postgres-dev Healthy 
+[2026-12-21T04:25:41.706Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-21T04:25:41.836Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-21T04:25:41.961Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-21T04:25:41.977Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-21T04:25:41.977Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-21T04:25:41.977Z] $ git ls-files
+[2026-12-21T04:25:44.023Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/clean-src-20261221T042536Z-1b5ad52b:/src:ro" -v "F:/DineFlow/.verification-cache/pnpm-store:/pnpm-store" -v "F:/DineFlow/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (554 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 517, reused 12, downloaded 0, added 0
+Progress: resolved 517, reused 35, downloaded 0, added 0
+Progress: resolved 517, reused 89, downloaded 0, added 0
+Progress: resolved 517, reused 126, downloaded 0, added 0
+Progress: resolved 517, reused 170, downloaded 0, added 0
+Progress: resolved 517, reused 276, downloaded 0, added 0
+Progress: resolved 517, reused 311, downloaded 0, added 0
+Progress: resolved 517, reused 405, downloaded 0, added 0
+Progress: resolved 517, reused 456, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 517, reused 512, downloaded 0, added 3
+Progress: resolved 517, reused 513, downloaded 0, added 9
+Progress: resolved 517, reused 514, downloaded 0, added 14
+Progress: resolved 517, reused 514, downloaded 0, added 17
+Progress: resolved 517, reused 516, downloaded 0, added 18
+Progress: resolved 517, reused 516, downloaded 0, added 20
+Progress: resolved 517, reused 517, downloaded 0, added 22
+Progress: resolved 517, reused 517, downloaded 0, added 26
+Progress: resolved 517, reused 517, downloaded 0, added 29
+Progress: resolved 517, reused 517, downloaded 0, added 38
+Progress: resolved 517, reused 517, downloaded 0, added 44
+Progress: resolved 517, reused 517, downloaded 0, added 45
+Progress: resolved 517, reused 517, downloaded 0, added 48
+Progress: resolved 517, reused 517, downloaded 0, added 49
+[WARN] GET https://registry.npmjs.org/lightningcss-darwin-arm64 error (UND_ERR_SOCKET). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/lightningcss-linux-arm64-gnu error (UND_ERR_SOCKET). Will retry in 10 seconds. 2 retries left.
+Progress: resolved 517, reused 517, downloaded 0, added 56
+Progress: resolved 517, reused 517, downloaded 0, added 64
+Progress: resolved 517, reused 517, downloaded 0, added 67
+Progress: resolved 517, reused 517, downloaded 0, added 74
+Progress: resolved 517, reused 517, downloaded 0, added 80
+Progress: resolved 517, reused 517, downloaded 0, added 83
+Progress: resolved 517, reused 517, downloaded 0, added 85
+Progress: resolved 517, reused 517, downloaded 0, added 91
+Progress: resolved 517, reused 517, downloaded 0, added 99
+Progress: resolved 517, reused 517, downloaded 0, added 106
+✓ Lockfile passes supply-chain policies (554 entries in 35.8s)
+Progress: resolved 517, reused 517, downloaded 0, added 110
+Progress: resolved 517, reused 517, downloaded 0, added 111
+Progress: resolved 517, reused 517, downloaded 0, added 113
+Progress: resolved 517, reused 517, downloaded 0, added 115
+Progress: resolved 517, reused 517, downloaded 0, added 118
+Progress: resolved 517, reused 517, downloaded 0, added 119
+Progress: resolved 517, reused 517, downloaded 0, added 124
+Progress: resolved 517, reused 517, downloaded 0, added 128
+Progress: resolved 517, reused 517, downloaded 0, added 132
+Progress: resolved 517, reused 517, downloaded 0, added 134
+Progress: resolved 517, reused 517, downloaded 0, added 135
+Progress: resolved 517, reused 517, downloaded 0, added 138
+Progress: resolved 517, reused 517, downloaded 0, added 139
+Progress: resolved 517, reused 517, downloaded 0, added 140
+Progress: resolved 517, reused 517, downloaded 0, added 141
+Progress: resolved 517, reused 517, downloaded 0, added 142
+Progress: resolved 517, reused 517, downloaded 0, added 151
+Progress: resolved 517, reused 517, downloaded 0, added 154
+Progress: resolved 517, reused 517, downloaded 0, added 159
+Progress: resolved 517, reused 517, downloaded 0, added 162
+Progress: resolved 517, reused 517, downloaded 0, added 167
+Progress: resolved 517, reused 517, downloaded 0, added 175
+Progress: resolved 517, reused 517, downloaded 0, added 177
+Progress: resolved 517, reused 517, downloaded 0, added 179
+Progress: resolved 517, reused 517, downloaded 0, added 189
+Progress: resolved 517, reused 517, downloaded 0, added 197
+Progress: resolved 517, reused 517, downloaded 0, added 201
+Progress: resolved 517, reused 517, downloaded 0, added 208
+Progress: resolved 517, reused 517, downloaded 0, added 214
+Progress: resolved 517, reused 517, downloaded 0, added 223
+Progress: resolved 517, reused 517, downloaded 0, added 236
+Progress: resolved 517, reused 517, downloaded 0, added 249
+Progress: resolved 517, reused 517, downloaded 0, added 269
+Progress: resolved 517, reused 517, downloaded 0, added 277
+Progress: resolved 517, reused 517, downloaded 0, added 279
+Progress: resolved 517, reused 517, downloaded 0, added 280
+Progress: resolved 517, reused 517, downloaded 0, added 289
+Progress: resolved 517, reused 517, downloaded 0, added 293
+Progress: resolved 517, reused 517, downloaded 0, added 297
+Progress: resolved 517, reused 517, downloaded 0, added 301
+Progress: resolved 517, reused 517, downloaded 0, added 303
+Progress: resolved 517, reused 517, downloaded 0, added 308
+Progress: resolved 517, reused 517, downloaded 0, added 316
+Progress: resolved 517, reused 517, downloaded 0, added 318
+Progress: resolved 517, reused 517, downloaded 0, added 321
+Progress: resolved 517, reused 517, downloaded 0, added 329
+Progress: resolved 517, reused 517, downloaded 0, added 332
+Progress: resolved 517, reused 517, downloaded 0, added 333
+Progress: resolved 517, reused 517, downloaded 0, added 337
+Progress: resolved 517, reused 517, downloaded 0, added 341
+Progress: resolved 517, reused 517, downloaded 0, added 346
+Progress: resolved 517, reused 517, downloaded 0, added 352
+Progress: resolved 517, reused 517, downloaded 0, added 361
+Progress: resolved 517, reused 517, downloaded 0, added 377
+Progress: resolved 517, reused 517, downloaded 0, added 395
+Progress: resolved 517, reused 517, downloaded 0, added 407
+Progress: resolved 517, reused 517, downloaded 0, added 423
+Progress: resolved 517, reused 517, downloaded 0, added 438
+Progress: resolved 517, reused 517, downloaded 0, added 445
+Progress: resolved 517, reused 517, downloaded 0, added 452
+Progress: resolved 517, reused 517, downloaded 0, added 453
+Progress: resolved 517, reused 517, downloaded 0, added 456
+Progress: resolved 517, reused 517, downloaded 0, added 457
+Progress: resolved 517, reused 517, downloaded 0, added 466
+Progress: resolved 517, reused 517, downloaded 0, added 472
+Progress: resolved 517, reused 517, downloaded 0, added 473
+Progress: resolved 517, reused 517, downloaded 0, added 474
+Progress: resolved 517, reused 517, downloaded 0, added 476
+Progress: resolved 517, reused 517, downloaded 0, added 479
+Progress: resolved 517, reused 517, downloaded 0, added 480
+Progress: resolved 517, reused 517, downloaded 0, added 487
+Progress: resolved 517, reused 517, downloaded 0, added 495
+Progress: resolved 517, reused 517, downloaded 0, added 501
+Progress: resolved 517, reused 517, downloaded 0, added 507
+Progress: resolved 517, reused 517, downloaded 0, added 509
+Progress: resolved 517, reused 517, downloaded 0, added 510
+Progress: resolved 517, reused 517, downloaded 0, added 511
+Progress: resolved 517, reused 517, downloaded 0, added 512
+Progress: resolved 517, reused 517, downloaded 0, added 513
+Progress: resolved 517, reused 517, downloaded 0, added 514
+Progress: resolved 517, reused 517, downloaded 0, added 515
+Progress: resolved 517, reused 517, downloaded 0, added 516
+Progress: resolved 517, reused 517, downloaded 0, added 517
+Progress: resolved 517, reused 517, downloaded 0, added 517, done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../node_modules/prisma preinstall: Done
+.../argon2@0.45.3/node_modules/argon2 install: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (554 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.30.1.
+Changelog: https://pnpm.io/v/12.30.1
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+[WARN] GET https://registry.npmjs.org/@asamuzakjp%2Fcss-color error (ECONNRESET). Will retry in 10 seconds. 2 retries left.
+[WARN] GET https://registry.npmjs.org/@jridgewell%2Fremapping error (ECONNRESET). Will retry in 10 seconds. 2 retries left.
+✓ Lockfile passes supply-chain policies (554 entries in 26.6s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 27.6s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 458ms
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+$ eslint apps packages
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2390 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.28 kB
+dist/assets/index-fruPlTZF.css   20.94 kB │ gzip:   5.03 kB
+dist/assets/index-Cb-6FrhX.js   409.73 kB │ gzip: 122.83 kB
+
+✓ built in 340ms
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2504 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-YCvaIiyp.css   21.77 kB │ gzip:   5.23 kB
+dist/assets/index-B5_1oslr.js   592.69 kB │ gzip: 166.13 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 402ms
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/guest test$ vitest run
+apps/operations test$ vitest run
+apps/api test:  RUN  v5.1.2 /work/apps/api
+apps/operations test:  RUN  v5.1.2 /work/apps/operations
+apps/guest test:  RUN  v5.1.2 /work/apps/guest
+apps/api test:  ✓ src/database/test-db-guard.unit.test.ts (5 tests) 27ms
+apps/api test:  ✓ src/modules/outbox/tests/outbox.dispatcher.unit.test.ts (2 tests) 36ms
+apps/api test:  ✓ src/modules/billing/tests/m2e.unit.test.ts (3 tests) 20ms
+apps/api test:  ✓ src/modules/billing/tests/m2f.unit.test.ts (4 tests) 27ms
+apps/api test:  ✓ src/modules/orders/tests/m2c.unit.test.ts (4 tests) 17ms
+apps/api test:  ✓ src/modules/health/tests/health.unit.test.ts (5 tests) 24ms
+apps/guest test:  ✓ src/app/App.test.tsx (1 test) 102ms
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  04:30:29
+apps/guest test:    Duration  3.04s (environment 46%, import 32%, transform 18%, tests 4%, worker 1%)
+apps/guest test: Done
+apps/operations test:  ✓ src/features/waiter-serving/WaiterPanels.perRowPending.test.tsx (3 tests) 624ms
+apps/operations test:  ✓ src/app/App.test.tsx (1 test) 124ms
+apps/operations test:  Test Files  2 passed (2)
+apps/operations test:       Tests  4 passed (4)
+apps/operations test:    Start at  04:30:29
+apps/operations test:    Duration  3.39s (environment 42%, import 30%, transform 15%, tests 12%, worker 1%)
+apps/operations test: Done
+apps/api test:  ✓ src/modules/auth/tests/auth.unit.test.ts (11 tests) 693ms
+apps/api test:    ✓ M1C Auth & Security (unit) (11)
+apps/api test:      ✓ hashes and verifies passwords with Argon2id 539ms
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  04:30:29
+apps/api test:    Duration  3.73s (import 60%, transform 32%, tests 7%, worker 1%)
+apps/api test: Done
+[2026-12-21T04:30:34.887Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-21T04:30:34.888Z] $ node --test scripts/verification/harness-safety.test.mjs
+(node:75000) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (5.8111ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.409ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (2.4739ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.5718ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (1.8728ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (7.5822ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.3933ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.5185ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (1.3035ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.4964ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (1888.3213ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (1484.1103ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (40016.4537ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43535.2444
+[2026-12-21T04:31:18.556Z] $ pnpm --filter @dineflow/contracts build
+$ tsc -p tsconfig.json
+[2026-12-21T04:31:20.570Z] $ pnpm --filter @dineflow/api-client build
+$ tsc -p tsconfig.json
+[2026-12-21T04:31:22.135Z] $ pnpm --filter @dineflow/ui build
+$ tsc -p tsconfig.json
+[2026-12-21T04:31:24.176Z] $ pnpm --filter @dineflow/api prisma:generate
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 471ms
+
+[2026-12-21T04:31:27.392Z] $ pnpm typecheck
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+[2026-12-21T04:31:39.093Z] $ pnpm lint
+$ eslint apps packages
+[2026-12-21T04:31:54.087Z] $ pnpm build
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2390 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.28 kB
+dist/assets/index-fruPlTZF.css   20.94 kB │ gzip:   5.03 kB
+dist/assets/index-Cb-6FrhX.js   409.73 kB │ gzip: 122.83 kB
+
+✓ built in 861ms
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2504 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-YCvaIiyp.css   21.77 kB │ gzip:   5.23 kB
+dist/assets/index-B5_1oslr.js   592.69 kB │ gzip: 166.13 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 562ms
+[2026-12-21T04:32:13.085Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/operations test$ vitest run
+apps/guest test$ vitest run
+apps/api test:  RUN  v5.1.2 F:/DineFlow/apps/api
+apps/operations test:  RUN  v5.1.2 F:/DineFlow/apps/operations
+apps/guest test:  RUN  v5.1.2 F:/DineFlow/apps/guest
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  10:02:14
+apps/api test:    Duration  3.23s (import 85%, tests 7%, transform 6%, worker 1%)
+apps/api test: Done
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  10:02:14
+apps/guest test:    Duration  4.84s (environment 53%, import 42%, transform 3%, tests 2%)
+apps/guest test: Done
+apps/operations test:  Test Files  2 passed (2)
+apps/operations test:       Tests  4 passed (4)
+apps/operations test:    Start at  10:02:14
+apps/operations test:    Duration  4.99s (environment 52%, import 40%, tests 5%, transform 3%)
+apps/operations test: Done
+[2026-12-21T04:32:20.094Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s3_20261221t042536z_1b5ad52b -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-21T04:32:20.216Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s3_20261221t042536z_1b5ad52b", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-21T04:32:23.109Z] $ pnpm test:int
+$ pnpm --filter @dineflow/api test:int
+$ node ../../scripts/verification/run-int-tests.mjs
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:53452) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:30884) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4156) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:9240) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:28220) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:78124) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  9 passed (9)
+      Tests  56 passed (56)
+   Start at  10:02:25
+   Duration  90.64s (tests 84%, import 15%)
+
+[2026-12-21T04:33:56.505Z] === STAGE 4: DISPOSABLE DB (dineflow_verify_s4_20261221t042536z_1b5ad52b) MIGRATION, SEED, RESTART & 503 ===
+[2026-12-21T04:33:57.042Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s4_20261221t042536z_1b5ad52b -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-21T04:33:57.184Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s4_20261221t042536z_1b5ad52b", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-21T04:34:00.689Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s4_20261221t042536z_1b5ad52b -c "SELECT migration_name, checksum FROM _prisma_migrations ORDER BY started_at;"
+[2026-12-21T04:34:00.857Z] Disposable DB checksums:
+migration_name                     |                             checksum                             
+--------------------------------------------------------+------------------------------------------------------------------
+ 20261212183405_m1b_foundation_init                     | 34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b
+ 20261212184924_m1c_identity_rbac_sessions              | 61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b
+ 20261213121000_m2a_restaurant_menu_tables_f03          | 3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54
+ 20261213140000_m2b_sessions_guest_credentials_bill     | 2a14059efcac36188261207bbdf6e1773d93cab845017fe39dd1fe2d68144c98
+ 20261213153000_m2a_ramanam_pricing_tagline_order       | 8f264cca08a2a0065d387a416585748aa4f729762f51f740bd6fe41b6117d3c9
+ 20261213190000_m2c_ordering_engine                     | 19a466cff30ace594e6d1583c711a48175b4eee52736f33dc378e7576b140a3f
+ 20261214090000_m2d_service_requests                    | 682ae89007957e20fc714b56c4eda347f59cbd6d98979418765adc0db8bca42a
+ 20261215000000_m2e_billing_revisions_payments_receipts | d2fbee346d987b9dd13b633703e68e28d53b86c40fbd932cd1d1d21d12c5f604
+ 20261216000000_m2f_exceptions_and_adjustments          | 97763735ab64fed1b528f55cfd58d16156388c86b03be0afdea3ff8a3367f567
+ 20261216120000_m2f_adjustment_bill_fk                  | b2749a7f27b64b409df46593bdea789659d2ab1bdd6e31cdf8fd6a0349b2a8bc
+(10 rows)
+[2026-12-21T04:34:00.857Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-21T04:34:01.937Z] Seed CLI correctly rejected: missing DEMO_SEED_ENABLED
+[2026-12-21T04:34:01.937Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-21T04:34:02.941Z] Seed CLI correctly rejected: missing DEMO_STAFF_PASSWORD
+[2026-12-21T04:34:02.941Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-21T04:34:03.925Z] Seed CLI correctly rejected: unapproved DB target
+[2026-12-21T04:34:03.925Z] $ pnpm --filter @dineflow/api prisma:seed
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+[2026-12-21T04:34:07.024Z] $ pnpm --filter @dineflow/api prisma:seed
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+[2026-12-21T04:34:14.401Z] API restart session persistence verified (200 OK).
+[2026-12-21T04:34:14.573Z] Untrusted direct connection X-Forwarded-For spoofing rejection verified (429).
+[2026-12-21T04:34:16.657Z] Readiness 503 DATABASE_UNAVAILABLE verified.
+[2026-12-21T04:34:16.674Z] === STAGE 5 & 6: ISOLATED DB (dineflow_verify_s5_20261221t042536z_1b5ad52b), HTTP/HTTPS NGINX, PROXIED F-01 & PLAYWRIGHT E2E ===
+[2026-12-21T04:34:17.231Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s5_20261221t042536z_1b5ad52b -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-21T04:34:17.383Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s5_20261221t042536z_1b5ad52b", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-21T04:34:20.952Z] $ pnpm --filter @dineflow/api prisma:seed
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+[2026-12-21T04:34:23.988Z] $ docker run --rm nginx:alpine sh -lc "getent ahostsv4 host.docker.internal | awk 'NR==1{print $1}'"
+[2026-12-21T04:34:24.556Z] Resolved Docker host IPv4 peer: 192.168.65.254
+[2026-12-21T04:34:24.557Z] $ docker network create dineflow-verify-net-20261221T042536Z-1b5ad52b
+a93743c86bf75f59e7247804a12bed1cd675adf44b42eb0a45f2b50db5316d47
+CLIENT_A_429_OK
+CLIENT_B_200_OK
+[2026-12-21T04:34:28.978Z] F-01 genuine two-client proxied rate-limit isolation verified via Nginx.
+[2026-12-21T04:34:29.233Z] $ pnpm exec playwright test --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261221T042536Z-1b5ad52b\playwright-artifacts" tests/e2e/auth-m1c.spec.ts tests/e2e/responsive-m1d.spec.ts tests/e2e/foundation.spec.ts
+
+Running 3 tests using 1 worker
+
+(node:67860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/floor
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[RES] 200 http://127.0.0.1:8080/api/v1/staff/floor
+[RES] 200 http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[RES] 200 http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/floor
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/service/requests
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/billing/bills
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/cashier
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/cashier
+[RES] 200 http://127.0.0.1:8080/api/v1/billing/bills
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[REQ] GET http://127.0.0.1:8080/api/v1/billing/bills
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[RES] 401 http://127.0.0.1:8080/api/v1/billing/bills
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/kitchen/stations
+[RES] 200 http://127.0.0.1:8080/api/v1/kitchen/stations
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/kitchen/stations/2d39ac58-b8ed-4105-8be8-526033ceceae
+[REQ] GET http://127.0.0.1:8080/api/v1/kitchen/stations/2d39ac58-b8ed-4105-8be8-526033ceceae/tasks
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/kitchen/stations/2d39ac58-b8ed-4105-8be8-526033ceceae
+[RES] 200 http://127.0.0.1:8080/api/v1/kitchen/stations/2d39ac58-b8ed-4105-8be8-526033ceceae/tasks
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[REQ] GET http://127.0.0.1:8080/api/v1/kitchen/stations
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[RES] 401 http://127.0.0.1:8080/api/v1/kitchen/stations
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/owner
+[REQ] GET http://127.0.0.1:8080/api/v1/admin/config
+[REQ] GET http://127.0.0.1:8080/api/v1/admin/menu
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/owner
+[RES] 200 http://127.0.0.1:8080/api/v1/admin/config
+[RES] 200 http://127.0.0.1:8080/api/v1/admin/menu
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/floor
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/health/ready
+[RES] 200 http://127.0.0.1:8080/api/v1/health/ready
+  ok 1 tests\e2e\auth-m1c.spec.ts:8:3 › M1C Same-Origin Staff Auth, RBAC & Guest Isolation › full staff login, refresh, RBAC forbidden, logout, identity switch, and guest isolation (5.0s)
+  ok 2 tests\e2e\foundation.spec.ts:3:1 › Guest and Operations production builds serve routes, refresh cleanly, and reach API readiness (651ms)
+  ok 3 tests\e2e\responsive-m1d.spec.ts:15:3 › M1D Responsive Foundation & Login Usability › verifies login form priority on mobile, zero horizontal overflow across all viewports, expired banner, and network failure state (1.0s)
+
+  3 passed (7.7s)
+[2026-12-21T04:34:39.118Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/runtime/tls:/tls" nginx:alpine sh -lc "apk add --no-cache openssl >/dev/null 2>&1 && openssl req -x509 -newkey rsa:2048 -nodes -keyout /tls/key.pem -out /tls/cert.pem -days 1 -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' >/dev/null 2>&1 && openssl x509 -in /tls/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl base64"
+[2026-12-21T04:35:41.595Z] $ pnpm exec playwright test tests/e2e/https-m1fc.spec.ts --config "F:\DineFlow\.verification-cache\runtime\playwright.https.config.mjs" --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261221T042536Z-1b5ad52b\playwright-artifacts"
+
+Running 1 test using 1 worker
+
+(node:80828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\https-m1fc.spec.ts:7:3 › M1-FC Production HTTPS Same-Origin Cookie & Auth Lifecycle › verifies Secure + HttpOnly cookies, refresh persistence, CSRF logout, cookie clearing, and unauthorized rejection over HTTPS (1.2s)
+
+  1 passed (2.1s)
+[2026-12-21T04:35:45.850Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-21T04:35:45.850Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 5 of 6 workspace projects
+apps/api-test test$ vitest run src/test-records.unit.test.ts
+apps/guest-test test$ vitest run
+apps/operations-test test$ vitest run
+apps/api-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test
+apps/guest-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/guest-test
+apps/operations-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/operations-test
+apps/api-test test:  Test Files  1 passed (1)
+apps/api-test test:       Tests  2 passed (2)
+apps/api-test test:    Start at  10:05:47
+apps/api-test test:    Duration  1.59s (import 93%, transform 5%, worker 1%)
+apps/api-test test: Done
+apps/operations-test test:  Test Files  1 passed (1)
+apps/operations-test test:       Tests  1 passed (1)
+apps/operations-test test:    Start at  10:05:48
+apps/operations-test test:    Duration  2.46s (environment 63%, import 32%, tests 3%, transform 1%)
+apps/operations-test test: Done
+apps/guest-test test:  Test Files  1 passed (1)
+apps/guest-test test:       Tests  1 passed (1)
+apps/guest-test test:    Start at  10:05:48
+apps/guest-test test:    Duration  2.54s (environment 61%, import 33%, tests 4%, transform 1%)
+apps/guest-test test: Done
+[2026-12-21T04:35:50.629Z] M1A unit/component tests (4/4) passed (note: failed-write suppression in test-records.unit.test.ts is a mock-based unit test).
+[2026-12-21T04:35:51.226Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_verify_m1a_20261221t042536z_1b5ad52b -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-21T04:35:51.384Z] $ pnpm build
+$ pnpm -r --if-present build
+Scope: 5 of 6 workspace projects
+packages/contracts-test build$ tsc -p tsconfig.json
+packages/contracts-test build: Done
+apps/api-test build$ tsc -p tsconfig.build.json
+apps/guest-test build$ tsc -b && vite build
+apps/operations-test build$ tsc -b && vite build
+apps/operations-test build: vite v8.4.2 building client environment for production...
+apps/guest-test build: vite v8.4.2 building client environment for production...
+apps/guest-test build: transforming...
+apps/operations-test build: transforming...
+apps/api-test build: Done
+apps/operations-test build: ✓ 167 modules transformed.
+apps/guest-test build: ✓ 237 modules transformed.
+apps/operations-test build: rendering chunks...
+apps/guest-test build: rendering chunks...
+apps/guest-test build: computing gzip size...
+apps/operations-test build: computing gzip size...
+apps/guest-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/guest-test build: dist/assets/index-B3WYKhx-.css    8.50 kB │ gzip:   2.77 kB
+apps/guest-test build: dist/assets/index-DA4YUEuL.js   375.04 kB │ gzip: 115.35 kB
+apps/operations-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/operations-test build: dist/assets/index-ChtJF_38.css    8.70 kB │ gzip:   2.83 kB
+apps/operations-test build: dist/assets/index-D8MaT4L9.js   335.25 kB │ gzip: 104.84 kB
+apps/guest-test build: ✓ built in 287ms
+apps/operations-test build: ✓ built in 286ms
+apps/operations-test build: Done
+apps/guest-test build: Done
+[2026-12-21T04:35:56.649Z] $ pnpm --filter @dineflow/api-test exec prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m1a_20261221t042536z_1b5ad52b", schema "public" at "127.0.0.1:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261212180809_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212180809_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-21T04:35:59.134Z] $ pnpm --filter @dineflow/api-test test:int
+$ vitest run src/test-records.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:06:00
+   Duration  2.21s (import 62%, tests 35%, transform 3%)
+
+[2026-12-21T04:36:02.608Z] M1A PostgreSQL integration tests (3/3) passed on owned disposable DB dineflow_verify_m1a_20261221t042536z_1b5ad52b.
+[2026-12-21T04:36:05.146Z] $ pnpm exec playwright test tests/e2e.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261221T042536Z-1b5ad52b\playwright-artifacts"
+
+Running 1 test using 1 worker
+
+(node:89752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e.spec.ts:3:1 › Guest creates record -> Socket.IO -> Operations refetches -> reload & reconnect persist (1.1s)
+
+  1 passed (2.0s)
+[2026-12-21T04:36:10.833Z] M1A realtime browser E2E (Socket.IO, reload, disconnect/reconnect) and API restart persistence (2 records) passed.
+[2026-12-21T04:37:08.474Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261221T042536Z-1b5ad52b | Final Status: PASS
+
+[verify:m2] >>> Stage "altorder_integration": node scripts/verification/run-int-tests-altorder.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261221t043708z_4d4ec3b8", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[alt-order] Executing src/realtime/tests/realtime-auth-revocation.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:37336) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  10:07:14
+   Duration  15.27s (tests 84%, import 14%, transform 2%)
+
+[alt-order] Executing src/modules/billing/tests/m2f.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:33212) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:07:31
+   Duration  15.42s (tests 89%, import 10%, transform 2%)
+
+[alt-order] Executing src/modules/billing/tests/m2e.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:59816) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:07:48
+   Duration  17.15s (tests 89%, import 10%, transform 1%)
+
+[alt-order] Executing src/modules/kitchen/tests/m2d.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:32976) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:08:06
+   Duration  10.23s (tests 82%, import 16%, transform 2%)
+
+[alt-order] Executing src/modules/orders/tests/m2c.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:92764) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:08:18
+   Duration  7.09s (tests 76%, import 20%, transform 4%)
+
+[alt-order] Executing src/modules/sessions/tests/m2b.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  10:08:26
+   Duration  6.93s (tests 73%, import 23%, transform 4%)
+
+[alt-order] Executing src/modules/restaurant/tests/m2a.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:10296) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:08:34
+   Duration  9.11s (tests 82%, import 15%, transform 3%)
+
+[alt-order] Executing src/modules/auth/tests/auth.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  10:08:45
+   Duration  10.71s (tests 83%, import 15%, transform 2%)
+
+[alt-order] Executing src/modules/health/tests/health.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:08:57
+   Duration  2.48s (import 63%, tests 26%, transform 10%)
+
+[alt-order] Evidence: docs\evidence\verification-runs\M2F_ALT_ORDER\20261221T043708Z-4d4ec3b8 | Final Status: PASS
+
+[verify:m2] >>> Stage "m2g_concurrent_master": pnpm verify:m2g:ramanam
+$ node scripts/verification/m2g/verify-m2g-ramanam.mjs
+[verify:m2g:ramanam] Stage 1/2: Running M2G ownership & cleanup negative tests...
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (5.6368ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.1129ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (1538.5798ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1639.9619
+[verify:m2g:ramanam] Stage 2/2: Provisioning shared owned Ramanam environment for Concurrent Master Simulation...
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_master_20261221t043902z_9fa2", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:37388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2g\m2g-master.spec.ts:32:3 › M2G Ramanam — Concurrent 8-Table Master Integration Simulation › CP01–CP09 Concurrent Wave Operations across T1–T8 with Station Scoping, Exceptions, Recovery & Zero Financial Discrepancy (1.5m)
+
+  1 passed (1.5m)
+[verify:m2g:ramanam] Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261221T043902Z-9fa27860 | Final Status: PASS
+
+[verify:m2] >>> Stage "m2g_responsive_and_a11y": pnpm verify:m2g:responsive
+$ node scripts/verification/m2g/verify-m2g-responsive.mjs
+[verify:m2g:responsive] Provisioning fresh owned Ramanam environment for Responsive QA...
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_resp_20261221t044047z_385d8a", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:15012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2g\m2g-responsive.spec.ts:115:3 › M2G Ramanam — Cross-Role Responsive & UI Stabilization QA › All role viewports (320/390/768/1024/1440/1920) have zero horizontal overflow, valid keyboard focus, and clean visual states (4.6s)
+
+  1 passed (5.7s)
+[verify:m2g:responsive] Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261221T044047Z-385d8a55 | Final Status: PASS
+
+[verify:m2] >>> Stage "m2d_browser": pnpm verify:m2d:ramanam
+$ node scripts/verification/verify-m2d-ramanam.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2dr_20261221t044109z_11bfc01a", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:94108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2d-operations.spec.ts:9:3 › M2D Ramanam — Kitchen Preparation, Serving, Service Requests & Connected Operations › Full Ramanam M2D lifecycle: M2C ₹745.50 setup, station KDS, live Socket.IO updates, serving, water request, BILL -> CLOSING, and responsive checks (12.3s)
+
+  1 passed (13.4s)
+[verify:m2d:ramanam] DB proof: {"orders" : 4, "tasks_ready_served" : 5, "ready_unserved" : 0, "bill_items" : 5, "bills" : 2, "tables" : [{"table" : "T1", "sessionStatus" : "CLOSING", "billStatus" : "DRAFT", "subtotalMinor" : "71000", "cgstMinor" : "1775", "sgstMinor" : "1775", "totalMinor" : "74550", "acceptedOrders" : 3, "servedTasks" : 4, "billItems" : 4}, {"table" : "T2", "sessionStatus" : "CLOSING", "billStatus" : "DRAFT", "subtotalMinor" : "17000", "cgstMinor" : "425", "sgstMinor" : "425", "totalMinor" : "17850", "acceptedOrders" : 1, "servedTasks" : 1, "billItems" : 1}], "water_completed" : 1, "bill_open" : 2}
+[verify:m2d:ramanam] Evidence: docs\evidence\verification-runs\M2D_RAMANAM\20261221T044109Z-11bfc01a | Final Status: PASS
+
+[verify:m2] >>> Stage "m2e_browser": pnpm verify:m2e:ramanam
+$ node scripts/verification/verify-m2e-ramanam.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2er_20261221t044139z_6ed020a7", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:52544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness (19.9s)
+
+  1 passed (21.0s)
+[verify:m2e:ramanam] DB proof: {"settled_bills" : 3, "current_revisions" : 3, "effective_payments" : 3, "receipts" : 3, "closed_sessions" : 0, "occupied_tables" : 3, "t1_t2_collected_minor" : "92400", "t1" : {"billStatus" : "SETTLED", "sessionStatus" : "CLOSING", "tableStatus" : "OCCUPIED", "subtotalMinor" : "71000", "cgstMinor" : "1775", "sgstMinor" : "1775", "totalMinor" : "74550", "paymentAmountMinor" : "74550", "cashTenderMinor" : "80000", "changeMinor" : "5450", "method" : "CASH", "billReqStatus" : "COMPLETED"}, "t2" : {"billStatus" : "SETTLED", "sessionStatus" : "CLOSING", "tableStatus" : "OCCUPIED", "subtotalMinor" : "17000", "cgstMinor" : "425", "sgstMinor" : "425", "totalMinor" : "17850", "paymentAmountMinor" : "17850", "method" : "UPI_EXTERNAL"}}
+[verify:m2e:ramanam] Evidence: docs\evidence\verification-runs\M2E_RAMANAM\20261221T044139Z-6ed020a7 | Final Status: PASS
+
+[verify:m2] >>> Stage "m2f_browser": pnpm verify:m2f:ramanam
+$ node scripts/verification/verify-m2f-ramanam.mjs
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2fr_20261221t044216z_60cba02b", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 4 tests using 1 worker
+
+(node:31584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:118:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px) (12.9s)
+  ok 2 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:390:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › F04 (V03): stale close response does not overwrite newer Family B visit or AVAILABLE table across two Waiter workspaces (2.3s)
+  ok 3 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:475:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, and Family B activation (4.0s)
+  ok 4 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:568:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check (8.0s)
+
+  4 passed (28.3s)
+[verify:m2f:ramanam] DB proof: {"settled_closed_sessions" : 2, "no_charge_closed_sessions" : 3, "unpaid_closed_sessions" : 1, "pre_prep_cancellations" : 2, "post_prep_waivers" : 1, "current_revisions" : 3, "reversed_receipts" : 1, "effective_receipts" : 3, "failed_payments" : 1, "reversed_payments" : 1, "effective_payments" : 3, "resolved_exceptions" : 4, "t1_final_total_minor" : "8400", "t2_final_total_minor" : "0", "t3_final_total_minor" : "13650", "t6_final_total_minor" : "8400"}
+[verify:m2f:ramanam] Evidence: docs\evidence\verification-runs\M2F_RAMANAM\20261221T044216Z-60cba02b | Final Status: PASS
+
+[verify:m2] >>> Stage "m2g_isolated_scenarios": pnpm verify:m2g:scenario -- --scenario T1,T2,T3,T4,T5,T6,T7,T8
+$ node scripts/verification/m2g/verify-m2g-scenario.mjs -- --scenario T1,T2,T3,T4,T5,T6,T7,T8
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t1_20261221t044301z_0ac6f4d0", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:35356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T1 (10.4s)
+
+
+  1) tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T1 
+
+    Error: Zero HTTP 5xx allowed
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "[T1-KitchenMain] HTTP 504 GET http://127.0.0.1:8080/api/v1/kitchen/stations/7009618d-cdf6-446b-b0b0-db7fb7b7a074/tasks",
+    + ]
+
+      50 |         report = await runner(pool);
+      51 |         expect(diagnostics.pageErrors, 'Zero uncaught page errors allowed').toEqual([]);
+    > 52 |         expect(diagnostics.http5xx, 'Zero HTTP 5xx allowed').toEqual([]);
+         |                                                              ^
+      53 |       } finally {
+      54 |         if (process.env.M2G_REPORT_DIR && report) {
+      55 |           writeFileSync(
+        at F:\DineFlow\tests\e2e\m2g\m2g-scenarios.spec.ts:52:62
+
+    Error Context: docs\evidence\verification-runs\M2G_RAMANAM\20261221T044301Z-0ac6f4d0\playwright-artifacts\m2g-m2g-scenarios-M2G-Rama-df705-ional-Scenarios-Scenario-T1\error-context.md
+
+  1 failed
+    tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T1 
+[verify:m2g:scenario] T1 FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-scenarios.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261221T044301Z-0ac6f4d0\playwright-artifacts"
+[verify:m2g:scenario] T1 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261221T044301Z-0ac6f4d0 | Final Status: FAIL
+[verify:m2g:scenario] FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-scenarios.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261221T044301Z-0ac6f4d0\playwright-artifacts"
+[ELIFECYCLE] Command failed with exit code 1.
+
+[verify:m2] Evidence: docs\evidence\verification-runs\M2\20261221T042529Z-8e58b14d | Final Status: FAIL
+[verify:m2] FAILED: Stage "m2g_isolated_scenarios" failed with exit code 1
+[ELIFECYCLE] Command failed with exit code 1.

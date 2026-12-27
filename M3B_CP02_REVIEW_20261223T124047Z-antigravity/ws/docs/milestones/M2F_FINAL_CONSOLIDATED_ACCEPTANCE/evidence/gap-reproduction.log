@@ -1,0 +1,51 @@
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+stdout | src/realtime/tests/realtime-auth-revocation.int.test.ts > RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integration) > blocks old-station delivery after database commit while station notification is delayed
+{"level":"info","requestId":"763d2ca7-6bd3-44db-8f19-cd3b3777c365","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":200}
+
+stdout | src/realtime/tests/realtime-auth-revocation.int.test.ts > RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integration) > blocks old-station delivery after database commit while station notification is delayed
+{"level":"info","requestId":"b6325aa5-e73c-4af2-8003-922a0b1da145","method":"PUT","path":"/api/v1/admin/users/869833de-78e2-4e78-b926-da3a15143e93/stations","statusCode":200,"durationMs":33}
+
+stdout | src/realtime/tests/realtime-auth-revocation.int.test.ts > RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integration) > blocks old-station delivery after database commit while station notification is delayed
+{"level":"info","requestId":"e5161df1-ecce-4d9d-905b-367625dae5d0","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":180}
+
+stdout | src/realtime/tests/realtime-auth-revocation.int.test.ts > RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integration) > blocks old-station delivery after database commit while station notification is delayed
+{"level":"info","requestId":"b922961e-f3de-4ac9-aa01-ea7cea5a15ac","method":"PUT","path":"/api/v1/admin/users/869833de-78e2-4e78-b926-da3a15143e93/stations","statusCode":200,"durationMs":77}
+
+ ❯ src/realtime/tests/realtime-auth-revocation.int.test.ts (8 tests | 1 failed) 27752ms
+   ❯ RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integration) (8)
+     × blocks old-station delivery after database commit while station notification is delayed 607ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  14:55:10
+   Duration  47.20s (tests 60%, import 35%, transform 4%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --no-file-parallelism src/realtime/tests/realtime-auth-revocation.int.test.ts
+(node:100460) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/realtime/tests/realtime-auth-revocation.int.test.ts > RT-01 Realtime Handshake & Revocation Coordination (PostgreSQL integration) > blocks old-station delivery after database commit while station notification is delayed
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/realtime/tests/realtime-auth-revocation.int.test.ts:1304:74
+    1302|     });
+    1303|     await waitFor(() => ownerSocket.invalidations.some((e) => e.resour…
+    1304|     expect(kitchen.invalidations.some((e) => e.resourceId === oldEvent…
+       |                                                                          ^
+    1305|
+    1306|     const pending = connectSocket(kitchenSession.cookie);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

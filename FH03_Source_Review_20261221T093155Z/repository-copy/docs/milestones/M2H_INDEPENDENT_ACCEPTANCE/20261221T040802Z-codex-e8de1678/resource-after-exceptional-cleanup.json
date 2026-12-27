@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "algorithmVersion": "m2h-dual-v1",
+  "capturedAt": "2026-12-21T04:25:16.840Z",
+  "docker": {
+    "containers": [
+      "dineflow-local-proxy|nginx:alpine|exited",
+      "dineflow-m1a-postgres|postgres:17-alpine|running",
+      "dineflow-postgres-dev|postgres:17-alpine|running",
+      "dineflow-postgres-test|postgres:17-alpine|running"
+    ],
+    "volumes": [
+      "2abe75737c62974434ccd4f3199fe0f616fcd92320d4fb5a403a388d39cab7ea",
+      "30ce5f680ed10929bae8ab0b64c29be893bfaa0e02cbaa832e49688dab3ca09b",
+      "42610820bc7d98a5980c90c3f33c644efb9f78f435d10e99e7bcc8387a730963",
+      "5742601cb67c8a377b1a68f19bc8d38d18db416ffb29080f3113bcd147496247",
+      "7b7d45fad9f4968371835704af07d653dde25eea783fb498cddfd15a997b9c21",
+      "7c08593476553ef27463adf62be8ec4ab753d59bac2d5789fb1904b12bbc7e69",
+      "dataobservability_ge-context",
+      "dataobservability_postgres-data",
+      "dataobservability_redis-data",
+      "datavision3_backend_storage",
+      "datavision3_postgres_data",
+      "dineflow-m1a-spike_dineflow_m1a_pgdata",
+      "dineflow-platform_dineflow_pgdata_dev",
+      "dineflow-platform_dineflow_pgdata_test",
+      "healthlens-ai_pgdata",
+      "heart_disease_predictor_healthlens_pgdata",
+      "internship_postgres_data"
+    ],
+    "networks": [
+      "bridge",
+      "dineflow-m1a-spike_default",
+      "dineflow-platform_default",
+      "dineflow-verify-net-20261213T132527Z-02ea452a",
+      "host",
+      "none"
+    ]
+  },
+  "ports": {
+    "80": "FREE",
+    "443": "FREE",
+    "3000": "FREE",
+    "5174": "FREE",
+    "5175": "FREE",
+    "5433": "LISTENING",
+    "5434": "LISTENING",
+    "5435": "LISTENING",
+    "8080": "FREE",
+    "8443": "FREE"
+  },
+  "clusters": {
+    "dineflow-postgres-dev": {
+      "databases": [
+        "dineflow_dev",
+        "dineflow_ramanam",
+        "postgres"
+      ]
+    },
+    "dineflow-postgres-test": {
+      "databases": [
+        "dineflow_test",
+        "dineflow_verify_int_20261216t070428z_1cee86a1",
+        "dineflow_verify_int_20261216t071002z_5ba5d7fb",
+        "dineflow_verify_int_20261216t071553z_9ef0b487",
+        "dineflow_verify_int_20261216t072147z_5e7b54d7",
+        "dineflow_verify_m2fr_20261215t203954z_16b91e4f",
+        "dineflow_verify_m2fr_20261215t212635z_2d23e475",
+        "dineflow_verify_ram_20261213t153346z_74068f49",
+        "dineflow_verify_ram_20261213t160546z_13bc1895",
+        "dineflow_verify_ui_20261214t151937z_017758e1",
+        "dineflow_verify_ui_20261214t152225z_060cefa5",
+        "postgres"
+      ]
+    },
+    "dineflow-m1a-postgres": {
+      "databases": [
+        "dineflow_m1a_spike",
+        "dineflow_verify_m1a_20261213t132527z_02ea452a",
+        "dineflow_verify_m1a_20261216t151000z_f05real1",
+        "postgres"
+      ]
+    }
+  },
+  "protectedDatabases": {
+    "dineflow-postgres-dev/dineflow_ramanam": {
+      "tables": {
+        "public._prisma_migrations": {
+          "methodV1Pre": "7|dccea3b5fb2da96904d7d580efe16657",
+          "methodV2Post": "7|70d181c7b2c386f3d44243f6ee9385ae"
+        },
+        "public.audit_logs": {
+          "methodV1Pre": "3|74bf23848cac092a41768d5d05724041",
+          "methodV2Post": "3|aac86af4b2d016dc580bd1bfc4a37bc6"
+        },
+        "public.bill_items": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.bills": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.dining_areas": {
+          "methodV1Pre": "2|853f3d11dd52c73537d22f4c2a35bd67",
+          "methodV2Post": "2|8482685eb2aa930b791505bf17ee8a84"
+        },
+        "public.dining_sessions": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.event_outbox": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.foundation_baselines": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.guest_bootstraps": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.guest_credentials": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.idempotency_records": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.kitchen_staff_assignments": {
+          "methodV1Pre": "4|b8e5fb8adb0b46ca74e7938021d0731d",
+          "methodV2Post": "4|e53ba5d91c2a8dea43e157e3bdc3b392"
+        },
+        "public.kitchen_stations": {
+          "methodV1Pre": "4|9343ef0d3a51ad98606bd040431144fa",
+          "methodV2Post": "4|d004ce0ef57f90bd600bd21d81960177"
+        },
+        "public.kitchen_tasks": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.menu_categories": {
+          "methodV1Pre": "16|bb1ad169a5720399c96024aa65308a96",
+          "methodV2Post": "16|e224cf024838325861ecba7390836ab5"
+        },
+        "public.menu_items": {
+          "methodV1Pre": "106|d87225b21bd43eb5cf49d332a23aa737",
+          "methodV2Post": "106|318f46b213b377393afd8e4ab061d277"
+        },
+        "public.menu_variants": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.modifier_groups": {
+          "methodV1Pre": "9|940201ab23ec8893a4c6b63e76e42bef",
+          "methodV2Post": "9|b80637774d8f3560fbdbd22c830bbd47"
+        },
+        "public.modifier_options": {
+          "methodV1Pre": "25|506fa172caf948836814d0e6c0b7e8f2",
+          "methodV2Post": "25|ad5f47473266bcd85b1dd0a7dbb78538"
+        },
+        "public.operational_events": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.order_item_modifiers": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.order_items": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.orders": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.permissions": {
+          "methodV1Pre": "9|3db48b13ecd56ec107488ebd7c8866f4",
+          "methodV2Post": "9|cc5df8b42c2393b98252c2233c790ce9"
+        },
+        "public.restaurant_tables": {
+          "methodV1Pre": "8|1e2a0990861040e48bf99daf49f053e6",
+          "methodV2Post": "8|fa661722077f64c2b68b1f0262d57fb5"
+        },
+        "public.restaurants": {
+          "methodV1Pre": "1|1524f9940c36b1611b4ce5a26887dc0d",
+          "methodV2Post": "1|b59f546e97e8d1216d88446d96439d63"
+        },
+        "public.role_permissions": {
+          "methodV1Pre": "21|7502eff19a02eb9fb7d51440157db548",
+          "methodV2Post": "21|7202d508317520c4b4ebde0d4f0b9b6a"
+        },
+        "public.roles": {
+          "methodV1Pre": "5|4a04f53fe4d6a271cebda6e4ed36f0f1",
+          "methodV2Post": "5|e19ee3c54123cfbfb7805aadf0e48b7d"
+        },
+        "public.service_requests": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.staff_sessions": {
+          "methodV1Pre": "3|2d97023e63ce7dfa4b8bb75a84019099",
+          "methodV2Post": "3|16a10452dd8059b4f14fe07a1266ecf1"
+        },
+        "public.user_roles": {
+          "methodV1Pre": "5|1383b739efd63119547143b0e1867dee",
+          "methodV2Post": "5|cb0ed61a36bb07b1bfbd05ddb187d872"
+        },
+        "public.users": {
+          "methodV1Pre": "5|6ef116c90ea1d40c337dd26781a1ae8b",
+          "methodV2Post": "5|a290e490acb8578fdc88a265cf80bd13"
+        },
+        "public.waiter_assignments": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        }
+      }
+    },
+    "dineflow-postgres-dev/dineflow_dev": {
+      "tables": {
+        "public._prisma_migrations": {
+          "methodV1Pre": "6|32429281570cabc975d7018ec7ae7a94",
+          "methodV2Post": "6|7af23f57f1fbf8606b57ff54db5c9462"
+        },
+        "public.audit_logs": {
+          "methodV1Pre": "183|c13eaad5f295b59e723b154e68b32986",
+          "methodV2Post": "183|28844b40d51f47382d5bcdf2ca80a94f"
+        },
+        "public.bills": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.dining_areas": {
+          "methodV1Pre": "2|cd266af71d95e7724e78f7eef4f56099",
+          "methodV2Post": "2|e069384832ac43650a8531a1b7dd8bfe"
+        },
+        "public.dining_sessions": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.event_outbox": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.foundation_baselines": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.guest_bootstraps": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.guest_credentials": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.idempotency_records": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.kitchen_staff_assignments": {
+          "methodV1Pre": "1|33fda6d537716d5cdff4ab72af4727a9",
+          "methodV2Post": "1|1aabbae550a9a0ed0ef58d742e9f9ba0"
+        },
+        "public.kitchen_stations": {
+          "methodV1Pre": "3|f1f734b5c344b3ebb4d910e18b80b89f",
+          "methodV2Post": "3|84b84a6621f6bc7dbbf7efdf2af22b69"
+        },
+        "public.menu_categories": {
+          "methodV1Pre": "4|ffcba32c2240d6b8024c727a99c99ca6",
+          "methodV2Post": "4|193fb93f41bf98baae50d944beafd8a5"
+        },
+        "public.menu_items": {
+          "methodV1Pre": "10|d65c96e9ef9849879ea092b765398f4a",
+          "methodV2Post": "10|4e1830349b57c9938647126b5d1cb8b7"
+        },
+        "public.menu_variants": {
+          "methodV1Pre": "4|31dc58ffdc75f3bd9366a6c726c838b6",
+          "methodV2Post": "4|214bd1a472e5a87f4a91633605c3902e"
+        },
+        "public.modifier_groups": {
+          "methodV1Pre": "4|cd303f58d0cadac65c0c397cab7b6017",
+          "methodV2Post": "4|507e8745c9566c7778fb099fa89d261f"
+        },
+        "public.modifier_options": {
+          "methodV1Pre": "10|b36fc117a355cab55d9830ccc13008e4",
+          "methodV2Post": "10|9c5e311d46aa128fd2f4ef380b1a173d"
+        },
+        "public.operational_events": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.permissions": {
+          "methodV1Pre": "9|955dc8d18eead94c5b8e8fb32f0705a2",
+          "methodV2Post": "9|b393c6868e9654198319729f74918d6d"
+        },
+        "public.restaurant_tables": {
+          "methodV1Pre": "8|4fabce3dd84dadc9aa037f08d8924ad2",
+          "methodV2Post": "8|8ac9acb2cee04ee5de7a52455e736880"
+        },
+        "public.restaurants": {
+          "methodV1Pre": "1|2d83a6f680d9658bc6a6f37ed62551ac",
+          "methodV2Post": "1|86f40b3fdf20f7fbceab9593c51bc5e5"
+        },
+        "public.role_permissions": {
+          "methodV1Pre": "21|bde4891373880b31f75d5d4be7d99f89",
+          "methodV2Post": "21|c59834f7af12ec315d5d9c9101b77ef6"
+        },
+        "public.roles": {
+          "methodV1Pre": "5|79de7d24e3e051f6f93397f7999d9c3a",
+          "methodV2Post": "5|5515c7242fa6cc9d11dfd156ecf8e087"
+        },
+        "public.staff_sessions": {
+          "methodV1Pre": "63|9ed3c550db76d7703ee5a34e7c7c67e4",
+          "methodV2Post": "63|954bce1d4bfb070aaf1a1d4f9d7a83f1"
+        },
+        "public.user_roles": {
+          "methodV1Pre": "5|0c2d0b10c4034a389f7382767875dd5c",
+          "methodV2Post": "5|d8aca7681c86ac1b44180e141798c7c5"
+        },
+        "public.users": {
+          "methodV1Pre": "5|cfc007101653093c1f88485057029526",
+          "methodV2Post": "5|3b78bf6de91c09c77fba350fbf530518"
+        },
+        "public.waiter_assignments": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        }
+      }
+    },
+    "dineflow-postgres-test/dineflow_test": {
+      "tables": {
+        "public._prisma_migrations": {
+          "methodV1Pre": "5|36c060ac3f2d5b2d53a88b6126e592ef",
+          "methodV2Post": "5|cc064f0f7588785e3732df6a0d9fb01c"
+        },
+        "public.audit_logs": {
+          "methodV1Pre": "1636|a62b0bfc0fbf0ade847003997e50ec6b",
+          "methodV2Post": "1636|63ad8c336e0b0ba851af886b90ed1890"
+        },
+        "public.bills": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.dining_areas": {
+          "methodV1Pre": "7|6042a215eb8460f5b54646989a80be38",
+          "methodV2Post": "7|7f4e3727219df6631e47854c6376c7a4"
+        },
+        "public.dining_sessions": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.event_outbox": {
+          "methodV1Pre": "1|c92c2a531d3a9ce2b09a8f73d652ea89",
+          "methodV2Post": "1|8de5e4be47ecc4e40d438ceb6324d972"
+        },
+        "public.foundation_baselines": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.guest_bootstraps": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.guest_credentials": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.idempotency_records": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        },
+        "public.kitchen_staff_assignments": {
+          "methodV1Pre": "5|37ea33561b280c8186cf574622a88ce6",
+          "methodV2Post": "5|278452af2b8f0605acbe994b2329507a"
+        },
+        "public.kitchen_stations": {
+          "methodV1Pre": "9|2738994185b44ec24028c7ae98797189",
+          "methodV2Post": "9|79ef65265aa7dfefea13893ee5142910"
+        },
+        "public.menu_categories": {
+          "methodV1Pre": "20|f8ea50221bd41cb292aedcf00fa63d96",
+          "methodV2Post": "20|820a93ccff22ef2a9e231ec37a08ba25"
+        },
+        "public.menu_items": {
+          "methodV1Pre": "127|380dbca30d56a9c73a6f829c9ebf9569",
+          "methodV2Post": "127|617db87b8b7abd672cfd2db91124c22a"
+        },
+        "public.menu_variants": {
+          "methodV1Pre": "4|e461391680f05f33f65b098d23c7171e",
+          "methodV2Post": "4|c508ea84a11c091c9ac271e86a12c2ef"
+        },
+        "public.modifier_groups": {
+          "methodV1Pre": "14|6f19e37d18d9153da9b07a2afd11bf7d",
+          "methodV2Post": "14|c6f5036ed789f9afbd348147b9bba6f6"
+        },
+        "public.modifier_options": {
+          "methodV1Pre": "38|8bc6faea4ac1b44715dea18fdc689c3e",
+          "methodV2Post": "38|e7d92171c5381a54ceb8fb380f609bff"
+        },
+        "public.operational_events": {
+          "methodV1Pre": "1|6fc022fa205c72ebd318f656d5ba761c",
+          "methodV2Post": "1|6bbfe042a99e023e9d604d865f92a04f"
+        },
+        "public.permissions": {
+          "methodV1Pre": "9|e4fbb5f2aa84f8a4e611d0aaa51424e4",
+          "methodV2Post": "9|650baefb51675f9c6a1b01b18f15fe59"
+        },
+        "public.restaurant_tables": {
+          "methodV1Pre": "18|1e86cf67202c631fe49658bb084a84b0",
+          "methodV2Post": "18|25f4e195ed306d62f39f4eb9de2e4090"
+        },
+        "public.restaurants": {
+          "methodV1Pre": "4|3cba7b9e11c4766dcdab8010b82f080e",
+          "methodV2Post": "4|7034ed1f4d8d072c2406d13dd6af7f1c"
+        },
+        "public.role_permissions": {
+          "methodV1Pre": "21|fe109c3b4e04e48c9a767691a8eb9a19",
+          "methodV2Post": "21|dd63726030a31010caaa3ada02089d1b"
+        },
+        "public.roles": {
+          "methodV1Pre": "5|a7bd3065aa2f2f4c2046d11e439a3c89",
+          "methodV2Post": "5|2dc8ead4aaa80272ee68925e480a50c1"
+        },
+        "public.staff_sessions": {
+          "methodV1Pre": "576|85bfeeb306f35ac488bc8d9c9f1cb262",
+          "methodV2Post": "576|fa8bbaf4d4c067752f2ab49ee9146d6b"
+        },
+        "public.user_roles": {
+          "methodV1Pre": "10|8b736e314a9ad9f384696a31e16c8e33",
+          "methodV2Post": "10|c85024820c06e6b3f03e4890206d47c1"
+        },
+        "public.users": {
+          "methodV1Pre": "10|93444db1c1138882576ec9c75396da77",
+          "methodV2Post": "10|a6df9a29f083670cf55652d1c3b8cdda"
+        },
+        "public.waiter_assignments": {
+          "methodV1Pre": "0|a2e4822a98337283e39f7b60acf85ec9",
+          "methodV2Post": "0|a2e4822a98337283e39f7b60acf85ec9"
+        }
+      }
+    },
+    "dineflow-m1a-postgres/dineflow_m1a_spike": {
+      "tables": {
+        "public._prisma_migrations": {
+          "methodV1Pre": "1|bb206e5658abed3e1495cabb3234f81c",
+          "methodV2Post": "1|d043789a907094249d9b6ca129d85ef2"
+        },
+        "public.test_records": {
+          "methodV1Pre": "4|876126d81d8a72fdecaf6296ee22685a",
+          "methodV2Post": "4|2f0883228edca91f5e14d32c3eab7ebd"
+        }
+      }
+    }
+  },
+  "tags": {
+    "m1-foundation-verified": {
+      "type": "tag",
+      "object": "fc3d8ec935be64ece8761cc64e2f9cdc8a4fabfd",
+      "commit": "6fea9d5e71eb1c3b348e765544a32836a7f35d9e",
+      "expectedCommit": "6fea9d5e71eb1c3b348e765544a32836a7f35d9e"
+    },
+    "m2b-verified": {
+      "type": "tag",
+      "object": "4c9beb5cbf423d732b9a6f96f1c891fc90574e2c",
+      "commit": "4814721a135a618fd0ff2e1e2066804fd9c5f3fc",
+      "expectedCommit": "4814721a135a618fd0ff2e1e2066804fd9c5f3fc"
+    },
+    "m2c-verified": {
+      "type": "tag",
+      "object": "d3c10fda2dfca34792c5943b0791afa5257b67d7",
+      "commit": "b5f3fd73618dd7c5d27e1aee6d29f6cd6d02597c",
+      "expectedCommit": "b5f3fd73618dd7c5d27e1aee6d29f6cd6d02597c"
+    },
+    "m2d-verified": {
+      "type": "tag",
+      "object": "258a4bc5ee040c8563b47a33397cd0a6448c7dfe",
+      "commit": "ca21679b778e5d7c023dc20e9fc489c93efd31b9",
+      "expectedCommit": "ca21679b778e5d7c023dc20e9fc489c93efd31b9"
+    },
+    "r03-verified": {
+      "type": "tag",
+      "object": "fd142c8e89901c9c9c7176a872c463094b043ad0",
+      "commit": "df56bec5a9f49ccd086b772e6ed2e4e7fff35577",
+      "expectedCommit": "df56bec5a9f49ccd086b772e6ed2e4e7fff35577"
+    },
+    "m2e-verified": {
+      "type": "tag",
+      "object": "e936ca65b629fc736c5519a75da27e45c9bd8c38",
+      "commit": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb",
+      "expectedCommit": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb"
+    },
+    "m2f-verified": {
+      "type": "tag",
+      "object": "80fb0bbc415fcbbd8fcc9614acc2fa53476b97b7",
+      "commit": "90210fbeebe683865931c1b26960edf82fb1b00c",
+      "expectedCommit": "90210fbeebe683865931c1b26960edf82fb1b00c"
+    },
+    "m2g-verified": {
+      "type": "tag",
+      "object": "c54a7c52523b697f254ee0857cc6edc5626b8a10",
+      "commit": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "expectedCommit": "6a4a8da890d3a818154bc6830bd54cfe97249bd4"
+    }
+  },
+  "historicalFiles": {
+    "checked": 120,
+    "mismatches": []
+  }
+}

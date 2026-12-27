@@ -1,0 +1,36 @@
+{
+ "workspace": "dw",
+ "database": "dineflow_verify_int_20261224t134009z_82532cf4",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 8,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/guest-notes.int.test.ts",
+   "startedAt": "2026-12-24T13:40:12.880Z",
+   "seconds": 9,
+   "exit": 1,
+   "passed": 8,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3D CP10 notes and orderable dishes (PostgreSQL integration) M3-GST-05: guests read the notes of the orders sent from the table, never what staff wrote for the kitchen; other visits and stale phones read nothing",
+     "message": "AssertionError: expected [ [ 'POS', …(1) ], …(1) ] to deeply equal [ [ 'POS', null ], …(1) ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

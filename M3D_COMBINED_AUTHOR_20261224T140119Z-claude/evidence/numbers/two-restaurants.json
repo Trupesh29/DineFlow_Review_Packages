@@ -1,0 +1,121 @@
+[
+ {
+  "check": "the new restaurant orders at once, without any setting up",
+  "ok": true,
+  "seen": {
+   "status": 201,
+   "body": {
+    "id": "4b5ab961-0678-416c-9b70-6e3522a2e07d",
+    "restaurantId": "20000000-0000-4000-8000-000000000002",
+    "sessionId": "19952a62-cf18-40fa-8ead-caba230368a5",
+    "tableId": "20000000-0000-4000-8000-000000000005",
+    "tableNumber": "T1",
+    "areaName": "Main Hall",
+    "displayNumber": "ORD-000001",
+    "source": "POS",
+    "decisionStatus": "ACCEPTED",
+    "submittedByGuestId": null,
+    "submittedByStaffId": "20000000-0000-4000-8000-000000000003",
+    "submittedByName": "Rahul Verma",
+    "correlationRef": null,
+    "guestCredentialStatus": null,
+    "guestIsReplacement": false,
+    "decidedByUserId": "20000000-0000-4000-8000-000000000003",
+    "decidedAt": "2026-12-24T14:07:02.471Z",
+    "decisionReason": null,
+    "submittedAt": "2026-12-24T14:07:02.471Z",
+    "expiresAt": null,
+    "version": 1,
+    "quotedSubtotalMinor": "16000",
+    "acceptedSubtotalMinor": "16000",
+    "items": [
+     {
+      "id": "38553c2d-45d7-454b-b9ad-a643025da600",
+      "menuItemId": "20000000-0000-4000-8000-000000000008",
+      "stationId": "20000000-0000-4000-8000-000000000006",
+      "stationName": "Dosa",
+      "nameSnapshot": "Rasam",
+      "variantId": null,
+      "variantNameSnapshot": null,
+      "quantity": 1,
+      "quotedUnitPriceMinor": "16000",
+      "acceptedUnitPriceMinor": "16000",
+      "acceptedLineAmountMinor": "16000",
+      "pricingVersionSnapshot": 1,
+      "instructions": null,
+      "modifiers": [],
+      "kitchenTaskStatus": "QUEUED",
+      "kitchenTaskServedAt": null,
+      "kitchenTaskVersion": 1
+     }
+    ]
+   }
+  }
+ },
+ {
+  "check": "20 at once from both: all placed, all different",
+  "ok": true,
+  "seen": [
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201
+  ]
+ },
+ {
+  "check": "every order belongs to the restaurant that placed it",
+  "ok": true,
+  "seen": null
+ },
+ {
+  "check": "neither reads the other's orders, orders on its visit, or sells its dish",
+  "ok": true,
+  "seen": [
+   [
+    404,
+    "ORDER_NOT_FOUND"
+   ],
+   [
+    404,
+    "ORDER_NOT_FOUND"
+   ],
+   [
+    404,
+    "SESSION_NOT_FOUND"
+   ],
+   [
+    404,
+    "MENU_ITEM_NOT_FOUND"
+   ]
+  ]
+ },
+ {
+  "check": "each list holds only its own",
+  "ok": true,
+  "seen": [
+   10,
+   11
+  ]
+ },
+ {
+  "check": "uniqueness is still per restaurant",
+  "ok": true,
+  "seen": null
+ }
+]

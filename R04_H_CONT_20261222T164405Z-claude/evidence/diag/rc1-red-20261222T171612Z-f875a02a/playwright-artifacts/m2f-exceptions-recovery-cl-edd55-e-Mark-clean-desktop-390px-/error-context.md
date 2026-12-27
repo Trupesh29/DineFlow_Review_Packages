@@ -1,0 +1,174 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: m2f-exceptions-recovery-closure.spec.ts >> M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover >> Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px)
+- Location: .verification-cache\r04hc-repro\red\m2f-exceptions-recovery-closure.spec.ts:118:3
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]: D
+        - generic [ref=e8]: DineFlow
+      - paragraph [ref=e9]: Waiter workspace
+      - navigation "Waiter workspace navigation" [ref=e10]:
+        - button "Live floor" [ref=e11]
+        - button "Orders M2C" [ref=e13]:
+          - generic [ref=e14]: Orders
+          - generic [ref=e15]: M2C
+        - button "POS M2C" [ref=e16]:
+          - generic [ref=e17]: POS
+          - generic [ref=e18]: M2C
+        - button "Serving M2D" [ref=e19]:
+          - generic [ref=e20]: Serving
+          - generic [ref=e21]: M2D
+        - button "Requests M2D" [ref=e22]:
+          - generic [ref=e23]: Requests
+          - generic [ref=e24]: M2D
+    - generic [ref=e25]:
+      - paragraph [ref=e26]: Ramanam
+      - paragraph [ref=e27]: Authentic South Indian
+      - paragraph [ref=e28]: Rahul Verma · WAITER
+  - generic [ref=e29]:
+    - banner [ref=e30]:
+      - generic [ref=e31]:
+        - paragraph [ref=e32]: Ramanam · Waiter workspace
+        - heading "Service workspace" [level=1] [ref=e33]
+      - generic [ref=e34]:
+        - generic [ref=e35]: Rahul Verma
+        - button "Sign out" [ref=e36]
+    - main [ref=e40]:
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: Live restaurant floor and dining-session activation.
+            - generic [ref=e45]: Authorized
+          - status [ref=e47]:
+            - generic [ref=e51]: Authenticated waiter workspace · Actor verified by server
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: Available
+              - paragraph [ref=e56]: "7"
+            - generic [ref=e57]:
+              - paragraph [ref=e58]: Occupied
+              - paragraph [ref=e59]: "1"
+            - generic [ref=e60]:
+              - paragraph [ref=e61]: Cleaning
+              - paragraph [ref=e62]: "0"
+            - generic [ref=e63]:
+              - paragraph [ref=e64]: Disabled
+              - paragraph [ref=e65]: "0"
+          - generic [ref=e66]:
+            - generic [ref=e67]:
+              - generic [ref=e68]:
+                - generic [ref=e69]:
+                  - heading "Live floor" [level=2] [ref=e70]
+                  - paragraph [ref=e71]: Restaurant tables and active visits
+                - button "Refresh" [ref=e72]
+              - generic [ref=e73]:
+                - generic [ref=e74]:
+                  - heading "Main Hall" [level=3] [ref=e75]
+                  - generic [ref=e76]:
+                    - button "T1 OCCUPIED 2 guests" [active] [ref=e77]:
+                      - generic [ref=e78]:
+                        - generic [ref=e79]: T1
+                        - generic [ref=e80]: OCCUPIED
+                      - paragraph [ref=e81]: 2 guests
+                    - button "T2 AVAILABLE 4 seats" [ref=e82]:
+                      - generic [ref=e83]:
+                        - generic [ref=e84]: T2
+                        - generic [ref=e85]: AVAILABLE
+                      - paragraph [ref=e86]: 4 seats
+                    - button "T3 AVAILABLE 4 seats" [ref=e87]:
+                      - generic [ref=e88]:
+                        - generic [ref=e89]: T3
+                        - generic [ref=e90]: AVAILABLE
+                      - paragraph [ref=e91]: 4 seats
+                    - button "T4 AVAILABLE 4 seats" [ref=e92]:
+                      - generic [ref=e93]:
+                        - generic [ref=e94]: T4
+                        - generic [ref=e95]: AVAILABLE
+                      - paragraph [ref=e96]: 4 seats
+                    - button "T5 AVAILABLE 6 seats" [ref=e97]:
+                      - generic [ref=e98]:
+                        - generic [ref=e99]: T5
+                        - generic [ref=e100]: AVAILABLE
+                      - paragraph [ref=e101]: 6 seats
+                - generic [ref=e102]:
+                  - heading "Courtyard" [level=3] [ref=e103]
+                  - generic [ref=e104]:
+                    - button "T6 AVAILABLE 4 seats" [ref=e105]:
+                      - generic [ref=e106]:
+                        - generic [ref=e107]: T6
+                        - generic [ref=e108]: AVAILABLE
+                      - paragraph [ref=e109]: 4 seats
+                    - button "T7 AVAILABLE 4 seats" [ref=e110]:
+                      - generic [ref=e111]:
+                        - generic [ref=e112]: T7
+                        - generic [ref=e113]: AVAILABLE
+                      - paragraph [ref=e114]: 4 seats
+                    - button "T8 AVAILABLE 2 seats" [ref=e115]:
+                      - generic [ref=e116]:
+                        - generic [ref=e117]: T8
+                        - generic [ref=e118]: AVAILABLE
+                      - paragraph [ref=e119]: 2 seats
+            - generic [ref=e120]:
+              - heading "Table T1" [level=3] [ref=e121]
+              - generic [ref=e122]:
+                - paragraph [ref=e123]: Main Hall · Active visit · 2 guests
+                - generic [ref=e124]:
+                  - generic [ref=e125]:
+                    - generic [ref=e126]: Session status
+                    - generic [ref=e127]: OPEN
+                  - generic [ref=e128]:
+                    - generic [ref=e129]: Primary waiter
+                    - generic [ref=e130]: Rahul Verma
+                  - generic [ref=e131]:
+                    - generic [ref=e132]: Guest access
+                    - generic [ref=e133]: Not yet verified
+                - generic [ref=e134]:
+                  - generic [ref=e135]:
+                    - generic [ref=e136]:
+                      - generic [ref=e137]: Accepted orders
+                      - generic [ref=e138]: "1"
+                    - generic [ref=e139]:
+                      - generic [ref=e140]: Pending QR orders
+                      - generic [ref=e141]: "0"
+                    - generic [ref=e142]:
+                      - generic [ref=e143]: Accepted total before cancellations
+                      - generic [ref=e144]: ₹420.00
+                  - generic [ref=e145]:
+                    - paragraph [ref=e146]: Accepted lines
+                    - generic [ref=e148]:
+                      - generic [ref=e149]:
+                        - paragraph [ref=e150]: 2 × Masala Dosa
+                        - paragraph [ref=e151]: ORD-171625-939 · QUEUED · ₹340.00
+                      - button "Cancel item" [ref=e152]
+                    - generic [ref=e154]:
+                      - generic [ref=e155]:
+                        - paragraph [ref=e156]: 1 × South Indian Filter Coffee
+                        - paragraph [ref=e157]: ORD-171625-939 · QUEUED · ₹80.00
+                      - button "Cancel item" [ref=e158]
+                  - button "New POS order" [ref=e160]
+                  - generic [ref=e161]:
+                    - paragraph [ref=e162]: Session closure & turnover
+                    - generic [ref=e163] [cursor=pointer]:
+                      - checkbox "Confirm guests have departed the table" [ref=e164]
+                      - generic [ref=e165]: Confirm guests have departed the table
+                    - button "Close session & move to CLEANING" [disabled] [ref=e166]
+```

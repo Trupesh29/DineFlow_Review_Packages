@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens (2.5s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens 
+
+    Error: the order goes to the table it was built for
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "f1e0997d-61b1-4881-ad1d-edfa214ca952",
+    +   "da2d5ccc-aa08-48ff-a31a-8196607d7f8d",
+      ]
+
+      165 |   await page.screenshot({ path: path.join(REPORT, 'path2.png'), fullPage: true });
+      166 |   record('path2', { intendedVisit: t5, otherVisit: t2, ...run });
+    > 167 |   expect(run.requests, 'the order goes to the table it was built for').toEqual([t5]);
+          |                                                                        ^
+      168 |   expect(run.after.visits[t2], 'the other table is untouched').toEqual(run.before.visits[t2]);
+      169 |   // Two Rasam at 16000 paise, 2.5% CGST and 2.5% SGST: 32000 + 800 + 800.
+      170 |   expect(run.after.visits[t5]).toMatchObject({ orders: 1, lines: 1, quantity: 2, tasks: 1, billLines: 1, billTotalMinor: '33600' });
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:167:72
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_REVIEW_20261223T114622Z-antigravity\evidence\e2e-original\path2\artifacts\m3b-pos-draft-visit--path2-3191e-en-and-an-earlier-one-opens\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens 

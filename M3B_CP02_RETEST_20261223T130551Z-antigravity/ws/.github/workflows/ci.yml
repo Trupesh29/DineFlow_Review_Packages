@@ -1,0 +1,54 @@
+name: DineFlow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: dineflow-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: dineflow_test
+          POSTGRES_USER: dineflow_test
+          POSTGRES_PASSWORD: dineflow_local_test
+        ports:
+          - 5435:5432
+        options: >-
+          --health-cmd="pg_isready -U dineflow_test -d dineflow_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgresql://dineflow_test:dineflow_local_test@127.0.0.1:5435/dineflow_test?schema=public
+      TEST_DATABASE_URL: postgresql://dineflow_test:dineflow_local_test@127.0.0.1:5435/dineflow_test?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.29.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @dineflow/contracts build
+      - run: pnpm --filter @dineflow/api-client build
+      - run: pnpm --filter @dineflow/ui build
+      - run: pnpm --filter @dineflow/api prisma:generate
+      - run: pnpm --filter @dineflow/api prisma:migrate:deploy
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:int

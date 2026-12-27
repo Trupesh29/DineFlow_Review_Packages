@@ -1,0 +1,53 @@
+{
+ "base": "6f15076bfbf62ee243dd88793ddfbe07f1de7569",
+ "branch": "Trupesh2",
+ "staged": 0,
+ "committed": false,
+ "files": [
+  {
+   "path": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+   "kind": "application",
+   "change": "modified",
+   "added": 86,
+   "removed": 23,
+   "before": "8f6b5d412dbbc9788fac226b72cd2458ed1049be3674e6998d4be5b98ecef3f0",
+   "after": "3720e010b0a5b2c08ce740d3f59f2cbb0751048e54bdaec386b06bb556066ccd",
+   "note": "before is the committed blob; the working file uses CRLF line endings"
+  },
+  {
+   "path": "apps/operations/src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx",
+   "kind": "test",
+   "change": "added",
+   "after": "16f97ec7ae0277f06730b4a37cf07fb859c670175cd803f31b15bce8419be76f"
+  },
+  {
+   "path": "tests/e2e/m3b/pos-draft-visit.spec.ts",
+   "kind": "test",
+   "change": "added",
+   "after": "a494f6ea71d4581e4531575c11fd7768e855916d6cfab6c9189965055cf89e26"
+  }
+ ],
+ "candidateDiff": {
+  "file": "evidence/candidate.diff",
+  "sha256": "ed6871f4c993d911ac12429b997bd2a050833c4500ab2f9f83e8c5b1addb4942",
+  "command": "git -C F:/DineFlow diff HEAD | sha256sum (Git Bash)"
+ },
+ "summary": [
+  "The first dish pins the order to its visit id",
+  "No fallback to another table while dishes, an open options window or an unanswered order belong to the pinned visit",
+  "Confirm and quotes are off when that visit is not OPEN; a warning and an explicit discard are shown",
+  "The confirmed visit and dishes are passed to the send, which checks both again before any request",
+  "Late answers change the order on screen only if it belongs to the same visit",
+  "A refused send also refreshes the floor"
+ ],
+ "notChanged": [
+  "API",
+  "contracts",
+  "schema and migrations",
+  "seed",
+  "permissions",
+  "dependencies",
+  "other screens",
+  "existing tests"
+ ]
+}

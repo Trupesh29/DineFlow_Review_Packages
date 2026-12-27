@@ -1,0 +1,1016 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: m3b\guest-claim.spec.ts >> @claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order
+- Location: tests\e2e\m3b\guest-claim.spec.ts:99:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- main [ref=f2e3]:
+  - generic [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - paragraph [ref=f2e6]: WELCOME TO
+      - heading "Ramanam" [level=1] [ref=f2e7]
+      - paragraph [ref=f2e8]: Authentic South Indian
+      - paragraph [ref=f2e9]: Table T5 · Main Hall
+    - status [ref=f2e11]:
+      - generic [ref=f2e15]: Verified table access active. Browse, order, and track your dishes below.
+    - generic [ref=f2e16]:
+      - button "Menu" [ref=f2e17]
+      - button "Orders (1)" [ref=f2e18]
+      - button "Service" [ref=f2e19]
+      - button "Bill" [ref=f2e20]
+    - generic [ref=f2e22]:
+      - generic [ref=f2e23]:
+        - searchbox "Search menu" [ref=f2e24]
+        - navigation "Mobile menu categories" [ref=f2e25]:
+          - button "All" [ref=f2e26]
+          - button "Soups" [ref=f2e27]
+          - button "Starters" [ref=f2e28]
+          - button "Traditional Idli" [ref=f2e29]
+          - button "Rice Cakes" [ref=f2e30]
+          - button "Dosa" [ref=f2e31]
+          - button "Rava Dosa" [ref=f2e32]
+          - button "Ayyoo Dosa" [ref=f2e33]
+          - button "Vada" [ref=f2e34]
+          - button "Uthappa" [ref=f2e35]
+          - button "Sadam (Rice)" [ref=f2e36]
+          - button "Parotta" [ref=f2e37]
+          - button "Papadam" [ref=f2e38]
+          - button "Anna Thoda Extraa" [ref=f2e39]
+          - button "Dessertam" [ref=f2e40]
+          - button "Authentic Beverages" [ref=f2e41]
+          - button "Ayyoo Beverages" [ref=f2e42]
+      - region "Explore our menu" [ref=f2e43]:
+        - heading "Explore our menu" [level=2] [ref=f2e44]
+        - generic [ref=f2e45]:
+          - generic [ref=f2e46]:
+            - heading "Soups" [level=3] [ref=f2e47]
+            - generic [ref=f2e48]: 2 items
+          - generic [ref=f2e49]:
+            - generic [ref=f2e51]:
+              - generic [ref=f2e52]:
+                - heading "Rasam" [level=3] [ref=f2e54]
+                - paragraph [ref=f2e55]: Soups · Veg, Chef Special, Jain
+                - paragraph [ref=f2e56]: The Spicy South Indian Soup
+              - generic [ref=f2e57]:
+                - generic [ref=f2e58]: ₹160
+                - button "Customize and add Rasam" [ref=f2e59]: + Add
+            - generic [ref=f2e61]:
+              - generic [ref=f2e62]:
+                - heading "Tomato Soup" [level=3] [ref=f2e64]
+                - paragraph [ref=f2e65]: Soups · Veg, Jain
+                - paragraph [ref=f2e66]: Soup Made From Ripe Red Tomatoes
+              - generic [ref=f2e67]:
+                - generic [ref=f2e68]: ₹160
+                - button "Customize and add Tomato Soup" [ref=f2e69]: + Add
+        - generic [ref=f2e70]:
+          - generic [ref=f2e71]:
+            - heading "Starters" [level=3] [ref=f2e72]
+            - generic [ref=f2e73]: 8 items
+          - generic [ref=f2e74]:
+            - generic [ref=f2e76]:
+              - img "Vegetable Upma" [ref=f2e77]
+              - generic [ref=f2e78]:
+                - heading "Vegetable Upma" [level=3] [ref=f2e80]
+                - paragraph [ref=f2e81]: Starters · Veg, Jain
+                - paragraph [ref=f2e82]: Made From Suji & Grated Fresh Vegetables
+              - generic [ref=f2e83]:
+                - generic [ref=f2e84]: ₹130
+                - button "Customize and add Vegetable Upma" [ref=f2e85]: + Add
+            - generic [ref=f2e87]:
+              - generic [ref=f2e88]:
+                - heading "Fried Idli" [level=3] [ref=f2e90]
+                - paragraph [ref=f2e91]: Starters · Veg, Jain
+                - paragraph [ref=f2e92]: Crispy Fried Pieces of Idli
+              - generic [ref=f2e93]:
+                - generic [ref=f2e94]: ₹140
+                - button "Customize and add Fried Idli" [ref=f2e95]: + Add
+            - generic [ref=f2e97]:
+              - generic [ref=f2e98]:
+                - heading "French Fries" [level=3] [ref=f2e100]
+                - paragraph [ref=f2e101]: Starters · Veg
+                - paragraph [ref=f2e102]: French Fries With Masala / Plain
+                - paragraph [ref=f2e103]: "Seasoning: Masala / Plain"
+              - generic [ref=f2e104]:
+                - generic [ref=f2e105]: ₹140
+                - button "Customize and add French Fries" [ref=f2e106]: + Add
+            - generic [ref=f2e108]:
+              - generic [ref=f2e109]:
+                - heading "Masala Boondi" [level=3] [ref=f2e111]
+                - paragraph [ref=f2e112]: Starters · Veg, Chef Special, Jain
+                - paragraph [ref=f2e113]: Fried Lentil Balls With Onion, Tomatoes & Special Masala
+              - generic [ref=f2e114]:
+                - generic [ref=f2e115]: ₹160
+                - button "Customize and add Masala Boondi" [ref=f2e116]: + Add
+            - generic [ref=f2e118]:
+              - img "Onion Thool Pakoras" [ref=f2e119]
+              - generic [ref=f2e120]:
+                - heading "Onion Thool Pakoras" [level=3] [ref=f2e122]
+                - paragraph [ref=f2e123]: Starters · Veg
+                - paragraph [ref=f2e124]: Deep Fried Onion Pakoras Served Steaming Hot
+              - generic [ref=f2e125]:
+                - generic [ref=f2e126]: ₹160
+                - button "Customize and add Onion Thool Pakoras" [ref=f2e127]: + Add
+            - generic [ref=f2e129]:
+              - generic [ref=f2e130]:
+                - heading "Vegetable Appe" [level=3] [ref=f2e132]
+                - paragraph [ref=f2e133]: Starters · Veg
+                - paragraph [ref=f2e134]: Crispy, soft-centered veggie bites made from fermented batter, served with chutney.
+              - generic [ref=f2e135]:
+                - generic [ref=f2e136]: ₹160
+                - button "Customize and add Vegetable Appe" [ref=f2e137]: + Add
+            - generic [ref=f2e139]:
+              - img "Thayir Boondi" [ref=f2e140]
+              - generic [ref=f2e141]:
+                - heading "Thayir Boondi" [level=3] [ref=f2e143]
+                - paragraph [ref=f2e144]: Starters · Veg, Jain
+                - paragraph [ref=f2e145]: Boondi Mixed with Sweet Curd
+              - generic [ref=f2e146]:
+                - generic [ref=f2e147]: ₹160
+                - button "Customize and add Thayir Boondi" [ref=f2e148]: + Add
+            - generic [ref=f2e150]:
+              - generic [ref=f2e151]:
+                - heading "Crispy Cheese Idli" [level=3] [ref=f2e153]
+                - paragraph [ref=f2e154]: Starters · Veg, Jain
+                - paragraph [ref=f2e155]: Fried Little Idlis Topped With Cheese
+              - generic [ref=f2e156]:
+                - generic [ref=f2e157]: ₹180
+                - button "Customize and add Crispy Cheese Idli" [ref=f2e158]: + Add
+        - generic [ref=f2e159]:
+          - generic [ref=f2e160]:
+            - heading "Traditional Idli" [level=3] [ref=f2e161]
+            - generic [ref=f2e162]: 5 items
+          - generic [ref=f2e163]:
+            - generic [ref=f2e165]:
+              - img "Little Idli" [ref=f2e166]
+              - generic [ref=f2e167]:
+                - heading "Little Idli" [level=3] [ref=f2e169]
+                - paragraph [ref=f2e170]: Traditional Idli · Veg, Jain
+                - paragraph [ref=f2e171]: Miniature Idlis Served With Chutney and Sambhar
+              - generic [ref=f2e172]:
+                - generic [ref=f2e173]: ₹110
+                - button "Customize and add Little Idli" [ref=f2e174]: + Add
+            - generic [ref=f2e176]:
+              - generic [ref=f2e177]:
+                - heading "Butter Idli" [level=3] [ref=f2e179]
+                - paragraph [ref=f2e180]: Traditional Idli · Veg, Jain
+                - paragraph [ref=f2e181]: Idli Loaded With Butter
+              - generic [ref=f2e182]:
+                - generic [ref=f2e183]: ₹135
+                - button "Customize and add Butter Idli" [ref=f2e184]: + Add
+            - generic [ref=f2e186]:
+              - generic [ref=f2e187]:
+                - heading "Rasam Idli" [level=3] [ref=f2e189]
+                - paragraph [ref=f2e190]: Traditional Idli · Veg, Jain
+                - paragraph [ref=f2e191]: Idli Dipped In Spicy Rasam
+              - generic [ref=f2e192]:
+                - generic [ref=f2e193]: ₹170
+                - button "Customize and add Rasam Idli" [ref=f2e194]: + Add
+            - generic [ref=f2e196]:
+              - generic [ref=f2e197]:
+                - heading "Idli Vada" [level=3] [ref=f2e199]
+                - paragraph [ref=f2e200]: Traditional Idli · Veg, Jain, Combination
+                - paragraph [ref=f2e201]: Combination of Idli & Medu Vada
+              - generic [ref=f2e202]:
+                - generic [ref=f2e203]: ₹170
+                - button "Customize and add Idli Vada" [ref=f2e204]: + Add
+            - generic [ref=f2e206]:
+              - img "Thatte Idli" [ref=f2e207]
+              - generic [ref=f2e208]:
+                - heading "Thatte Idli" [level=3] [ref=f2e210]
+                - paragraph [ref=f2e211]: Traditional Idli · Veg, Chef Special, Jain
+                - paragraph [ref=f2e212]: Jumbo Idli Served With Desi Ghee And Milagai Podi
+              - generic [ref=f2e213]:
+                - generic [ref=f2e214]: ₹210
+                - button "Customize and add Thatte Idli" [ref=f2e215]: + Add
+        - generic [ref=f2e216]:
+          - generic [ref=f2e217]:
+            - heading "Rice Cakes" [level=3] [ref=f2e218]
+            - generic [ref=f2e219]: 6 items
+          - generic [ref=f2e220]:
+            - generic [ref=f2e222]:
+              - generic [ref=f2e223]:
+                - heading "Milagai Podi Idli" [level=3] [ref=f2e225]
+                - paragraph [ref=f2e226]: Rice Cakes · Veg
+                - paragraph [ref=f2e227]: Little Idli Tossed With Milagai Podi And Butter
+              - generic [ref=f2e228]:
+                - generic [ref=f2e229]: ₹190
+                - button "Customize and add Milagai Podi Idli" [ref=f2e230]: + Add
+            - generic [ref=f2e232]:
+              - generic [ref=f2e233]:
+                - heading "Achari Idli" [level=3] [ref=f2e235]
+                - paragraph [ref=f2e236]: Rice Cakes · Veg
+                - paragraph [ref=f2e237]: The Pickle Flavoured Little Idlis
+              - generic [ref=f2e238]:
+                - generic [ref=f2e239]: ₹190
+                - button "Customize and add Achari Idli" [ref=f2e240]: + Add
+            - generic [ref=f2e242]:
+              - generic [ref=f2e243]:
+                - heading "Chettinad Idli" [level=3] [ref=f2e245]
+                - paragraph [ref=f2e246]: Rice Cakes · Veg
+                - paragraph [ref=f2e247]: Spicy Little Idli Tossed In Chettinad Gravy
+              - generic [ref=f2e248]:
+                - generic [ref=f2e249]: ₹190
+                - button "Customize and add Chettinad Idli" [ref=f2e250]: + Add
+            - generic [ref=f2e252]:
+              - generic [ref=f2e253]:
+                - heading "Nilgiri Idli" [level=3] [ref=f2e255]
+                - paragraph [ref=f2e256]: Rice Cakes · Veg, Jain
+                - paragraph [ref=f2e257]: Pudina (Mint) Flavoured Little Idlis
+              - generic [ref=f2e258]:
+                - generic [ref=f2e259]: ₹190
+                - button "Customize and add Nilgiri Idli" [ref=f2e260]: + Add
+            - generic [ref=f2e262]:
+              - generic [ref=f2e263]:
+                - heading "Vaghar Idli" [level=3] [ref=f2e265]
+                - paragraph [ref=f2e266]: Rice Cakes · Veg, Jain
+                - paragraph [ref=f2e267]: Little Idli Tossed In Special Masala
+              - generic [ref=f2e268]:
+                - generic [ref=f2e269]: ₹190
+                - button "Customize and add Vaghar Idli" [ref=f2e270]: + Add
+            - generic [ref=f2e272]:
+              - img "Masala Vegetable Idli" [ref=f2e273]
+              - generic [ref=f2e274]:
+                - heading "Masala Vegetable Idli" [level=3] [ref=f2e276]
+                - paragraph [ref=f2e277]: Rice Cakes · Veg, Chef Special, Spicy
+                - paragraph [ref=f2e278]: Spiced Little Idli Tossed with Sauteed Vegetable
+              - generic [ref=f2e279]:
+                - generic [ref=f2e280]: ₹190
+                - button "Customize and add Masala Vegetable Idli" [ref=f2e281]: + Add
+        - generic [ref=f2e282]:
+          - generic [ref=f2e283]:
+            - heading "Dosa" [level=3] [ref=f2e284]
+            - generic [ref=f2e285]: 18 items
+          - generic [ref=f2e286]:
+            - generic [ref=f2e288]:
+              - img "Plain Dosa" [ref=f2e289]
+              - generic [ref=f2e290]:
+                - heading "Plain Dosa" [level=3] [ref=f2e292]
+                - paragraph [ref=f2e293]: Dosa · Veg, Jain
+                - paragraph [ref=f2e294]: Crispy Classic Plain Dosa
+              - generic [ref=f2e295]:
+                - generic [ref=f2e296]: ₹130
+                - button "Customize and add Plain Dosa" [ref=f2e297]: + Add
+            - generic [ref=f2e299]:
+              - generic [ref=f2e300]:
+                - heading "Onion Plain Dosa" [level=3] [ref=f2e302]
+                - paragraph [ref=f2e303]: Dosa · Veg
+                - paragraph [ref=f2e304]: Dosa With Chopped Onion
+              - generic [ref=f2e305]:
+                - generic [ref=f2e306]: ₹150
+                - button "Customize and add Onion Plain Dosa" [ref=f2e307]: + Add
+            - generic [ref=f2e309]:
+              - img "Mysore Dosa" [ref=f2e310]
+              - generic [ref=f2e311]:
+                - heading "Mysore Dosa" [level=3] [ref=f2e313]
+                - paragraph [ref=f2e314]: Dosa · Veg
+                - paragraph [ref=f2e315]: A Mouthwatering Dosa With Mysore Chutney
+              - generic [ref=f2e316]:
+                - generic [ref=f2e317]: ₹150
+                - button "Customize and add Mysore Dosa" [ref=f2e318]: + Add
+            - generic [ref=f2e320]:
+              - generic [ref=f2e321]:
+                - heading "Nilgiri Special Dosa" [level=3] [ref=f2e323]
+                - paragraph [ref=f2e324]: Dosa · Veg, Jain
+                - paragraph [ref=f2e325]: Pudina (Mint) Flavour In Crispy Dosa
+              - generic [ref=f2e326]:
+                - generic [ref=f2e327]: ₹150
+                - button "Customize and add Nilgiri Special Dosa" [ref=f2e328]: + Add
+            - generic [ref=f2e330]:
+              - generic [ref=f2e331]:
+                - heading "Cheese Plain Dosa" [level=3] [ref=f2e333]
+                - paragraph [ref=f2e334]: Dosa · Veg, Jain
+                - paragraph [ref=f2e335]: Cheesy Crispy Classic Dosa
+              - generic [ref=f2e336]:
+                - generic [ref=f2e337]: ₹170
+                - button "Customize and add Cheese Plain Dosa" [ref=f2e338]: + Add
+            - generic [ref=f2e340]:
+              - img "Masala Dosa" [ref=f2e341]
+              - generic [ref=f2e342]:
+                - heading "Masala Dosa" [level=3] [ref=f2e344]
+                - paragraph [ref=f2e345]: Dosa · Veg, Jain
+                - paragraph [ref=f2e346]: Crispy Dosa With Potato Filling
+              - generic [ref=f2e347]:
+                - generic [ref=f2e348]: ₹170
+                - button "Customize and add Masala Dosa" [ref=f2e349]: + Add
+            - generic [ref=f2e351]:
+              - generic [ref=f2e352]:
+                - heading "Onion Masala Dosa" [level=3] [ref=f2e354]
+                - paragraph [ref=f2e355]: Dosa · Veg
+                - paragraph [ref=f2e356]: Special Masala Dosa With Onion Filling
+              - generic [ref=f2e357]:
+                - generic [ref=f2e358]: ₹170
+                - button "Customize and add Onion Masala Dosa" [ref=f2e359]: + Add
+            - generic [ref=f2e361]:
+              - generic [ref=f2e362]:
+                - heading "Mysore Masala Dosa" [level=3] [ref=f2e364]
+                - paragraph [ref=f2e365]: Dosa · Veg, Spicy
+                - paragraph [ref=f2e366]: Crispy Mysore Dosa With Potato Filling
+              - generic [ref=f2e367]:
+                - generic [ref=f2e368]: ₹170
+                - button "Customize and add Mysore Masala Dosa" [ref=f2e369]: + Add
+            - generic [ref=f2e371]:
+              - generic [ref=f2e372]:
+                - heading "Nilgiri Masala Dosa" [level=3] [ref=f2e374]
+                - paragraph [ref=f2e375]: Dosa · Veg, Jain
+                - paragraph [ref=f2e376]: A Dosa With Refreshing Twist Of Mint
+              - generic [ref=f2e377]:
+                - generic [ref=f2e378]: ₹170
+                - button "Customize and add Nilgiri Masala Dosa" [ref=f2e379]: + Add
+            - generic [ref=f2e381]:
+              - generic [ref=f2e382]:
+                - heading "Cheese Masala Dosa" [level=3] [ref=f2e384]
+                - paragraph [ref=f2e385]: Dosa · Veg, Jain
+                - paragraph [ref=f2e386]: A Masala Dosa Loaded With Cheese
+              - generic [ref=f2e387]:
+                - generic [ref=f2e388]: ₹190
+                - button "Customize and add Cheese Masala Dosa" [ref=f2e389]: + Add
+            - generic [ref=f2e391]:
+              - generic [ref=f2e392]:
+                - heading "Benne Dosa" [level=3] [ref=f2e394]
+                - paragraph [ref=f2e395]: Dosa · Veg, Jain
+                - paragraph [ref=f2e396]: Soft, buttery dosa cooked to golden perfection with a rich aroma of pure butter.
+              - generic [ref=f2e397]:
+                - generic [ref=f2e398]: ₹220
+                - button "Customize and add Benne Dosa" [ref=f2e399]: + Add
+            - generic [ref=f2e401]:
+              - generic [ref=f2e402]:
+                - heading "Ghee Podi Plain Dosa" [level=3] [ref=f2e404]
+                - paragraph [ref=f2e405]: Dosa · Veg, Jain
+                - paragraph [ref=f2e406]: Crispy Dosa Roasted In Ghee with Sprinkled Podi Masala
+              - generic [ref=f2e407]:
+                - generic [ref=f2e408]: ₹180
+                - button "Customize and add Ghee Podi Plain Dosa" [ref=f2e409]: + Add
+            - generic [ref=f2e411]:
+              - generic [ref=f2e412]:
+                - heading "Ghee Podi Masala Dosa" [level=3] [ref=f2e414]
+                - paragraph [ref=f2e415]: Dosa · Veg, Chef Special, Jain
+                - paragraph [ref=f2e416]: Crispy Masala Dosa Roasted In Ghee with Sprinkled Podi Masala
+              - generic [ref=f2e417]:
+                - generic [ref=f2e418]: ₹210
+                - button "Customize and add Ghee Podi Masala Dosa" [ref=f2e419]: + Add
+            - generic [ref=f2e421]:
+              - generic [ref=f2e422]:
+                - heading "Chettinad Spicy Dosa" [level=3] [ref=f2e424]
+                - paragraph [ref=f2e425]: Dosa · Veg, Spicy
+                - paragraph [ref=f2e426]: A Crispy Dosa Brimming With A Spicy Mix of Fresh Vegetables Filling
+              - generic [ref=f2e427]:
+                - generic [ref=f2e428]: ₹220
+                - button "Customize and add Chettinad Spicy Dosa" [ref=f2e429]: + Add
+            - generic [ref=f2e431]:
+              - generic [ref=f2e432]:
+                - heading "Keerai Cheese Garlic Dosa" [level=3] [ref=f2e434]
+                - paragraph [ref=f2e435]: Dosa · Veg
+                - paragraph [ref=f2e436]: A Spinach And Cheese Dosa With A Hint of Garlic
+              - generic [ref=f2e437]:
+                - generic [ref=f2e438]: ₹220
+                - button "Customize and add Keerai Cheese Garlic Dosa" [ref=f2e439]: + Add
+            - generic [ref=f2e441]:
+              - generic [ref=f2e442]:
+                - heading "Achari Onion Dosa" [level=3] [ref=f2e444]
+                - paragraph [ref=f2e445]: Dosa · Veg
+                - paragraph [ref=f2e446]: Savor The Pickle Infused Onion Dosa
+              - generic [ref=f2e447]:
+                - generic [ref=f2e448]: ₹220
+                - button "Customize and add Achari Onion Dosa" [ref=f2e449]: + Add
+            - generic [ref=f2e451]:
+              - img "Giant Delight Dosa" [ref=f2e452]
+              - generic [ref=f2e453]:
+                - heading "Giant Delight Dosa" [level=3] [ref=f2e455]
+                - paragraph [ref=f2e456]: Dosa · Veg, Jain
+                - paragraph [ref=f2e457]: Big Crispy Plain Dosa
+              - generic [ref=f2e458]:
+                - generic [ref=f2e459]: ₹300
+                - button "Customize and add Giant Delight Dosa" [ref=f2e460]: + Add
+            - generic [ref=f2e462]:
+              - generic [ref=f2e463]:
+                - heading "Majestic Karara Dosa - 4 Feet Long" [level=3] [ref=f2e465]
+                - paragraph [ref=f2e466]: Dosa · Veg, Chef Special, Jain, Sharing
+                - paragraph [ref=f2e467]: Grand Culinary Experience With Our Big Majestic Masala Dosa
+              - generic [ref=f2e468]:
+                - generic [ref=f2e469]: ₹1200
+                - button "Customize and add Majestic Karara Dosa - 4 Feet Long" [ref=f2e470]: + Add
+        - generic [ref=f2e471]:
+          - generic [ref=f2e472]:
+            - heading "Rava Dosa" [level=3] [ref=f2e473]
+            - generic [ref=f2e474]: 9 items
+          - generic [ref=f2e475]:
+            - generic [ref=f2e477]:
+              - img "Rava Plain Dosa" [ref=f2e478]
+              - generic [ref=f2e479]:
+                - heading "Rava Plain Dosa" [level=3] [ref=f2e481]
+                - paragraph [ref=f2e482]: Rava Dosa · Veg, Jain
+                - paragraph [ref=f2e483]: Savor The Simplicity Of Classic Crispy Rava Dosa Served With Chutney & Sambhar
+              - generic [ref=f2e484]:
+                - generic [ref=f2e485]: ₹200
+                - button "Customize and add Rava Plain Dosa" [ref=f2e486]: + Add
+            - generic [ref=f2e488]:
+              - generic [ref=f2e489]:
+                - heading "Rava Masala Dosa" [level=3] [ref=f2e491]
+                - paragraph [ref=f2e492]: Rava Dosa · Veg, Jain
+                - paragraph [ref=f2e493]: Crispy Rava Dosa with Potato Masala Filling Served With Chutney & Sambhar
+              - generic [ref=f2e494]:
+                - generic [ref=f2e495]: ₹220
+                - button "Customize and add Rava Masala Dosa" [ref=f2e496]: + Add
+            - generic [ref=f2e498]:
+              - generic [ref=f2e499]:
+                - heading "Onion / Capsicum Rava Dosa" [level=3] [ref=f2e501]
+                - paragraph [ref=f2e502]: Rava Dosa · Veg
+                - paragraph [ref=f2e503]: Rava Dosa With A Delicious Layer of Onions / Capsicum
+                - paragraph [ref=f2e504]: "Topping Choice: Capsicum / Onion"
+              - generic [ref=f2e505]:
+                - generic [ref=f2e506]: ₹220
+                - button "Customize and add Onion / Capsicum Rava Dosa" [ref=f2e507]: + Add
+            - generic [ref=f2e509]:
+              - generic [ref=f2e510]:
+                - heading "Onion / Capsicum Rava Masala Dosa" [level=3] [ref=f2e512]
+                - paragraph [ref=f2e513]: Rava Dosa · Veg
+                - paragraph [ref=f2e514]: Rava Dosa With Finely Chopped Onions / Capsicum Blended Into The Layer.
+                - paragraph [ref=f2e515]: "Topping Choice: Capsicum / Onion"
+              - generic [ref=f2e516]:
+                - generic [ref=f2e517]: ₹240
+                - button "Customize and add Onion / Capsicum Rava Masala Dosa" [ref=f2e518]: + Add
+            - generic [ref=f2e520]:
+              - generic [ref=f2e521]:
+                - heading "Udipi Rava Dosa" [level=3] [ref=f2e523]
+                - paragraph [ref=f2e524]: Rava Dosa · Veg, Jain
+                - paragraph [ref=f2e525]: A Rava Dosa With Fresh Grated Carrot And Beet In The Layer
+              - generic [ref=f2e526]:
+                - generic [ref=f2e527]: ₹220
+                - button "Customize and add Udipi Rava Dosa" [ref=f2e528]: + Add
+            - generic [ref=f2e530]:
+              - generic [ref=f2e531]:
+                - heading "Udipi Rava Masala Dosa" [level=3] [ref=f2e533]
+                - paragraph [ref=f2e534]: Rava Dosa · Veg, Jain
+                - paragraph [ref=f2e535]: A Delicious Udipi Rava Dosa with Potato Filling
+              - generic [ref=f2e536]:
+                - generic [ref=f2e537]: ₹240
+                - button "Customize and add Udipi Rava Masala Dosa" [ref=f2e538]: + Add
+            - generic [ref=f2e540]:
+              - generic [ref=f2e541]:
+                - heading "Kanchipuram Achari Rava" [level=3] [ref=f2e543]
+                - paragraph [ref=f2e544]: Rava Dosa · Veg, Chef Special
+                - paragraph [ref=f2e545]: The Deliciously Tangy And Spiced Pickle Rava Dosa
+              - generic [ref=f2e546]:
+                - generic [ref=f2e547]: ₹290
+                - button "Customize and add Kanchipuram Achari Rava" [ref=f2e548]: + Add
+            - generic [ref=f2e550]:
+              - generic [ref=f2e551]:
+                - heading "Ghee Podi Rava Plain Dosa" [level=3] [ref=f2e553]
+                - paragraph [ref=f2e554]: Rava Dosa · Veg, Jain
+                - paragraph [ref=f2e555]: Savor The Aroma Of Ghee-Roasted Rava Dosa Sprinkled With Flavorful Podi, Served With Chutney & Sambhar
+              - generic [ref=f2e556]:
+                - generic [ref=f2e557]: ₹250
+                - button "Customize and add Ghee Podi Rava Plain Dosa" [ref=f2e558]: + Add
+            - generic [ref=f2e560]:
+              - generic [ref=f2e561]:
+                - heading "Ghee Podi Rava Masala Dosa" [level=3] [ref=f2e563]
+                - paragraph [ref=f2e564]: Rava Dosa · Veg, Jain
+                - paragraph [ref=f2e565]: Crispy Rava Dosa infused with aromatic Ghee & Spicy Podi, stuffed with Potato Masala Filling. Served with Chutney & Sambhar.
+              - generic [ref=f2e566]:
+                - generic [ref=f2e567]: ₹270
+                - button "Customize and add Ghee Podi Rava Masala Dosa" [ref=f2e568]: + Add
+        - generic [ref=f2e569]:
+          - generic [ref=f2e570]:
+            - heading "Ayyoo Dosa" [level=3] [ref=f2e571]
+            - generic [ref=f2e572]: 12 items
+          - generic [ref=f2e573]:
+            - generic [ref=f2e575]:
+              - generic [ref=f2e576]:
+                - heading "Peri Peri Dosa" [level=3] [ref=f2e578]
+                - paragraph [ref=f2e579]: Ayyoo Dosa · Veg, Spicy
+                - paragraph [ref=f2e580]: A Crispy Dosa Infused With The Flavours of Spicy Peri Peri.
+              - generic [ref=f2e581]:
+                - generic [ref=f2e582]: ₹170
+                - button "Customize and add Peri Peri Dosa" [ref=f2e583]: + Add
+            - generic [ref=f2e585]:
+              - generic [ref=f2e586]:
+                - heading "Cheese Peri Peri Dosa" [level=3] [ref=f2e588]
+                - paragraph [ref=f2e589]: Ayyoo Dosa · Veg
+                - paragraph [ref=f2e590]: Spicy Peri Peri Dosa Topped With Melted Cheese
+              - generic [ref=f2e591]:
+                - generic [ref=f2e592]: ₹210
+                - button "Customize and add Cheese Peri Peri Dosa" [ref=f2e593]: + Add
+            - generic [ref=f2e595]:
+              - generic [ref=f2e596]:
+                - heading "Surti Mysore Dosa" [level=3] [ref=f2e598]
+                - paragraph [ref=f2e599]: Ayyoo Dosa · Veg
+                - paragraph [ref=f2e600]: Savor The Rich And Spicy Surti Mysore Dosa
+              - generic [ref=f2e601]:
+                - generic [ref=f2e602]: ₹230
+                - button "Customize and add Surti Mysore Dosa" [ref=f2e603]: + Add
+            - generic [ref=f2e605]:
+              - generic [ref=f2e606]:
+                - heading "Cheese Corn Dosa" [level=3] [ref=f2e608]
+                - paragraph [ref=f2e609]: Ayyoo Dosa · Veg, Jain
+                - paragraph [ref=f2e610]: Classic Cheese Corn Dosa
+              - generic [ref=f2e611]:
+                - generic [ref=f2e612]: ₹230
+                - button "Customize and add Cheese Corn Dosa" [ref=f2e613]: + Add
+            - generic [ref=f2e615]:
+              - generic [ref=f2e616]:
+                - heading "Spring Dosa" [level=3] [ref=f2e618]
+                - paragraph [ref=f2e619]: Ayyoo Dosa · Veg
+                - paragraph [ref=f2e620]: Delicious Dosa Featuring A Flavorful Vegetable Stuffing
+              - generic [ref=f2e621]:
+                - generic [ref=f2e622]: ₹280
+                - button "Customize and add Spring Dosa" [ref=f2e623]: + Add
+            - generic [ref=f2e625]:
+              - generic [ref=f2e626]:
+                - heading "Schezwan Dosa" [level=3] [ref=f2e628]
+                - paragraph [ref=f2e629]: Ayyoo Dosa · Veg, Spicy
+                - paragraph [ref=f2e630]: Experience The Fusion of South Indian Dosa With A Chinese Twist
+              - generic [ref=f2e631]:
+                - generic [ref=f2e632]: ₹280
+                - button "Customize and add Schezwan Dosa" [ref=f2e633]: + Add
+            - generic [ref=f2e635]:
+              - generic [ref=f2e636]:
+                - heading "Paneer Dosa" [level=3] [ref=f2e638]
+                - paragraph [ref=f2e639]: Ayyoo Dosa · Veg, Jain
+                - paragraph [ref=f2e640]: Crispy Dosa Stuffed With Bhurji Paneer
+              - generic [ref=f2e641]:
+                - generic [ref=f2e642]: ₹290
+                - button "Customize and add Paneer Dosa" [ref=f2e643]: + Add
+            - generic [ref=f2e645]:
+              - generic [ref=f2e646]:
+                - heading "Pizza Dosa" [level=3] [ref=f2e648]
+                - paragraph [ref=f2e649]: Ayyoo Dosa · Veg
+                - paragraph [ref=f2e650]: Crispy Dosa with Pizza Style Stuffing
+              - generic [ref=f2e651]:
+                - generic [ref=f2e652]: ₹290
+                - button "Customize and add Pizza Dosa" [ref=f2e653]: + Add
+            - generic [ref=f2e655]:
+              - img "Jinny Roll Dosa" [ref=f2e656]
+              - generic [ref=f2e657]:
+                - heading "Jinny Roll Dosa" [level=3] [ref=f2e659]
+                - paragraph [ref=f2e660]: Ayyoo Dosa · Veg, Chef Special
+                - paragraph [ref=f2e661]: Savor The Unique Taste of Jinny Roll Dosa.
+              - generic [ref=f2e662]:
+                - generic [ref=f2e663]: ₹320
+                - button "Customize and add Jinny Roll Dosa" [ref=f2e664]: + Add
+            - generic [ref=f2e666]:
+              - generic [ref=f2e667]:
+                - heading "Palak Paneer" [level=3] [ref=f2e669]
+                - paragraph [ref=f2e670]: Ayyoo Dosa · Veg, Chef Special
+                - paragraph [ref=f2e671]: Delicious Dosa Filled With Creamy Palak Paneer
+              - generic [ref=f2e672]:
+                - generic [ref=f2e673]: ₹340
+                - button "Customize and add Palak Paneer" [ref=f2e674]: + Add
+            - generic [ref=f2e676]:
+              - generic [ref=f2e677]:
+                - heading "Dosa Platter" [level=3] [ref=f2e679]
+                - paragraph [ref=f2e680]: Ayyoo Dosa · Veg, Jain, Combination
+                - paragraph [ref=f2e681]: Platter Containing Mini Version of Paneer / Spring / Ghee Podi Masala Dosa
+              - generic [ref=f2e682]:
+                - generic [ref=f2e683]: ₹320
+                - button "Customize and add Dosa Platter" [ref=f2e684]: + Add
+            - generic [ref=f2e686]:
+              - generic [ref=f2e687]:
+                - heading "Matka Dosa" [level=3] [ref=f2e689]
+                - paragraph [ref=f2e690]: Ayyoo Dosa · Veg, Chef Special
+                - paragraph [ref=f2e691]: Traditional Matka Dosa, Served In Its Unique Style
+              - generic [ref=f2e692]:
+                - generic [ref=f2e693]: ₹360
+                - button "Customize and add Matka Dosa" [ref=f2e694]: + Add
+        - generic [ref=f2e695]:
+          - generic [ref=f2e696]:
+            - heading "Vada" [level=3] [ref=f2e697]
+            - generic [ref=f2e698]: 3 items
+          - generic [ref=f2e699]:
+            - generic [ref=f2e701]:
+              - img "Medu Vada" [ref=f2e702]
+              - generic [ref=f2e703]:
+                - heading "Medu Vada" [level=3] [ref=f2e705]
+                - paragraph [ref=f2e706]: Vada · Veg, Jain
+                - paragraph [ref=f2e707]: Deep Fried Lentil Doughnuts
+              - generic [ref=f2e708]:
+                - generic [ref=f2e709]: ₹160
+                - button "Customize and add Medu Vada" [ref=f2e710]: + Add
+            - generic [ref=f2e712]:
+              - generic [ref=f2e713]:
+                - heading "Rasam Vada" [level=3] [ref=f2e715]
+                - paragraph [ref=f2e716]: Vada · Veg, Jain
+                - paragraph [ref=f2e717]: Vada Dipped In Rasam
+              - generic [ref=f2e718]:
+                - generic [ref=f2e719]: ₹180
+                - button "Customize and add Rasam Vada" [ref=f2e720]: + Add
+            - generic [ref=f2e722]:
+              - generic [ref=f2e723]:
+                - heading "Thayir Vada" [level=3] [ref=f2e725]
+                - paragraph [ref=f2e726]: Vada · Veg, Jain
+                - paragraph [ref=f2e727]: Vada Dipped in Sweet Curd Dressed with Dry Fruits
+              - generic [ref=f2e728]:
+                - generic [ref=f2e729]: ₹180
+                - button "Customize and add Thayir Vada" [ref=f2e730]: + Add
+        - generic [ref=f2e731]:
+          - generic [ref=f2e732]:
+            - heading "Uthappa" [level=3] [ref=f2e733]
+            - generic [ref=f2e734]: 7 items
+          - generic [ref=f2e735]:
+            - generic [ref=f2e737]:
+              - generic [ref=f2e738]:
+                - heading "Double Roast Plain" [level=3] [ref=f2e740]
+                - paragraph [ref=f2e741]: Uthappa · Veg, Jain
+                - paragraph [ref=f2e742]: Double Roasted Plain For An Extra Crispy Uthappa.
+              - generic [ref=f2e743]:
+                - generic [ref=f2e744]: ₹190
+                - button "Customize and add Double Roast Plain" [ref=f2e745]: + Add
+            - generic [ref=f2e747]:
+              - generic [ref=f2e748]:
+                - heading "Double Roast Topping" [level=3] [ref=f2e750]
+                - paragraph [ref=f2e751]: Uthappa · Veg
+                - paragraph [ref=f2e752]: Onion / Tomato / Carrot / Beet / Capsicum / Green Chilli / Mix
+                - paragraph [ref=f2e753]: "Topping Choice: Beet / Capsicum / Carrot / Green Chilli / Mix / Onion / Tomato"
+              - generic [ref=f2e754]:
+                - generic [ref=f2e755]: ₹270
+                - button "Customize and add Double Roast Topping" [ref=f2e756]: + Add
+            - generic [ref=f2e758]:
+              - generic [ref=f2e759]:
+                - heading "Podi Double Roast Plain" [level=3] [ref=f2e761]
+                - paragraph [ref=f2e762]: Uthappa · Veg, Jain
+                - paragraph [ref=f2e763]: A Spicy And Crispy Double-Roasted Plain Dosa, Infused With Podi
+              - generic [ref=f2e764]:
+                - generic [ref=f2e765]: ₹220
+                - button "Customize and add Podi Double Roast Plain" [ref=f2e766]: + Add
+            - generic [ref=f2e768]:
+              - generic [ref=f2e769]:
+                - heading "Cheese Chilly Uthappa" [level=3] [ref=f2e771]
+                - paragraph [ref=f2e772]: Uthappa · Veg, Spicy, Jain
+                - paragraph [ref=f2e773]: Enjoy An Uthappa Overflowing With Melted Cheese
+              - generic [ref=f2e774]:
+                - generic [ref=f2e775]: ₹260
+                - button "Customize and add Cheese Chilly Uthappa" [ref=f2e776]: + Add
+            - generic [ref=f2e778]:
+              - generic [ref=f2e779]:
+                - heading "Tomato Corn Jain Uthappa" [level=3] [ref=f2e781]
+                - paragraph [ref=f2e782]: Uthappa · Veg, Jain
+                - paragraph [ref=f2e783]: Delicious Tomato Corn Uthappa, Prepared In Jain Style
+              - generic [ref=f2e784]:
+                - generic [ref=f2e785]: ₹260
+                - button "Customize and add Tomato Corn Jain Uthappa" [ref=f2e786]: + Add
+            - generic [ref=f2e788]:
+              - generic [ref=f2e789]:
+                - heading "Panchavarna Uthappa" [level=3] [ref=f2e791]
+                - paragraph [ref=f2e792]: Uthappa · Veg, Combination
+                - paragraph [ref=f2e793]: Savor A Delightful Mix Of Five Different Uthappa
+              - generic [ref=f2e794]:
+                - generic [ref=f2e795]: ₹320
+                - button "Customize and add Panchavarna Uthappa" [ref=f2e796]: + Add
+            - generic [ref=f2e798]:
+              - generic [ref=f2e799]:
+                - heading "Paneer Uthappa" [level=3] [ref=f2e801]
+                - paragraph [ref=f2e802]: Uthappa · Veg, Chef Special, Jain
+                - paragraph [ref=f2e803]: Delicious Uthappa Topped With Paneer.
+              - generic [ref=f2e804]:
+                - generic [ref=f2e805]: ₹320
+                - button "Customize and add Paneer Uthappa" [ref=f2e806]: + Add
+        - generic [ref=f2e807]:
+          - generic [ref=f2e808]:
+            - heading "Sadam (Rice)" [level=3] [ref=f2e809]
+            - generic [ref=f2e810]: 6 items
+          - generic [ref=f2e811]:
+            - generic [ref=f2e813]:
+              - generic [ref=f2e814]:
+                - heading "Steamed Rice with Rasam or Sambhar" [level=3] [ref=f2e816]
+                - paragraph [ref=f2e817]: Sadam (Rice) · Veg
+                - paragraph [ref=f2e818]: Enjoy Comforting Plain Rice With Flavorful Rasam or Sambhar
+                - paragraph [ref=f2e819]: "Accompaniment Choice: Rasam / Sambhar"
+              - generic [ref=f2e820]:
+                - generic [ref=f2e821]: ₹180
+                - button "Customize and add Steamed Rice with Rasam or Sambhar" [ref=f2e822]: + Add
+            - generic [ref=f2e824]:
+              - img "Thayir Sadam" [ref=f2e825]
+              - generic [ref=f2e826]:
+                - heading "Thayir Sadam" [level=3] [ref=f2e828]
+                - paragraph [ref=f2e829]: Sadam (Rice) · Veg, Jain
+                - paragraph [ref=f2e830]: Savor The Rich, Distinct Flavors of Curd Rice.
+              - generic [ref=f2e831]:
+                - generic [ref=f2e832]: ₹220
+                - button "Customize and add Thayir Sadam" [ref=f2e833]: + Add
+            - generic [ref=f2e835]:
+              - generic [ref=f2e836]:
+                - heading "Lemon Rice" [level=3] [ref=f2e838]
+                - paragraph [ref=f2e839]: Sadam (Rice) · Veg, Jain
+                - paragraph [ref=f2e840]: Fresh And Tangy Lemon Rice For A Refreshing Twist
+              - generic [ref=f2e841]:
+                - generic [ref=f2e842]: ₹240
+                - button "Customize and add Lemon Rice" [ref=f2e843]: + Add
+            - generic [ref=f2e845]:
+              - generic [ref=f2e846]:
+                - heading "Bisi Bela Bhatt" [level=3] [ref=f2e848]
+                - paragraph [ref=f2e849]: Sadam (Rice) · Veg, Chef Special, Spicy
+                - paragraph [ref=f2e850]: Fragrant Coconut Rice And Lentils Complemented With Crispy Appalam
+              - generic [ref=f2e851]:
+                - generic [ref=f2e852]: ₹280
+                - button "Customize and add Bisi Bela Bhatt" [ref=f2e853]: + Add
+            - generic [ref=f2e855]:
+              - img "Vegetable Pulao" [ref=f2e856]
+              - generic [ref=f2e857]:
+                - heading "Vegetable Pulao" [level=3] [ref=f2e859]
+                - paragraph [ref=f2e860]: Sadam (Rice) · Veg, Jain
+                - paragraph [ref=f2e861]: Delicious Vegetable Pulao Brimming With Garden Fresh Vegetables
+              - generic [ref=f2e862]:
+                - generic [ref=f2e863]: ₹250
+                - button "Customize and add Vegetable Pulao" [ref=f2e864]: + Add
+            - generic [ref=f2e866]:
+              - generic [ref=f2e867]:
+                - heading "Cheese Pulao" [level=3] [ref=f2e869]
+                - paragraph [ref=f2e870]: Sadam (Rice) · Veg, Jain
+                - paragraph [ref=f2e871]: Delicious Pulao With A Layer of Cheese
+              - generic [ref=f2e872]:
+                - generic [ref=f2e873]: ₹290
+                - button "Customize and add Cheese Pulao" [ref=f2e874]: + Add
+        - generic [ref=f2e875]:
+          - generic [ref=f2e876]:
+            - heading "Parotta" [level=3] [ref=f2e877]
+            - generic [ref=f2e878]: 2 items
+          - generic [ref=f2e879]:
+            - generic [ref=f2e881]:
+              - generic [ref=f2e882]:
+                - heading "Malabari Parotta with Kurma" [level=3] [ref=f2e884]
+                - paragraph [ref=f2e885]: Parotta · Veg, Jain
+                - paragraph [ref=f2e886]: Mix Veg. Gravy Sabji Served With Parotta
+              - generic [ref=f2e887]:
+                - generic [ref=f2e888]: ₹280
+                - button "Customize and add Malabari Parotta with Kurma" [ref=f2e889]: + Add
+            - generic [ref=f2e891]:
+              - generic [ref=f2e892]:
+                - heading "Extra Parotta" [level=3] [ref=f2e894]
+                - paragraph [ref=f2e895]: Parotta · Veg
+                - paragraph [ref=f2e896]: Additional Malabari Parotta
+              - generic [ref=f2e897]:
+                - generic [ref=f2e898]: ₹60
+                - button "Customize and add Extra Parotta" [ref=f2e899]: + Add
+        - generic [ref=f2e900]:
+          - generic [ref=f2e901]:
+            - heading "Papadam" [level=3] [ref=f2e902]
+            - generic [ref=f2e903]: 3 items
+          - generic [ref=f2e904]:
+            - generic [ref=f2e906]:
+              - generic [ref=f2e907]:
+                - heading "Appalam" [level=3] [ref=f2e909]
+                - paragraph [ref=f2e910]: Papadam · Veg, Jain
+                - paragraph [ref=f2e911]: Tradition South Indian Papad
+              - generic [ref=f2e912]:
+                - generic [ref=f2e913]: ₹40
+                - button "Customize and add Appalam" [ref=f2e914]: + Add
+            - generic [ref=f2e916]:
+              - generic [ref=f2e917]:
+                - heading "Fry / Roasted Papad" [level=3] [ref=f2e919]
+                - paragraph [ref=f2e920]: Papadam · Veg, Jain
+                - paragraph [ref=f2e921]: Lentil Crisp To A Accompany Your Meal
+                - paragraph [ref=f2e922]: "Preparation: Fry / Roasted"
+              - generic [ref=f2e923]:
+                - generic [ref=f2e924]: ₹30
+                - button "Customize and add Fry / Roasted Papad" [ref=f2e925]: + Add
+            - generic [ref=f2e927]:
+              - generic [ref=f2e928]:
+                - heading "Masala Papad" [level=3] [ref=f2e930]
+                - paragraph [ref=f2e931]: Papadam · Veg, Jain
+                - paragraph [ref=f2e932]: Savor The Blend of Fresh Vegetables And Spices In Every Bite
+              - generic [ref=f2e933]:
+                - generic [ref=f2e934]: ₹60
+                - button "Customize and add Masala Papad" [ref=f2e935]: + Add
+        - generic [ref=f2e936]:
+          - generic [ref=f2e937]:
+            - heading "Anna Thoda Extraa" [level=3] [ref=f2e938]
+            - generic [ref=f2e939]: 4 items
+          - generic [ref=f2e940]:
+            - generic [ref=f2e942]:
+              - generic [ref=f2e943]:
+                - heading "Butter" [level=3] [ref=f2e945]
+                - paragraph [ref=f2e946]: Anna Thoda Extraa · Veg
+                - paragraph [ref=f2e947]: Add-on extra butter
+              - generic [ref=f2e948]:
+                - generic [ref=f2e949]: ₹25
+                - button "Customize and add Butter" [ref=f2e950]: + Add
+            - generic [ref=f2e952]:
+              - generic [ref=f2e953]:
+                - heading "Cheese" [level=3] [ref=f2e955]
+                - paragraph [ref=f2e956]: Anna Thoda Extraa · Veg
+                - paragraph [ref=f2e957]: Add-on extra cheese
+              - generic [ref=f2e958]:
+                - generic [ref=f2e959]: ₹40
+                - button "Customize and add Cheese" [ref=f2e960]: + Add
+            - generic [ref=f2e962]:
+              - generic [ref=f2e963]:
+                - heading "Ghee" [level=3] [ref=f2e965]
+                - paragraph [ref=f2e966]: Anna Thoda Extraa · Veg
+                - paragraph [ref=f2e967]: Add-on extra ghee
+              - generic [ref=f2e968]:
+                - generic [ref=f2e969]: ₹50
+                - button "Customize and add Ghee" [ref=f2e970]: + Add
+            - generic [ref=f2e972]:
+              - generic [ref=f2e973]:
+                - heading "Raita" [level=3] [ref=f2e975]
+                - paragraph [ref=f2e976]: Anna Thoda Extraa · Veg
+                - paragraph [ref=f2e977]: Add-on extra raita
+              - generic [ref=f2e978]:
+                - generic [ref=f2e979]: ₹60
+                - button "Customize and add Raita" [ref=f2e980]: + Add
+        - generic [ref=f2e981]:
+          - generic [ref=f2e982]:
+            - heading "Dessertam" [level=3] [ref=f2e983]
+            - generic [ref=f2e984]: 4 items
+          - generic [ref=f2e985]:
+            - generic [ref=f2e987]:
+              - generic [ref=f2e988]:
+                - heading "Payasam" [level=3] [ref=f2e990]
+                - paragraph [ref=f2e991]: Dessertam · Veg
+                - paragraph [ref=f2e992]: Made With Rice, Coconut, And A Hint of Cardamom
+              - generic [ref=f2e993]:
+                - generic [ref=f2e994]: ₹180
+                - button "Customize and add Payasam" [ref=f2e995]: + Add
+            - generic [ref=f2e997]:
+              - img "Kesari Halwa" [ref=f2e998]
+              - generic [ref=f2e999]:
+                - heading "Kesari Halwa" [level=3] [ref=f2e1001]
+                - paragraph [ref=f2e1002]: Dessertam · Veg
+                - paragraph [ref=f2e1003]: Crafted With Semolina, Ghee, Cashews, And A Saffron Infusion
+              - generic [ref=f2e1004]:
+                - generic [ref=f2e1005]: ₹230
+                - button "Customize and add Kesari Halwa" [ref=f2e1006]: + Add
+            - generic [ref=f2e1008]:
+              - img "Sizzling Brownie" [ref=f2e1009]
+              - generic [ref=f2e1010]:
+                - heading "Sizzling Brownie" [level=3] [ref=f2e1012]
+                - paragraph [ref=f2e1013]: Dessertam · Veg
+                - paragraph [ref=f2e1014]: Blended With Melted Chocolate, Fresh Butter, And Pure Vanilla
+              - generic [ref=f2e1015]:
+                - generic [ref=f2e1016]: ₹230
+                - button "Customize and add Sizzling Brownie" [ref=f2e1017]: + Add
+            - generic [ref=f2e1019]:
+              - generic [ref=f2e1020]:
+                - heading "Cassatta Icecream" [level=3] [ref=f2e1022]
+                - paragraph [ref=f2e1023]: Dessertam · Veg
+                - paragraph [ref=f2e1024]: A Delightful Mix of Cream, Chocolate, And Fresh Fruit
+              - generic [ref=f2e1025]:
+                - generic [ref=f2e1026]: ₹90
+                - button "Customize and add Cassatta Icecream" [ref=f2e1027]: + Add
+        - generic [ref=f2e1028]:
+          - generic [ref=f2e1029]:
+            - heading "Authentic Beverages" [level=3] [ref=f2e1030]
+            - generic [ref=f2e1031]: 8 items
+          - generic [ref=f2e1032]:
+            - generic [ref=f2e1034]:
+              - generic [ref=f2e1035]:
+                - heading "Neer Mor / Butter Milk" [level=3] [ref=f2e1037]
+                - paragraph [ref=f2e1038]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1039]: Made With Fresh Buttermilk And A Touch of Salt
+              - generic [ref=f2e1040]:
+                - generic [ref=f2e1041]: ₹60
+                - button "Customize and add Neer Mor / Butter Milk" [ref=f2e1042]: + Add
+            - generic [ref=f2e1044]:
+              - generic [ref=f2e1045]:
+                - heading "Ginger Tea" [level=3] [ref=f2e1047]
+                - paragraph [ref=f2e1048]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1049]: Ginger And Tea Leaves Perfectly Blended For Wellness
+              - generic [ref=f2e1050]:
+                - generic [ref=f2e1051]: ₹80
+                - button "Customize and add Ginger Tea" [ref=f2e1052]: + Add
+            - generic [ref=f2e1054]:
+              - img "South Indian Filter Coffee" [ref=f2e1055]
+              - generic [ref=f2e1056]:
+                - heading "South Indian Filter Coffee" [level=3] [ref=f2e1058]
+                - paragraph [ref=f2e1059]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1060]: Combining Quality Coffee Beans And A Classic Filter Process
+              - generic [ref=f2e1061]:
+                - generic [ref=f2e1062]: ₹80
+                - button "Customize and add South Indian Filter Coffee" [ref=f2e1063]: + Add
+            - generic [ref=f2e1065]:
+              - generic [ref=f2e1066]:
+                - heading "Bournvita Hot / Cold" [level=3] [ref=f2e1068]
+                - paragraph [ref=f2e1069]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1070]: Cream Milk Blended with Bournvita
+                - paragraph [ref=f2e1071]: "Serving Temperature: Cold / Hot"
+              - generic [ref=f2e1072]:
+                - generic [ref=f2e1073]: ₹120
+                - button "Customize and add Bournvita Hot / Cold" [ref=f2e1074]: + Add
+            - generic [ref=f2e1076]:
+              - img "Sweet Lassi" [ref=f2e1077]
+              - generic [ref=f2e1078]:
+                - heading "Sweet Lassi" [level=3] [ref=f2e1080]
+                - paragraph [ref=f2e1081]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1082]: A Creamy, Frothy, Refreshing Drink Made With Curd And Sugar
+              - generic [ref=f2e1083]:
+                - generic [ref=f2e1084]: ₹120
+                - button "Customize and add Sweet Lassi" [ref=f2e1085]: + Add
+            - generic [ref=f2e1087]:
+              - generic [ref=f2e1088]:
+                - heading "Mango Lassi" [level=3] [ref=f2e1090]
+                - paragraph [ref=f2e1091]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1092]: A Creamy, Frothy, Refreshing Drink Made With Mango, Curd And Sugar
+              - generic [ref=f2e1093]:
+                - generic [ref=f2e1094]: ₹150
+                - button "Customize and add Mango Lassi" [ref=f2e1095]: + Add
+            - generic [ref=f2e1097]:
+              - img "Coconut Twister" [ref=f2e1098]
+              - generic [ref=f2e1099]:
+                - heading "Coconut Twister" [level=3] [ref=f2e1101]
+                - paragraph [ref=f2e1102]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1103]: Real Coconut Extract With A Twist of Unique Flavors
+              - generic [ref=f2e1104]:
+                - generic [ref=f2e1105]: ₹150
+                - button "Customize and add Coconut Twister" [ref=f2e1106]: + Add
+            - generic [ref=f2e1108]:
+              - generic [ref=f2e1109]:
+                - heading "Cold Coffee" [level=3] [ref=f2e1111]
+                - paragraph [ref=f2e1112]: Authentic Beverages · Veg
+                - paragraph [ref=f2e1113]: Made With Premium Coffee Beans And Fresh Cold Milk
+              - generic [ref=f2e1114]:
+                - generic [ref=f2e1115]: ₹150
+                - button "Customize and add Cold Coffee" [ref=f2e1116]: + Add
+        - generic [ref=f2e1117]:
+          - generic [ref=f2e1118]:
+            - heading "Ayyoo Beverages" [level=3] [ref=f2e1119]
+            - generic [ref=f2e1120]: 9 items
+          - generic [ref=f2e1121]:
+            - generic [ref=f2e1123]:
+              - generic [ref=f2e1124]:
+                - heading "Fresh Lime Soda (Ginger/Sweet/Salty)" [level=3] [ref=f2e1126]
+                - paragraph [ref=f2e1127]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1128]: Lemone Soda Served With Ginger/Sweet and Salty
+                - paragraph [ref=f2e1129]: "Flavor Style: Ginger / Salty / Sweet"
+              - generic [ref=f2e1130]:
+                - generic [ref=f2e1131]: ₹80
+                - button "Customize and add Fresh Lime Soda (Ginger/Sweet/Salty)" [ref=f2e1132]: + Add
+            - generic [ref=f2e1134]:
+              - generic [ref=f2e1135]:
+                - heading "Fresh Fruit Juice (Mosambi/Pineapple/Orange)" [level=3] [ref=f2e1137]
+                - paragraph [ref=f2e1138]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1139]: "Pure, Natural & Delicious: Taste The Freshness In Every Sip"
+                - paragraph [ref=f2e1140]: "Juice Flavor: Mosambi / Orange / Pineapple"
+              - generic [ref=f2e1141]:
+                - generic [ref=f2e1142]: ₹140
+                - button "Customize and add Fresh Fruit Juice (Mosambi/Pineapple/Orange)" [ref=f2e1143]: + Add
+            - generic [ref=f2e1145]:
+              - generic [ref=f2e1146]:
+                - heading "Mint Mojito" [level=3] [ref=f2e1148]
+                - paragraph [ref=f2e1149]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1150]: Minty Fresh And Oh-So-Cool
+              - generic [ref=f2e1151]:
+                - generic [ref=f2e1152]: ₹150
+                - button "Customize and add Mint Mojito" [ref=f2e1153]: + Add
+            - generic [ref=f2e1155]:
+              - generic [ref=f2e1156]:
+                - heading "Pinacollada" [level=3] [ref=f2e1158]
+                - paragraph [ref=f2e1159]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1160]: A Tropical Twist For Your Refreshing Moment
+              - generic [ref=f2e1161]:
+                - generic [ref=f2e1162]: ₹150
+                - button "Customize and add Pinacollada" [ref=f2e1163]: + Add
+            - generic [ref=f2e1165]:
+              - generic [ref=f2e1166]:
+                - heading "Fruit Punch" [level=3] [ref=f2e1168]
+                - paragraph [ref=f2e1169]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1170]: Squeeze the Day with Our Deliciously Fresh Fruit Punch
+              - generic [ref=f2e1171]:
+                - generic [ref=f2e1172]: ₹150
+                - button "Customize and add Fruit Punch" [ref=f2e1173]: + Add
+            - generic [ref=f2e1175]:
+              - generic [ref=f2e1176]:
+                - heading "Lemon Lichi" [level=3] [ref=f2e1178]
+                - paragraph [ref=f2e1179]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1180]: Lichi Drink With Zest Of Lemone
+              - generic [ref=f2e1181]:
+                - generic [ref=f2e1182]: ₹150
+                - button "Customize and add Lemon Lichi" [ref=f2e1183]: + Add
+            - generic [ref=f2e1185]:
+              - generic [ref=f2e1186]:
+                - heading "Blue Sea Surfer" [level=3] [ref=f2e1188]
+                - paragraph [ref=f2e1189]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1190]: Cool And Fresh With Blue Sea Surfer
+              - generic [ref=f2e1191]:
+                - generic [ref=f2e1192]: ₹150
+                - button "Customize and add Blue Sea Surfer" [ref=f2e1193]: + Add
+            - generic [ref=f2e1195]:
+              - generic [ref=f2e1196]:
+                - generic [ref=f2e1197]:
+                  - heading "Aerated Soft Drinks" [level=3] [ref=f2e1198]
+                  - generic [ref=f2e1199]: Ask staff for price
+                - paragraph [ref=f2e1201]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1202]: Listed at M.R.P. in source menu — owner price configuration required before ordering.
+              - generic [ref=f2e1203]: MRP
+            - generic [ref=f2e1206]:
+              - generic [ref=f2e1207]:
+                - generic [ref=f2e1208]:
+                  - heading "Bottled Water" [level=3] [ref=f2e1209]
+                  - generic [ref=f2e1210]: Ask staff for price
+                - paragraph [ref=f2e1212]: Ayyoo Beverages · Veg
+                - paragraph [ref=f2e1213]: Listed at M.R.P. in source menu — owner price configuration required before ordering.
+              - generic [ref=f2e1214]: MRP
+    - generic [ref=f2e1216]: Menu prices exclude 5% demo tax.
+```

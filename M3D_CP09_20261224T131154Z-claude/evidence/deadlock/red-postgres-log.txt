@@ -1,0 +1,27 @@
+2026-12-24 13:14:25.721 UTC [130] dineflow_verify_int_20261224t131415z_c6afa30e ERROR:  40P01: deadlock detected
+2026-12-24 13:14:25.721 UTC [130] dineflow_verify_int_20261224t131415z_c6afa30e DETAIL:  Process 130 waits for ShareLock on transaction 1657; blocked by process 129.
+	Process 129 waits for ShareLock on transaction 1659; blocked by process 130.
+	Process 130: 
+	        SELECT id
+	        FROM menu_items
+	        WHERE restaurant_id = $1
+	          AND id IN ($2,$3)
+	        ORDER BY id ASC
+	        FOR UPDATE
+	      
+	Process 129: INSERT INTO "public"."order_items" ("id","restaurant_id","order_id","menu_item_id","station_id","name_snapshot","variant_id","variant_name_snapshot","quantity","quoted_unit_price_minor","pricing_version_snapshot","instructions","created_at","upda
+2026-12-24 13:14:25.721 UTC [130] dineflow_verify_int_20261224t131415z_c6afa30e HINT:  See server log for query details.
+--
+2026-12-24 13:14:27.678 UTC [132] dineflow_verify_int_20261224t131415z_c6afa30e ERROR:  40P01: deadlock detected
+2026-12-24 13:14:27.678 UTC [132] dineflow_verify_int_20261224t131415z_c6afa30e DETAIL:  Process 132 waits for ShareLock on transaction 1705; blocked by process 130.
+	Process 130 waits for ShareLock on transaction 1707; blocked by process 132.
+	Process 132: 
+	        SELECT id
+	        FROM menu_items
+	        WHERE restaurant_id = $1
+	          AND id IN ($2,$3)
+	        ORDER BY id ASC
+	        FOR UPDATE
+	      
+	Process 130: INSERT INTO "public"."order_items" ("id","restaurant_id","order_id","menu_item_id","station_id","name_snapshot","variant_id","variant_name_snapshot","quantity","quoted_unit_price_minor","pricing_version_snapshot","instructions","created_at","upda
+2026-12-24 13:14:27.678 UTC [132] dineflow_verify_int_20261224t131415z_c6afa30e HINT:  See server log for query details.

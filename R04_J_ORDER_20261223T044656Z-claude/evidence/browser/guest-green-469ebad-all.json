@@ -1,0 +1,165 @@
+{
+  "label": "green-469ebad-all",
+  "failed": 0,
+  "results": {
+    "init": [
+      {
+        "name": "late first-visit 401 keeps the cart",
+        "ok": true,
+        "detail": {
+          "status": 401,
+          "lines": 1
+        }
+      },
+      {
+        "name": "tab return keeps the cart",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      },
+      {
+        "name": "reload keeps the cart",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      },
+      {
+        "name": "no page errors",
+        "ok": true,
+        "detail": []
+      }
+    ],
+    "promotion": [
+      {
+        "name": "old-cookie 401 after rotation keeps the unsent cart",
+        "ok": true,
+        "detail": {
+          "promoteStatus": 200,
+          "staleStatus": 401,
+          "isVerified": true,
+          "lines": 1
+        }
+      },
+      {
+        "name": "exactly one order exists",
+        "ok": true
+      }
+    ],
+    "requests": [
+      {
+        "name": "new request visible while the first read is still held",
+        "ok": true
+      },
+      {
+        "name": "older answer does not hide it",
+        "ok": true
+      },
+      {
+        "name": "double click created one request",
+        "ok": true,
+        "detail": {
+          "count": "1"
+        }
+      }
+    ],
+    "reconnect": [
+      {
+        "name": "still shows the old state while disconnected",
+        "ok": true,
+        "detail": {
+          "ack": 201
+        }
+      },
+      {
+        "name": "reconnect brings the acknowledged state",
+        "ok": true
+      }
+    ],
+    "duplicates": [
+      {
+        "name": "three concurrent water requests create one",
+        "ok": true,
+        "detail": {
+          "statuses": [
+            201,
+            409,
+            409
+          ],
+          "count": "1"
+        }
+      },
+      {
+        "name": "replayed request key returns the same request",
+        "ok": true,
+        "detail": {
+          "a": 201,
+          "b": 201
+        }
+      },
+      {
+        "name": "concurrent submissions with one key create one order",
+        "ok": true,
+        "detail": {
+          "before": 1,
+          "after": 2
+        }
+      },
+      {
+        "name": "both concurrent submissions get the same created order",
+        "ok": true,
+        "detail": {
+          "statuses": [
+            201,
+            201
+          ]
+        }
+      }
+    ],
+    "revocation": [
+      {
+        "name": "live revocation clears the cart",
+        "ok": true,
+        "detail": {
+          "status": 200
+        }
+      },
+      {
+        "name": "no private orders remain on screen",
+        "ok": true
+      },
+      {
+        "name": "cart stays empty after reload",
+        "ok": true
+      },
+      {
+        "name": "old credential is refused by the server",
+        "ok": true,
+        "detail": {
+          "status": 401
+        }
+      }
+    ],
+    "expiry": [
+      {
+        "name": "reload after the cookie expired clears the cart",
+        "ok": true,
+        "detail": {
+          "status": 401
+        }
+      }
+    ],
+    "turnover": [
+      {
+        "name": "previous visit cart is dropped after turnover",
+        "ok": true,
+        "detail": {
+          "closed": 200,
+          "clean": 200,
+          "cart": {}
+        }
+      }
+    ]
+  }
+}

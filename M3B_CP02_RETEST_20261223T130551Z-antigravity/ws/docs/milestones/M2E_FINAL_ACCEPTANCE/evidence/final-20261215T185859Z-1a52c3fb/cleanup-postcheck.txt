@@ -1,0 +1,22 @@
+Read-only post-run cleanup inventory for acceptance runs ending 2026-12-15T19:14Z.
+
+PostgreSQL query against dineflow-postgres-test:
+  SELECT datname FROM pg_database WHERE datname IN (
+    'dineflow_verify_int_20261215t185555z_ecfed272',
+    'dineflow_verify_m2dr_20261215t185733z_abc91eb8',
+    'dineflow_verify_m2er_20261215t185812z_c1c478a9',
+    'dineflow_verify_s3_20261215t185859z_1a52c3fb',
+    'dineflow_verify_s4_20261215t185859z_1a52c3fb',
+    'dineflow_verify_s5_20261215t185859z_1a52c3fb'
+  );
+Result: no rows (all six run-owned databases absent).
+
+Docker read-only inventory:
+- The M1 verification network dineflow-verify-net-20261215T185859Z-1a52c3fb was absent.
+- The M2D and M2E run-owned Nginx containers were absent, including stopped containers.
+- `docker ps` showed only the three pre-existing PostgreSQL services: dineflow-postgres-dev, dineflow-postgres-test and dineflow-m1a-postgres.
+- The M1 runner manifest reports cleanup.ok=true, no errors, 13 owned processes removed, one run network removed and four run-owned databases removed.
+
+No persistent database, historical evidence directory, Git tag or user asset was deleted by this inventory.
+
+The committed verify-m1.log copy has trailing whitespace normalized for diff hygiene. The original runner log remains unmodified at docs/evidence/verification-runs/M1/20261215T185859Z-1a52c3fb/verify-m1.log (SHA-256 246abdf42243d9dfbd990a7b7cad4e8c316e34a9022fbbbba4b3bdd1f40a0655).

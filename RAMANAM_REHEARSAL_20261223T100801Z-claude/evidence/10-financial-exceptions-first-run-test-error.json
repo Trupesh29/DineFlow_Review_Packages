@@ -1,0 +1,35 @@
+{
+ "result": "FAIL",
+ "error": "kitchen start: 201 undefined",
+ "steps": [
+  {
+   "who": "waiter",
+   "note": "waiter opens visit",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter places POS order",
+   "status": 201,
+   "want": 201,
+   "ok": true
+  },
+  {
+   "who": "waiter",
+   "note": "waiter refused kitchen action",
+   "status": 403,
+   "want": 403,
+   "ok": true,
+   "code": "FORBIDDEN"
+  },
+  {
+   "who": "kitchen",
+   "note": "kitchen start",
+   "status": 201,
+   "want": 200,
+   "ok": false
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t183553z_9c332b2f",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 2,
+  "failed": 10,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/receipt-number.int.test.ts",
+   "startedAt": "2026-12-24T18:35:56.535Z",
+   "seconds": 15,
+   "exit": 1,
+   "passed": 2,
+   "failed": 10,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01 M3-I-FIN-03: the second payment takes the next free number",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01: five taken numbers in a row, and the sixth is stored",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is rolled back: the second keeps the number (ten times)",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-07: another restaurant may have the same number, without a second attempt",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-04: a failure after the receipt was written leaves nothing behind; the same request then pays once",
+     "message": "AssertionError: expected 16801n to be 16800n // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-I-FIN-02: every way of paying keeps its meaning MF-08: cash with change, UPI, card after a failure, reversed and paid again, unpaid departure, nothing to pay",
+     "message": "AssertionError: expected [ { status: 'EFFECTIVE', …(4) } ] to deeply equal [ { amountMinor: 16800n, …(4) } ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

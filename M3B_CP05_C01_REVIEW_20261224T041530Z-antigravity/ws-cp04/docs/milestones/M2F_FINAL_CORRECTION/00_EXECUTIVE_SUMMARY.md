@@ -1,0 +1,9 @@
+# 00 — Executive Summary
+
+All five remaining blockers (`F01`–`F05`) and regression reliability issues from `docs/milestones/M2F_FINAL_ACCEPTANCE/` (`775a525` / `a8c0a38`) have been resolved and verified on branch `feat/m2f-exceptions-closure` at application/test/harness checkpoint `b51d657`:
+
+1. **F01 (`A04`):** `SessionsService.closeSession` (`UNPAID_EXCEPTION` branch) now rejects `OPEN` and `ACKNOWLEDGED` service requests (`409 OPEN_OPERATIONS_REMAIN`) under `dining_sessions` `FOR UPDATE` locking, serializing cleanly against concurrent `createGuestRequest`.
+2. **F02 (`A03`):** `SessionsService.closeSession` (`UNPAID_EXCEPTION` branch) atomically creates an immutable `BillRevision` (`CURRENT`) via shared `createImmutableBillRevisionInTx` and sets `bill.status = 'UNPAID_EXCEPTION'`. `CashierBillingFeature.tsx` exposes `"Record historical full settlement"` and `"Historical closed visit"` context gated strictly by `billing:settle_historical` (Manager/Owner only).
+3. **F03 (`V05`):** `WaiterFloorPanel.cancelItemMutation`, `WaiterOrderInboxPanel.acceptMutation`, and `CashierBillingFeature.cancelItemMut` cancel in-flight GETs, reconcile committed state (`CANCELLED` + `kitchenTaskVersion`) before displaying success, and reject delayed stale GET responses with lower versions.
+4. **F04 (`V03`):** `CloseSessionResponseDto` now returns `sessionVersion` and `tableVersion`; `WaiterFloorPanel.closeSessionMutation` reconciles `tableVersion` immediately, uses `refetchOnMount: 'always'`, and prevents stale `GET /staff/floor` responses from regressing table or session versions.
+5. **F05 (`M1A Stage 7`):** `verify-m1.mjs` Stage 7 now provisions and verifies `dineflow_verify_m1a_<run>` before running `@dineflow/api-test test:int` with explicit `DATABASE_URL`, `DINEFLOW_RUN_ID`, and `DINEFLOW_M1A_OWNED_DB`; `test-records.int.test.ts` fails closed against persistent `dineflow_m1a_spike` or missing `_dineflow_verify._dineflow_verify_ownership` markers.

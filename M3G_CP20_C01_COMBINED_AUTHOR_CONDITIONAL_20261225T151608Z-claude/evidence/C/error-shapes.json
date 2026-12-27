@@ -1,0 +1,202 @@
+{
+ "setting": {
+  "lock_timeout": "300ms"
+ },
+ "raw row lock in a transaction": {
+  "ms": 313,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2010",
+  "metaKeys": [
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "55P03",
+    "kind": "postgres",
+    "code": "55P03",
+    "severity": "ERROR"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.$queryRaw()` invocation: Raw query failed. Code: `55P03`. Message: `canceling statement due to lock timeout`"
+ },
+ "model update in a transaction": {
+  "ms": 319,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2039",
+  "metaKeys": [
+   "modelName",
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "55P03",
+    "kind": "postgres",
+    "code": "55P03",
+    "severity": "ERROR"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.restaurantTable.updateMany()` invocation: Database error. Code: `55P03`. Message: `canceling statement due to lock timeout`"
+ },
+ "model update alone": {
+  "ms": 308,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2039",
+  "metaKeys": [
+   "modelName",
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "55P03",
+    "kind": "postgres",
+    "code": "55P03",
+    "severity": "ERROR"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.restaurantTable.update()` invocation: Database error. Code: `55P03`. Message: `canceling statement due to lock timeout`"
+ },
+ "advisory lock ($executeRaw)": {
+  "ms": 317,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2010",
+  "metaKeys": [
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "55P03",
+    "kind": "postgres",
+    "code": "55P03",
+    "severity": "ERROR"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.$executeRaw()` invocation: Raw query failed. Code: `55P03`. Message: `canceling statement due to lock timeout`"
+ },
+ "no free connection, plain read": {
+  "ms": 1011,
+  "name": "Error",
+  "metaKeys": null,
+  "driver": null,
+  "cause": null,
+  "message": "timeout exceeded when trying to connect"
+ },
+ "no free connection, transaction": {
+  "ms": 1014,
+  "name": "Error",
+  "metaKeys": null,
+  "driver": null,
+  "cause": null,
+  "message": "timeout exceeded when trying to connect"
+ },
+ "no free connection, raw": {
+  "ms": 1015,
+  "name": "Error",
+  "metaKeys": null,
+  "driver": null,
+  "cause": null,
+  "message": "timeout exceeded when trying to connect"
+ },
+ "statement cancelled": {
+  "ms": 57,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2010",
+  "metaKeys": [
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "57014",
+    "kind": "postgres",
+    "code": "57014",
+    "severity": "ERROR"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.$queryRaw()` invocation: Raw query failed. Code: `57014`. Message: `canceling statement due to statement timeout`"
+ },
+ "unique violation": {
+  "ms": 8,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2002",
+  "metaKeys": [
+   "driverAdapterError",
+   "modelName"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "23505",
+    "kind": "UniqueConstraintViolation",
+    "constraint": {
+     "index": "restaurants_slug_key"
+    },
+    "table": "restaurants"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.restaurant.create()` invocation: Unique constraint failed on the constraint: `restaurants_slug_key`"
+ },
+ "syntax": {
+  "ms": 3,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2010",
+  "metaKeys": [
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "42601",
+    "kind": "postgres",
+    "code": "42601",
+    "severity": "ERROR"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.$queryRawUnsafe()` invocation: Raw query failed. Code: `42601`. Message: `syntax error at or near \"SELEC\"`"
+ },
+ "interactive transaction too long": {
+  "ms": 411,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2028",
+  "metaKeys": [
+   "modelName",
+   "operation",
+   "timeout",
+   "timeTaken"
+  ],
+  "driver": null,
+  "cause": null,
+  "message": "100 ms, however 408 ms passed since the start of the transaction. Consider increasing the interactive transaction timeout or doing less work in the transaction."
+ },
+ "deadlock": {
+  "ms": 1031,
+  "name": "PrismaClientKnownRequestError",
+  "prismaCode": "P2010",
+  "metaKeys": [
+   "driverAdapterError"
+  ],
+  "driver": {
+   "name": "DriverAdapterError",
+   "cause": {
+    "originalCode": "40P01",
+    "kind": "TransactionWriteConflict"
+   }
+  },
+  "cause": null,
+  "message": " Invalid `prisma.$queryRaw()` invocation: Raw query failed. Code: `40P01`. Message: `deadlock detected`"
+ },
+ "afterwards": "nothing written",
+ "settingAfterwards": {
+  "lock_timeout": "300ms"
+ }
+}

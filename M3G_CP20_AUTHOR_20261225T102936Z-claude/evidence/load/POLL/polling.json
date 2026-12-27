@@ -1,0 +1,241 @@
+[
+ {
+  "who": "phone, table not opened",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /guest/tables/:qr",
+    "expectedPerMinute": 3,
+    "perMinute": 2.8,
+    "ok": true
+   },
+   {
+    "ask": "GET /guest/menu?qrId=:qr",
+    "expectedPerMinute": 1,
+    "perMinute": 1,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "phone beside the ordering phone",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /guest/menu?qrId=:qr",
+    "expectedPerMinute": 1,
+    "perMinute": 1,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "ordering phone, connected",
+  "control": false,
+  "ok": true,
+  "lines": [],
+  "errors": []
+ },
+ {
+  "who": "ordering phone, not connected, order waiting",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /guest/menu?qrId=:qr",
+    "expectedPerMinute": 1,
+    "perMinute": 1,
+    "ok": true
+   },
+   {
+    "ask": "GET /guest/session",
+    "expectedPerMinute": 20,
+    "perMinute": 20,
+    "ok": true
+   },
+   {
+    "ask": "GET /guest/orders",
+    "expectedPerMinute": 20,
+    "perMinute": 20,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "phone, table not opened, tab hidden",
+  "control": false,
+  "ok": true,
+  "lines": [],
+  "errors": []
+ },
+ {
+  "who": "waiter, orders, connected",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /staff/orders?status=PENDING",
+    "expectedPerMinute": 15,
+    "perMinute": 15,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "waiter, POS, not connected",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /staff/orders?status=PENDING",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /service/ready-items",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /service/requests",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /staff/floor",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "kitchen, not connected",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /kitchen/stations",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /kitchen/stations/:id/tasks",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "cashier, not connected",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /billing/bills",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /billing/bills/:id",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "owner",
+  "control": false,
+  "ok": true,
+  "lines": [],
+  "errors": []
+ },
+ {
+  "who": "waiter, orders, not connected",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /staff/orders?status=PENDING",
+    "expectedPerMinute": 15,
+    "perMinute": 15,
+    "ok": true
+   },
+   {
+    "ask": "GET /service/ready-items",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /service/requests",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "kitchen, sold-out list open, not connected",
+  "control": false,
+  "ok": true,
+  "lines": [
+   {
+    "ask": "GET /kitchen/stations",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /kitchen/stations/:id/tasks",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   },
+   {
+    "ask": "GET /kitchen/menu/items",
+    "expectedPerMinute": 4,
+    "perMinute": 4,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ {
+  "who": "control: 20 s changed to 5 s",
+  "control": true,
+  "ok": false,
+  "lines": [
+   {
+    "ask": "GET /guest/tables/:qr",
+    "expectedPerMinute": 3,
+    "perMinute": 12,
+    "ok": false
+   },
+   {
+    "ask": "GET /guest/menu?qrId=:qr",
+    "expectedPerMinute": 1,
+    "perMinute": 1,
+    "ok": true
+   }
+  ],
+  "errors": []
+ }
+]

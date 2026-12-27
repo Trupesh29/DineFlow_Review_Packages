@@ -1,0 +1,119 @@
+{
+ "notRun": "See the CP15 and CP16 packages, or belongs to CP18 or the final run",
+ "ledger": {
+  "MF-24": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-lan/quiet/output.log; evidence/sign-out-secure/quiet/output.log; evidence/essential-logs/operations.log; evidence/reproduced-before.json; evidence/reproduced-after.json",
+   "eight workspaces in each of five runs, five connected and three polling, answer held 17 s"
+  ],
+  "MF-25": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-lan/elsewhere/output.log; evidence/sign-out-secure/elsewhere/output.log",
+   "14 tabs; three runs, the first of which ended early at a wrong tab name"
+  ],
+  "MF-26": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-lan/failed/output.log; evidence/sign-out-lan/broken/output.log; evidence/sign-out-lan/answer/output.log; evidence/essential-logs/operations.log",
+   "three causes, four runs each; more causes as unit tests"
+  ],
+  "MF-27": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-lan/failed/output.log; evidence/essential-logs/operations.log",
+   "four runs, also after a reload"
+  ],
+  "MF-28": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-lan/orders/output.log; evidence/sign-out-secure/orders/output.log; evidence/essential-logs/operations.log",
+   "six sign-outs in each of five runs: 30"
+  ],
+  "MF-29": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-secure/payment/output.log; evidence/essential-logs/operations.log",
+   "four sign-outs in each of three complete runs: 12. Secure address only, see CP12-F-03"
+  ],
+  "MF-30": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-lan/people/output.log; evidence/sign-out-secure/people/output.log; evidence/essential-logs/operations.log",
+   "three rounds in each of five runs: 15"
+  ],
+  "MF-31": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/green-3.json",
+   "89 routes, nine kinds of people, three runs"
+  ],
+  "MF-32": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants-lab/baseline.json",
+   "accepted M3D test, ran again unchanged"
+  ],
+  "MF-33": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants-lab/baseline.json",
+   "accepted M3C tests, ran again unchanged"
+  ]
+ },
+ "controls": {
+  "MF-24": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-before/quiet/output.log; evidence/reproduced-before.json",
+   "the build before CP17. A build that keeps the screens but clears their data still asks for nothing: a second layer holds"
+  ],
+  "MF-25": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-before/elsewhere/output.log; evidence/screen-mutants.json",
+   ""
+  ],
+  "MF-26": [
+   "AUTHOR_VERIFIED",
+   "evidence/sign-out-before/failed/output.log; evidence/mutants/mutants.json",
+   "four ways to break it"
+  ],
+  "MF-27": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-28": [
+   "AUTHOR_VERIFIED",
+   "evidence/screen-mutants.json; evidence/mutants/mutants.json",
+   ""
+  ],
+  "MF-29": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   "a waiting payment that wakes up for the next person"
+  ],
+  "MF-30": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json; evidence/mutants-late/mutants.json",
+   "the first version was missed: my test let the late answer come too early"
+  ],
+  "MF-31": [
+   "AUTHOR_VERIFIED",
+   "evidence/failed/mutants-lab-half-restored/mutants.json",
+   "one permission, and one route nobody decided about"
+  ],
+  "MF-32": [
+   "AUTHOR_VERIFIED",
+   "evidence/failed/mutants-lab-half-restored/mutants.json",
+   ""
+  ],
+  "MF-33": [
+   "AUTHOR_VERIFIED",
+   "evidence/failed/mutants-lab-half-restored/mutants.json",
+   ""
+  ],
+  "MF-23": [
+   "AUTHOR_VERIFIED",
+   "evidence/mutants/mutants.json",
+   "repeated from CP16, see the findings"
+  ]
+ },
+ "handoff": "Read `signOutLock.ts` and `AuthContext.tsx` together. The note is only the memory of a pressed button; the server alone ends a sign-in.\n\n**Please look at CP16's MF-23 control here, not there** (`evidence/mutants/mutants.json`, last entry); the reason is in the findings.\n\nThe folder `evidence/failed` holds two whole control runs that I threw away, with the reason.",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3F CP17: safe sign-out and access\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **M3F-N-02 (P1) was real and is corrected.** Before: after a failed sign-out the login page appeared, one session was still active, and a reload opened the workspace again. Now the work disappears at once in every tab. \"Sign-out is not confirmed\" stays until the server confirms: over reloads, new tabs and without a network.\n- **R04F-A13:** after the sign-out request no workspace asks for anything. Before: up to five requests.\n- **M3F-N-01:** the owner is told on every tab when the sign-in ends elsewhere.\n- **M3F-N-03:** Try again works, also after a reload.\n- **Orders and payments:** 30 sign-outs around a sent order made no second order and forgot none. A payment is stored once or not at all, and is never repeated for the next person.\n- **M3-SEC-01:** all 89 routes against nine kinds of people. No route answered wrongly. A new route fails the test until somebody decides about it.\n\nResults: units 78, 100, 153; harness 134; browser tests on a plain HTTP and a secure address.",
+  "SOURCE_DEPENDENCY_MAP.md": "# How a sign-out goes\n\n1. **Noted** in localStorage and IndexedDB: a random number and the time. No name, no credential.\n2. **Hidden:** the app shows only the sign-out page. Screens, timers and connection are gone; loaded data and requests that wait for a network are dropped.\n3. **Closed:** the client sends nothing but `/auth/logout` and `/auth/me`.\n4. **Asked.** Only 204, or a 401 in the server's own words, counts.\n5. **Confirmed:** unsent orders, data, token, then the note.\n6. **Not confirmed:** Try again. Also by itself on loading and when the network returns.\n\n| File | Part |\n|---|---|\n| `signOutLock.ts` | The note |\n| `AuthContext.tsx` | The steps |\n| `SignOutPage.tsx` | What people see |\n| `lib/api.ts` | What may be sent; late answers |\n| `api-client.ts` | Token kept until confirmed |\n| `posCarts.ts` | Clears only for the sign-out still open |\n| `WaiterPosPanel.tsx` | \"Never left\" against \"no answer\" |\n| `OwnerWorkspace.tsx` | Connection on every tab |\n\nThe server did not change.",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | State |\n|---|---|\n| M3F-N-02, P1 | Reproduced, corrected |\n| M3F-N-01, P2 | Reproduced, corrected |\n| M3F-N-03, P3 | Corrected |\n| R04F-A13 | Reproduced, corrected |\n| M3F-N-07, P4, new | The check for an unanswered staff order says \"not received\" for any visit, also of another restaurant. It tells nothing and changes nothing there. No action proposed |\n| CP12-F-03 | Seen again: the cashier cannot take payments on plain HTTP |\n\n## One difference from the independent blueprint\n\nIt proposed \"Back to work\" when the server says that the sign-in still exists. **I left it out.** Anybody holding the tablet could press it. Your order asks for a locked state with Try again, and that is what it does.\n\n## Correction of a CP16 control\n\nMy tool for broken builds restored a file wrongly when it had been changed twice. After the last CP16 build the lab copy was therefore not clean, and the unit control for MF-23 ran on it. The CP16 package is sealed and stays. **The control was repeated here on a clean lab and is caught by the same test.** The candidate itself was never touched by the lab.\n\nThe tool had written \"restored: false\", and I had overlooked it. It now stops.\n\n## Thrown away and kept\n\nTwo complete control runs, because the lab was not green before them. The server controls in them are valid: their three files were green in the lab first.",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R1. Operations app and one method of the API client. No server change.\n\n- While the server cannot be reached, nobody can work on that browser. That is intended.\n- If a browser refuses every kind of storage, the note lives only in the page; the page says so. When storage cannot even be read, the page signs out first.\n- The server ends a sign-in by itself after eight hours, as before.\n- Two people in two browsers do not affect each other.\n\nTested in Chromium only."
+ }
+}

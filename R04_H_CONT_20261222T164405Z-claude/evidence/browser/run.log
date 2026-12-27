@@ -1,0 +1,99 @@
+2026-12-22T17:29:47.914Z L01: T1 fixture visit
+2026-12-22T17:29:52.358Z FIN-01: T2 fixture visit
+2026-12-22T17:29:54.428Z L01/FIN-01 done: PASS
+2026-12-22T17:29:55.286Z W01
+2026-12-22T17:30:01.793Z UI done (w01): PASS
+2026-12-22T17:30:03.019Z G01
+2026-12-22T17:30:06.321Z UI done (g01): PASS
+2026-12-22T17:30:07.404Z G03/G02
+2026-12-22T17:30:11.319Z UI done (g03): PASS
+2026-12-22T17:30:17.481Z K01
+2026-12-22T17:30:38.002Z M01
+2026-12-22T17:30:39.148Z STATUS-01
+2026-12-22T17:30:40.826Z OWNER
+2026-12-22T17:30:42.425Z   FAIL: invalid login 401
+2026-12-22T17:30:42.426Z {
+ "roster": [
+  "cashier@ramanam.demo|CASHIER|true",
+  "kitchen-dosa@ramanam.demo|KITCHEN|true",
+  "kitchen@ramanam.demo|KITCHEN|true",
+  "manager@ramanam.demo|MANAGER|true",
+  "owner@ramanam.demo|OWNER|true",
+  "waiter@ramanam.demo|WAITER|true"
+ ],
+ "menu": {
+  "seedCount": 106,
+  "dbCount": 106,
+  "missing": [],
+  "extra": [],
+  "saffron": "0"
+ },
+ "invalidLogin": {
+  "status": 429,
+  "code": "RATE_LIMITED",
+  "requestId": "e802c32e-debf-48ae-a327-c18ecee3f011"
+ }
+}
+2026-12-22T17:31:52.941Z OWNER
+2026-12-22T17:31:54.854Z GUEST
+2026-12-22T17:32:00.821Z UI done (owner,guest): PASS
+2026-12-22T17:33:02.933Z {
+ "table": "T1",
+ "sessionId": "0f34b5d0-71d4-45e2-aae5-909368b9b1a3",
+ "sec": {
+  "dosaReadsBeverages": 403,
+  "dosaListsBeveragesTasks": 403,
+  "dosaStartsBeveragesTask": 403,
+  "kitchenStartsDosaTask": 403,
+  "dosaReadsOwn": 200,
+  "managerReadsDosa": 200,
+  "managerReadsBeverages": 200,
+  "kitchenStartsBeverages": 201,
+  "dosaStartsDosa": 201
+ },
+ "latencyMs": {
+  "managerBev": 0,
+  "managerDosa": 62,
+  "kitchenBev": 0,
+  "dosaDosa": 0
+ },
+ "leak": {
+  "dosaSawOtherStationTasks": [],
+  "kitchenSawDosaTasks": []
+ },
+ "reconnect": {
+  "readyStatus": 201,
+  "reconnectMs": 20,
+  "convergenceMs": 47,
+  "resyncStatus": 200,
+  "taskStatusAfter": "READY"
+ },
+ "eventCounts": {
+  "dosa": 3,
+  "kitchen": 3,
+  "manager": 7
+ }
+}
+2026-12-22T17:33:02.934Z realtime: PASS
+2026-12-22T17:34:03.835Z {
+ "roster": [
+  "cashier@ramanam.demo|CASHIER|true",
+  "kitchen-dosa@ramanam.demo|KITCHEN|true",
+  "kitchen@ramanam.demo|KITCHEN|true",
+  "manager@ramanam.demo|MANAGER|true",
+  "owner@ramanam.demo|OWNER|true",
+  "waiter@ramanam.demo|WAITER|true"
+ ],
+ "menu": {
+  "seedCount": 106,
+  "dbCount": 106,
+  "missing": [],
+  "extra": [],
+  "saffron": "0"
+ },
+ "invalidLogin": {
+  "status": 401,
+  "code": "INVALID_CREDENTIALS",
+  "requestId": "65747edd-b911-4530-b07d-74cb9cb2d424"
+ }
+}

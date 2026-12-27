@@ -1,0 +1,31 @@
+[stdout] /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[stdout] /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[stdout] /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[stdout] 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+[stdout] /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[stdout] /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[stdout] /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[stdout] /docker-entrypoint.sh: Configuration complete; ready for start up
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: using the "epoll" event method
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: nginx/1.31.10
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: OS: Linux 6.18.33.1-microsoft-standard-WSL2
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker processes
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 22
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 23
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 24
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 25
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 26
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 27
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 28
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 29
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 30
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 31
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 32
+[stderr] 2026/12/21 06:03:56 [notice] 1#1: start worker process 33
+[stdout] {"time":"2026-12-21T06:03:56+00:00","requestId":"c35971cc59472bc5f99eef91bbd99fcc","method":"GET","path":"/api/v1/health/ready","status":"200","upstreamAddr":"192.168.65.254:57147","upstreamStatus":"200","upstreamConnect":"0.025","upstreamHeader":"0.050","upstreamResponse":"0.050","requestTime":"0.050","connection":"1","connectionRequests":"1"}
+[stdout] {"time":"2026-12-21T06:03:56+00:00","requestId":"9e6f936c33a8133dce55871f2d47fb24","method":"GET","path":"/api/v1/health/ready","status":"304","upstreamAddr":"192.168.65.254:57147","upstreamStatus":"304","upstreamConnect":"0.006","upstreamHeader":"0.019","upstreamResponse":"0.019","requestTime":"0.019","connection":"3","connectionRequests":"1"}
+[stdout] {"time":"2026-12-21T06:03:56+00:00","requestId":"8a896fcad80db451095f8ea6d3fb36f4","method":"GET","path":"/api/v1/health/ready","status":"499","upstreamAddr":"192.168.65.254:57147","upstreamStatus":"-","upstreamConnect":"0.000","upstreamHeader":"-","upstreamResponse":"0.272","requestTime":"0.272","connection":"1","connectionRequests":"2"}
+[stderr] 2026/12/21 06:03:57 [error] 22#22: *5 connect() failed (111: Connection refused) while connecting to upstream, client: 172.17.0.1, server: _, request: "GET /api/v1/health/ready HTTP/1.1", upstream: "http://192.168.65.254:57147/api/v1/health/ready", host: "127.0.0.1:8080"
+[stdout] {"time":"2026-12-21T06:03:57+00:00","requestId":"50e11301515d707783ee02283ff7987a","method":"GET","path":"/api/v1/health/ready","status":"502","upstreamAddr":"192.168.65.254:57147","upstreamStatus":"502","upstreamConnect":"-","upstreamHeader":"-","upstreamResponse":"0.009","requestTime":"0.009","connection":"5","connectionRequests":"1"}

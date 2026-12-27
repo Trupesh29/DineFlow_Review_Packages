@@ -1,0 +1,711 @@
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/verify-m2g-ownership.test.mjs scripts/verification/m2g/report-contract.test.mjs scripts/verification/m2g/actor-diagnostics.test.mjs scripts/verification/m2g/verify-m2g-scenario-contract.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/m1-tls.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (5.7519ms)
+✔ test configuration never inherits the persistent development database URL (1.7637ms)
+✔ production configuration is never supplemented from the local env file (1.4901ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (61.9022ms)
+✔ normalizes /ops to the operations base path (10.7449ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (2.5016ms)
+✔ seed wrapper propagates a child failure exit code (0.1624ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.7034
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.9936ms)
+  ✔ missing OpenSSL everywhere throws (0.8134ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.55ms)
+  ✔ OpenSSL major version below 3 throws (0.6998ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.6126ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.5982ms)
+  ✔ version parser (1.3789ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (6.7965ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (343.8214ms)
+  ✔ the private key never appears in provenance (218.2275ms)
+  ✔ wrong SAN is rejected (121.0924ms)
+  ✔ missing localhost SAN is rejected (133.0471ms)
+  ✔ key mismatch is rejected (285.5448ms)
+  ✔ validity longer than 24h is rejected (145.5274ms)
+  ✔ RSA key below 2048 bits is rejected (89.3663ms)
+  ✔ expired (not currently valid) certificate is rejected (93.4273ms)
+  ✔ pin mismatch is rejected (203.7224ms)
+  ✔ a corrupted certificate is rejected (127.5022ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.6314ms)
+✔ M1 offline TLS: generation and independent validation (1762.6053ms)
+(node:8080) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g22\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (1.9048ms)
+✔ report directory is required, owned, canonical and paired with screenshots (46.7669ms)
+✔ valid observed report contracts and post-cleanup finalization (27.8836ms)
+✔ missing, malformed and incomplete reports fail closed (16.7706ms)
+✔ console error and missing checkpoint fail closed (19.5658ms)
+✔ cleanup failure cannot finalize PASS (11.8205ms)
+[verify:m2g:scenario] Shared API runtime cleanup: PASS ["dineflow-m2g-apirt-t"]
+[verify:m2g:scenario] Shared API runtime cleanup: FAIL []
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (5.7741ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.0816ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (1963.3317ms)
+✔ 4. container DATABASE_URL is derived only from a validated run-owned 5435 target (1.2106ms)
+✔ 5. API trusted-proxy range must be one private run-network CIDR (/16../30) (0.6949ms)
+✔ 6. only run-owned verification resource names are accepted; protected names are refused (0.4669ms)
+✔ 7. container API environment is an explicit allow-list and never inherits arbitrary host variables (0.2737ms)
+✔ 8. registry removes containers before volumes before networks and reports volume failures (0.8361ms)
+✔ 9. API runtime volume is registered for cleanup before any build step can fail (0.5073ms)
+✔ 10. scenario CLI always removes the shared runtime and fails closed on runtime cleanup failure (1.6958ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-MOKKB8\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (156.5381ms)
+✔ F-H02: failed isolated child prevents all-mandatory-verified coverage (5.1198ms)
+✔ F-H02: all required stages passing yields eligible coverage with honest fresh/mixed counts (2.7719ms)
+✔ F-H02: failed, missing, skipped and interrupted isolated gates block acceptance (1.5345ms)
+✔ F-H02: malformed stage evidence cannot return eligible coverage (3.4892ms)
+✔ F-H02: controller exit and freeze policy stay closed on cleanup failure and interruption (1.0023ms)
+✔ O01-O08: valid complete synthetic record, finalization, and deterministic index verification (85.1249ms)
+✔ O02: legitimate partial timeout record preserves unknown action timing without inventing cause (0.5387ms)
+✔ OBS-F01: integrity failure, same-size tamper, incomplete PRESENT, and absent/empty index cannot yield PASS (23.7351ms)
+✔ OBS-F02: identity mismatch between metadata, artifactIndex, and entries is rejected (16.3084ms)
+✔ OBS-F03: cleanup fail-closed matrix across all primary and cleanup outcomes (33.7129ms)
+✔ OBS-F04: finalization contract, fault injection at boundaries, and collision preservation (132.8015ms)
+✔ OBS-F05: invocation isolation, Windows unsafe segments, and symlink/junction rejection (4.462ms)
+✔ OBS-F06: privacy contract rejects freeform note/label and secret sentinels without echoing (0.6305ms)
+✔ OBS-F07: timing, real calendar dates, duration hierarchy, and outcome consistency (1.7171ms)
+✔ O04: separate invented HTTP/HTTPS labels maintain independent namespaces without network activity (39.2299ms)
+✔ O03/O07: RESTRICTED and NOT_COLLECTED remain explicit and cannot be promoted to PASS (2.3222ms)
+✔ OBS-R01: stale cached indexVerification is ignored; fresh rootDir verification or blocking INCOMPLETE required (13.3575ms)
+✔ OBS-R02: authoritative reader rejects artifact tamper/deletion and contradictory summary, preserves valid FAIL/INCOMPLETE (174.5414ms)
+✔ OBS-R03: case-insensitive reserved constituent names and case-only duplicate paths are rejected (10.7101ms)
+✔ OBS-R04: timing hierarchy enforces all known pairs including action <= stage when test is null (0.6663ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (4.8997ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (12.2282ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (3.486ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (1802.5713ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (87.5312ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (0.9371ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (213.4027ms)
+✔ IC03: distinct valid run/invocation identity and duplicate/mismatched rejection (7.2575ms)
+✔ IC04: invented HTTP/HTTPS labels produce independent namespaces with no cross-invocation artifact reuse (145.3593ms)
+✔ IC05: synthetic complete primary/evidence/cleanup PASS produces finalized authoritative PASS (72.1759ms)
+✔ IC06: synthetic primary FAIL/ERROR remains failure even if evidence complete; evidence error does not erase primary (63.7809ms)
+✔ IC07: synthetic TIMEOUT remains failure; unknown action timing null and no invented cause (79.9806ms)
+✔ IC08: required absent/empty/missing evidence cannot PASS under REQUIRE_INDEX (41.1867ms)
+✔ IC09: same-size tampered or deleted synthetic artifact cannot PASS; authoritative read rejects (74.8258ms)
+✔ IC10 & IC11: cleanup FAIL, UNKNOWN, and NOT_RUN block PASS (166.2648ms)
+✔ IC12: missing finalization record is rejected; partial package not authoritative (58.0469ms)
+✔ IC13: duplicate invocation/collision rejected and original bytes preserved (56.8608ms)
+✔ IC14: sensitive sentinel is not echoed in shared metadata, summaries, or errors (1.4733ms)
+✔ IC15: unauthorized diagnostic collection request rejected or represented RESTRICTED (48.4025ms)
+✔ IC16: unexecuted invocation accurately represented with null timings and no fabricated PASS (45.7223ms)
+✔ R01-R04: resolveIntegratedOverallStatus enforces fail-closed outcome integration (0.3253ms)
+✔ R05: explicit foreign artifact invocation identity rejected; absent identity assigned (58.3065ms)
+✔ R06-R08: same-size mutation, deletion/resize, and caller descriptor mutation after completion rejected/isolated (64.135ms)
+✔ R09-R11: duplicate completion, unexecuted-to-completed, early failure, and outside-scope selection (146.5536ms)
+✔ RR13 & RR17: both expected HTTP/HTTPS executed PASS with standard timing reports and cleanup PASS yield overall PASS (132.4371ms)
+✔ RR14 & RR18 & RR19: missing expected invocation, duplicate/wrong ID, or tampered timing-report.json blocks PASS (60.6174ms)
+✔ RR15 & RR16 & RR22: observation exceptions never replace primary error, skip command, or block cleanup; unauthorized detailed collection stays RESTRICTED (32.8807ms)
+✔ RT-F02: clock, start/end, and reporting callback faults isolate primary command, preserve falsy/sentinel errors, and reach caller cleanup (1.606ms)
+✔ RR05 & RR09 & RR10: genuine command boundary observations yield validated timing-report.json with null test/action (18.8148ms)
+✔ RR06 & RR07: missing, empty, or arbitrary hashed timing-report.json is rejected semantically (14.6049ms)
+✔ RR08: disallowed fields and secret sentinels are rejected without echoing (0.6529ms)
+✔ RR11: invalid UTC calendar dates, negative/nonfinite durations, and contradictory hierarchy rejected (1.1676ms)
+✔ RR12: unexecuted invocation cannot contain fabricated timings or emit PRESENT timing-report.json (1.5296ms)
+✔ RT-F01: terminal completed outcomes require valid endedAtUtc across validator, emitter, and reader (17.489ms)
+ℹ tests 89
+ℹ suites 2
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2335.6671
+
+[verify:m2] >>> Stage "m1_foundation_complete": pnpm verify:m1
+$ node scripts/verification/verify-m1.mjs
+[2026-12-26T04:31:17.684Z] === STAGE 1: PREFLIGHT ===
+[2026-12-26T04:31:17.684Z] $ git rev-parse HEAD
+[2026-12-26T04:31:17.718Z] $ pnpm -v
+[2026-12-26T04:31:18.160Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-26T04:31:18.217Z] $ docker context show
+[2026-12-26T04:31:18.255Z] Run ID: 20261226T043117Z-0c521682 | Git SHA: fab3512a01e2af41093aeb7a536a5a948941ca11 | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.10.2 (desktop-linux)
+[2026-12-26T04:31:18.281Z] TLS toolkit: OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026) at C:\Program Files\Git\mingw64\bin\openssl.exe (path) sha256=3fbfe9fa1fdfbae35980ce3b1e6f5a2db843a3d4d69b7d1c13168ec2f1b538a6
+[2026-12-26T04:31:18.281Z] $ docker compose up -d --wait
+[2026-12-26T04:31:18.394Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-26T04:31:18.485Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-26T04:31:18.574Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-26T04:31:18.589Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-26T04:31:18.589Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-26T04:31:18.590Z] $ git ls-files
+[2026-12-26T04:31:24.673Z] $ docker run --rm -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/.verification-cache/clean-src-20261226T043117Z-0c521682:/src:ro" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/.verification-cache/pnpm-store:/pnpm-store" -v "C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (555 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 518, reused 7, downloaded 0, added 0
+Progress: resolved 518, reused 23, downloaded 0, added 0
+Progress: resolved 518, reused 31, downloaded 0, added 0
+Progress: resolved 518, reused 39, downloaded 0, added 0
+✓ Lockfile passes supply-chain policies (555 entries in 5.4s)
+Progress: resolved 518, reused 71, downloaded 0, added 0
+Progress: resolved 518, reused 94, downloaded 0, added 0
+Progress: resolved 518, reused 126, downloaded 0, added 0
+Progress: resolved 518, reused 148, downloaded 0, added 0
+Progress: resolved 518, reused 149, downloaded 0, added 0
+Progress: resolved 518, reused 214, downloaded 0, added 0
+Progress: resolved 518, reused 301, downloaded 0, added 0
+Progress: resolved 518, reused 331, downloaded 0, added 0
+Progress: resolved 518, reused 407, downloaded 0, added 0
+Progress: resolved 518, reused 471, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 518, reused 518, downloaded 0, added 4
+Progress: resolved 518, reused 518, downloaded 0, added 5
+Progress: resolved 518, reused 518, downloaded 0, added 6
+Progress: resolved 518, reused 518, downloaded 0, added 7
+Progress: resolved 518, reused 518, downloaded 0, added 9
+Progress: resolved 518, reused 518, downloaded 0, added 10
+Progress: resolved 518, reused 518, downloaded 0, added 12
+Progress: resolved 518, reused 518, downloaded 0, added 13
+Progress: resolved 518, reused 518, downloaded 0, added 15
+Progress: resolved 518, reused 518, downloaded 0, added 17
+Progress: resolved 518, reused 518, downloaded 0, added 20
+Progress: resolved 518, reused 518, downloaded 0, added 21
+Progress: resolved 518, reused 518, downloaded 0, added 22
+Progress: resolved 518, reused 518, downloaded 0, added 23
+Progress: resolved 518, reused 518, downloaded 0, added 24
+Progress: resolved 518, reused 518, downloaded 0, added 25
+Progress: resolved 518, reused 518, downloaded 0, added 26
+Progress: resolved 518, reused 518, downloaded 0, added 27
+Progress: resolved 518, reused 518, downloaded 0, added 29
+Progress: resolved 518, reused 518, downloaded 0, added 33
+Progress: resolved 518, reused 518, downloaded 0, added 35
+Progress: resolved 518, reused 518, downloaded 0, added 36
+Progress: resolved 518, reused 518, downloaded 0, added 39
+Progress: resolved 518, reused 518, downloaded 0, added 40
+Progress: resolved 518, reused 518, downloaded 0, added 43
+Progress: resolved 518, reused 518, downloaded 0, added 53
+Progress: resolved 518, reused 518, downloaded 0, added 56
+Progress: resolved 518, reused 518, downloaded 0, added 60
+Progress: resolved 518, reused 518, downloaded 0, added 71
+Progress: resolved 518, reused 518, downloaded 0, added 73
+Progress: resolved 518, reused 518, downloaded 0, added 74
+Progress: resolved 518, reused 518, downloaded 0, added 75
+Progress: resolved 518, reused 518, downloaded 0, added 78
+Progress: resolved 518, reused 518, downloaded 0, added 79
+Progress: resolved 518, reused 518, downloaded 0, added 84
+Progress: resolved 518, reused 518, downloaded 0, added 91
+Progress: resolved 518, reused 518, downloaded 0, added 92
+Progress: resolved 518, reused 518, downloaded 0, added 93
+Progress: resolved 518, reused 518, downloaded 0, added 94
+Progress: resolved 518, reused 518, downloaded 0, added 95
+Progress: resolved 518, reused 518, downloaded 0, added 102
+Progress: resolved 518, reused 518, downloaded 0, added 108
+Progress: resolved 518, reused 518, downloaded 0, added 113
+Progress: resolved 518, reused 518, downloaded 0, added 116
+Progress: resolved 518, reused 518, downloaded 0, added 117
+Progress: resolved 518, reused 518, downloaded 0, added 118
+Progress: resolved 518, reused 518, downloaded 0, added 119
+Progress: resolved 518, reused 518, downloaded 0, added 120
+Progress: resolved 518, reused 518, downloaded 0, added 121
+Progress: resolved 518, reused 518, downloaded 0, added 122
+Progress: resolved 518, reused 518, downloaded 0, added 126
+Progress: resolved 518, reused 518, downloaded 0, added 134
+Progress: resolved 518, reused 518, downloaded 0, added 137
+Progress: resolved 518, reused 518, downloaded 0, added 138
+Progress: resolved 518, reused 518, downloaded 0, added 141
+Progress: resolved 518, reused 518, downloaded 0, added 142
+Progress: resolved 518, reused 518, downloaded 0, added 143
+Progress: resolved 518, reused 518, downloaded 0, added 146
+Progress: resolved 518, reused 518, downloaded 0, added 148
+Progress: resolved 518, reused 518, downloaded 0, added 149
+Progress: resolved 518, reused 518, downloaded 0, added 152
+Progress: resolved 518, reused 518, downloaded 0, added 154
+Progress: resolved 518, reused 518, downloaded 0, added 161
+Progress: resolved 518, reused 518, downloaded 0, added 163
+Progress: resolved 518, reused 518, downloaded 0, added 166
+Progress: resolved 518, reused 518, downloaded 0, added 169
+Progress: resolved 518, reused 518, downloaded 0, added 170
+Progress: resolved 518, reused 518, downloaded 0, added 171
+Progress: resolved 518, reused 518, downloaded 0, added 173
+Progress: resolved 518, reused 518, downloaded 0, added 175
+Progress: resolved 518, reused 518, downloaded 0, added 176
+Progress: resolved 518, reused 518, downloaded 0, added 177
+Progress: resolved 518, reused 518, downloaded 0, added 183
+Progress: resolved 518, reused 518, downloaded 0, added 190
+Progress: resolved 518, reused 518, downloaded 0, added 191
+Progress: resolved 518, reused 518, downloaded 0, added 192
+Progress: resolved 518, reused 518, downloaded 0, added 194
+Progress: resolved 518, reused 518, downloaded 0, added 201
+Progress: resolved 518, reused 518, downloaded 0, added 206
+Progress: resolved 518, reused 518, downloaded 0, added 208
+Progress: resolved 518, reused 518, downloaded 0, added 210
+Progress: resolved 518, reused 518, downloaded 0, added 211
+Progress: resolved 518, reused 518, downloaded 0, added 212
+Progress: resolved 518, reused 518, downloaded 0, added 215
+Progress: resolved 518, reused 518, downloaded 0, added 218
+Progress: resolved 518, reused 518, downloaded 0, added 219
+Progress: resolved 518, reused 518, downloaded 0, added 220
+Progress: resolved 518, reused 518, downloaded 0, added 221
+Progress: resolved 518, reused 518, downloaded 0, added 222
+Progress: resolved 518, reused 518, downloaded 0, added 227
+Progress: resolved 518, reused 518, downloaded 0, added 228
+Progress: resolved 518, reused 518, downloaded 0, added 231
+Progress: resolved 518, reused 518, downloaded 0, added 237
+Progress: resolved 518, reused 518, downloaded 0, added 245
+Progress: resolved 518, reused 518, downloaded 0, added 254
+Progress: resolved 518, reused 518, downloaded 0, added 257
+Progress: resolved 518, reused 518, downloaded 0, added 264
+Progress: resolved 518, reused 518, downloaded 0, added 271
+Progress: resolved 518, reused 518, downloaded 0, added 278
+Progress: resolved 518, reused 518, downloaded 0, added 280
+Progress: resolved 518, reused 518, downloaded 0, added 281
+Progress: resolved 518, reused 518, downloaded 0, added 283
+Progress: resolved 518, reused 518, downloaded 0, added 284
+Progress: resolved 518, reused 518, downloaded 0, added 285
+Progress: resolved 518, reused 518, downloaded 0, added 286
+Progress: resolved 518, reused 518, downloaded 0, added 287
+Progress: resolved 518, reused 518, downloaded 0, added 288
+Progress: resolved 518, reused 518, downloaded 0, added 289
+Progress: resolved 518, reused 518, downloaded 0, added 293
+Progress: resolved 518, reused 518, downloaded 0, added 296
+Progress: resolved 518, reused 518, downloaded 0, added 298
+Progress: resolved 518, reused 518, downloaded 0, added 299
+Progress: resolved 518, reused 518, downloaded 0, added 303
+Progress: resolved 518, reused 518, downloaded 0, added 305
+Progress: resolved 518, reused 518, downloaded 0, added 306
+Progress: resolved 518, reused 518, downloaded 0, added 307
+Progress: resolved 518, reused 518, downloaded 0, added 308
+Progress: resolved 518, reused 518, downloaded 0, added 309
+Progress: resolved 518, reused 518, downloaded 0, added 310
+Progress: resolved 518, reused 518, downloaded 0, added 311
+Progress: resolved 518, reused 518, downloaded 0, added 313
+Progress: resolved 518, reused 518, downloaded 0, added 314
+Progress: resolved 518, reused 518, downloaded 0, added 316
+Progress: resolved 518, reused 518, downloaded 0, added 321
+Progress: resolved 518, reused 518, downloaded 0, added 324
+Progress: resolved 518, reused 518, downloaded 0, added 325
+Progress: resolved 518, reused 518, downloaded 0, added 329
+Progress: resolved 518, reused 518, downloaded 0, added 330
+Progress: resolved 518, reused 518, downloaded 0, added 335
+Progress: resolved 518, reused 518, downloaded 0, added 336
+Progress: resolved 518, reused 518, downloaded 0, added 338
+Progress: resolved 518, reused 518, downloaded 0, added 339
+Progress: resolved 518, reused 518, downloaded 0, added 341
+Progress: resolved 518, reused 518, downloaded 0, added 342
+Progress: resolved 518, reused 518, downloaded 0, added 344
+Progress: resolved 518, reused 518, downloaded 0, added 350
+Progress: resolved 518, reused 518, downloaded 0, added 360
+Progress: resolved 518, reused 518, downloaded 0, added 368
+Progress: resolved 518, reused 518, downloaded 0, added 383
+Progress: resolved 518, reused 518, downloaded 0, added 397
+Progress: resolved 518, reused 518, downloaded 0, added 405
+Progress: resolved 518, reused 518, downloaded 0, added 410
+Progress: resolved 518, reused 518, downloaded 0, added 420
+Progress: resolved 518, reused 518, downloaded 0, added 422
+Progress: resolved 518, reused 518, downloaded 0, added 423
+Progress: resolved 518, reused 518, downloaded 0, added 428
+Progress: resolved 518, reused 518, downloaded 0, added 429
+Progress: resolved 518, reused 518, downloaded 0, added 433
+Progress: resolved 518, reused 518, downloaded 0, added 441
+Progress: resolved 518, reused 518, downloaded 0, added 449
+Progress: resolved 518, reused 518, downloaded 0, added 456
+Progress: resolved 518, reused 518, downloaded 0, added 462
+Progress: resolved 518, reused 518, downloaded 0, added 466
+Progress: resolved 518, reused 518, downloaded 0, added 470
+Progress: resolved 518, reused 518, downloaded 0, added 482
+Progress: resolved 518, reused 518, downloaded 0, added 484
+Progress: resolved 518, reused 518, downloaded 0, added 485
+Progress: resolved 518, reused 518, downloaded 0, added 486
+Progress: resolved 518, reused 518, downloaded 0, added 487
+Progress: resolved 518, reused 518, downloaded 0, added 489
+Progress: resolved 518, reused 518, downloaded 0, added 490
+Progress: resolved 518, reused 518, downloaded 0, added 495
+Progress: resolved 518, reused 518, downloaded 0, added 504
+Progress: resolved 518, reused 518, downloaded 0, added 511
+Progress: resolved 518, reused 518, downloaded 0, added 516
+Progress: resolved 518, reused 518, downloaded 0, added 517
+Progress: resolved 518, reused 518, downloaded 0, added 518
+Progress: resolved 518, reused 518, downloaded 0, added 518, done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../node_modules/prisma preinstall: Done
+.../argon2@0.45.3/node_modules/argon2 install: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (555 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.31.0.
+Changelog: https://pnpm.io/v/12.31.0
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+✓ Lockfile passes supply-chain policies (555 entries in 3.2s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 4s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 341ms
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+$ eslint apps packages
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2504 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-_ia3aeC6.css   22.69 kB │ gzip:   5.41 kB
+dist/assets/index-B0oKA-VQ.js   522.77 kB │ gzip: 154.92 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 337ms
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2518 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-DX6-AQLF.css   23.05 kB │ gzip:   5.55 kB
+dist/assets/index-C5HPXxif.js   653.07 kB │ gzip: 186.98 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 342ms
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts src/common/filters/http-exception.filter.test.ts
+apps/guest test$ vitest run
+apps/operations test$ vitest run
+apps/api test:  RUN  v5.1.2 /work/apps/api
+apps/operations test:  RUN  v5.1.2 /work/apps/operations
+apps/guest test:  RUN  v5.1.2 /work/apps/guest
+apps/api test:  ✓ src/common/filters/http-exception.filter.test.ts (21 tests) 67ms
+apps/api test:  ✓ src/modules/billing/tests/m2e.unit.test.ts (3 tests) 20ms
+apps/api test:  ✓ src/database/test-db-guard.unit.test.ts (5 tests) 19ms
+apps/api test:  ✓ src/modules/orders/tests/note.unit.test.ts (20 tests) 47ms
+apps/api test:  ✓ src/config/guest-address.unit.test.ts (17 tests) 69ms
+apps/api test:  ✓ src/modules/orders/tests/m2c.unit.test.ts (4 tests) 17ms
+apps/api test: stdout | src/modules/health/tests/health.unit.test.ts > Health & Foundation (unit) > GlobalHttpExceptionFilter redacts unexpected internal errors
+apps/api test: {"level":"error","event":"api.unexpected_error","requestId":"req-123","route":"unknown","statusCode":500,"reason":"UNKNOWN","errorName":"Error","at":["anonymous modules/health/tests/health.unit.test.ts:40"]}
+apps/api test:  ✓ src/modules/health/tests/health.unit.test.ts (5 tests) 113ms
+apps/api test:  ✓ src/modules/outbox/tests/outbox.dispatcher.unit.test.ts (2 tests) 28ms
+apps/api test:  ✓ src/modules/auth/tests/auth.unit.test.ts (11 tests) 1708ms
+apps/api test:    ✓ M1C Auth & Security (unit) (11)
+apps/api test:      ✓ hashes and verifies passwords with Argon2id 1242ms
+apps/api test:      ✓ auto-discovers all registered NestJS controllers and enforces unambiguous authorization policies 426ms
+apps/api test:  ✓ src/config/guest-claim-limits.unit.test.ts (7 tests) 23ms
+apps/api test:  ✓ src/modules/billing/tests/m2f.unit.test.ts (4 tests) 8ms
+apps/api test:  Test Files  11 passed (11)
+apps/api test:       Tests  99 passed (99)
+apps/api test:    Start at  04:37:08
+apps/api test:    Duration  5.81s (import 63%, transform 20%, tests 16%, worker 1%)
+apps/api test:     Isolate  11 workers spawned · ~316ms startup each (spawn + environment, per file)
+apps/api test:              at least ~842ms faster with isolate: false — reuses workers across files instead of one per file
+apps/api test: Done
+apps/operations test:  ✓ src/features/auth/SignOut.test.tsx (17 tests) 2872ms
+apps/operations test:    ✓ a sign-out that works (2)
+apps/operations test:      ✓ MF-24: nothing but the sign-out is sent once it is pressed, however long it takes 649ms
+apps/operations test:  ✓ src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx (19 tests) 4136ms
+apps/operations test:    ✓ one order for each visit (6)
+apps/operations test:      ✓ a late answer takes out only what was sent: a dish added since stays (A, B, A) 1259ms
+apps/operations test:      ✓ a late refusal keeps the order and says which table it was 390ms
+apps/operations test:      ✓ answers in reverse order each settle their own visit 574ms
+apps/operations test:      ✓ switching back and forth and leaving the panel loses nothing 420ms
+apps/guest test:  ✓ src/lib/startOrdering.test.tsx (22 tests) 4173ms
+apps/guest test:    ✓ Start Ordering (7)
+apps/guest test:      ✓ is never pressed by opening the page, filling the cart or coming back to the tab 1276ms
+apps/guest test:      ✓ signs this browser in, keeps the cart and sends nothing by itself 550ms
+apps/guest test:      ✓ comes before Submit order in the cart, and the order then uses the ordinary route 455ms
+apps/operations test:  ✓ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx (21 tests) 4610ms
+apps/operations test:    ✓ a note for the kitchen (8)
+apps/operations test:      ✓ without one the request is exactly what M3D sent: no field, not null 776ms
+apps/operations test:      ✓ is cleaned like a guest note, comes last, and is not sent before Confirm 409ms
+apps/operations test:      ✓ different notes are different entries; the same dish again joins the one without 472ms
+apps/operations test:      ✓ notes that differ only in blanks are one entry; taking a note away joins the plain one 337ms
+apps/operations test:      ✓ joining more than 20 of one dish is refused aloud and loses nothing 612ms
+apps/guest test:  ✓ src/features/guest-access/pages/GuestCartPrivacy.test.tsx (18 tests) 5318ms
+apps/guest test:    ✓ cart is kept while a guest is not yet signed in (4)
+apps/guest test:      ✓ keeps the cart when the first "no credential" answer arrives after a dish was added 1368ms
+apps/guest test:      ✓ keeps the cart when a first-time guest switches tabs and returns 427ms
+apps/guest test:      ✓ keeps the cart when the browser still has a dead cookie from an earlier visit 302ms
+apps/operations test:  ✓ src/features/waiter-pos/WaiterPosPanel.draftVisit.test.tsx (19 tests) 2567ms
+apps/operations test:  ✓ src/features/cashier-billing/CashierBillingFeature.test.tsx (7 tests) 1154ms
+apps/operations test:  ✓ src/features/waiter-floor/ReleasePhoneForm.test.tsx (20 tests) 2691ms
+apps/operations test:    ✓ guest access on the floor (7)
+apps/operations test:      ✓ tells an expired phone apart from one that was never there 321ms
+apps/operations test:    ✓ the release form (6)
+apps/operations test:      ✓ needs a reason, sends exactly the phone shown, once, and gives the keyboard back 443ms
+apps/guest test:  ✓ src/features/service/GuestServiceRequests.test.tsx (10 tests) 2068ms
+apps/guest test:    ✓ a submitted service request is visible without another live event (8)
+apps/guest test:      ✓ re-reads after submitting while the first load is in flight, and ignores the older answer 602ms
+apps/operations test:  ✓ src/features/waiter-serving/WaiterPanels.perRowPending.test.tsx (3 tests) 579ms
+apps/operations test:  ✓ src/features/waiter-pos/posCarts.test.ts (24 tests) 156ms
+apps/operations test:  ✓ src/lib/coalescedRefresh.test.ts (15 tests) 156ms
+apps/guest test:  ✓ src/features/cart/GuestOrderRetry.test.tsx (6 tests) 2750ms
+apps/guest test:    ✓ retrying the first order after its answer was lost repeats the same request (5)
+apps/guest test:      ✓ reuses the key, the items and the access, and empties the cart once 675ms
+apps/guest test:      ✓ does so after the cart was closed and reopened 414ms
+apps/guest test:      ✓ does so after a page reload 444ms
+apps/guest test:      ✓ ignores a 401 from the replaced credential while recovering 381ms
+apps/guest test:      ✓ uses a new key for the next order after one succeeded 463ms
+apps/guest test:    ✓ retrying an additional order after its answer was lost (1)
+apps/guest test:      ✓ repeats the key after the cart was closed and reopened 366ms
+apps/guest test:  ✓ src/features/cart/GuestOrderSettlement.test.tsx (22 tests) 10027ms
+apps/guest test:    ✓ an edited cart after a lost answer (8)
+apps/guest test:      ✓ cannot be sent until the earlier order is checked, then asks before sending the extra quantity 1694ms
+apps/guest test:      ✓ lets the guest drop the extra items instead 580ms
+apps/guest test:      ✓ treats an added item the same way, keeping only what was never sent 613ms
+apps/guest test:      ✓ sends nothing more when the quantity was reduced or the cart emptied 722ms
+apps/guest test:      ✓ is still blocked after a reload 412ms
+apps/guest test:      ✓ can be sent, under a new key, once the server says the earlier one never arrived 525ms
+apps/guest test:      ✓ stays blocked while the earlier order cannot be checked 472ms
+apps/guest test:      ✓ keeps the whole cart when the earlier order was rejected 519ms
+apps/guest test:    ✓ a first order from before Start Ordering, which can be checked but never sent again (4)
+apps/guest test:      ✓ is checked on its bootstrap, signs the guest back in and asks about extras 330ms
+apps/guest test:    ✓ while the request is still on its way (4)
+apps/guest test:      ✓ leaves alone what another tab has put on record meanwhile 324ms
+apps/guest test:    ✓ losing the credential while an order is unsettled (1)
+apps/guest test:      ✓ drops the dishes but still warns this visit, and nothing reaches the next one 590ms
+apps/guest test:    ✓ concurrent use (5)
+apps/guest test:      ✓ does not send again while the request is still in flight 527ms
+apps/guest test:      ✓ keeps items added while the order was in flight, without resending the rest 554ms
+apps/guest test:      ✓ treats a plain rejection as final and uses a new key next time 331ms
+apps/operations test:  ✓ src/features/kitchen-menu/StationDishesPanel.test.tsx (8 tests) 1290ms
+apps/operations test:    ✓ sold-out control (8)
+apps/operations test:      ✓ lists the dishes of the open station, says what is so in words, and offers nothing for a dish without a price 496ms
+apps/operations test:  ✓ src/features/owner-config/TablesAndAreasPanel.test.tsx (9 tests) 1256ms
+apps/operations test:    ✓ the QR code of a table (5)
+apps/operations test:      ✓ shows the guest address, never the address of the staff site 310ms
+apps/guest test:  ✓ src/features/orders/GuestNotes.test.tsx (5 tests) 1684ms
+apps/guest test:    ✓ M3D CP10 notes on the phone (5)
+apps/guest test:      ✓ M3-NOTE-05: the field says that a note is no allergy guarantee, also to a screen reader, and is limited to 240 359ms
+apps/guest test:      ✓ M3-NOTE-05: the cart says it again when a note is about to be sent, and only then 495ms
+apps/guest test:      ✓ M3-NOTE-01, M3-NOTE-03: the cart holds the note as it will be sent; other words make another line, the same words do not 530ms
+apps/guest test:  ✓ src/lib/useModalDialog.test.tsx (4 tests) 371ms
+apps/guest test:  ✓ src/features/guest-access/pages/GuestMenuStates.test.tsx (4 tests) 706ms
+apps/operations test:  ✓ src/theme/roleColours.test.ts (12 tests) 45ms
+apps/operations test:  ✓ src/features/waiter-pos/WaiterPosPanel.lostAnswer.test.tsx (7 tests) 2210ms
+apps/operations test:    ✓ staff POS after a lost answer (7)
+apps/operations test:      ✓ repeats the same request while the order is unchanged 603ms
+apps/operations test:      ✓ will not send a changed order until the earlier one is checked, then asks about the rest 404ms
+apps/guest test:  ✓ src/features/guest-access/pages/GuestLegacyCart.test.tsx (5 tests) 707ms
+apps/guest test:  ✓ src/features/menu/GuestMenuLive.test.tsx (3 tests) 688ms
+apps/guest test:    ✓ a dish sells out while the menu is open (3)
+apps/guest test:      ✓ shows at once by the event 395ms
+apps/operations test:  ✓ src/lib/tableStatus.test.ts (2 tests) 10ms
+apps/operations test:  ✓ src/features/waiter-orders/WaiterOrderInboxPanel.unverified.test.tsx (8 tests) 1591ms
+apps/operations test:    ✓ an order from a phone that was never verified (8)
+apps/operations test:      ✓ refused with APPROVED_CREDENTIAL_EXISTS: staff are told to reject it first, not to enter it yet 448ms
+apps/operations test:      ✓ suggests POS only once the rejection is on record 332ms
+apps/operations test:  ✓ src/app/App.test.tsx (1 test) 102ms
+apps/operations test:  Test Files  16 passed (16)
+apps/operations test:       Tests  192 passed (192)
+apps/operations test:    Start at  04:37:08
+apps/operations test:    Duration  18.60s (tests 50%, environment 25%, import 18%, transform 6%, setup 1%)
+apps/operations test: Environment  jsdom was created 16 times · 12.93s total, 25% of tracked time
+apps/operations test:              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+apps/operations test:              learn more: https://vitest.dev/guide/improving-performance#test-environments
+apps/operations test: Done
+apps/guest test:  ✓ src/app/App.test.tsx (1 test) 99ms
+apps/guest test:  Test Files  11 passed (11)
+apps/guest test:       Tests  100 passed (100)
+apps/guest test:    Start at  04:37:08
+apps/guest test:    Duration  18.71s (tests 55%, import 21%, environment 20%, transform 4%)
+apps/guest test:     Isolate  11 workers spawned · ~1.21s startup each (spawn + environment, per file)
+apps/guest test:              at least ~3.22s faster with isolate: false — reuses workers across files instead of one per file
+apps/guest test: Done
+[2026-12-26T04:37:28.652Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-26T04:37:28.652Z] $ node --test scripts/verification/harness-safety.test.mjs scripts/verification/m1-tls.test.mjs
+(node:12112) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (2.9467ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.2895ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (1.6761ms)
+✔ 4. rejects historical evidence directories as writable destinations (1.1113ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (0.9806ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (3.0961ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.234ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.3632ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (0.7144ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.2946ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (1625.2028ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (1321.0282ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (26444.3746ms)
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.5427ms)
+  ✔ missing OpenSSL everywhere throws (0.3409ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.2876ms)
+  ✔ OpenSSL major version below 3 throws (0.3248ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.2253ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.1951ms)
+  ✔ version parser (0.5545ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (3.0238ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (262.3798ms)
+  ✔ the private key never appears in provenance (123.4496ms)
+  ✔ wrong SAN is rejected (129.7676ms)
+  ✔ missing localhost SAN is rejected (83.5557ms)
+  ✔ key mismatch is rejected (228.7395ms)
+  ✔ validity longer than 24h is rejected (84.7178ms)
+  ✔ RSA key below 2048 bits is rejected (73.694ms)
+  ✔ expired (not currently valid) certificate is rejected (102.7241ms)
+  ✔ pin mismatch is rejected (203.6973ms)
+  ✔ a corrupted certificate is rejected (120.4587ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.7228ms)
+✔ M1 offline TLS: generation and independent validation (1414.486ms)
+ℹ tests 31
+ℹ suites 2
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29500.8619
+[2026-12-26T04:37:58.297Z] $ pnpm --filter @dineflow/contracts build
+$ tsc -p tsconfig.json
+[2026-12-26T04:37:59.889Z] $ pnpm --filter @dineflow/api-client build
+$ tsc -p tsconfig.json
+[2026-12-26T04:38:01.081Z] $ pnpm --filter @dineflow/ui build
+$ tsc -p tsconfig.json
+[2026-12-26T04:38:02.475Z] $ pnpm --filter @dineflow/api prisma:generate
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 275ms
+
+[2026-12-26T04:38:06.520Z] $ pnpm typecheck
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+[2026-12-26T04:38:16.439Z] $ pnpm lint
+$ eslint apps packages
+[2026-12-26T04:38:29.825Z] $ pnpm build
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+[36mvite v8.4.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2504 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-_ia3aeC6.css   22.69 kB │ gzip:   5.41 kB
+dist/assets/index-B0oKA-VQ.js   522.77 kB │ gzip: 154.92 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 2.61s[39m
+$ tsc -b && vite build
+[36mvite v8.4.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2518 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.29 kB
+dist/assets/index-DX6-AQLF.css   23.05 kB │ gzip:   5.55 kB
+dist/assets/index-C5HPXxif.js   653.07 kB │ gzip: 186.98 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 654ms[39m
+[2026-12-26T04:38:49.620Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts src/common/filters/http-exception.filter.test.ts
+apps/operations test$ vitest run
+apps/guest test$ vitest run
+apps/api test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/apps/api
+apps/guest test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/apps/guest
+apps/operations test:  RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/apps/operations
+apps/api test: ⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+apps/api test: Vitest caught 1 unhandled error during the test run.
+apps/api test: This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+apps/api test: ⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+apps/api test: Error: [vitest-pool]: Worker forks emitted error.
+apps/api test:  ❯ EventEmitter.onTaskError ../../node_modules/.pnpm/vitest@5.1.2_@types+node@24_5b70be4fc28b909c70a5f3330be85b6e/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6033:21
+apps/api test:  ❯ EventEmitter.emit node:events:508:28
+apps/api test:  ❯ ChildProcess.emitUnexpectedExit ../../node_modules/.pnpm/vitest@5.1.2_@types+node@24_5b70be4fc28b909c70a5f3330be85b6e/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5449:22
+apps/api test:  ❯ ChildProcess.emit node:events:520:35
+apps/api test:  ❯ ChildProcess._handle.onexit node:internal/child_process:294:12
+apps/api test: Caused by: Error: Worker exited unexpectedly with exit code 1 during started state while running test file C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22/apps/api/src/modules/auth/tests/auth.unit.test.ts
+apps/api test:  ❯ ChildProcess.emitUnexpectedExit ../../node_modules/.pnpm/vitest@5.1.2_@types+node@24_5b70be4fc28b909c70a5f3330be85b6e/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:5447:33
+apps/api test:  ❯ ChildProcess.emit node:events:520:35
+apps/api test:  ❯ ChildProcess._handle.onexit node:internal/child_process:294:12
+apps/api test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+apps/api test:  Test Files  10 passed (11)
+apps/api test:       Tests  89 passed (99)
+apps/api test:      Errors  1 error
+apps/api test:    Start at  10:08:51
+apps/api test:    Duration  8.95s (import 91%, transform 8%, tests 1%)

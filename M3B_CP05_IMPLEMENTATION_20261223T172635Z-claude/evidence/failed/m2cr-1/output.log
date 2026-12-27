@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m2c-ramanam-acceptance.spec.ts:22:3 › M2C Ramanam — Authentic South Indian Acceptance Scenario › Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, withdrawal, MRP check & browser isolation (4.4s)
+
+
+  1) tests\e2e\m2c-ramanam-acceptance.spec.ts:22:3 › M2C Ramanam — Authentic South Indian Acceptance Scenario › Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, withdrawal, MRP check & browser isolation 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /^dineflow_verify_m2cr_[a-z0-9_]+$/
+    Received string:  "dineflow_verify_m2s_20261223t183507z_d665f637"
+
+      15 | const VERIFY_DB = new URL(process.env.DATABASE_URL ?? 'postgresql://localhost/postgres').pathname.slice(1);
+      16 | function persistedTotals() {
+    > 17 |   expect(VERIFY_DB).toMatch(/^dineflow_verify_m2cr_[a-z0-9_]+$/);
+         |                     ^
+      18 |   return JSON.parse(execFileSync('docker', ['exec', 'dineflow-postgres-test', 'psql', '-U', 'dineflow_test', '-d', VERIFY_DB, '-t', '-A', '-c', "SELECT json_build_object('accepted',(SELECT count(*)::int FROM orders WHERE decision_status='ACCEPTED'),'pending',(SELECT count(*)::int FROM orders WHERE decision_status='PENDING'),'tasks',(SELECT count(*)::int FROM kitchen_tasks WHERE status='QUEUED'),'items',(SELECT count(*)::int FROM bill_items),'bills',(SELECT count(*)::int FROM bills),'subtotal',(SELECT subtotal_minor::text FROM bills LIMIT 1),'total',(SELECT total_minor::text FROM bills LIMIT 1));"], { encoding: 'utf8' }).trim()) as Record<string, string | number>;
+      19 | }
+      20 |
+        at persistedTotals (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\fin\tests\e2e\m2c-ramanam-acceptance.spec.ts:17:21)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\fin\tests\e2e\m2c-ramanam-acceptance.spec.ts:160:12
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP05_IMPLEMENTATION_20261223T172635Z-claude\evidence\m2-specs-final\m2cr\artifacts\m2c-ramanam-acceptance-M2C-f999d-MRP-check-browser-isolation\error-context.md
+
+  1 failed
+    tests\e2e\m2c-ramanam-acceptance.spec.ts:22:3 › M2C Ramanam — Authentic South Indian Acceptance Scenario › Scenarios A–E: Ramanam QR ordering (₹420/₹441), verification, promotion, Staff POS (₹500/₹525), additional order, withdrawal, MRP check & browser isolation 

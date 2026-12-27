@@ -1,0 +1,271 @@
+﻿
+[2026-12-17T17:27:28.704Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-17T17:27:28.704Z] $ pnpm test
+node : $ pnpm -r --if-present test
+At line:7 char:3
++   node scripts/verification/verify-m1.mjs --stage $st *>&1 | Out-File ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ pnpm -r --if-present test:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Scope: 5 of 6 workspace projects
+apps/api-test test$ vitest run src/test-records.unit.test.ts
+apps/guest-test test$ vitest run
+apps/operations-test test$ vitest run
+apps/api-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test
+apps/guest-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/guest-test
+apps/operations-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/operations-test
+apps/api-test test:  ✓ src/test-records.unit.test.ts (2 tests) 8ms
+apps/api-test test:  Test Files  1 passed (1)
+apps/api-test test:       Tests  2 passed (2)
+apps/api-test test:    Start at  22:57:31
+apps/api-test test:    Duration  1.87s (import 93%, transform 6%, worker 1%, tests 1%)
+apps/api-test test: Done
+apps/operations-test test:  ✓ src/App.test.tsx (1 test) 110ms
+apps/operations-test test:  Test Files  1 passed (1)
+apps/operations-test test:       Tests  1 passed (1)
+apps/operations-test test:    Start at  22:57:31
+apps/operations-test test:    Duration  6.37s (import 67%, environment 30%, tests 2%, transform 1%)
+apps/operations-test test: Done
+apps/guest-test test:  ✓ src/App.test.tsx (1 test) 106ms
+apps/guest-test test:  Test Files  1 passed (1)
+apps/guest-test test:       Tests  1 passed (1)
+apps/guest-test test:    Start at  22:57:31
+apps/guest-test test:    Duration  6.48s (import 67%, environment 30%, tests 2%, transform 1%)
+apps/guest-test test: Done
+[2026-12-17T17:27:38.012Z] M1A unit/component tests (4/4) passed (note: failed-write suppression in test-records.unit.test.ts is a mock-based unit test).
+[2026-12-17T17:27:39.329Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_verify_m1a_20261217t172728z_a11d5b48 -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-17T17:27:39.701Z] $ pnpm build
+$ pnpm -r --if-present build
+Scope: 5 of 6 workspace projects
+packages/contracts-test build$ tsc -p tsconfig.json
+packages/contracts-test build: Done
+apps/api-test build$ tsc -p tsconfig.build.json
+apps/guest-test build$ tsc -b && vite build
+apps/operations-test build$ tsc -b && vite build
+apps/guest-test build: vite v8.4.2 building client environment for production...
+apps/guest-test build: transforming...
+apps/operations-test build: vite v8.4.2 building client environment for production...
+apps/operations-test build: transforming...
+apps/guest-test build: ✓ 237 modules transformed.
+apps/guest-test build: rendering chunks...
+apps/guest-test build: computing gzip size...
+apps/operations-test build: ✓ 167 modules transformed.
+apps/guest-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/guest-test build: dist/assets/index-B3WYKhx-.css    8.50 kB │ gzip:   2.77 kB
+apps/guest-test build: dist/assets/index-DA4YUEuL.js   375.04 kB │ gzip: 115.35 kB
+apps/operations-test build: rendering chunks...
+apps/guest-test build: ✓ built in 2.61s
+apps/guest-test build: Done
+apps/operations-test build: computing gzip size...
+apps/operations-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/operations-test build: dist/assets/index-ChtJF_38.css    8.70 kB │ gzip:   2.83 kB
+apps/operations-test build: dist/assets/index-D8MaT4L9.js   335.25 kB │ gzip: 104.84 kB
+apps/operations-test build: ✓ built in 2.06s
+apps/api-test build: Done
+apps/operations-test build: Done
+[2026-12-17T17:28:15.226Z] $ pnpm --filter @dineflow/api-test exec prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m1a_20261217t172728z_a11d5b48", schema "public" at "127.0.0.1:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261212180809_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212180809_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-17T17:28:36.577Z] $ pnpm --filter @dineflow/api-test test:int
+$ vitest run src/test-records.int.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mF:/DineFlow/engineering/spikes/m1a/apps/api-test[39m
+
+ [32m✓[39m src/test-records.int.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 7945[2mms[22m[39m
+   [32m✓[39m M1A API + PostgreSQL Integration [2m(3)[22m
+     [33m[2m✓[22m[39m GET /api/v1/health/ready returns 200 with real PostgreSQL[33m 348[2mms[22m[39m
+     [33m[2m✓[22m[39m POST /api/v1/test-records rejects invalid payload with 400[33m 403[2mms[22m[39m
+     [33m[2m✓[22m[39m POST and GET /api/v1/test-records persist and retrieve from PostgreSQL[33m 352[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:58:41
+[2m   Duration [22m 18.40s[2m (import 54%, tests 45%, transform 2%)[22m
+
+[2026-12-17T17:29:00.274Z] M1A PostgreSQL integration tests (3/3) passed on owned disposable DB dineflow_verify_m1a_20261217t172728z_a11d5b48.
+[2026-12-17T17:29:19.112Z] $ pnpm exec playwright test tests/e2e.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261217T172728Z-a11d5b48\playwright-artifacts"
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e.spec.ts:3:1 › Guest creates record -> Socket.IO -> Operations refetches -> reload & reconnect persist (5.1s)
+
+  1 passed (16.2s)
+[2026-12-17T17:29:59.959Z] M1A realtime browser E2E (Socket.IO, reload, disconnect/reconnect) and API restart persistence (2 records) passed.
+[2026-12-17T17:30:23.691Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261217T172728Z-a11d5b48 | Final Status: PASS
+=== COMMIT: 3a434b097b3581638b7743f019f360c9eda8f7e0 | CMD: node scripts/verification/verify-m1.mjs --stage 7 | EXIT: 0 | DURATION: 175.2s ===
+[2026-12-17T17:30:24.982Z] === STAGE 5 & 6: ISOLATED DB (dineflow_verify_s5_20261217t173024z_7b0532b4), HTTP/HTTPS NGINX, PROXIED F-01 & PLAYWRIGHT E2E ===
+[2026-12-17T17:30:35.655Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s5_20261217t173024z_7b0532b4 -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-17T17:30:37.807Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+node : $ prisma migrate deploy
+At line:7 char:3
++   node scripts/verification/verify-m1.mjs --stage $st *>&1 | Out-File ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ prisma migrate deploy:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s5_20261217t173024z_7b0532b4", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-17T17:31:03.517Z] $ pnpm --filter @dineflow/api prisma:seed
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+[2026-12-17T17:31:35.003Z] $ docker run --rm nginx:alpine sh -lc "getent ahostsv4 host.docker.internal | awk 'NR==1{print $1}'"
+[2026-12-17T17:31:41.343Z] Resolved Docker host IPv4 peer: 192.168.65.254
+[2026-12-17T17:31:41.343Z] $ docker network create dineflow-verify-net-20261217T173024Z-7b0532b4
+0463dc11094ef14bcd296ea8741c787f8b3c4d3864cea7a299b9c0982d5c2e56
+CLIENT_A_429_OK
+CLIENT_B_200_OK
+[2026-12-17T17:32:03.993Z] F-01 genuine two-client proxied rate-limit isolation verified via Nginx.
+[2026-12-17T17:32:04.310Z] $ pnpm exec playwright test --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261217T173024Z-7b0532b4\playwright-artifacts" tests/e2e/auth-m1c.spec.ts tests/e2e/responsive-m1d.spec.ts tests/e2e/foundation.spec.ts
+
+Running 3 tests using 1 worker
+
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/floor
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[RES] 200 http://127.0.0.1:8080/api/v1/staff/floor
+[RES] 200 http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/service/ready-items
+[RES] 200 http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/floor
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/service/requests
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/billing/bills
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/cashier
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/cashier
+[RES] 200 http://127.0.0.1:8080/api/v1/billing/bills
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[REQ] GET http://127.0.0.1:8080/api/v1/billing/bills
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[RES] 401 http://127.0.0.1:8080/api/v1/billing/bills
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/kitchen/stations
+[RES] 200 http://127.0.0.1:8080/api/v1/kitchen/stations
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/kitchen/stations/57952838-ae5d-4499-b1e8-99dcd6eea82c
+[REQ] GET http://127.0.0.1:8080/api/v1/kitchen/stations/57952838-ae5d-4499-b1e8-99dcd6eea82c/tasks
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/kitchen/stations/57952838-ae5d-4499-b1e8-99dcd6eea82c
+[RES] 200 http://127.0.0.1:8080/api/v1/kitchen/stations/57952838-ae5d-4499-b1e8-99dcd6eea82c/tasks
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] GET http://127.0.0.1:8080/api/v1/auth/me
+[REQ] GET http://127.0.0.1:8080/api/v1/kitchen/stations
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 401 http://127.0.0.1:8080/api/v1/kitchen/stations
+[RES] 401 http://127.0.0.1:8080/api/v1/auth/me
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/owner
+[REQ] GET http://127.0.0.1:8080/api/v1/admin/config
+[REQ] GET http://127.0.0.1:8080/api/v1/admin/menu
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/owner
+[RES] 200 http://127.0.0.1:8080/api/v1/admin/config
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/logout
+[RES] 200 http://127.0.0.1:8080/api/v1/admin/menu
+[RES] 204 http://127.0.0.1:8080/api/v1/auth/logout
+[REQ] POST http://127.0.0.1:8080/api/v1/auth/login
+[RES] 200 http://127.0.0.1:8080/api/v1/auth/login
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/floor
+[REQ] GET http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[REQ] GET http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/service/ready-items
+[REQ] GET http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/ops/workspace/waiter
+[RES] 200 http://127.0.0.1:8080/api/v1/staff/floor
+[RES] 200 http://127.0.0.1:8080/api/v1/service/requests
+[RES] 200 http://127.0.0.1:8080/api/v1/service/ready-items
+[RES] 200 http://127.0.0.1:8080/api/v1/staff/orders?status=PENDING
+[REQ] GET http://127.0.0.1:8080/api/v1/health/ready
+[RES] 200 http://127.0.0.1:8080/api/v1/health/ready
+  ok 1 tests\e2e\auth-m1c.spec.ts:8:3 › M1C Same-Origin Staff Auth, RBAC & Guest Isolation › full staff login, refresh, RBAC forbidden, logout, identity switch, and guest isolation (15.0s)
+  ok 2 tests\e2e\foundation.spec.ts:3:1 › Guest and Operations production builds serve routes, refresh cleanly, and reach API readiness (1.3s)
+  ok 3 tests\e2e\responsive-m1d.spec.ts:15:3 › M1D Responsive Foundation & Login Usability › verifies login form priority on mobile, zero horizontal overflow across all viewports, expired banner, and network failure state (2.7s)
+
+  3 passed (31.9s)
+[2026-12-17T17:32:42.864Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/runtime/tls:/tls" nginx:alpine sh -lc "apk add --no-cache openssl >/dev/null 2>&1 && openssl req -x509 -newkey rsa:2048 -nodes -keyout /tls/key.pem -out /tls/cert.pem -days 1 -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' >/dev/null 2>&1 && openssl x509 -in /tls/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl base64"
+[2026-12-17T17:33:17.972Z] $ pnpm exec playwright test tests/e2e/https-m1fc.spec.ts --config "F:\DineFlow\.verification-cache\runtime\playwright.https.config.mjs" --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261217T173024Z-7b0532b4\playwright-artifacts"
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\https-m1fc.spec.ts:7:3 › M1-FC Production HTTPS Same-Origin Cookie & Auth Lifecycle › verifies Secure + HttpOnly cookies, refresh persistence, CSRF logout, cookie clearing, and unauthorized rejection over HTTPS (7.0s)
+
+  1 passed (41.5s)
+[2026-12-17T17:34:40.989Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261217T173024Z-7b0532b4 | Final Status: PASS
+=== COMMIT: 3a434b097b3581638b7743f019f360c9eda8f7e0 | CMD: node scripts/verification/verify-m1.mjs --stage 5 | EXIT: 0 | DURATION: 256.8s ===

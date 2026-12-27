@@ -1,0 +1,44 @@
+{
+  "label": "after-08d8c29-retry",
+  "failed": 0,
+  "results": {
+    "lost": [
+      {
+        "name": "server committed while the browser saw a failure",
+        "ok": true,
+        "detail": {
+          "dropped": 201,
+          "orders": "1"
+        }
+      },
+      {
+        "name": "retry after reload recovers the same single order",
+        "ok": true,
+        "detail": {
+          "signedIn": true,
+          "orders": "1"
+        }
+      },
+      {
+        "name": "cart is emptied once the order is known",
+        "ok": true
+      }
+    ],
+    "legacy": [
+      {
+        "name": "a previous-release cart is dropped without a credential",
+        "ok": true,
+        "detail": {
+          "lines": 0
+        }
+      },
+      {
+        "name": "a new first-visit cart survives the same answer",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      }
+    ]
+  }
+}

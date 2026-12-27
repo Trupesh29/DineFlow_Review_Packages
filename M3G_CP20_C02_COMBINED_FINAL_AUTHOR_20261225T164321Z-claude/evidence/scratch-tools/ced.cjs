@@ -1,0 +1,2 @@
+// edit helper: exact, single replacements; keeps the line ends of the file
+const f=require('fs');module.exports=(p,l)=>{const raw=f.readFileSync(p,'utf8');const crlf=raw.includes('\r\n');let t=raw.replaceAll('\r\n','\n');for(const [a,b] of l){if(t.split(a).length!==2)throw new Error(p+' | '+a.slice(0,90)+' | '+(t.split(a).length-1));t=t.replace(a,()=>b)}f.writeFileSync(p,crlf?t.replaceAll('\n','\r\n'):t)};

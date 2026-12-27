@@ -1,0 +1,75 @@
+[2026-12-15T18:58:59.176Z] === STAGE 1: PREFLIGHT ===
+[2026-12-15T18:58:59.177Z] $ git rev-parse HEAD
+[2026-12-15T18:58:59.274Z] $ pnpm -v
+[2026-12-15T18:58:59.697Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-15T18:58:59.812Z] $ docker context show
+[2026-12-15T18:58:59.891Z] Run ID: 20261215T185859Z-1a52c3fb | Git SHA: cd5ba1a3816d53c452b88ef05b960cc1f9656fdb | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.5.3 (desktop-linux)
+[2026-12-15T18:58:59.891Z] $ docker compose up -d --wait
+[2026-12-15T18:59:00.881Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-15T18:59:01.156Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-15T18:59:01.327Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-15T18:59:01.343Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-15T18:59:01.343Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-15T18:59:01.343Z] $ git ls-files
+[2026-12-15T18:59:02.670Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/clean-src-20261215T185859Z-1a52c3fb:/src:ro" -v "F:/DineFlow/.verification-cache/pnpm-store:/pnpm-store" -v "F:/DineFlow/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+[2026-12-15T19:09:41.355Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-15T19:09:41.356Z] $ node --test scripts/verification/harness-safety.test.mjs
+[2026-12-15T19:09:44.280Z] $ pnpm --filter @dineflow/contracts build
+[2026-12-15T19:09:46.106Z] $ pnpm --filter @dineflow/api-client build
+[2026-12-15T19:09:47.874Z] $ pnpm --filter @dineflow/ui build
+[2026-12-15T19:09:49.665Z] $ pnpm --filter @dineflow/api prisma:generate
+[2026-12-15T19:09:55.316Z] $ pnpm typecheck
+[2026-12-15T19:10:05.364Z] $ pnpm lint
+[2026-12-15T19:10:17.136Z] $ pnpm build
+[2026-12-15T19:10:35.062Z] $ pnpm test
+[2026-12-15T19:10:43.332Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s3_20261215t185859z_1a52c3fb -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-15T19:10:43.519Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+[2026-12-15T19:10:48.043Z] $ pnpm test:int
+[2026-12-15T19:11:41.631Z] === STAGE 4: DISPOSABLE DB (dineflow_verify_s4_20261215t185859z_1a52c3fb) MIGRATION, SEED, RESTART & 503 ===
+[2026-12-15T19:11:42.209Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s4_20261215t185859z_1a52c3fb -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-15T19:11:42.364Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+[2026-12-15T19:11:45.096Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s4_20261215t185859z_1a52c3fb -c "SELECT migration_name, checksum FROM _prisma_migrations ORDER BY started_at;"
+[2026-12-15T19:11:45.294Z] Disposable DB checksums:
+migration_name                     |                             checksum
+--------------------------------------------------------+------------------------------------------------------------------
+ 20261212183405_m1b_foundation_init                     | 34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b
+ 20261212184924_m1c_identity_rbac_sessions              | 61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b
+ 20261213121000_m2a_restaurant_menu_tables_f03          | 3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54
+ 20261213140000_m2b_sessions_guest_credentials_bill     | 2a14059efcac36188261207bbdf6e1773d93cab845017fe39dd1fe2d68144c98
+ 20261213153000_m2a_ramanam_pricing_tagline_order       | 8f264cca08a2a0065d387a416585748aa4f729762f51f740bd6fe41b6117d3c9
+ 20261213190000_m2c_ordering_engine                     | 19a466cff30ace594e6d1583c711a48175b4eee52736f33dc378e7576b140a3f
+ 20261214090000_m2d_service_requests                    | 682ae89007957e20fc714b56c4eda347f59cbd6d98979418765adc0db8bca42a
+ 20261215000000_m2e_billing_revisions_payments_receipts | d2fbee346d987b9dd13b633703e68e28d53b86c40fbd932cd1d1d21d12c5f604
+(8 rows)
+[2026-12-15T19:11:45.294Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-15T19:11:46.081Z] Seed CLI correctly rejected: missing DEMO_SEED_ENABLED
+[2026-12-15T19:11:46.081Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-15T19:11:46.837Z] Seed CLI correctly rejected: missing DEMO_STAFF_PASSWORD
+[2026-12-15T19:11:46.837Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-15T19:11:47.586Z] Seed CLI correctly rejected: unapproved DB target
+[2026-12-15T19:11:47.586Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-15T19:11:50.316Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-15T19:11:56.091Z] API restart session persistence verified (200 OK).
+[2026-12-15T19:11:56.182Z] Untrusted direct connection X-Forwarded-For spoofing rejection verified (429).
+[2026-12-15T19:11:57.878Z] Readiness 503 DATABASE_UNAVAILABLE verified.
+[2026-12-15T19:11:57.894Z] === STAGE 5 & 6: ISOLATED DB (dineflow_verify_s5_20261215t185859z_1a52c3fb), HTTP/HTTPS NGINX, PROXIED F-01 & PLAYWRIGHT E2E ===
+[2026-12-15T19:11:58.506Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s5_20261215t185859z_1a52c3fb -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-15T19:11:58.662Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+[2026-12-15T19:12:01.632Z] $ pnpm --filter @dineflow/api prisma:seed
+[2026-12-15T19:12:04.137Z] $ docker run --rm nginx:alpine sh -lc "getent ahostsv4 host.docker.internal | awk 'NR==1{print $1}'"
+[2026-12-15T19:12:04.677Z] Resolved Docker host IPv4 peer: 192.168.65.254
+[2026-12-15T19:12:04.677Z] $ docker network create dineflow-verify-net-20261215T185859Z-1a52c3fb
+[2026-12-15T19:12:09.488Z] F-01 genuine two-client proxied rate-limit isolation verified via Nginx.
+[2026-12-15T19:12:09.756Z] $ pnpm exec playwright test --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261215T185859Z-1a52c3fb\playwright-artifacts" tests/e2e/auth-m1c.spec.ts tests/e2e/responsive-m1d.spec.ts tests/e2e/foundation.spec.ts
+[2026-12-15T19:12:18.563Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/runtime/tls:/tls" nginx:alpine sh -lc "apk add --no-cache openssl >/dev/null 2>&1 && openssl req -x509 -newkey rsa:2048 -nodes -keyout /tls/key.pem -out /tls/cert.pem -days 1 -subj '/CN=127.0.0.1' -addext 'subjectAltName=IP:127.0.0.1,DNS:localhost' >/dev/null 2>&1 && openssl x509 -in /tls/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl base64"
+[2026-12-15T19:12:46.645Z] $ pnpm exec playwright test tests/e2e/https-m1fc.spec.ts --config "F:\DineFlow\.verification-cache\runtime\playwright.https.config.mjs" --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261215T185859Z-1a52c3fb\playwright-artifacts"
+[2026-12-15T19:12:51.287Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-15T19:12:51.287Z] $ pnpm test
+[2026-12-15T19:12:55.106Z] M1A unit/component tests (4/4) passed (note: failed-write suppression in test-records.unit.test.ts is a mock-based unit test).
+[2026-12-15T19:12:55.106Z] $ pnpm --filter @dineflow/api-test test:int
+[2026-12-15T19:12:57.897Z] M1A PostgreSQL integration tests (3/3) passed.
+[2026-12-15T19:12:58.649Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_verify_m1a_20261215t185859z_1a52c3fb -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-15T19:12:58.818Z] $ pnpm build
+[2026-12-15T19:13:03.166Z] $ pnpm --filter @dineflow/api-test exec prisma migrate deploy
+[2026-12-15T19:13:07.235Z] $ pnpm exec playwright test tests/e2e.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261215T185859Z-1a52c3fb\playwright-artifacts"
+[2026-12-15T19:13:12.876Z] M1A realtime browser E2E (Socket.IO, reload, disconnect/reconnect) and API restart persistence (2 records) passed.

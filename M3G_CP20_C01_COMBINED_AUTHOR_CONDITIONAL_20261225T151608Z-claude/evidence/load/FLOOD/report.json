@@ -1,0 +1,539 @@
+{
+ "id": "FLOOD",
+ "ok": true,
+ "hard": {
+  "booksRight": true,
+  "everyAnsweredOrderIsThere": true,
+  "noOtherVisit": true,
+  "noDeadlock": true,
+  "nothingUnexpected": true,
+  "cameToRest": true,
+  "everyScreenRight": true,
+  "nobodyElseDisturbed": true,
+  "asManyOrdersAsAnswers": true,
+  "nothingStuck": true
+ },
+ "stopReason": null,
+ "minutes": 0.79,
+ "clients": 20,
+ "requests": {
+  "total": 7637,
+  "perMinute": 9621,
+  "polls": 24,
+  "refused": {
+   "order 429 TOO_MANY_PENDING_REQUESTS": 275,
+   "other.request 409 DUPLICATE_REQUEST": 57
+  }
+ },
+ "latency": {
+  "reads": {
+   "n": 6707,
+   "p50": 169.2,
+   "p95": 561.1,
+   "p99": 1528.4,
+   "max": 2400.8
+  },
+  "writes": {
+   "n": 598,
+   "p50": 249.6,
+   "p95": 640.2,
+   "max": 929.9
+  },
+  "byAction": {
+   "accept": {
+    "n": 25,
+    "p50": 412.8,
+    "p95few": 622.4,
+    "max": 640.2
+   },
+   "bill": {
+    "n": 329,
+    "p50": 180.5,
+    "p95few": 927.6,
+    "max": 1425.4
+   },
+   "bills": {
+    "n": 145,
+    "p50": 462.2,
+    "p95few": 1782.6,
+    "max": 2133.7
+   },
+   "cook.ready": {
+    "n": 125,
+    "p50": 179.1,
+    "p95few": 380.3,
+    "max": 929.9
+   },
+   "cook.start": {
+    "n": 125,
+    "p50": 285.7,
+    "p95few": 462.3,
+    "max": 544.2
+   },
+   "floor": {
+    "n": 196,
+    "p50": 244.2,
+    "p95few": 352.7,
+    "max": 627.3
+   },
+   "guest.bill": {
+    "n": 594,
+    "p50": 147.7,
+    "p95": 343.6,
+    "max": 847.8
+   },
+   "kitchen.menu": {
+    "n": 264,
+    "p50": 115.1,
+    "p95few": 297.1,
+    "max": 808.1
+   },
+   "order": {
+    "n": 25,
+    "p50": 203.6,
+    "p95few": 309.4,
+    "max": 344.3
+   },
+   "orders": {
+    "n": 508,
+    "p50": 158.8,
+    "p95": 331.2,
+    "max": 875.6
+   },
+   "orders.pending": {
+    "n": 275,
+    "p50": 324.2,
+    "p95few": 519.6,
+    "max": 1009.7
+   },
+   "other.bills": {
+    "n": 100,
+    "p50": 1623.7,
+    "p95few": 2185.2,
+    "max": 2400.8
+   },
+   "other.floor": {
+    "n": 100,
+    "p50": 305.7,
+    "p95few": 678.2,
+    "max": 869.2
+   },
+   "other.inbox": {
+    "n": 100,
+    "p50": 386,
+    "p95few": 747.8,
+    "max": 944.9
+   },
+   "other.kitchen": {
+    "n": 100,
+    "p50": 291.9,
+    "p95few": 678.7,
+    "max": 869.2
+   },
+   "other.menu": {
+    "n": 100,
+    "p50": 159.8,
+    "p95few": 505.2,
+    "max": 699.4
+   },
+   "other.orders": {
+    "n": 100,
+    "p50": 212.6,
+    "p95few": 560.7,
+    "max": 763.3
+   },
+   "other.pos": {
+    "n": 100,
+    "p50": 418.7,
+    "p95few": 752.9,
+    "max": 926.5
+   },
+   "other.request": {
+    "n": 43,
+    "p50": 154.6,
+    "p95few": 565,
+    "max": 669.2
+   },
+   "ready": {
+    "n": 793,
+    "p50": 153.1,
+    "p95": 450.3,
+    "max": 874.3
+   },
+   "request.done": {
+    "n": 43,
+    "p50": 231.1,
+    "p95few": 329.9,
+    "max": 334.3
+   },
+   "requests": {
+    "n": 258,
+    "p50": 276.4,
+    "p95few": 461.7,
+    "max": 992.6
+   },
+   "serve": {
+    "n": 112,
+    "p50": 177.1,
+    "p95few": 776.4,
+    "max": 822.5
+   },
+   "service": {
+    "n": 86,
+    "p50": 228.3,
+    "p95few": 269,
+    "max": 287.9
+   },
+   "session": {
+    "n": 508,
+    "p50": 44.6,
+    "p95": 186.4,
+    "max": 694.8
+   },
+   "stations": {
+    "n": 1247,
+    "p50": 123.9,
+    "p95": 328.2,
+    "p99": 754.7,
+    "max": 852.1
+   },
+   "tasks": {
+    "n": 904,
+    "p50": 181.8,
+    "p95": 505,
+    "max": 1147.1
+   }
+  },
+  "byRole": {
+   "cashier": {
+    "n": 250,
+    "p50": 251.3,
+    "p95few": 1106.3,
+    "max": 1899.8
+   },
+   "guest": {
+    "n": 1964,
+    "p50": 126,
+    "p95": 331.4,
+    "p99": 656.6,
+    "max": 875.6
+   },
+   "kitchen": {
+    "n": 2765,
+    "p50": 163.2,
+    "p95": 465,
+    "p99": 836.4,
+    "max": 1147.1
+   },
+   "manager": {
+    "n": 324,
+    "p50": 455.9,
+    "p95few": 1999.8,
+    "max": 2400.8
+   },
+   "waiter": {
+    "n": 2002,
+    "p50": 256.6,
+    "p95": 583.4,
+    "p99": 831.2,
+    "max": 1009.7
+   }
+  }
+ },
+ "inApi": {
+  "n": 7721,
+  "p50": 172.2,
+  "p95": 582.4,
+  "p99": 1143.4,
+  "max": 1946.8
+ },
+ "changeToScreen": {
+  "n": 4902,
+  "p50": 647.4,
+  "p95": 2014.8,
+  "p99": 3181.9,
+  "max": 4603.5,
+  "note": "from sending the change"
+ },
+ "answerToScreen": {
+  "n": 4902,
+  "p50": 394.4,
+  "p95": 1639,
+  "p99": 2771,
+  "max": 4114.5,
+  "note": "from the answer to the change"
+ },
+ "eventToScreen": {
+  "n": 4902,
+  "p50": 339.7,
+  "p95": 1554.6,
+  "p99": 2568.6,
+  "max": 3954.4
+ },
+ "events": 7449,
+ "api": {
+  "rssStart": 269,
+  "rssEnd": 479,
+  "rssMax": 479,
+  "loopP99Max": 22.2,
+  "loopMax": 23.8,
+  "poolMax": 10,
+  "poolWaitingMax": 100,
+  "waitP95Max": 424.2,
+  "waitMax": 596,
+  "connectFailed": 0,
+  "causes": []
+ },
+ "database": {
+  "connectionsMax": 11,
+  "lockWaitsMax": 8,
+  "oldestTxMax": 0.21,
+  "backlogMax": 7,
+  "oldestEventMax": 0.39,
+  "oldestEventEnd": 0,
+  "deadlocks": 0
+ },
+ "computer": {
+  "freeMin": 2.66,
+  "cpuMax": 65,
+  "cpuMean": 55,
+  "generatorLoopP99": 22.8,
+  "generatorLoopMax": 4125.1
+ },
+ "books": {
+  "linesWithoutOrder": 0,
+  "billLinesWithoutOrderLine": 0,
+  "ordersInTheLogButGone": 0,
+  "ordersNotInTheLog": 0,
+  "numbersTwice": 0,
+  "receiptsTwice": 0,
+  "visitsWithoutOneBill": 0,
+  "openVisitsTwiceOnATable": 0,
+  "acceptedLinesNotOnTheBill": 0,
+  "billLinesOfAnotherVisit": 0,
+  "ticketsNotOnePerLine": 0,
+  "wrongLineAmount": 0,
+  "settledNotPaidExactly": 0,
+  "paymentsWithoutOneReceipt": 0,
+  "wrongTotal": 0,
+  "wrongLinePrice": 0,
+  "wrongChange": 0,
+  "closedButNotPaid": 0,
+  "otherRestaurant": 0,
+  "keysTwice": 0,
+  "phonesTwice": 0,
+  "eventsLeft": 0,
+  "eventsMissing": 0
+ },
+ "brokenBooks": {},
+ "unexpected": [],
+ "leaks": [],
+ "counts": {
+  "orders": 125,
+  "accepted": 125,
+  "visits": 8,
+  "closed": 0,
+  "payments": 0,
+  "receipts": 0,
+  "paid": "0"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "flood": {
+    "201": 5,
+    "429 TOO_MANY_PENDING_REQUESTS": 55
+   },
+   "floodMs": {
+    "n": 60,
+    "p50": 559.7,
+    "p95few": 807.9,
+    "max": 873.5
+   },
+   "others": {
+    "200": 120,
+    "201": 29,
+    "409 DUPLICATE_REQUEST": 11
+   },
+   "othersMs": {
+    "n": 160,
+    "p50": 281.9,
+    "p95few": 1428.9,
+    "max": 1708.6
+   },
+   "othersOver500ms": 40,
+   "slowestByName": {
+    "floor": 869,
+    "inbox": 945,
+    "bills": 1709,
+    "kitchen": 869,
+    "phone reads": 763,
+    "phone menu": 699,
+    "request": 669,
+    "pos": 927
+   },
+   "locksWaitingMost": 9,
+   "failedElsewhere": []
+  },
+  {
+   "round": 2,
+   "flood": {
+    "201": 5,
+    "429 TOO_MANY_PENDING_REQUESTS": 55
+   },
+   "floodMs": {
+    "n": 60,
+    "p50": 491.1,
+    "p95few": 717.7,
+    "max": 767.9
+   },
+   "others": {
+    "200": 120,
+    "201": 30,
+    "409 DUPLICATE_REQUEST": 10
+   },
+   "othersMs": {
+    "n": 160,
+    "p50": 282.4,
+    "p95few": 1528.4,
+    "max": 1963.4
+   },
+   "othersOver500ms": 41,
+   "slowestByName": {
+    "floor": 821,
+    "inbox": 892,
+    "bills": 1963,
+    "kitchen": 821,
+    "phone reads": 686,
+    "phone menu": 624,
+    "request": 582,
+    "pos": 818
+   },
+   "locksWaitingMost": 8,
+   "failedElsewhere": []
+  },
+  {
+   "round": 3,
+   "flood": {
+    "201": 5,
+    "429 TOO_MANY_PENDING_REQUESTS": 55
+   },
+   "floodMs": {
+    "n": 60,
+    "p50": 455.7,
+    "p95few": 682.6,
+    "max": 722.4
+   },
+   "others": {
+    "200": 120,
+    "201": 27,
+    "409 DUPLICATE_REQUEST": 13
+   },
+   "othersMs": {
+    "n": 160,
+    "p50": 341.7,
+    "p95few": 1957.5,
+    "max": 2285.5
+   },
+   "othersOver500ms": 41,
+   "slowestByName": {
+    "floor": 755,
+    "inbox": 829,
+    "bills": 2286,
+    "kitchen": 758,
+    "phone reads": 635,
+    "phone menu": 580,
+    "request": 555,
+    "pos": 753
+   },
+   "locksWaitingMost": 9,
+   "failedElsewhere": []
+  },
+  {
+   "round": 4,
+   "flood": {
+    "201": 5,
+    "429 TOO_MANY_PENDING_REQUESTS": 55
+   },
+   "floodMs": {
+    "n": 60,
+    "p50": 441.2,
+    "p95few": 657.9,
+    "max": 703.4
+   },
+   "others": {
+    "200": 120,
+    "201": 29,
+    "409 DUPLICATE_REQUEST": 11
+   },
+   "othersMs": {
+    "n": 160,
+    "p50": 295.8,
+    "p95few": 1541.4,
+    "max": 1999.8
+   },
+   "othersOver500ms": 35,
+   "slowestByName": {
+    "floor": 678,
+    "inbox": 758,
+    "bills": 2000,
+    "kitchen": 679,
+    "phone reads": 594,
+    "phone menu": 532,
+    "request": 509,
+    "pos": 689
+   },
+   "locksWaitingMost": 9,
+   "failedElsewhere": []
+  },
+  {
+   "round": 5,
+   "flood": {
+    "201": 5,
+    "429 TOO_MANY_PENDING_REQUESTS": 55
+   },
+   "floodMs": {
+    "n": 60,
+    "p50": 462.3,
+    "p95few": 687.2,
+    "max": 748.8
+   },
+   "others": {
+    "200": 120,
+    "201": 28,
+    "409 DUPLICATE_REQUEST": 12
+   },
+   "othersMs": {
+    "n": 160,
+    "p50": 316.1,
+    "p95few": 1966.4,
+    "max": 2400.8
+   },
+   "othersOver500ms": 38,
+   "slowestByName": {
+    "floor": 773,
+    "inbox": 851,
+    "bills": 2401,
+    "kitchen": 773,
+    "phone reads": 657,
+    "phone menu": 595,
+    "request": 565,
+    "pos": 827
+   },
+   "locksWaitingMost": 9,
+   "failedElsewhere": []
+  }
+ ],
+ "notARuleHere": [
+  "no5xx",
+  "notStopped"
+ ],
+ "failedElsewhere": 0,
+ "allAnsweredAfterMs": 1428,
+ "stillOpen": 0,
+ "noTableFree": 0,
+ "refusedByName": 0,
+ "screensWrong": [],
+ "ordersTold": 0,
+ "ordersInDatabase": 125
+}

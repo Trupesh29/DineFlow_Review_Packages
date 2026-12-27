@@ -1,0 +1,96 @@
+{
+ "workspace": "g21",
+ "database": "dineflow_verify_int_20261225t154013z_41efd6b5",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 21,
+  "failed": 13,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/bill-history.int.test.ts",
+   "startedAt": "2026-12-25T15:40:19.403Z",
+   "seconds": 18,
+   "exit": 1,
+   "passed": 21,
+   "failed": 13,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "bill lists in pages (PostgreSQL integration) an empty history is one empty page",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"20bcb193-fb4d-4816-9f78-07f249c5c4ab\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 1 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"633a58d3-4418-4411-8712-c0306f972631\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 50 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"542cf771-e874-44ea-b8dd-7b28a72284c7\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 51 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"22236310-3dfb-42ed-b28e-ca18bbbcc8a1\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 123 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"d22254a0-df5e-4704-9a12-62f58c7e38a4\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) the list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less",
+     "message": "AssertionError: expected [ 400, 'VALIDATION_ERROR' ] to deeply equal [ 409, 'PAGE_RELOAD_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) the money at the top covers every bill and payment on every page of both views, to the paisa",
+     "message": "AssertionError: {\"error\":{\"code\":\"HTTP_404\",\"message\":\"Cannot POST /api/v1/billing/payments/1db75686-fe2f-45bd-830f-8d7ff76607f2/reverse\",\"requestId\":\"59e17043-576a-4b3a-82e7-96e3ee027069\"}}: expected 404 to be less than",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"6a9e8241-09a2-4b9b-9c3a-18d9154278b0\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) bills that are settled while the pages are read are never shown twice or left out by the reload",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"fa80e0b5-efd9-4d28-a07b-8093dbb50bf5\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) more than 200 open bills: the first answer says so, and the next page has the rest",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"33b8d5bb-4dcf-434d-a74e-6aa79c84bfc9\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) an open bill keeps its reasons why it cannot be paid yet",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"8a94d8ee-76e7-4960-9763-29f4af6fd50f\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) shows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"5a4713da-e3b8-4f76-af40-bb4f6ee57c91\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) the oldest settled bill still opens with its receipt",
+     "message": "AssertionError: {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid input\",\"requestId\":\"4bdec979-d512-4efc-8f56-25968514c294\"}}: expected 400 to be 200 // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

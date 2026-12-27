@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TestRecord {
+  id        String   @id @default(uuid())
+  label     String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("test_records")
+}

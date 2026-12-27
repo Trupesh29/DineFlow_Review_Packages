@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\menu-live.spec.ts:103:1 › @stale MF-19: a screen that heard nothing is refused by name; nothing is replaced (8.5s)
+
+
+  1) tests\e2e\m3f\menu-live.spec.ts:103:1 › @stale MF-19: a screen that heard nothing is refused by name; nothing is replaced 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/"?Rasam"? changed/).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/"?Rasam"? changed/).first() with timeout 5000ms
+      - waiting for getByText(/"?Rasam"? changed/).first()
+
+
+      121 |     await change();
+      122 |     await confirm(staff).click();
+    > 123 |     await expect(staff.getByText(words).first()).toBeVisible();
+          |                                                  ^
+      124 |     await submitOrder(guest).click();
+      125 |     await expect(guest.getByText(words).first()).toBeVisible();
+      126 |     expect(sql(`SELECT count(*) FROM orders`)).toBe('0');
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\menu-live.spec.ts:123:50
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP16_20261224T185033Z-claude\evidence\menu-live-mutant-MF-19-old-price-accepted\stale\artifacts\m3f-menu-live--stale-MF-19-7da89-by-name-nothing-is-replaced\error-context.md
+
+  1 failed
+    tests\e2e\m3f\menu-live.spec.ts:103:1 › @stale MF-19: a screen that heard nothing is refused by name; nothing is replaced 

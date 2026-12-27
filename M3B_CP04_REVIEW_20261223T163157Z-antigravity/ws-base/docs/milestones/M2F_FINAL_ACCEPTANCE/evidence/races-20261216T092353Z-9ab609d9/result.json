@@ -1,0 +1,150 @@
+{
+  "runId": "20261216T092353Z-9ab609d9",
+  "database": "dineflow_verify_m2fa_20261216t092353z_9ab609d9",
+  "results": {
+    "cancelVsPreparation": {
+      "status": "OBSERVED",
+      "statuses": [
+        403,
+        201
+      ],
+      "task": {
+        "id": "f867bca5-90bc-4aad-9653-cf7f8f72a705",
+        "version": 2,
+        "item": "43d3f848-356e-42e5-8e32-352e8299e272"
+      },
+      "adjustments": 0
+    },
+    "cancelVsServing": {
+      "status": "OBSERVED",
+      "statuses": [
+        409,
+        201
+      ],
+      "task": {
+        "id": "2c2fd47d-8a4f-49bc-a34e-d48f837a7645",
+        "version": 4,
+        "item": "63d0793b-26b1-4bd5-bd4d-5e7430f89e7a"
+      },
+      "adjustments": 0
+    },
+    "duplicateCancellation": {
+      "status": "OBSERVED",
+      "statuses": [
+        200,
+        409
+      ],
+      "adjustments": 1,
+      "bill": {
+        "id": "1fb87eea-4644-4f1b-9dd9-2f17beadfb87",
+        "version": 3,
+        "revision": null,
+        "total": "0",
+        "status": "DRAFT"
+      }
+    },
+    "adjustmentVsFinalize": {
+      "status": "OBSERVED",
+      "statuses": [
+        409,
+        201
+      ],
+      "bill": {
+        "id": "409424f7-a080-4fcc-b2f2-3072019e0af5",
+        "version": 3,
+        "revision": "b74eac7e-f146-4e0e-9b42-16e6db1feb3a",
+        "total": "17850",
+        "status": "FINALIZED"
+      },
+      "adjustments": 0
+    },
+    "uncertaintyConfirmVsFail": {
+      "status": "OBSERVED",
+      "statuses": [
+        201,
+        409
+      ],
+      "effective": 1,
+      "receipts": 1,
+      "bill": {
+        "id": "d2734f4f-ffb7-4876-bd54-a879d879f683",
+        "version": 5,
+        "revision": "78c05e1e-9761-4b38-a0c9-46dd4734e233",
+        "total": "17850",
+        "status": "SETTLED"
+      }
+    },
+    "financialRaces": {
+      "status": "OBSERVED",
+      "reopenVsSettle": [
+        409,
+        201
+      ],
+      "correction": [
+        409,
+        201
+      ],
+      "reverseVsResettle": [
+        201,
+        409
+      ],
+      "duplicateResettle": [
+        409,
+        201
+      ],
+      "counts": {
+        "effective": 1,
+        "reversed": 1,
+        "receipts": 1,
+        "corrections": 1
+      }
+    },
+    "cleanVsActivation": {
+      "status": "OBSERVED",
+      "statuses": [
+        200,
+        409
+      ],
+      "state": {
+        "table": "AVAILABLE",
+        "open": 0
+      }
+    },
+    "mandatoryAuditRollback": {
+      "status": "FAILED",
+      "error": "fetch failed"
+    },
+    "crossRestaurantAdjustment": {
+      "status": "OBSERVED",
+      "rejected": true,
+      "constraint": "bill_adjustments_restaurant_id_bill_id_bill_item_id_fkey"
+    },
+    "closureVsPromotion": {
+      "status": "FAILED",
+      "error": "Close initial T8"
+    },
+    "closureVsGuestOrdering": {
+      "status": "FAILED",
+      "error": "Clean T8: 409"
+    },
+    "closureVsServiceRequest": {
+      "status": "FAILED",
+      "error": "Close prior visit"
+    }
+  },
+  "error": null,
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fa_20261216t092353z_9ab609d9"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "status": "INCOMPLETE"
+}

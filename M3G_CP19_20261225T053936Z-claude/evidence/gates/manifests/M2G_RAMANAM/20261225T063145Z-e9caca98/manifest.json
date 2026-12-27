@@ -1,0 +1,45 @@
+{
+  "scenarioId": "T3",
+  "runId": "20261225T063145Z-e9caca98",
+  "database": "dineflow_verify_m2g_t3_20261225t063145z_e9caca98",
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [
+        "dineflow-m2g-api-20261225t063145z_e9caca98",
+        "dineflow-m2g-t3-20261225t063145z_e9caca98"
+      ],
+      "volumes": [],
+      "networks": [
+        "dineflow-m2g-net-20261225t063145z_e9caca98"
+      ],
+      "databases": [
+        "dineflow_verify_m2g_t3_20261225t063145z_e9caca98"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "finalStatus": "PASS",
+  "topology": {
+    "kind": "container-api",
+    "network": "dineflow-m2g-net-20261225t063145z_e9caca98",
+    "subnet": "172.20.0.0/16",
+    "apiContainer": "dineflow-m2g-api-20261225t063145z_e9caca98",
+    "apiUpstream": "api:3000",
+    "databaseHost": "dineflow-postgres-test:5432",
+    "runtimeVolume": "dineflow-m2g-apirt-20261225t062713z_58582284",
+    "runtimeImage": "node:24.24.0-alpine",
+    "runtimeSourceSha": "74c0753fde932b77abf9ebde396745a9d883c6dc"
+  },
+  "proxyDiagnostics": {
+    "path": "docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261225T063145Z-e9caca98\\nginx-proxy.log",
+    "bytes": 152704
+  },
+  "infrastructureDiagnostics": {
+    "path": "docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261225T063145Z-e9caca98\\infrastructure-health.jsonl",
+    "bytes": 1380,
+    "eventsPath": "docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261225T063145Z-e9caca98\\docker-events.log"
+  }
+}

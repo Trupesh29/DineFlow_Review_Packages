@@ -1,0 +1,30 @@
+tracked 1976 files with hits 137
+
+symbol x category (matches/files), active
+STATE_PROVISIONAL 97 / 40 {"API_SOURCE":38,"API_INTEGRATION_TEST":5,"GUEST_COMPONENT_TEST":8,"GUEST_SOURCE":5,"OPERATIONS_COMPONENT_TEST":1,"OPERATIONS_SOURCE":2,"DOC_AUTHORITY":34,"SHARED_PACKAGE":1,"SCRIPT":2,"E2E":1}
+ROUTE_FIRST_ORDER 36 / 15 {"API_INTEGRATION_TEST":31,"API_SOURCE":1,"DOC_AUTHORITY":2,"SHARED_PACKAGE":1,"E2E":1}
+STAFF_VERIFY 81 / 27 {"API_INTEGRATION_TEST":30,"API_SOURCE":22,"OPERATIONS_SOURCE":3,"DOC_AUTHORITY":15,"SHARED_PACKAGE":11}
+PROMOTE 39 / 23 {"API_INTEGRATION_TEST":21,"API_SOURCE":3,"GUEST_COMPONENT_TEST":3,"GUEST_SOURCE":2,"DOC_AUTHORITY":8,"SHARED_PACKAGE":2}
+HELPER_CALL 42 / 9 {"API_INTEGRATION_TEST":31,"GUEST_COMPONENT_TEST":11}
+REPLACEMENT_REQUEST 25 / 12 {"API_INTEGRATION_TEST":5,"API_SOURCE":10,"DOC_AUTHORITY":3,"SHARED_PACKAGE":7}
+ROUTE_FIRST_ORDER_RECONCILE 6 / 5 {"API_SOURCE":1,"API_INTEGRATION_TEST":3,"SHARED_PACKAGE":1,"E2E":1}
+METHOD_FIRST_ORDER 22 / 7 {"API_SOURCE":3,"GUEST_COMPONENT_TEST":17,"GUEST_SOURCE":1,"SHARED_PACKAGE":1}
+METHOD_FIRST_ORDER_RECONCILE 16 / 6 {"API_SOURCE":3,"GUEST_COMPONENT_TEST":11,"GUEST_SOURCE":1,"SHARED_PACKAGE":1}
+CONTRACT_FIRST_ORDER 19 / 4 {"API_SOURCE":11,"SHARED_PACKAGE":8}
+ISSUE_PROVISIONAL 7 / 3 {"API_SOURCE":5,"API_INTEGRATION_TEST":2}
+UI_TEXT 29 / 12 {"GUEST_SOURCE":2,"OPERATIONS_SOURCE":3,"DOC_AUTHORITY":1,"E2E":23}
+
+historical {"MIGRATION_IMMUTABLE":"3/1","DOC_MILESTONE_HISTORICAL":"766/75"}
+
+helpers
+api:modules/billing/tests/m2e.int.test.ts setupTableWithSingleDosa@163[orders/initial] | calls 6 + inside 0 | tests 4
+api:modules/billing/tests/r04h.int.test.ts guestVisit@150[orders/initial] | calls 7 + inside 0 | tests 4
+api:modules/kitchen/tests/m2d.int.test.ts openTableAndPlaceAcceptedOrders@119[orders/initial] | calls 4 + inside 0 | tests 4
+api:modules/orders/tests/idempotency.int.test.ts promote@221[session/promote] | calls 2 + inside 0 | tests 2
+api:modules/orders/tests/reconciliation.int.test.ts promote@139[session/promote], approvedVisit@163[orders/initial] | calls 5 + inside 1 | tests 5
+api:modules/sessions/tests/guest-claim.int.test.ts firstOrder@548[orders/initial] | calls 4 + inside 0 | tests 2
+api:realtime/tests/realtime-auth-revocation.int.test.ts createApprovedGuestForTable@502[orders/initial] | calls 2 + inside 0 | tests 1
+apps/guest/src/features/cart/GuestOrderRetry.test.tsx initialCalls@45[submitInitialGuestOrder], expectSameRequestRepeated@86[calls another helper listed here] | calls 4 + inside 1 | tests 4
+apps/guest/src/features/cart/GuestOrderSettlement.test.tsx initialLost@227[submitInitialGuestOrder], startSlowFirstOrder@309[submitInitialGuestOrder] | calls 6 + inside 0 | tests 6
+tests/e2e/m2g/actors/actor-harness.ts waiterConfirmNextQrOrderForTable@269[Verify & accept] | calls 0 + inside 0 | tests 0
+tests/e2e/m2g/scenarios/scenarios.ts runT1StandardQr@39[Awaiting waiter verification] | calls 0 + inside 0 | tests 0

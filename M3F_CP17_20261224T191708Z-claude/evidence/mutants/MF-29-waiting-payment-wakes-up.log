@@ -1,0 +1,27 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 1 failed) 1793ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-29: a payment that waited for the network is not sent after a sign-out, for nobody 107ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 106 passed (107)
+   Start at  01:17:52
+   Duration  6.05s (tests 43%, environment 28%, import 27%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-29: a payment that waited for the network is not sent after a sign-out, for nobody
+AssertionError: expected [ 'POST /auth/logout', …(3) ] to not include 'POST /billing/settle'
+ ❯ src/features/auth/SignOut.test.tsx:284:25
+    282|     await screen.findByText('T5 Secret');
+    283|     await act(() => client.resumePausedMutations());
+    284|     expect(paths()).not.toContain('POST /billing/settle');
+       |                         ^
+    285|   });
+    286| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

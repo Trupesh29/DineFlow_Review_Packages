@@ -1,0 +1,228 @@
+{
+ "id": "dev-ng14-SHARED",
+ "ok": true,
+ "hard": {
+  "booksRight": true,
+  "everyAnsweredOrderIsThere": true,
+  "noOtherVisit": true,
+  "noDeadlock": true,
+  "no5xx": true,
+  "nothingUnexpected": true,
+  "notStopped": true,
+  "cameToRest": true,
+  "everyScreenRight": true,
+  "fortyMayStart": true,
+  "refusalsAreNotSuccesses": true,
+  "nothingStuck": true
+ },
+ "stopReason": null,
+ "minutes": 0.02,
+ "clients": 49,
+ "requests": {
+  "total": 292,
+  "perMinute": 18747,
+  "polls": 0,
+  "refused": {
+   "bootstrap 429 RATE_LIMITED": 5
+  }
+ },
+ "latency": {
+  "reads": {
+   "n": 207,
+   "p50": 519.7,
+   "p95few": 711.3,
+   "max": 735.7
+  },
+  "writes": {
+   "n": 80,
+   "p50": 106.8,
+   "p95few": 315.7,
+   "max": 353.8
+  },
+  "byAction": {
+   "bootstrap": {
+    "n": 40,
+    "p50": 82.9,
+    "p95few": 104.8,
+    "max": 106.8
+   },
+   "claim": {
+    "n": 40,
+    "p50": 242.6,
+    "p95few": 333.3,
+    "max": 353.8
+   },
+   "floor": {
+    "n": 8,
+    "p50": 617.2,
+    "p95few": 733.8,
+    "max": 733.8
+   },
+   "guest.bill": {
+    "n": 43,
+    "p50": 492.9,
+    "p95few": 598.6,
+    "max": 599.4
+   },
+   "orders": {
+    "n": 43,
+    "p50": 547.3,
+    "p95few": 666.3,
+    "max": 667.4
+   },
+   "orders.pending": {
+    "n": 8,
+    "p50": 590.7,
+    "p95few": 722.7,
+    "max": 722.7
+   },
+   "ready": {
+    "n": 8,
+    "p50": 617.8,
+    "p95few": 726.1,
+    "max": 726.1
+   },
+   "requests": {
+    "n": 8,
+    "p50": 636.5,
+    "p95few": 735.7,
+    "max": 735.7
+   },
+   "service": {
+    "n": 43,
+    "p50": 575.5,
+    "p95few": 702.4,
+    "max": 705.7
+   },
+   "session": {
+    "n": 43,
+    "p50": 208.9,
+    "p95few": 296.8,
+    "max": 297.6
+   },
+   "table": {
+    "n": 3,
+    "p50": 56.3,
+    "p95few": 85.3,
+    "max": 85.3
+   }
+  },
+  "byRole": {
+   "guest": {
+    "n": 255,
+    "p50": 304.4,
+    "p95few": 663,
+    "max": 705.7
+   },
+   "waiter": {
+    "n": 32,
+    "p50": 617.8,
+    "p95few": 733.8,
+    "max": 735.7
+   }
+  }
+ },
+ "inApi": {
+  "n": 181,
+  "p50": 104.5,
+  "p95few": 296.9,
+  "max": 885.5
+ },
+ "changeToScreen": {
+  "n": 0,
+  "p50": null,
+  "p95few": null,
+  "max": null,
+  "note": "from sending the change"
+ },
+ "answerToScreen": {
+  "n": 0,
+  "p50": null,
+  "p95few": null,
+  "max": null,
+  "note": "from the answer to the change"
+ },
+ "eventToScreen": {
+  "n": 0,
+  "p50": null,
+  "p95few": null,
+  "max": null
+ },
+ "events": 295,
+ "api": {
+  "rssStart": 338,
+  "rssEnd": 338,
+  "rssMax": 338,
+  "loopP99Max": 20.6,
+  "loopMax": 24,
+  "poolMax": 10,
+  "poolWaitingMax": 340,
+  "waitP95Max": 155.2,
+  "waitMax": 203.9,
+  "connectFailed": 0,
+  "causes": []
+ },
+ "database": {
+  "connectionsMax": 10,
+  "lockWaitsMax": 0,
+  "oldestTxMax": 0,
+  "backlogMax": 0,
+  "oldestEventMax": 0,
+  "oldestEventEnd": 0,
+  "deadlocks": 0
+ },
+ "computer": {
+  "freeMin": 1.78,
+  "cpuMax": 43,
+  "cpuMean": 36,
+  "generatorLoopP99": 23.4,
+  "generatorLoopMax": 3932.2
+ },
+ "books": {
+  "linesWithoutOrder": 0,
+  "billLinesWithoutOrderLine": 0,
+  "ordersInTheLogButGone": 0,
+  "ordersNotInTheLog": 0,
+  "numbersTwice": 0,
+  "receiptsTwice": 0,
+  "visitsWithoutOneBill": 0,
+  "openVisitsTwiceOnATable": 0,
+  "acceptedLinesNotOnTheBill": 0,
+  "billLinesOfAnotherVisit": 0,
+  "ticketsNotOnePerLine": 0,
+  "wrongLineAmount": 0,
+  "settledNotPaidExactly": 0,
+  "paymentsWithoutOneReceipt": 0,
+  "wrongTotal": 0,
+  "wrongLinePrice": 0,
+  "wrongChange": 0,
+  "closedButNotPaid": 0,
+  "otherRestaurant": 0,
+  "keysTwice": 0,
+  "phonesTwice": 0,
+  "eventsLeft": 0,
+  "eventsMissing": 0
+ },
+ "brokenBooks": {},
+ "unexpected": [],
+ "leaks": [],
+ "counts": {
+  "orders": 0,
+  "accepted": 0,
+  "visits": 45,
+  "closed": 0,
+  "payments": 0,
+  "receipts": 0,
+  "paid": "0"
+ },
+ "started": 40,
+ "refused": 5,
+ "seconds": 1,
+ "allAnsweredAfterMs": 1561,
+ "stillOpen": 0,
+ "noTableFree": 0,
+ "refusedByName": 0,
+ "screensWrong": [],
+ "ordersTold": 0,
+ "ordersInDatabase": 0
+}

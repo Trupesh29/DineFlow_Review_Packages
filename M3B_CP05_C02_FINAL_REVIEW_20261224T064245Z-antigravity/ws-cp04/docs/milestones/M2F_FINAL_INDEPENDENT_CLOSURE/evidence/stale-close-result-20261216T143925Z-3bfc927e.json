@@ -1,0 +1,62 @@
+{
+  "reproduction": "CONFIRMED: old close response changed Family B T1 from OCCUPIED to CLEANING while retaining Family B table version.",
+  "initialCloseConflict": {
+    "code": "STALE_VERSION",
+    "message": "Dining session was modified. Refresh and retry.",
+    "requestBody": {
+      "departureConfirmed": true,
+      "expectedVersion": 1
+    }
+  },
+  "refreshedCloseRetryStatus": 200,
+  "closeResponseStatus": 200,
+  "closeResponseBody": {
+    "sessionId": "be270833-68e8-4562-a048-e35d6595be8d",
+    "tableId": "52174ec9-fcff-4a83-9e4f-897b54ba8f87",
+    "tableNumber": "T1",
+    "sessionStatus": "CLOSED",
+    "sessionVersion": 3,
+    "closureOutcome": "SETTLED",
+    "tableOperationalStatus": "CLEANING",
+    "tableVersion": 3,
+    "revokedGuestCount": 0,
+    "billStatus": "SETTLED"
+  },
+  "closeRequestBody": {
+    "departureConfirmed": true,
+    "expectedVersion": 2
+  },
+  "closeResponseTableVersion": 3,
+  "closedSessionId": "be270833-68e8-4562-a048-e35d6595be8d",
+  "newVisitBeforeDelayedResponse": {
+    "id": "52174ec9-fcff-4a83-9e4f-897b54ba8f87",
+    "areaId": "03e6c036-f9c6-40ab-a300-9b1e5ce4487a",
+    "areaName": "Main Hall",
+    "tableNumber": "T1",
+    "capacity": 4,
+    "operationalStatus": "OCCUPIED",
+    "active": true,
+    "gridX": 0,
+    "gridY": 0,
+    "version": 5,
+    "activeSession": {
+      "id": "62ec16f6-d957-4dde-b162-5a1a544a9588",
+      "guestCount": 2,
+      "status": "OPEN",
+      "openedAt": "2026-12-16T14:41:15.962Z",
+      "primaryWaiterId": "3aba55e9-1512-4db4-bce5-e43deb7eff31",
+      "primaryWaiterName": "Rahul Verma",
+      "guestAccessStatus": "NONE",
+      "pendingPromotionReady": false,
+      "version": 1
+    }
+  },
+  "staleMutationUiState": "CLEANING",
+  "tableVersionAfterStaleMutationReconciliation": 5,
+  "serverStateWhileHeld": {
+    "operationalStatus": "OCCUPIED",
+    "version": 5,
+    "sessionId": "62ec16f6-d957-4dde-b162-5a1a544a9588"
+  },
+  "eventualRefetchState": "OCCUPIED"
+}

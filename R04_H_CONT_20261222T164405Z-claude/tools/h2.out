@@ -1,0 +1,102 @@
+2026-12-22T17:11:29.129Z run=20261222T171129Z-a7bba952 db=dineflow_verify_r04hc_20261222t171129z_a7bba952 root=F:/DineFlow head=595dec4470b12cc131804ade21d8707aa1e50f7c
+2026-12-22T17:11:37.211Z runtime ready
+
+Running 4 tests using 1 worker
+
+  x  1 .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:118:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px) (2.9s)
+  ok 2 .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:391:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › F04 (V03): stale close response does not overwrite newer Family B visit or AVAILABLE table across two Waiter workspaces (2.3s)
+  ok 3 .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:476:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, and Family B activation (4.2s)
+  x  4 .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:569:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check (24.7s)
+
+
+  1) .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:118:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px) 
+
+    Error: R04HC-SIMULATED-STALL: test 1 stops before cancelling, leaving T1 tickets queued
+
+      166 |     await waiterPage.getByRole('button', { name: /T1/i }).first().click();
+      167 |     await expect(waiterPage.getByRole('button', { name: 'Cancel item' })).toHaveCount(2);
+    > 168 |     throw new Error('R04HC-SIMULATED-STALL: test 1 stops before cancelling, leaving T1 tickets queued');
+          |           ^
+      169 |
+      170 |     // Hold a genuine in-flight GET /api/v1/staff/orders request (triggered by re-selecting T1) while cancelling, then release it after reconciliation
+      171 |     let releaseHeldOrdersGet!: () => void;
+        at F:\DineFlow\.verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:168:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-edd55-e-Mark-clean-desktop-390px-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:569:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check 
+
+    TimeoutError: locator.click: Timeout 20000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Finalize bill' })
+
+
+      656 |       await managerPage.getByRole('button', { name: 'Begin checkout' }).click();
+      657 |       await expect(managerPage.getByText(/Checkout started/i)).toBeVisible({ timeout: 10_000 });
+    > 658 |       await managerPage.getByRole('button', { name: 'Finalize bill' }).click();
+          |                                                                        ^
+      659 |       await expect(managerPage.getByText(/Bill finalized/i)).toBeVisible({ timeout: 10_000 });
+      660 |       await managerPage.getByRole('button', { name: 'Cash', exact: true }).click();
+      661 |       await managerPage.getByPlaceholder(/84\.00/).fill('84');
+        at F:\DineFlow\.verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:658:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\test-failed-5.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\error-context.md
+
+    attachment #7: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ..\DineFlow-Review-Packages\R04_H_CONT_20261222T164405Z-claude\evidence\diag\h2-cascade-20261222T171129Z-a7bba952\playwright-artifacts\m2f-exceptions-recovery-cl-f8f4f--320px-390px-keyboard-check\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:118:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px) 
+    .verification-cache\r04hc-repro\cascade\m2f-exceptions-recovery-closure.spec.ts:569:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check 
+  2 passed (36.5s)
+2026-12-22T17:12:14.761Z FAILED: Command failed: pnpm exec playwright test m2f-exceptions-recovery-closure --config "F:/DineFlow-Review-Packages/R04_H_CONT_20261222T164405Z-claude/evidence/diag/h2-cascade-20261222T171129Z-a7bba952/playwright.diag.config.mjs" --workers=1 --output="F:/DineFlow-Review-Packages/R04_H_CONT_20261222T164405Z-claude/evidence/diag/h2-cascade-20261222T171129Z-a7bba952/playwright-artifacts"
+2026-12-22T17:12:15.649Z status=FAIL cleanupOk=true out=F:/DineFlow-Review-Packages/R04_H_CONT_20261222T164405Z-claude/evidence/diag/h2-cascade-20261222T171129Z-a7bba952

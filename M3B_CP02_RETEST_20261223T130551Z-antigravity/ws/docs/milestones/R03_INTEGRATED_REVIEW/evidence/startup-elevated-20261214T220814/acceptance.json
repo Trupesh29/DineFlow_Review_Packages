@@ -1,0 +1,20 @@
+{
+  "run": "startup-elevated-20261214T220814",
+  "command": "pnpm dev:local",
+  "result": "PASS",
+  "shell": "Fresh PowerShell process with no manually imported DATABASE_URL",
+  "databaseTarget": "127.0.0.1:5434/dineflow_ramanam",
+  "readOnlyDatabaseProof": {
+    "currentDatabase": "dineflow_ramanam",
+    "completedMigrations": 7
+  },
+  "services": {
+    "api": "http://127.0.0.1:3000; /api/v1/health/ready returned 200",
+    "guest": "http://127.0.0.1:8080/",
+    "operations": "http://127.0.0.1:8080/ops/login",
+    "sameOriginProxy": "http://127.0.0.1:8080/api/v1/health/ready returned 200"
+  },
+  "browserObservation": "Brave displayed Guest API Ready / Connected to API (DB: up), and loaded Operations login. No sign-in or mutating browser action was performed.",
+  "cleanup": "Ctrl+C was sent to the process tree owned by dev:local. The later M1 preflight confirmed all app verification ports free; only the pre-existing database and unrelated project containers remained running.",
+  "sandboxNote": "An initial non-elevated sandbox run could not reach the Docker-mapped PostgreSQL host port and returned ETIMEDOUT/503. The same command passed through the authorized local database access path; no application change was made to mask the sandbox restriction."
+}

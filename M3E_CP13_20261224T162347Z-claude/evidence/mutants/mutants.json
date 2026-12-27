@@ -1,0 +1,87 @@
+[
+ {
+  "name": "open-check-skipped",
+  "file": "apps/api/src/modules/orders/order-acceptance.service.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "in checkout, paid and closed",
+  "edits": [
+   [
+    "    if (session.status !== 'OPEN') {\n      throw new ConflictException({\n        error: { code: 'SESSION_NOT_OPEN', message: 'POS orders",
+    "    if (session.status === ('NEVER' as string)) {\n      throw new ConflictException({\n        error: { code: 'SESSION_NOT_OPEN', message: 'POS orders"
+   ]
+  ],
+  "failed": 3,
+  "passed": 15,
+  "by": [
+   "M3E staff orders (PostgreSQL integration) for which visit M3-I-POS-04: in checkout, paid and closed: refused, and nothing is written",
+   "M3E staff orders (PostgreSQL integration) for which visit ME-09: checkout against the order, both ways round, ten times each: all of it or nothing",
+   "M3E staff orders (PostgreSQL integration) for which visit ME-09: closing the visit against the order, both ways round, ten times each: all of it or nothing"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "any-staff-may-order",
+  "file": "apps/api/src/modules/orders/orders.controller.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "kitchen, cashier, guest, nobody",
+  "edits": [
+   [
+    "  @RequirePermissions(PERMISSIONS.ORDERS_CONFIRM)\n  @Post('staff/sessions/:id/pos-orders')",
+    "  @RequirePermissions()\n  @Post('staff/sessions/:id/pos-orders')"
+   ]
+  ],
+  "failed": 17,
+  "passed": 1,
+  "by": [
+   "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: waiter: one complete order",
+   "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: manager: one complete order",
+   "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: owner: one complete order",
+   "M3E staff orders (PostgreSQL integration) who may place one M3-I-POS-04: kitchen, cashier, guest, nobody and another restaurant are refused and write nothing",
+   "M3E staff orders (PostgreSQL integration) for which visit M3-I-POS-04: in checkout, paid and closed: refused, and nothing is written",
+   "M3E staff orders (PostgreSQL integration) for which visit ME-09: checkout against the order, both ways round, ten times each: all of it or nothing",
+   "M3E staff orders (PostgreSQL integration) for which visit ME-09: closing the visit against the order, both ways round, ten times each: all of it or nothing",
+   "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a price in the request is refused, not used",
+   "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a line amount in the request is refused, not used",
+   "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a total in the request is refused, not used",
+   "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: a tax in the request is refused, not used",
+   "M3E staff orders (PostgreSQL integration) at which price M3-I-POS-04: another table in the request is refused, not used",
+   "M3E staff orders (PostgreSQL integration) at which price ME-20: a guest order being accepted and a staff order, both ways round, five times each: the bill is their sum",
+   "M3E staff orders (PostgreSQL integration) once for each key M3-S19: the same request twenty times at once is one order; nobody is told of a second",
+   "M3E staff orders (PostgreSQL integration) once for each key M3-S19: the same key with other dishes is refused; another key is another order; another visit has its own keys",
+   "M3E staff orders (PostgreSQL integration) once for each key a key whose record is long past its hour still finds its order, also after the visit has closed for ordering",
+   "M3E staff orders (PostgreSQL integration) once for each key once a check has said \"not received\", the late request cannot place it any more"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "key-not-remembered",
+  "file": "apps/api/src/modules/orders/orders.service.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "twenty times at once",
+  "edits": [
+   [
+    "          return existing.responseBody as unknown as OrderDto;\n        }\n      }\n\n      const now = new Date();\n      const created = await this.acceptanceService.createAndAcceptPosOrderInTx",
+    "          idempotencyKey = undefined;\n        }\n      }\n\n      const now = new Date();\n      const created = await this.acceptanceService.createAndAcceptPosOrderInTx"
+   ]
+  ],
+  "failed": 2,
+  "passed": 16,
+  "by": [
+   "M3E staff orders (PostgreSQL integration) once for each key M3-S19: the same request twenty times at once is one order; nobody is told of a second",
+   "M3E staff orders (PostgreSQL integration) once for each key a key whose record is long past its hour still finds its order, also after the visit has closed for ordering"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

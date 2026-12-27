@@ -1,0 +1,17 @@
+req_id,priority,checkpoint,outcome,evidence_label,evidence_ref
+M3-MIG-01,P1,CP08,PASS,FRESH_INDEPENDENT,evidence/cp08-independent-probe.json + preflight tests 15/15
+M3-MIG-02,P1,CP08,PASS,AUTHOR_VERIFIED,M3D_COMBINED_AUTHOR (M3C build 9/9 + retry across versions 5/5)
+M3-SYNC-06,P2,CP09,PASS,FRESH_INDEPENDENT,evidence/int-m3d.json (shared-dishes 8/8) + mutants (old-lock-for-update NOTICED)
+M3-SYNC-07,P1,CP09,PASS,FRESH_INDEPENDENT,evidence/int-m3d.json (order-number 18/18) + two-processes-ind.json (192/192) + @number + mutant truncate-over-6-digits
+M3-FIN-01,P0,CP09,PASS,FRESH_INDEPENDENT,evidence/essential-logs/financial.json (T1-T8 8/8; 256726 paise; 9 receipts)
+M3-GST-01,P2,CP10,PASS,FRESH_INDEPENDENT,evidence/guest-visit-ind/menu/output.log
+M3-GST-02,P1,CP10,PASS,FRESH_INDEPENDENT,guest unit tests 100/100
+M3-GST-03,P1,CP10,PASS,FRESH_INDEPENDENT,evidence/int-m3d.json (guest-notes 9/9; kitchen-availability 10/10)
+M3-GST-04,P2,CP10,PASS,FRESH_INDEPENDENT,evidence/guest-visit-ind/states/output.log + guest unit 100/100
+M3-GST-05,P1,CP10,PASS,FRESH_INDEPENDENT,evidence/guest-visit-ind/menu/output.log + notes + states
+M3-GST-06,P1,CP10,PASS,FRESH_INDEPENDENT,evidence/int-m3d.json (reconciliation 6/6; idempotency 3/3) + guest unit 100/100
+M3-GST-07,P3,CP11,PASS,FRESH_INDEPENDENT,evidence/int-m3d.json (kitchen-availability 10/10) + ops unit 72/72 + @soldout
+M3-NOTE-01,P1,CP10,PASS,FRESH_INDEPENDENT,API note.unit 20/20 + guest-notes 9/9 + mutant raw-note-no-strip NOTICED
+M3-NOTE-03,P1,CP10,PASS,FRESH_INDEPENDENT,guest unit 100/100 + guest-notes 9/9
+M3-NOTE-04,P1,CP10,PASS,FRESH_INDEPENDENT,guest-notes 9/9 + @notes E2E
+M3-NOTE-05,P2,CP10,PASS,FRESH_INDEPENDENT,GuestNotes.test.tsx 5/5 + @notes E2E

@@ -1,0 +1,153 @@
+{
+  "status": "DRY PLAN - NOT APPLIED",
+  "preparedLocal": "2026-12-22T17:57:48.2799903+05:30",
+  "identity": {
+    "sid": "S-1-5-21-558351508-81464571-1594245419-1001",
+    "elevated": false,
+    "note": "resolved from current token, not assumed from suffix"
+  },
+  "principals": {
+    "remove": {
+      "S-1-5-11": "Authenticated Users",
+      "S-1-5-32-545": "BUILTIN\\Users"
+    },
+    "retain_pending_approval": {
+      "S-1-5-18": "SYSTEM (OS services: backup/VSS, indexing, antivirus)",
+      "S-1-5-32-544": "BUILTIN\\Administrators (can take ownership regardless; removal gives little protection)"
+    },
+    "add": {
+      "S-1-5-21-558351508-81464571-1594245419-1001": "owner FullControl (OI)(CI), added BEFORE inherited grants are removed"
+    },
+    "notPresentAnywhere": [
+      "S-1-1-0 Everyone",
+      "S-1-5-32-546 Guests",
+      "S-1-5-7 Anonymous",
+      "S-1-5-4 Interactive",
+      "S-1-5-2 Network"
+    ]
+  },
+  "excludedUnchanged": [
+    "PUB04D3_20261222T103942Z-codex\\B01",
+    "PUB04D3_20261222T103942Z-codex\\B02",
+    "PUB04D3_20261222T103942Z-codex\\B03",
+    "PUB04D3_20261222T103942Z-codex\\B04",
+    "PUB04D3_20261222T103942Z-codex\\B05",
+    "PUB04D3_20261222T103942Z-codex\\B06",
+    "PUB04D3_20261222T103942Z-codex\\CLAUDE_CONTINUATION_20261222T115037Z",
+    "PUB04E_OwnerPrerequisites_20261222T121906Z-claude",
+    "PUB04E2_ACLCorrection_20261222T122808Z-claude (this report)",
+    "F:\\ and F:\\DineFlow-Review-Packages (root)"
+  ],
+  "outOfScopeResidual": [
+    "FH03_Source_Review_20261221T093155Z (folder) and FH03_Source_Review_20261221T093155Z.zip still inherit broad access - not in authorized target list"
+  ],
+  "restore": "icacls \"F:\\DineFlow-Review-Packages\" /restore \"<report>\\backups\\T<n>.icacls.acl\" /c  (names stored relative to F:\\DineFlow-Review-Packages; verified 989/989 entries)",
+  "noDenyAces": true,
+  "noTakeown": true,
+  "noRecursiveReset": true,
+  "noReparseFollowed": true,
+  "targets": [
+    {
+      "order": 1,
+      "path": "F:\\DineFlow-Review-Packages\\PrePublication_20261222T093734Z",
+      "backup": "backups/T1.icacls.acl",
+      "itemsTotal": 10,
+      "itemsInScope": 10,
+      "itemsExcludedProtected": 0,
+      "inScopeWithBroadBefore": 10,
+      "explicitBroadAcesBefore": 0,
+      "proposedCommands": [
+        "icacls \"<path>\" /grant \"*<ownerSid>:(OI)(CI)F\"",
+        "icacls \"<path>\" /inheritance:d",
+        "icacls \"<path>\" /remove:g *S-1-5-11 *S-1-5-32-545"
+      ],
+      "expectedAfterRoot": "protected; explicit owner F (OI)(CI); SYSTEM F; Administrators F; no S-1-5-11 / S-1-5-32-545",
+      "expectedAfterDescendants": "inherited owner F, SYSTEM F, Administrators F only; protected excluded subtrees byte-identical SDDL"
+    },
+    {
+      "order": 2,
+      "path": "F:\\DineFlow-Review-Packages\\PUB04_20261222T094621Z",
+      "backup": "backups/T2.icacls.acl",
+      "itemsTotal": 16,
+      "itemsInScope": 16,
+      "itemsExcludedProtected": 0,
+      "inScopeWithBroadBefore": 16,
+      "explicitBroadAcesBefore": 0,
+      "proposedCommands": [
+        "icacls \"<path>\" /grant \"*<ownerSid>:(OI)(CI)F\"",
+        "icacls \"<path>\" /inheritance:d",
+        "icacls \"<path>\" /remove:g *S-1-5-11 *S-1-5-32-545"
+      ],
+      "expectedAfterRoot": "protected; explicit owner F (OI)(CI); SYSTEM F; Administrators F; no S-1-5-11 / S-1-5-32-545",
+      "expectedAfterDescendants": "inherited owner F, SYSTEM F, Administrators F only; protected excluded subtrees byte-identical SDDL"
+    },
+    {
+      "order": 3,
+      "path": "F:\\DineFlow-Review-Packages\\PUB04D_20261222T095300Z-codex",
+      "backup": "backups/T3.icacls.acl",
+      "itemsTotal": 85,
+      "itemsInScope": 85,
+      "itemsExcludedProtected": 0,
+      "inScopeWithBroadBefore": 85,
+      "explicitBroadAcesBefore": 0,
+      "proposedCommands": [
+        "icacls \"<path>\" /grant \"*<ownerSid>:(OI)(CI)F\"",
+        "icacls \"<path>\" /inheritance:d",
+        "icacls \"<path>\" /remove:g *S-1-5-11 *S-1-5-32-545"
+      ],
+      "expectedAfterRoot": "protected; explicit owner F (OI)(CI); SYSTEM F; Administrators F; no S-1-5-11 / S-1-5-32-545",
+      "expectedAfterDescendants": "inherited owner F, SYSTEM F, Administrators F only; protected excluded subtrees byte-identical SDDL"
+    },
+    {
+      "order": 4,
+      "path": "F:\\DineFlow-Review-Packages\\PUB04D2_20261222T101800Z-codex",
+      "backup": "backups/T4.icacls.acl",
+      "itemsTotal": 93,
+      "itemsInScope": 93,
+      "itemsExcludedProtected": 0,
+      "inScopeWithBroadBefore": 93,
+      "explicitBroadAcesBefore": 0,
+      "proposedCommands": [
+        "icacls \"<path>\" /grant \"*<ownerSid>:(OI)(CI)F\"",
+        "icacls \"<path>\" /inheritance:d",
+        "icacls \"<path>\" /remove:g *S-1-5-11 *S-1-5-32-545"
+      ],
+      "expectedAfterRoot": "protected; explicit owner F (OI)(CI); SYSTEM F; Administrators F; no S-1-5-11 / S-1-5-32-545",
+      "expectedAfterDescendants": "inherited owner F, SYSTEM F, Administrators F only; protected excluded subtrees byte-identical SDDL"
+    },
+    {
+      "order": 5,
+      "path": "F:\\DineFlow-Review-Packages\\PUB04D3_20261222T103942Z-codex",
+      "backup": "backups/T5.icacls.acl",
+      "itemsTotal": 763,
+      "itemsInScope": 5,
+      "itemsExcludedProtected": 758,
+      "inScopeWithBroadBefore": 5,
+      "explicitBroadAcesBefore": 0,
+      "proposedCommands": [
+        "icacls \"<path>\" /grant \"*<ownerSid>:(OI)(CI)F\"",
+        "icacls \"<path>\" /inheritance:d",
+        "icacls \"<path>\" /remove:g *S-1-5-11 *S-1-5-32-545"
+      ],
+      "expectedAfterRoot": "protected; explicit owner F (OI)(CI); SYSTEM F; Administrators F; no S-1-5-11 / S-1-5-32-545",
+      "expectedAfterDescendants": "inherited owner F, SYSTEM F, Administrators F only; protected excluded subtrees byte-identical SDDL"
+    },
+    {
+      "order": 6,
+      "path": "F:\\DineFlow-Review-Packages\\00 - Archive Index",
+      "backup": "backups/T6.icacls.acl",
+      "itemsTotal": 22,
+      "itemsInScope": 22,
+      "itemsExcludedProtected": 0,
+      "inScopeWithBroadBefore": 22,
+      "explicitBroadAcesBefore": 0,
+      "proposedCommands": [
+        "icacls \"<path>\" /grant \"*<ownerSid>:(OI)(CI)F\"",
+        "icacls \"<path>\" /inheritance:d",
+        "icacls \"<path>\" /remove:g *S-1-5-11 *S-1-5-32-545"
+      ],
+      "expectedAfterRoot": "protected; explicit owner F (OI)(CI); SYSTEM F; Administrators F; no S-1-5-11 / S-1-5-32-545",
+      "expectedAfterDescendants": "inherited owner F, SYSTEM F, Administrators F only; protected excluded subtrees byte-identical SDDL"
+    }
+  ]
+}

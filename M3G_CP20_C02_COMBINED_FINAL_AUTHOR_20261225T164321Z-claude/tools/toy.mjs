@@ -1,0 +1,2 @@
+// A harmless workload for the watchdog's own tests: one sleeping child, then waits.
+import { spawn } from 'node:child_process'; import { register } from './guarded.mjs'; const k = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { stdio: 'ignore', windowsHide: true }); register(k.pid, 'toy child'); setTimeout(() => process.exit(Number(process.argv[3] ?? 0)), Number(process.argv[2] ?? 1500));

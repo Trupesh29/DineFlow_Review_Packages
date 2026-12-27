@@ -1,0 +1,33 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx (18 tests | 1 failed) 2388ms
+   ❯ what the screen does not know (3)
+     × PF-05: a dish that sells out is named and stops the order until it is back 54ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 67 passed (68)
+   Start at  21:45:29
+   Duration  4.81s (tests 46%, environment 31%, import 19%, transform 3%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx > what the screen does not know > PF-05: a dish that sells out is named and stops the order until it is back
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <button
+  class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"
+  style="background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"
+/>
+ ❯ src/features/waiter-pos/WaiterPosPanel.visitCarts.test.tsx:230:23
+    228|     await refresh('menu');
+    229|     expect(await screen.findByText(/Sold out: Plain Dosa/)).toBeInTheD…
+    230|     expect(confirm()).toBeDisabled();
+       |                       ^
+    231|     menu = [item('m1', 'Plain Dosa'), item('m2', 'Vada')];
+    232|     await refresh('menu');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

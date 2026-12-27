@@ -1,0 +1,28 @@
+ok     capabilities are as this kind of origin really has them 
+ok     both tabs share one storage 
+ok     and each sees what the other adds 
+ok     100 times both tabs confirm the same order at once: one order each time, the other tab is told, nothing is left over 
+ok     200 changes from two tabs at once: none lost 
+ok     an order that another tab changed meanwhile is not sent 
+ok     a tab that waited does not send by itself, during or after 
+ok     a new press for the same dish is a second order with its own key 
+ok     tab closed after the record, before sending: the other tab sees it 
+ok     it is not sent again blindly; repeated on purpose it keeps its key: one order 
+ok     tab closed after the server had it, before the answer: record and dishes stay 
+ok     settled by both tabs at once: taken out once, the extra one stays and is asked about 
+ok     a late answer of an earlier order touches neither the new record nor the new dish 
+ok     record cannot be written: nothing is sent, the order stays, and it works afterwards 
+ok     transaction ends without a commit: nothing is sent 
+ok     no storage at all: nothing is sent, and staff are told 
+ok     a record that cannot be read blocks until staff have looked; it is not dropped 
+ok     a record from before M3E blocks, keeps its key, and and once repeated leaves nothing to send twice 
+ok     sign-out in one tab ends the other: later changes are refused, nothing comes back, nothing is sent 
+ok     an order without an answer survives the sign-out 
+ok     the same person signs in again: the old tab still cannot write 
+ok     another person signs in: the first one's orders are gone and cannot be sent 
+ok     localStorage falls back to an older state, as after a crash: sent dishes come back and are removed again, nothing is sent twice 
+ok     control: looking first and writing afterwards makes two orders, and this probe sees it 
+ok     the whole browser is killed right after the record: it is there after the restart 
+ok     an order sent just before that does not come back as unsent 
+info   dishes the crash brought back before the repair: none
+http-lan 26 of 26 renderer processes 4

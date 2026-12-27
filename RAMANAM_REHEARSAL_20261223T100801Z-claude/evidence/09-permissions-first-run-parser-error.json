@@ -1,0 +1,61 @@
+{
+ "routes": 60,
+ "afterSeed": {
+  "checks": 300,
+  "mismatches": [
+   "WAITER orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "KITCHEN orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "CASHIER orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "MANAGER orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "OWNER orders:confirm POST /guest/orders/:id/withdraw -> 401"
+  ],
+  "http5xx": [],
+  "logins": {
+   "WAITER": 200,
+   "KITCHEN": 200,
+   "CASHIER": 200,
+   "MANAGER": 200,
+   "OWNER": 200
+  },
+  "unauthenticated": 60
+ },
+ "afterMigrationsWithoutSeed": {
+  "checks": 300,
+  "mismatches": [
+   "WAITER sessions:close POST /staff/sessions/:id/close -> 403",
+   "WAITER tables:mark_clean POST /staff/tables/:id/mark-clean -> 403",
+   "WAITER orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "KITCHEN orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "CASHIER billing:reopen_checkout POST /billing/bills/:id/reopen -> 403",
+   "CASHIER orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "MANAGER billing:adjust POST /billing/bills/:id/adjustments -> 403",
+   "MANAGER billing:reopen_checkout POST /billing/bills/:id/reopen -> 403",
+   "MANAGER billing:reverse_settlement POST /billing/bills/:id/reverse-settlement -> 403",
+   "MANAGER billing:reverse_settlement POST /billing/bills/:id/correct-payment-method -> 403",
+   "MANAGER sessions:close POST /staff/sessions/:id/close -> 403",
+   "MANAGER tables:mark_clean POST /staff/tables/:id/mark-clean -> 403",
+   "MANAGER orders:confirm POST /guest/orders/:id/withdraw -> 401",
+   "OWNER billing:adjust POST /billing/bills/:id/adjustments -> 403",
+   "OWNER billing:reopen_checkout POST /billing/bills/:id/reopen -> 403",
+   "OWNER billing:reverse_settlement POST /billing/bills/:id/reverse-settlement -> 403",
+   "OWNER billing:reverse_settlement POST /billing/bills/:id/correct-payment-method -> 403",
+   "OWNER sessions:close POST /staff/sessions/:id/close -> 403",
+   "OWNER tables:mark_clean POST /staff/tables/:id/mark-clean -> 403",
+   "OWNER orders:confirm POST /guest/orders/:id/withdraw -> 401"
+  ],
+  "http5xx": [],
+  "logins": {
+   "WAITER": 200,
+   "KITCHEN": 200,
+   "CASHIER": 200,
+   "MANAGER": 200,
+   "OWNER": 200
+  },
+  "unauthenticated": 60
+ },
+ "beforeUpgrade": {
+  "login": 200,
+  "openVisit": 500,
+  "visitsInDatabase": 0
+ }
+}

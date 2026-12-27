@@ -1,0 +1,120 @@
+{
+  "run": "20261223T082505Z-r04final",
+  "reviewer": "Claude Code (independent)",
+  "candidate": {
+    "head": "469ebadd5271a622ea0c83f8c7517f015b1380f7",
+    "tree": "284ee972d84b48176e9d109fd016647cebba7f14",
+    "branch": "fix/r04-h-correction",
+    "trackedModifications": 0,
+    "staged": 0,
+    "untracked": 1120,
+    "annotatedTags": 10,
+    "tags": {
+      "m1-foundation-verified": "6fea9d5",
+      "m2-verified": "a781987",
+      "m2b-verified": "4814721",
+      "m2c-verified": "b5f3fd7",
+      "m2d-verified": "ca21679",
+      "m2e-verified": "cd5ba1a",
+      "m2f-verified": "90210fb",
+      "m2g-verified": "6a4a8da",
+      "m2h-verified": "a781987",
+      "r03-verified": "df56bec"
+    },
+    "r04VerifiedTagExists": false,
+    "remote": "origin https://github.com/Trupesh29/DineFlow29.git (not contacted)"
+  },
+  "untrackedDelta": {
+    "baseline": "R04_I_CLAUDE_20261223T060253Z-independent/evidence/preflight/final.json (1118)",
+    "now": 1120,
+    "added": [
+      "docs/milestones/R04/M3_FOLLOWUP_REGISTER.md",
+      "docs/milestones/R04/R04_API_CONTRACT_ADDITIONS.md"
+    ],
+    "addedSha256": {
+      "docs/milestones/R04/M3_FOLLOWUP_REGISTER.md": "251ee9c76058d005181f33bc8b4c7011e715fb22f2ff55008562168f36fd85cb",
+      "docs/milestones/R04/R04_API_CONTRACT_ADDITIONS.md": "b39ed2ebcffe491717d5a9540c5171f916a31bdd8dd7ebc2ebfe1e804c34da95"
+    },
+    "removed": 0,
+    "contentChanged": 0,
+    "explanation": "Both files were written by Claude in the owner-approved Phase 3 (Option A contract addition, M3 register). Each untracked file is compared by path and content hash, not just by count."
+  },
+  "snapshots": {
+    "tool": "tools/preflight.mjs (copy of the R04_HANDOFF_ENV preflight, retargeted to this package)",
+    "beforeEnv": {"file": "evidence/preflight/before-env.json", "capturedAt": "2026-12-23T06:58:26Z"},
+    "finalAudit": {"file": "evidence/preflight/final-audit.json", "capturedAt": "2026-12-23T08:25:32Z", "sha256": "67f56e99bef8b72d66db3c7877d2bd458fb170fad5faf4107d4e7b7fec99791c"},
+    "afterA13": {"file": "evidence/preflight/after-a13.json"},
+    "compareBeforeEnvVsFinalAudit": {
+      "file": "logs/compare-before-env-vs-final.json",
+      "differences": {
+        "containersAdded": ["dineflow-r04env-pg-0656 (Exited 0, retained, owned by R04_HANDOFF_ENV)"],
+        "volumesAdded": ["dineflow_r04env_pgdata_0656 (retained)"],
+        "dist": "live build = candidate 469ebad build (177 files) instead of the frozen-M2 build (176 files)"
+      },
+      "protectedTableFingerprints": "no difference (89 tables across 4 protected DBs)",
+      "otherVerificationDbs": "no difference (12, including historical orphans; none touched)",
+      "historicalFiles": "120, 0 mismatches",
+      "refsAndTags": "no difference",
+      "untracked": "no difference (the 2 R04 docs were already present at before-env)"
+    },
+    "compareFinalAuditVsAfterA13": {"file": "logs/compare-final-audit-vs-after-a13.json", "differences": "none"}
+  },
+  "protectedDatabases": {
+    "dineflow_ramanam": {"port": 5434, "tables": 33, "fingerprintUnchanged": true},
+    "dineflow_dev": {"port": 5434, "tables": 27, "fingerprintUnchanged": true},
+    "dineflow_test": {"port": 5435, "tables": 27, "fingerprintUnchanged": true},
+    "dineflow_m1a_spike": {"port": 5433, "tables": 2, "fingerprintUnchanged": true},
+    "totalTablesFingerprinted": 89,
+    "note": "preflight.mjs takes a per-table data fingerprint (89 tables) plus 11 catalog facets per DB: columns, indexes, constraints, sequences, relation/schema/database/default ACLs, triggers, functions and enums. Cluster roles are compared separately. Read-only. before-env vs final-audit: protected, otherDatabases, roles, clusters, listeners, tags, refs, historical, untracked and packages all show 0 differences."
+  },
+  "handoffEnvironmentCloseout": {
+    "container": "dineflow-r04env-pg-0656 Exited (0), retained",
+    "volume": "dineflow_r04env_pgdata_0656 retained",
+    "pidsRecorded": {"api": 49784, "webHttp": 63208, "webHttps": 68124, "webLan": 48936},
+    "pidsAliveNow": 0,
+    "listenersOn3068_5468_8118_8463": 0,
+    "lanExposed": false,
+    "stopSequenceFromEnvActionsLog": "08:20:59-08:21:02Z: four 'stopped <name> pid' lines (command-line-verified path, no REFUSED line), then 'docker stop' after a label check",
+    "antigravityNonzeroStop": "Not explainable from the logs. env-actions.log records a complete, error-free stop; env.mjs stop has no non-zero path after its last note. No log records a manual kill. Final state verified independently.",
+    "otherNodeProcessesNow": "one OpenAI Codex desktop-runtime node.exe (PID 51624) and codex-windows-sandbox-service (PID 52012), both application host processes. No DineFlow listener, container or DB write is attributable to them in the A13 window (final-audit vs after-a13: no difference). Not touched."
+  },
+  "backups": {
+    "location": "R04_HANDOFF_ENV_20261223T065624Z-claude/backups",
+    "sha256sumCheck": "4/4 OK against SHA256SUMS",
+    "files": {
+      "seed-baseline.dump": {"bytes": 156214, "sha256": "29654a26a65db9b08c88f4290060f841e2e5ec3180ca2899223e6961ebf89052", "restoreTested": true, "restoreProof": "env-actions.log 07:06:36Z: restored into the owned fixture DB, then environment healthy"},
+      "handoff-baseline.dump": {"bytes": 156186, "sha256": "9ad4db7c14e10a16b3f0ad2b5d8e075c2e8a5c7523a0683145612e3acda0bba7", "restoreTested": false},
+      "post-skydive.dump": {"bytes": 173908, "sha256": "28d7e468ab464af711131a0aaa3e7bc069fbe8a5c616ef5046ce4dcea967a943", "restoreTested": false, "tocCounts": "orders|sessions|payments|receipts = 3|4|1|1"},
+      "post-phone.dump": {"bytes": 183468, "sha256": "29bad957bee2109793f26c15d1b01c333198779f584e171172f46e6d1d6b2983", "restoreTested": false, "tocEntries": 309, "tocCounts": "orders|sessions|payments|receipts = 4|6|2|2"}
+    },
+    "evidenceIndexCoverage": "The R04_HANDOFF_ENV EVIDENCE_INDEX.json (12:38) predates post-skydive and post-phone. Those two are covered only by SHA256SUMS and env-actions.log, both appended by env.mjs.",
+    "restoreProofEssential": false,
+    "restoreProofRationale": "The restore path was exercised end-to-end with seed-baseline. pg_restore --list readability is shown for all four dumps. A restore of post-phone would only re-confirm data already corroborated read-only. If wanted, it must go into a new owned isolated DB, never over dineflow_verify_r04env_0656."
+  },
+  "buildOutput": {
+    "live": {"files": 177, "manifestSha256": "78b95ad26ddc50a5a06cfe5070ebbff2146665422ad9187f23aeb839332073b7", "equals": "candidate 469ebad build (state.json distManifestHash)"},
+    "originalBackup": {"path": "R04_HANDOFF_ENV_20261223T065624Z-claude/dist-backup-original", "files": 176, "manifestSha256": "9ffd625be84af468b8cf0163e35168d087723d9c30d2e86a300c8b3307cfdd2c", "filesVerifiedAgainstManifest": "176/176 OK, 0 bad, 0 missing", "equalsR04IVerifiedFrozenM2Build": "176/176"},
+    "originalRestored": false,
+    "note": "distUnchanged:true in the closeout means the candidate build was not altered while the environment ran. It is not proof that the original was restored, and the original was not restored.",
+    "guardedRestorePlan": "Only on explicit owner instruction: confirm no runtime is serving F:/DineFlow/apps/*/dist (no listeners on 3068/8118/8463/3078/8128). Run 'node tools/env.mjs restore-dist' from R04_HANDOFF_ENV; it refuses unless stopped and verifies the manifest. Re-hash afterwards to 9ffd625b... Recommendation: keep the candidate build, which matches the tree proposed for freeze; restoring the M2 build would make the working build disagree with HEAD."
+  },
+  "a13Runtime": {
+    "label": "dineflow.r04final.run=20261223T082505Z-r04final",
+    "container": "dineflow-r04f-pg-0825",
+    "volume": "dineflow_r04f_pgdata_0825",
+    "db": "dineflow_verify_r04f_0825",
+    "role": "dineflow_r04f_rt (non-superuser)",
+    "ports": {"pg": "127.0.0.1:5478", "api": "127.0.0.1:3078", "web": "127.0.0.1:8128"},
+    "lan": "none",
+    "cleanup": {"cleanupOk": true, "errors": [], "residual": {"container": false, "volume": false, "api": false, "web": false, "ports": {"pg": false, "api": false, "web": false}}},
+    "secretsFileRemoved": true,
+    "scope": "only resources created by this run, each verified by label before removal"
+  },
+  "r04p01Disclosure": "The original R04P01 runtime database/container was deleted earlier by another agent and cannot be recovered (disclosed in R04_I_CLAUDE FINAL_ACCEPTANCE.md:81). What remains is the package R04P01_20261222T130500Z-r04p01 (9 files, unchanged in every snapshot) and the F:/DineFlow-Audit-Runtime/R04P01_20261222T130500Z-r04p01 folder of scripts, logs and credential files (not read, not copied).",
+  "diskFreeGiB": {"C": 55, "D": 58, "F": 54, "thresholds": "C>=8 D>=5 F>=10", "ok": true},
+  "mutationsByThisRun": [
+    "created and removed the owned A13 runtime (above)",
+    "created this package",
+    "no repository, protected DB, prior package, backup, firewall or Docker-setting change"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "runId": "20261216T172735Z-df4e9434",
+  "dbName": "dineflow_verify_m1a_20261216t172735z_df4e9434",
+  "gitHead": "d67bb90e2873f83fab16e85ad02035431e10b286",
+  "sourceTest": "engineering/spikes/m1a/apps/api-test/src/test-records.int.test.ts",
+  "cases": [],
+  "observer": {
+    "mechanism": "BEFORE STATEMENT triggers increment run-owned PostgreSQL sequences; nextval increments survive transaction rollback.",
+    "positiveControlEvents": {},
+    "testRecordsTriggerCount": 1,
+    "rolledBackInsertAttemptDetected": false,
+    "rollbackSmokeLeftNoTestRecord": true
+  },
+  "currentDatabaseMismatch": {
+    "status": "SOURCE_ONLY",
+    "note": "No local proxy/database remapping was introduced; the live positive connection exercised current_database() equality."
+  },
+  "cleanup": {
+    "finallyCleanupOk": true,
+    "finallyCleanupErrors": 0
+  },
+  "secretsRecorded": false,
+  "verdict": "FAIL",
+  "error": "Sequence observer must preserve a rolled-back write attempt.",
+  "proofHashRecorded": false
+}

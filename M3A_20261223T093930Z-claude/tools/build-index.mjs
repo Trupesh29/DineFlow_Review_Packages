@@ -1,0 +1,4 @@
+// SHA-256 of every file except the index itself. node build-index.mjs <pkg>
+import { createHash } from 'node:crypto'; import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
+const p = process.argv[2]; const files = readdirSync(p, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => f !== 'EVIDENCE_INDEX.json' && statSync(p + '/' + f).isFile()).sort();
+writeFileSync(p + '/EVIDENCE_INDEX.json', JSON.stringify({ package: 'M3A_20261223T093930Z-claude', generatedAt: new Date().toISOString(), algorithm: 'SHA-256', note: 'This file does not list itself.', files: files.map((f) => { const b = readFileSync(p + '/' + f); return { path: f, bytes: b.length, sha256: createHash('sha256').update(b).digest('hex') }; }) }, null, 1) + '\n'); console.log('indexed', files.length);

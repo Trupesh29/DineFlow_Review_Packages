@@ -1,0 +1,47 @@
+{
+  "label": "red-08d8c29",
+  "failed": 2,
+  "results": {
+    "edited": [
+      {
+        "name": "server committed the order whose answer was lost",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "orderQty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 1,
+          "outbox": 2
+        }
+      },
+      {
+        "name": "the edited cart is not sent before the earlier order is settled",
+        "ok": false,
+        "detail": {
+          "orders": 3,
+          "orderQty": 4,
+          "tasks": 3,
+          "billQty": 4,
+          "subtotal": 52000,
+          "audit": 2,
+          "outbox": 3
+        }
+      },
+      {
+        "name": "no quantity is billed beyond the two orders sent",
+        "ok": false,
+        "detail": {
+          "orders": 3,
+          "orderQty": 4,
+          "tasks": 3,
+          "billQty": 4,
+          "subtotal": 52000,
+          "audit": 2,
+          "outbox": 3
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+[
+ {
+  "name": "no limit for waiting on a lock",
+  "caught": false,
+  "exit": 1,
+  "failed": [],
+  "restored": true
+ },
+ {
+  "name": "every unknown fault is called busy",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "a fault in the program: one line with the reason, and the answer as before",
+   "something that is no error: one line with the reason, and the answer as before",
+   "nothing at all: one line with the reason, and the answer as before",
+   "only the exact known message means a full pool",
+   "answers even when the log cannot be written or the request is unusual",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > a fault in the program: one line with the reason, and the answer as before",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > something that is no error: one line with the reason, and the answer as before",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > nothing at all: one line with the reason, and the answer as before",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > only the exact known message means a full pool",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > answers even when the log cannot be written or the request is unusual"
+  ],
+  "restored": true
+ },
+ {
+  "name": "the text of the error is logged",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "a lock that was not free in time: one line with the reason, and the answer as before",
+   "the same from a model call: one line with the reason, and the answer as before",
+   "a deadlock: one line with the reason, and the answer as before",
+   "a statement that took too long: one line with the reason, and the answer as before",
+   "a transaction that took too long: one line with the reason, and the answer as before",
+   "another database fault: one line with the reason, and the answer as before",
+   "a fault in the program: one line with the reason, and the answer as before",
+   "names at most five places in the own code, and never text of the error that looks like one",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > a lock that was not free in time: one line with the reason, and the answer as before",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > the same from a model call: one line with the reason, and the answer as before",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > a deadlock: one line with the reason, and the answer as before",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > a statement that took too long: one line with the reason, and the answer as before"
+  ],
+  "restored": true
+ },
+ {
+  "name": "the real address is logged",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "a lock that was not free in time: one line with the reason, and the answer as before",
+   "the same from a model call: one line with the reason, and the answer as before",
+   "no free connection: one line with the reason, and the answer as before",
+   "a deadlock: one line with the reason, and the answer as before",
+   "a statement that took too long: one line with the reason, and the answer as before",
+   "a transaction that took too long: one line with the reason, and the answer as before",
+   "another database fault: one line with the reason, and the answer as before",
+   "a fault in the program: one line with the reason, and the answer as before",
+   "something that is no error: one line with the reason, and the answer as before",
+   "nothing at all: one line with the reason, and the answer as before",
+   "a failure the program declares itself: one line with the reason, and the answer as before",
+   "names at most five places in the own code, and never text of the error that looks like one"
+  ],
+  "restored": true
+ },
+ {
+  "name": "refusals are logged too",
+  "caught": true,
+  "exit": 1,
+  "failed": [
+   "an expected refusal (400) writes nothing",
+   "an expected refusal (401) writes nothing",
+   "an expected refusal (403) writes nothing",
+   "an expected refusal (404) writes nothing",
+   "an expected refusal (409) writes nothing",
+   "an expected refusal (422) writes nothing",
+   "an expected refusal (429) writes nothing",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > an expected refusal (400) writes nothing",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > an expected refusal (401) writes nothing",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > an expected refusal (403) writes nothing",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > an expected refusal (404) writes nothing",
+   "src/common/filters/http-exception.filter.test.ts > unexpected failures > an expected refusal (409) writes nothing"
+  ],
+  "restored": true
+ }
+]

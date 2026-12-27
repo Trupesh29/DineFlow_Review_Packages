@@ -1,0 +1,215 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 7 failed) 2673ms
+   ❯ a sign-out that is not confirmed (11)
+     × MF-26: no network: hidden and said so, kept over a reload, and done with Try again 89ms
+     × MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again 80ms
+     × MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again 89ms
+     × MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again 60ms
+     × MF-27: a failed sign-out keeps its security token (M3F-N-03) 4ms
+     × MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload 1070ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away 68ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  7 failed | 100 passed (107)
+   Start at  01:08:28
+   Duration  7.41s (tests 45%, environment 27%, import 26%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: no network: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the server fails: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: a 401 that is not the server’s: hidden and said so, kept over a reload, and done with Try again
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: the sign-out fails, but the sign-in is still there: hidden and said so, kept over a reload, and done with Try again
+TypeError: .toMatch() expects to receive a string, but got object
+ ❯ src/features/auth/SignOut.test.tsx:131:40
+    129|     expect(screen.getAllByRole('button').map((b) => b.textContent)).to…
+    130|     expect(localStorage.getItem(CART), 'unsent dishes wait until it is…
+    131|     expect(localStorage.getItem(NOTE)).toMatch(/^[0-9a-f]{32}\|\d+$/);
+       |                                        ^
+    132|     reload();
+    133|     hidden();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-27: a failed sign-out keeps its security token (M3F-N-03)
+DineFlowApiError: no token
+ ❯ OperationsApi.request ../../packages/api-client/dist/client/api-client.js:37:19
+     35|                 // Non-JSON error response; fall back to HTTP status m…
+     36|             }
+     37|             throw new DineFlowApiError(res.status, envelope?.error?.co…
+       |                   ^
+     38|         }
+     39|         if (res.status === 204) {
+ ❯ OperationsApi.logoutStaff ../../packages/api-client/dist/client/api-client.js:65:13
+ ❯ src/features/auth/SignOut.test.tsx:148:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > a sign-out that is not confirmed > MF-26: storage that takes nothing: hidden all the same, and staff are told not to reload
+TestingLibraryElementError: Unable to find an element with the text: /could not note the sign-out/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"grid min-h-screen place-items-center p-6"[39m
+      [33mdata-experience[39m=[32m"operations"[39m
+      [33mstyle[39m=[32m"background-color: var(--df-canvas-workspace); color: var(--df-text-primary);"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 w-full max-w-md space-y-4"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-lg font-bold outline-none"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mSign-out is not confirmed[0m
+        [36m</h1>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"alert"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"8"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12.01"[39m
+              [33my1[39m=[32m"16"[39m
+              [33my2[39m=[32m"16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mThe server has not confirmed it, so this device may still be signed in. Keep it with you and try again.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+        [36m>[39m
+          [0mTry again[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"grid min-h-screen place-items-center p-6"[39m
+      [33mdata-experience[39m=[32m"operations"[39m
+      [33mstyle[39m=[32m"background-color: var(--df-canvas-workspace); color: var(--df-text-primary);"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 w-full max-w-md space-y-4"[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<h1[39m
+          [33mclass[39m=[32m"text-lg font-bold outline-none"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+        [36m>[39m
+          [0mSign-out is not confirmed[0m
+        [36m</h1>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+          [33mrole[39m=[32m"alert"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12"[39m
+              [33my1[39m=[32m"8"[39m
+              [33my2[39m=[32m"12"[39m
+            [36m/>[39m
+            [36m<line[39m
+              [33mx1[39m=[32m"12"[39m
+              [33mx2[39m=[32m"12.01"[39m
+              [33my1[39m=[32m"16"[39m
+              [33my2[39m=[32m"16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<span>[39m
+            [0mThe server has not confirmed it, so this device may still be signed in. Keep it with you and try again.[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+          [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+        [36m>[39m
+          [0mTry again[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/auth/SignOut.test.tsx:196:27
+    194|       await notConfirmed();
+    195|       hidden();
+    196|       expect(await screen.findByText(/could not note the sign-out/)).t…
+       |                           ^
+    197|       server.answer = () => undefined;
+    198|       press('Try again');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: an earlier attempt is given up before a new one starts, so its late answer cannot take cookies away
+TypeError: Cannot read properties of undefined (reading 'aborted')
+ ❯ src/features/auth/SignOut.test.tsx:271:26
+    269|     act(() => void window.dispatchEvent(new Event('online')));
+    270|     expect(await screen.findByRole('button', { name: 'Sign in' })).toB…
+    271|     expect(first.signal!.aborted).toBe(true);
+       |                          ^
+    272|   });
+    273|   it('MF-29: a payment that waited for the network is not sent after a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

@@ -1,0 +1,97 @@
+$ node scripts/verification/verify-m1.mjs --stage 7
+[2026-12-16T13:23:20.498Z] === STAGE 7: M1A COMPATIBILITY, REALTIME BROWSER & RESTART PERSISTENCE ===
+[2026-12-16T13:23:20.498Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 5 of 6 workspace projects
+apps/guest-test test$ vitest run
+apps/api-test test$ vitest run src/test-records.unit.test.ts
+apps/operations-test test$ vitest run
+apps/api-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test
+apps/guest-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/guest-test
+apps/operations-test test:  RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/operations-test
+apps/api-test test:  Test Files  1 passed (1)
+apps/api-test test:       Tests  2 passed (2)
+apps/api-test test:    Start at  18:53:25
+apps/api-test test:    Duration  3.22s (import 93%, transform 6%, worker 1%)
+apps/api-test test: Done
+apps/operations-test test:  Test Files  1 passed (1)
+apps/operations-test test:       Tests  1 passed (1)
+apps/operations-test test:    Start at  18:53:26
+apps/operations-test test:    Duration  5.39s (environment 53%, import 42%, tests 3%, transform 1%)
+apps/operations-test test: Done
+apps/guest-test test:  Test Files  1 passed (1)
+apps/guest-test test:       Tests  1 passed (1)
+apps/guest-test test:    Start at  18:53:26
+apps/guest-test test:    Duration  9.25s (environment 56%, import 42%, tests 1%, transform 1%)
+apps/guest-test test: Done
+[2026-12-16T13:23:35.501Z] M1A unit/component tests (4/4) passed (note: failed-write suppression in test-records.unit.test.ts is a mock-based unit test).
+[2026-12-16T13:23:38.106Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_verify_m1a_20261216t132320z_ecda4f4b -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T13:23:38.477Z] $ pnpm build
+$ pnpm -r --if-present build
+Scope: 5 of 6 workspace projects
+packages/contracts-test build$ tsc -p tsconfig.json
+packages/contracts-test build: Done
+apps/guest-test build$ tsc -b && vite build
+apps/api-test build$ tsc -p tsconfig.build.json
+apps/operations-test build$ tsc -b && vite build
+apps/operations-test build: vite v8.4.2 building client environment for production...
+apps/guest-test build: vite v8.4.2 building client environment for production...
+apps/operations-test build: transforming...
+apps/guest-test build: transforming...
+apps/api-test build: Done
+apps/operations-test build: ✓ 167 modules transformed.
+apps/guest-test build: ✓ 237 modules transformed.
+apps/operations-test build: rendering chunks...
+apps/guest-test build: rendering chunks...
+apps/guest-test build: computing gzip size...
+apps/operations-test build: computing gzip size...
+apps/operations-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/operations-test build: dist/assets/index-ChtJF_38.css    8.70 kB │ gzip:   2.83 kB
+apps/operations-test build: dist/assets/index-D8MaT4L9.js   335.25 kB │ gzip: 104.84 kB
+apps/guest-test build: dist/index.html                   0.43 kB │ gzip:   0.30 kB
+apps/guest-test build: dist/assets/index-B3WYKhx-.css    8.50 kB │ gzip:   2.77 kB
+apps/guest-test build: dist/assets/index-DA4YUEuL.js   375.04 kB │ gzip: 115.35 kB
+apps/guest-test build: ✓ built in 410ms
+apps/operations-test build: ✓ built in 434ms
+apps/operations-test build: Done
+apps/guest-test build: Done
+[2026-12-16T13:23:48.082Z] $ pnpm --filter @dineflow/api-test exec prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m1a_20261216t132320z_ecda4f4b", schema "public" at "127.0.0.1:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261212180809_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212180809_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-16T13:23:54.605Z] $ pnpm --filter @dineflow/api-test test:int
+$ vitest run src/test-records.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/engineering/spikes/m1a/apps/api-test
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  18:53:58
+   Duration  8.81s (import 77%, tests 20%, transform 3%)
+
+[2026-12-16T13:24:07.276Z] M1A PostgreSQL integration tests (3/3) passed on owned disposable DB dineflow_verify_m1a_20261216t132320z_ecda4f4b.
+[2026-12-16T13:24:14.941Z] $ pnpm exec playwright test tests/e2e.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M1\20261216T132320Z-ecda4f4b\playwright-artifacts"
+
+Running 1 test using 1 worker
+
+(node:58612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e.spec.ts:3:1 › Guest creates record -> Socket.IO -> Operations refetches -> reload & reconnect persist (2.7s)
+
+  1 passed (26.5s)
+[2026-12-16T13:24:54.214Z] M1A realtime browser E2E (Socket.IO, reload, disconnect/reconnect) and API restart persistence (2 records) passed.
+[2026-12-16T13:25:17.747Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261216T132320Z-ecda4f4b | Final Status: PASS

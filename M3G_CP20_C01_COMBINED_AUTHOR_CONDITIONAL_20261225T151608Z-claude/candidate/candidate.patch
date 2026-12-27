@@ -1,0 +1,1670 @@
+diff --git a/apps/api/package.json b/apps/api/package.json
+index f643cac..1869cd0 100644
+--- a/apps/api/package.json
++++ b/apps/api/package.json
+@@ -12,9 +12,9 @@
+     "build": "tsc -p tsconfig.build.json",
+     "typecheck": "tsc -p tsconfig.json --noEmit",
+     "start:prod": "node dist/main.js",
+-    "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts",
++    "test": "vitest run src/config/guest-address.unit.test.ts src/config/guest-claim-limits.unit.test.ts src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/orders/tests/note.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts src/common/filters/http-exception.filter.test.ts",
+     "test:int": "node ../../scripts/verification/run-int-tests.mjs",
+-    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/auth/tests/route-access.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/orders/tests/shared-dishes.int.test.ts src/modules/orders/tests/guest-notes.int.test.ts src/modules/orders/tests/pos-orders.int.test.ts src/modules/orders/tests/order-races.int.test.ts src/modules/menu/tests/kitchen-availability.int.test.ts src/modules/menu/tests/menu-events.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/modules/billing/tests/receipt-number.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts src/realtime/tests/guest-revoked-sync.int.test.ts"
++    "test:int:raw": "vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/auth/tests/route-access.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/sessions/tests/retired-admission.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/release-pending-orders.int.test.ts src/modules/orders/tests/legacy-first-order.int.test.ts src/modules/orders/tests/order-number.int.test.ts src/modules/orders/tests/shared-dishes.int.test.ts src/modules/orders/tests/guest-notes.int.test.ts src/modules/orders/tests/pos-orders.int.test.ts src/modules/orders/tests/order-races.int.test.ts src/modules/menu/tests/kitchen-availability.int.test.ts src/modules/menu/tests/menu-events.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/modules/billing/tests/receipt-number.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts src/realtime/tests/guest-revoked-sync.int.test.ts src/modules/billing/tests/bill-history.int.test.ts src/modules/orders/tests/visit-lock.int.test.ts"
+   },
+   "dependencies": {
+     "@dineflow/contracts": "workspace:*",
+diff --git a/apps/api/src/common/filters/http-exception.filter.test.ts b/apps/api/src/common/filters/http-exception.filter.test.ts
+new file mode 100644
+index 0000000..5163e17
+--- /dev/null
++++ b/apps/api/src/common/filters/http-exception.filter.test.ts
+@@ -0,0 +1,84 @@
++/** M3G CP20-C01, M3G-N-04 and M3G-N-15: an unexpected failure leaves its cause in the log, and nothing else; two known kinds of waiting have a name. */
++import { BadRequestException, ConflictException, HttpException, ServiceUnavailableException, type ArgumentsHost } from '@nestjs/common';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { Prisma } from '../../generated/prisma/client.js';
++import { GlobalHttpExceptionFilter } from './http-exception.filter.js';
++
++const SECRET = 'Zx9-no-nuts-for-Asha-98765';
++const request = { requestId: 'req-1', method: 'POST', url: `/api/v1/staff/sessions/${SECRET}/pos-orders?note=${SECRET}`, originalUrl: `/x/${SECRET}`, route: { path: '/api/v1/staff/sessions/:id/pos-orders' }, headers: { cookie: `df_staff_session=${SECRET}` }, body: { note: SECRET } };
++let lines: string[];
++let answer: { status: number; body: { error: { code: string; message: string; requestId?: string } } };
++
++function run(error: unknown, req: object = request) {
++  lines = [];
++  const res = { status: (status: number) => ({ json: (body: never) => (answer = { status, body }) }) };
++  new GlobalHttpExceptionFilter().catch(error, { switchToHttp: () => ({ getRequest: () => req, getResponse: () => res }) } as unknown as ArgumentsHost);
++  return lines.map((l) => JSON.parse(l) as Record<string, unknown>);
++}
++/** As Prisma 7 with the pg driver reports it; see the probe in the evidence of CP20-C01. */
++const database = (originalCode: string, code = 'P2010') =>
++  new Prisma.PrismaClientKnownRequestError(`Invalid invocation: values ('${SECRET}')`, { code, clientVersion: '7', meta: { driverAdapterError: { name: 'DriverAdapterError', cause: { originalCode, kind: 'postgres', message: SECRET } } } });
++
++beforeEach(() => {
++  for (const name of ['log', 'error', 'warn', 'info', 'debug'] as const) vi.spyOn(console, name).mockImplementation((x: string) => void lines.push(x));
++});
++afterEach(() => vi.restoreAllMocks());
++
++describe('unexpected failures', () => {
++  it.each([
++    ['a lock that was not free in time', database('55P03'), 503, 'VISIT_BUSY', { reason: 'DB_LOCK_TIMEOUT', errorCode: '55P03' }],
++    ['the same from a model call', database('55P03', 'P2039'), 503, 'VISIT_BUSY', { reason: 'DB_LOCK_TIMEOUT', errorCode: '55P03' }],
++    ['no free connection', new Error('timeout exceeded when trying to connect'), 503, 'SERVICE_BUSY', { reason: 'DB_POOL_TIMEOUT' }],
++    ['a deadlock', database('40P01'), 500, 'INTERNAL_ERROR', { reason: 'DB_DEADLOCK', errorCode: '40P01' }],
++    ['a statement that took too long', database('57014'), 500, 'INTERNAL_ERROR', { reason: 'DB_STATEMENT_TIMEOUT', errorCode: '57014' }],
++    ['a transaction that took too long', new Prisma.PrismaClientKnownRequestError(SECRET, { code: 'P2028', clientVersion: '7' }), 500, 'INTERNAL_ERROR', { reason: 'DB_TRANSACTION_TIMEOUT', errorCode: 'P2028' }],
++    ['another database fault', database('23514'), 500, 'INTERNAL_ERROR', { reason: 'DB_ERROR', errorCode: '23514' }],
++    ['a fault in the program', new TypeError(`Cannot read ${SECRET}`), 500, 'INTERNAL_ERROR', { reason: 'UNKNOWN', errorName: 'TypeError' }],
++    ['something that is no error', { note: SECRET }, 500, 'INTERNAL_ERROR', { reason: 'UNKNOWN' }],
++    ['nothing at all', undefined, 500, 'INTERNAL_ERROR', { reason: 'UNKNOWN' }],
++    ['a failure the program declares itself', new ServiceUnavailableException({ error: { code: 'ORDER_NUMBER_UNAVAILABLE', message: 'x' } }), 503, 'ORDER_NUMBER_UNAVAILABLE', { reason: 'DECLARED', errorCode: 'ORDER_NUMBER_UNAVAILABLE' }],
++  ])('%s: one line with the reason, and the answer as before', (_name, error, status, code, expected) => {
++    const log = run(error);
++    expect(log).toHaveLength(1);
++    expect(log[0]).toMatchObject({ level: 'error', event: 'api.unexpected_error', requestId: 'req-1', method: 'POST', route: '/api/v1/staff/sessions/:id/pos-orders', statusCode: status, ...expected });
++    expect(answer.status).toBe(status);
++    expect(answer.body.error).toMatchObject({ code, requestId: 'req-1' });
++    if (status === 500) expect(answer.body.error.message).toBe('An unexpected error occurred.');
++    expect(lines.join() + JSON.stringify(answer)).not.toContain(SECRET);
++  });
++
++  it('only the exact known message means a full pool', () => {
++    expect(run(new Error('timeout exceeded when trying to connect to the printer'))[0]).toMatchObject({ reason: 'UNKNOWN' });
++    expect(answer.status).toBe(500);
++  });
++
++  it('names at most five places in the own code, and never text of the error that looks like one', () => {
++    const e = new Error(`x\n    at ${SECRET.replaceAll('-', '_')} (/srv/dist/modules/secret/file.js:1:1)`);
++    e.stack = `Error: ${e.message}\n${Array.from({ length: 9 }, (_, i) => `    at Service.step${i} (file:///C:/Users/somebody/app/dist/modules/orders/orders.service.js:${i + 1}:5)`).join('\n')}\n    at Object.x (/home/somebody/node_modules/lib/index.js:1:1)`;
++    const { at } = run(e)[0]!;
++    expect(at).toEqual([0, 1, 2, 3, 4].map((i) => `Service.step${i} modules/orders/orders.service.js:${i + 1}`));
++    expect(lines.join()).not.toMatch(/somebody|secret|Zx9/);
++  });
++
++  it.each([400, 401, 403, 404, 409, 422, 429])('an expected refusal (%i) writes nothing', (status) => {
++    expect(run(new HttpException({ error: { code: 'X', message: 'why', details: { a: 1 } } }, status))).toEqual([]);
++    expect(answer).toEqual({ status, body: { error: { code: 'X', message: 'why', details: { a: 1 }, requestId: 'req-1' } } });
++    expect(run(new BadRequestException('plain'))).toEqual([]);
++    expect(run(new ConflictException({ error: { code: 'STALE_VERSION', message: 'x' } }))).toEqual([]);
++  });
++
++  it('answers even when the log cannot be written or the request is unusual', () => {
++    vi.mocked(console.log).mockImplementation(() => {
++      throw new Error('disk full');
++    });
++    run(new Error('x'));
++    expect(answer.status).toBe(500);
++    vi.mocked(console.log).mockImplementation((x: string) => void lines.push(x));
++    expect(run(new Error('x'), {})[0]).toMatchObject({ route: 'unknown' });
++    const hostile = new Error('x');
++    Object.defineProperty(hostile, 'stack', { get: () => { throw new Error(SECRET); } });
++    expect(lines.join()).not.toContain(SECRET);
++    run(hostile);
++    expect(answer.status).toBe(500);
++  });
++});
+diff --git a/apps/api/src/common/filters/http-exception.filter.ts b/apps/api/src/common/filters/http-exception.filter.ts
+index a5ec7ea..24cc5ff 100644
+--- a/apps/api/src/common/filters/http-exception.filter.ts
++++ b/apps/api/src/common/filters/http-exception.filter.ts
+@@ -1,11 +1,61 @@
+ import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
+ import type { ApiErrorEnvelope } from '@dineflow/contracts';
++import { Prisma } from '../../generated/prisma/client.js';
++
++type FailureReason =
++  | 'DB_LOCK_TIMEOUT'
++  | 'DB_POOL_TIMEOUT'
++  | 'DB_DEADLOCK'
++  | 'DB_STATEMENT_TIMEOUT'
++  | 'DB_TRANSACTION_TIMEOUT'
++  | 'DB_ERROR'
++  | 'DECLARED'
++  | 'UNKNOWN';
++
++/** PostgreSQL's own codes. Everything else from the database is DB_ERROR. */
++const DATABASE_REASONS = new Map<string, FailureReason>([
++  ['55P03', 'DB_LOCK_TIMEOUT'],
++  ['40P01', 'DB_DEADLOCK'],
++  ['57014', 'DB_STATEMENT_TIMEOUT'],
++  ['P2028', 'DB_TRANSACTION_TIMEOUT'],
++]);
++/** The driver gives this case no code. */
++const NO_FREE_CONNECTION = 'timeout exceeded when trying to connect';
++
++/**
++ * Two failures that mean "waited in vain": nothing was written, and the same request may be sent again. Still a failure
++ * for the client and for the log. Whoever sent an order or a payment asks first what became of it, as after any 5xx.
++ */
++const WAITED_IN_VAIN: Partial<Record<FailureReason, { code: string; message: string }>> = {
++  DB_LOCK_TIMEOUT: { code: 'VISIT_BUSY', message: 'Someone else is changing this right now. Please try again in a moment.' },
++  DB_POOL_TIMEOUT: { code: 'SERVICE_BUSY', message: 'The service is busy right now. Please try again in a moment.' },
++};
++
++function diagnose(exception: unknown): { reason: FailureReason; errorCode?: string } {
++  if (exception instanceof Prisma.PrismaClientKnownRequestError) {
++    const { cause } = (exception.meta?.driverAdapterError ?? {}) as { cause?: { originalCode?: unknown } };
++    const errorCode = typeof cause?.originalCode === 'string' ? cause.originalCode : exception.code;
++    return { reason: DATABASE_REASONS.get(errorCode) ?? 'DB_ERROR', errorCode };
++  }
++  if (exception instanceof Error && exception.message === NO_FREE_CONNECTION) return { reason: 'DB_POOL_TIMEOUT' };
++  return { reason: 'UNKNOWN' };
++}
++
++/** Where in our own code it happened: names and lines only. The text of an error can hold what people typed. */
++function ownPlaces(exception: unknown): string[] {
++  if (!(exception instanceof Error) || !exception.stack) return [];
++  const text = exception.stack.indexOf(exception.message);
++  const frames = text < 0 ? exception.stack : exception.stack.slice(text + exception.message.length);
++  return [...frames.matchAll(/^ +at (?:async )?(?:([\w.<>]{1,80}) \()?[^\n]*\/(?:dist|src)\/((?:common|config|database|modules|realtime)\/[\w./-]{1,120}\.[jt]s):(\d+)/gm)]
++    .slice(0, 5)
++    .map(([, name, file, line]) => `${name ?? 'anonymous'} ${file}:${line}`);
++}
+ 
+ @Catch()
+ export class GlobalHttpExceptionFilter implements ExceptionFilter {
+   catch(exception: unknown, host: ArgumentsHost): void {
+     const ctx = host.switchToHttp();
+-    const req = ctx.getRequest<{ requestId?: string }>();
++    const req = ctx.getRequest<{ requestId?: string; method?: string; route?: { path?: unknown } }>();
+     const res = ctx.getResponse<{ status: (code: number) => { json: (body: unknown) => void } }>();
+     const requestId = req?.requestId;
+ 
+@@ -32,6 +82,17 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
+       }
+     }
+ 
++    if (status >= 500) {
++      const { reason, errorCode } =
++        exception instanceof HttpException ? { reason: 'DECLARED' as const, errorCode: code } : diagnose(exception);
++      const known = WAITED_IN_VAIN[reason];
++      if (known) {
++        status = HttpStatus.SERVICE_UNAVAILABLE;
++        ({ code, message } = known);
++      }
++      this.report({ requestId, method: req?.method, route: req?.route?.path, statusCode: status, reason, errorCode }, exception);
++    }
++
+     const envelope: ApiErrorEnvelope = {
+       error: {
+         code,
+@@ -43,4 +104,22 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
+ 
+     res.status(status).json(envelope);
+   }
++
++  /** One line for each failed request, linked to its request line by requestId. Never the text of the error, and never a reason not to answer. */
++  private report(entry: Record<string, unknown> & { route: unknown }, exception: unknown): void {
++    try {
++      console.log(
++        JSON.stringify({
++          level: 'error',
++          event: 'api.unexpected_error',
++          ...entry,
++          route: typeof entry.route === 'string' ? entry.route : 'unknown',
++          errorName: exception instanceof Error ? exception.constructor.name : typeof exception,
++          at: ownPlaces(exception),
++        }),
++      );
++    } catch {
++      // The client still gets its answer.
++    }
++  }
+ }
+diff --git a/apps/api/src/database/prisma.service.ts b/apps/api/src/database/prisma.service.ts
+index 03d50d0..946501d 100644
+--- a/apps/api/src/database/prisma.service.ts
++++ b/apps/api/src/database/prisma.service.ts
+@@ -12,7 +12,9 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
+     if (!connectionString) {
+       throw new Error('DATABASE_URL is required. Set the intended local development or test database explicitly.');
+     }
+-    const pool = new pg.Pool({ connectionString, connectionTimeoutMillis: 3000 });
++    // Whoever waits for a locked row holds a connection. The wait ends before others give up waiting for a free one, so
++    // that one busy visit does not stop the rest of the restaurant. PostgreSQL then undoes the whole transaction.
++    const pool = new pg.Pool({ connectionString, connectionTimeoutMillis: 3000, lock_timeout: 2000 });
+     const adapter = new PrismaPg(pool);
+     super({
+       adapter,
+diff --git a/apps/api/src/modules/billing/billing.controller.ts b/apps/api/src/modules/billing/billing.controller.ts
+index e747022..a46ad0a 100644
+--- a/apps/api/src/modules/billing/billing.controller.ts
++++ b/apps/api/src/modules/billing/billing.controller.ts
+@@ -2,7 +2,7 @@ import { Body, Controller, Get, Inject, Param, Post, Query, Req, Res } from '@ne
+ import { ApiTags } from '@nestjs/swagger';
+ import {
+   beginCheckoutSchema,
+-  billStatusSchema,
++  billListQuerySchema,
+   correctPaymentMethodSchema,
+   createBillAdjustmentSchema,
+   finalizeBillSchema,
+@@ -11,7 +11,7 @@ import {
+   reverseSettlementSchema,
+   settleBillSchema,
+   type BeginCheckoutInput,
+-  type BillStatusDto,
++  type BillListQuery,
+   type CorrectPaymentMethodInput,
+   type CreateBillAdjustmentInput,
+   type FinalizeBillInput,
+@@ -38,15 +38,11 @@ export class BillingController {
+   @RequirePermissions(PERMISSIONS.BILLING_READ)
+   getBills(
+     @CurrentStaff() staff: StaffIdentityDto,
+-    @Query('status') statusRaw: string | undefined,
++    @Query(new ZodValidationPipe(billListQuerySchema)) query: BillListQuery,
+     @Res({ passthrough: true }) res: HttpRes,
+   ) {
+     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+-    let status: BillStatusDto | undefined;
+-    if (statusRaw) {
+-      status = billStatusSchema.parse(statusRaw);
+-    }
+-    return this.billingService.getBills(staff, status);
++    return this.billingService.getBills(staff, query);
+   }
+ 
+   @Get('bills/:id')
+diff --git a/apps/api/src/modules/billing/billing.service.ts b/apps/api/src/modules/billing/billing.service.ts
+index edda39e..53db758 100644
+--- a/apps/api/src/modules/billing/billing.service.ts
++++ b/apps/api/src/modules/billing/billing.service.ts
+@@ -1,5 +1,6 @@
+ import { createHash } from 'node:crypto';
+ import {
++  BadRequestException,
+   ConflictException,
+   ForbiddenException,
+   Inject,
+@@ -8,6 +9,8 @@ import {
+   UnprocessableEntityException,
+ } from '@nestjs/common';
+ import {
++  BILL_ACTIVE_PAGE_MAX,
++  BILL_HISTORY_PAGE_SIZE,
+   billRevisionSnapshotSchema,
+   receiptSnapshotSchema,
+   type BeginCheckoutInput,
+@@ -15,6 +18,7 @@ import {
+   type BillingBillDetailDto,
+   type BillingBillsResponseDto,
+   type BillingBillSummaryDto,
++  type BillListQuery,
+   type BillRevisionDto,
+   type BillStatusDto,
+   type CheckoutBlockerDto,
+@@ -53,6 +57,20 @@ export type BillingTestFailureStage =
+   | 'AFTER_BILL_SETTLE_UPDATE'
+   | 'AFTER_FINALIZE_REVISION_INSERT';
+ 
++/** A place in a list sorted by last change and id, both newest first. It only says where to go on, never whose bills. */
++const billCursor = {
++  write: (bill: { updatedAt: Date; id: string }) =>
++    Buffer.from(`${bill.updatedAt.toISOString()}|${bill.id}`).toString('base64url'),
++  read: (cursor: string): Prisma.BillWhereInput => {
++    const [, time, id] = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)\|([\w-]{1,64})$/.exec(Buffer.from(cursor, 'base64url').toString()) ?? [];
++    const updatedAt = new Date(time ?? NaN);
++    if (!id || Number.isNaN(updatedAt.getTime())) {
++      throw new BadRequestException({ error: { code: 'VALIDATION_ERROR', message: 'Invalid cursor.' } });
++    }
++    return { OR: [{ updatedAt: { lt: updatedAt } }, { updatedAt, id: { lt: id } }] };
++  },
++};
++
+ function hashRequest(payload: unknown): string {
+   return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+ }
+@@ -461,11 +479,17 @@ export class BillingService {
+     };
+   }
+ 
+-  async getBills(staff: StaffIdentityDto, status?: BillStatusDto): Promise<BillingBillsResponseDto> {
+-    const bills = await this.prisma.bill.findMany({
++  async getBills(staff: StaffIdentityDto, query: BillListQuery): Promise<BillingBillsResponseDto> {
++    const { restaurantId } = staff;
++    const size = query.view && (query.limit ?? (query.view === 'active' ? BILL_ACTIVE_PAGE_MAX : BILL_HISTORY_PAGE_SIZE));
++    if (!size) await this.refuseOversizedList(restaurantId, query.status);
++    const rows = await this.prisma.bill.findMany({
+       where: {
+-        restaurantId: staff.restaurantId,
+-        ...(status ? { status } : {}),
++        restaurantId,
++        ...(query.view === 'active' ? { status: { not: 'SETTLED' } } : {}),
++        ...(query.view === 'history' ? { status: 'SETTLED' } : {}),
++        ...(query.status ? { status: query.status } : {}),
++        ...(query.cursor ? billCursor.read(query.cursor) : {}),
+       },
+       include: {
+         session: {
+@@ -483,8 +507,11 @@ export class BillingService {
+         payments: { where: { status: 'EFFECTIVE' }, take: 1 },
+         receipts: { orderBy: { issuedAt: 'desc' }, take: 1, select: { id: true, receiptNumber: true } },
+       },
+-      orderBy: [{ updatedAt: 'desc' }],
++      orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
++      ...(size ? { take: size + 1 } : {}),
+     });
++    const bills = size ? rows.slice(0, size) : rows;
++    const last = rows.length > bills.length ? bills.at(-1) : undefined;
+ 
+     const summaries: BillingBillSummaryDto[] = [];
+     for (const bill of bills) {
+@@ -531,34 +558,53 @@ export class BillingService {
+       });
+     }
+ 
+-    const allRestaurantBills = await this.prisma.bill.findMany({
+-      where: {
+-        restaurantId: staff.restaurantId,
+-        status: { in: ['DRAFT', 'FINALIZED', 'PAYMENT_UNCERTAIN', 'PAYMENT_REVERSED', 'UNPAID_EXCEPTION'] },
+-      },
+-      select: { totalMinor: true },
++    // Over all bills and payments, whatever the page holds. Added up by the database, in paise.
++    const outstanding = await this.prisma.bill.aggregate({
++      where: { restaurantId, status: { not: 'SETTLED' } },
++      _sum: { totalMinor: true },
++      _count: true,
+     });
+-    const effectivePayments = await this.prisma.payment.findMany({
+-      where: { restaurantId: staff.restaurantId, status: 'EFFECTIVE' },
+-      select: { amountMinor: true },
++    const collected = await this.prisma.payment.aggregate({
++      where: { restaurantId, status: 'EFFECTIVE' },
++      _sum: { amountMinor: true },
++      _count: true,
+     });
+ 
+-    let outstandingMinor = 0n;
+-    for (const b of allRestaurantBills) outstandingMinor += b.totalMinor;
+-    let collectedMinor = 0n;
+-    for (const p of effectivePayments) collectedMinor += p.amountMinor;
+-
+     return {
+       bills: summaries,
+       summary: {
+-        outstandingCount: allRestaurantBills.length,
+-        outstandingAmountMinor: outstandingMinor.toString(),
+-        collectedAmountMinor: collectedMinor.toString(),
+-        settledCount: effectivePayments.length,
++        outstandingCount: outstanding._count,
++        outstandingAmountMinor: (outstanding._sum.totalMinor ?? 0n).toString(),
++        collectedAmountMinor: (collected._sum.amountMinor ?? 0n).toString(),
++        settledCount: collected._count,
+       },
++      ...(size ? { nextCursor: last ? billCursor.write(last) : null } : {}),
+     };
+   }
+ 
++  /**
++   * A page opened before views existed adds the collected money up from the list it holds and cannot ask for more. A
++   * shortened list would show it a wrong amount, so from a certain length on it is told to reload instead.
++   */
++  private async refuseOversizedList(restaurantId: string, status: BillStatusDto | undefined): Promise<void> {
++    const tooMany = async (wanted: Prisma.BillWhereInput['status']) =>
++      (
++        await this.prisma.bill.findMany({
++          where: { restaurantId, status: wanted },
++          select: { id: true },
++          take: BILL_ACTIVE_PAGE_MAX + 1,
++        })
++      ).length > BILL_ACTIVE_PAGE_MAX;
++    if (await (status ? tooMany(status) : tooMany('SETTLED').then((yes) => yes || tooMany({ not: 'SETTLED' })))) {
++      throw new ConflictException({
++        error: {
++          code: 'PAGE_RELOAD_REQUIRED',
++          message: 'There are more bills now than this page can show. Please reload the page.',
++        },
++      });
++    }
++  }
++
+   async getBillDetail(staff: StaffIdentityDto, billId: string): Promise<BillingBillDetailDto> {
+     return this.buildBillDetail(this.prisma, staff.restaurantId, billId);
+   }
+diff --git a/apps/api/src/modules/billing/tests/bill-history.int.test.ts b/apps/api/src/modules/billing/tests/bill-history.int.test.ts
+new file mode 100644
+index 0000000..c9ab64b
+--- /dev/null
++++ b/apps/api/src/modules/billing/tests/bill-history.int.test.ts
+@@ -0,0 +1,235 @@
++/**
++ * M3G CP20-C01, M3G-N-14 (API_CONTRACTS: capped limit, stable cursor, allowlisted filters): open bills and settled bills come in pages,
++ * every bill can be reached exactly once, and the money at the top always covers all of them.
++ */
++import 'reflect-metadata';
++import { randomUUID } from 'node:crypto';
++import type { BillingBillsResponseDto } from '@dineflow/contracts';
++import { afterAll, beforeAll, describe, expect, it } from 'vitest';
++import { newKey, outcome, startRaceHarness, type Actor, type RaceHarness } from '../../../testing/race-harness.js';
++
++type Payable = Awaited<ReturnType<RaceHarness['payableVisit']>>;
++
++describe('bill lists in pages (PostgreSQL integration)', () => {
++  let h: RaceHarness;
++  let paid: Payable;
++  /** A second restaurant, empty at first. The other test files share the database, so exact numbers are counted here. */
++  let hall: { restaurant: string; table: string; user: string; cashier: Actor };
++  const copied: string[] = [];
++  const pay = (p: Payable) =>
++    h.staff.cashier.send('POST', `/billing/bills/${p.billId}/settle`, { billRevisionId: p.revisionId, method: 'UPI_EXTERNAL', amountMinor: String(p.total) });
++  const page = async (query: string, who: Actor = h.staff.cashier) => {
++    const a = await who.send('GET', `/billing/bills${query}`);
++    expect(a.status, a.text.slice(0, 200)).toBe(200);
++    return a.body as unknown as BillingBillsResponseDto;
++  };
++  /** Goes through a view as the page does. */
++  async function walk(view: 'active' | 'history', limit = '', who?: Actor) {
++    const ids: string[] = [];
++    const sizes: number[] = [];
++    let cursor: string | null | undefined;
++    do {
++      const p = await page(`?view=${view}${limit && `&limit=${limit}`}${cursor ? `&cursor=${cursor}` : ''}`, who);
++      ids.push(...p.bills.map((b) => b.id));
++      sizes.push(p.bills.length);
++      cursor = p.nextCursor;
++      expect(cursor === null || typeof cursor === 'string').toBe(true);
++    } while (cursor);
++    return { ids, sizes };
++  }
++  /** `n` copies of the paid visit, three at a time with the same time of last change, one hour or more ago. */
++  async function copies(n: number, to: { restaurant: string; table: string; user: string }, settled = true) {
++    const tag = randomUUID().slice(0, 8);
++    const set = (row: string, over: string) => `(jsonb_populate_record(r, jsonb_build_object('restaurant_id', '${to.restaurant}', ${over}))).* ${row}`;
++    const { user } = to;
++    await h.watcher.query('BEGIN');
++    await h.watcher.query(`
++      CREATE TEMP TABLE c ON COMMIT DROP AS SELECT g, gen_random_uuid()::text s, gen_random_uuid()::text b, gen_random_uuid()::text v, gen_random_uuid()::text p FROM generate_series(1, ${n}) g`);
++    copied.push(...(await h.watcher.query<{ s: string }>('SELECT s FROM c')).rows.map((x) => x.s));
++    await h.watcher.query(`
++      INSERT INTO dining_sessions SELECT ${set(`FROM dining_sessions r, c WHERE r.id = '${paid.visit.id}'`, `'id', c.s, 'table_id', '${to.table}', 'opened_by_user_id', '${user}', 'status', 'CLOSED', 'closed_at', now(), 'closed_by_user_id', '${user}'`)};
++      INSERT INTO bills SELECT ${set(`FROM bills r, c WHERE r.id = '${paid.billId}'`, `'id', c.b, 'session_id', c.s, 'status', 'DRAFT', 'current_revision_id', NULL, 'updated_at', date_trunc('milliseconds', now()) - interval '1 hour' - (c.g / 3) * interval '1 second'`)};
++      INSERT INTO bill_revisions SELECT ${set(`FROM bill_revisions r, c WHERE r.id = '${paid.revisionId}'`, `'id', c.v, 'bill_id', c.b, 'finalized_by_user_id', '${user}'`)};
++      ${settled ? `INSERT INTO payments SELECT ${set(`FROM payments r, c WHERE r.bill_id = '${paid.billId}' AND r.status = 'EFFECTIVE'`, `'id', c.p, 'bill_id', c.b, 'bill_revision_id', c.v, 'recorded_by_user_id', '${user}'`)};
++      INSERT INTO receipts SELECT ${set(`FROM receipts r, c WHERE r.bill_id = '${paid.billId}'`, `'id', gen_random_uuid()::text, 'bill_id', c.b, 'payment_id', c.p, 'receipt_number', 'COPY-${tag}-' || c.g`)};` : ''}
++      UPDATE bills SET status = '${settled ? 'SETTLED' : 'UNPAID_EXCEPTION'}', current_revision_id = c.v FROM c WHERE bills.id = c.b;
++      COMMIT;`);
++  }
++  const settledIds = async (restaurantId = h.restaurantId) => (await h.prisma.bill.findMany({ where: { restaurantId, status: 'SETTLED' }, select: { id: true } })).map((b) => b.id).sort();
++
++  beforeAll(async () => {
++    h = await startRaceHarness('BH');
++    paid = await h.payableVisit();
++    expect((await pay(paid)).status).toBe(201);
++    const p = h.prisma;
++    const theirs = await p.restaurant.create({ data: { name: 'Neighbour', slug: `bh-${randomUUID()}` } });
++    const seeded = await p.user.findFirstOrThrow({ where: { login: 'cashier@ramanam.demo' } });
++    const role = await p.role.findUniqueOrThrow({ where: { key: 'CASHIER' } });
++    const user = await p.user.create({ data: { restaurantId: theirs.id, name: 'Neighbour', login: `bh-${randomUUID()}@ramanam.demo`, passwordHash: seeded.passwordHash, userRoles: { create: { roleId: role.id } } } });
++    const area = await p.diningArea.create({ data: { restaurantId: theirs.id, name: 'Hall' } });
++    const table = await p.restaurantTable.create({ data: { restaurantId: theirs.id, areaId: area.id, tableNumber: 'N1', capacity: 4, qrIdentifier: `bh-${randomUUID()}` } });
++    hall = { restaurant: theirs.id, table: table.id, user: user.id, cashier: await h.signIn(user.login) };
++  }, 180_000);
++  afterAll(async () => {
++    // The copies go again: the files after this one count bills too.
++    for (const sql of [
++      "UPDATE bills SET status = 'DRAFT', current_revision_id = NULL WHERE session_id = ANY($1)",
++      ...['receipts', 'payment_method_corrections', 'payments', 'bill_revisions'].map((t) => `DELETE FROM ${t} WHERE bill_id IN (SELECT id FROM bills WHERE session_id = ANY($1))`),
++      ...['exception_records', 'bills'].map((t) => `DELETE FROM ${t} WHERE session_id = ANY($1)`),
++      'DELETE FROM dining_sessions WHERE id = ANY($1)',
++    ]) await h?.watcher.query(sql, [copied]);
++    await h?.stop();
++  }, 60_000);
++
++  it('an empty history is one empty page', async () => {
++    expect(await page('?view=history', hall.cashier)).toEqual({ bills: [], nextCursor: null, summary: { settledCount: 0, collectedAmountMinor: '0', outstandingCount: 0, outstandingAmountMinor: '0' } });
++  });
++
++  it.each([1, 50, 51, 123])('with %i settled bills, going through the pages shows each exactly once, newest first', async (n) => {
++    await copies(n - (await settledIds(hall.restaurant)).length, hall);
++    const { ids, sizes } = await walk('history', '', hall.cashier);
++    expect([...ids].sort()).toEqual(await settledIds(hall.restaurant));
++    expect(new Set(ids).size).toBe(n);
++    expect(sizes).toEqual([...Array<number>(Math.floor((n - 1) / 50)).fill(50), ((n - 1) % 50) + 1]);
++    const at = new Map((await h.prisma.bill.findMany({ where: { id: { in: ids } }, select: { id: true, updatedAt: true } })).map((b) => [b.id, b.updatedAt.getTime()]));
++    expect(ids.map((id) => at.get(id)!)).toEqual([...ids.map((id) => at.get(id)!)].sort((a, b) => b - a));
++    // Small pages cut groups with the same time in two.
++    expect((await walk('history', '7', hall.cashier)).ids).toEqual(ids);
++  }, 60_000);
++
++  it('the list of an older page is complete up to 200 settled bills; above that it asks for a reload instead of showing less', async () => {
++    for (const n of [123, 200]) {
++      await copies(n - (await settledIds(hall.restaurant)).length, hall);
++      for (const q of ['', '?status=', '?status=SETTLED']) {
++        const old = await page(q, hall.cashier);
++        expect(old.bills.map((b) => b.id).sort(), q).toEqual(await settledIds(hall.restaurant));
++        expect('nextCursor' in old).toBe(false);
++        expect(old.summary).toMatchObject({ settledCount: n, collectedAmountMinor: String(BigInt(paid.total) * BigInt(n)) });
++      }
++    }
++    await copies(1, hall);
++    for (const q of ['', '?status=SETTLED']) expect(outcome(await hall.cashier.send('GET', `/billing/bills${q}`))).toEqual([409, 'PAGE_RELOAD_REQUIRED']);
++    expect((await page('?status=DRAFT', hall.cashier)).bills).toEqual([]);
++    expect((await walk('history', '100', hall.cashier)).sizes).toEqual([100, 100, 1]);
++  }, 60_000);
++
++  it('the money at the top covers every bill and payment on every page of both views, to the paisa', async () => {
++    const [reversed, uncertain, failed, open] = [await h.payableVisit(2), await h.payableVisit(3), await h.payableVisit(1), await h.payableVisit(5)];
++    expect((await pay(reversed)).status).toBe(201);
++    const version = async (p: Payable) => (await h.prisma.bill.findUniqueOrThrow({ where: { id: p.billId } })).version;
++    const payment = await h.prisma.payment.findFirstOrThrow({ where: { billId: reversed.billId } });
++    const undo = await h.staff.manager.send('POST', `/billing/bills/${reversed.billId}/reverse-settlement`, { paymentId: payment.id, reason: 'Wrong table was paid', expectedVersion: await version(reversed) });
++    expect(undo.status, undo.text).toBeLessThan(300);
++    for (const [p, result] of [[uncertain, 'UNCERTAIN'], [failed, 'FAILED']] as const) {
++      const a = await h.staff.cashier.send('POST', `/billing/bills/${p.billId}/settle`, { billRevisionId: p.revisionId, method: 'UPI_EXTERNAL', amountMinor: String(p.total), outcome: result });
++      expect(a.status, a.text).toBe(201);
++    }
++    void open;
++    // Added up here row by row, as the server did before.
++    const bills = await h.prisma.bill.findMany({ where: { restaurantId: h.restaurantId } });
++    const payments = await h.prisma.payment.findMany({ where: { restaurantId: h.restaurantId, status: 'EFFECTIVE' } });
++    const unsettled = bills.filter((b) => b.status !== 'SETTLED');
++    const summary = {
++      outstandingCount: unsettled.length,
++      outstandingAmountMinor: String(unsettled.reduce((s, b) => s + b.totalMinor, 0n)),
++      collectedAmountMinor: String(payments.reduce((s, p) => s + p.amountMinor, 0n)),
++      settledCount: payments.length,
++    };
++    expect([...new Set(unsettled.map((b) => b.status))]).toEqual(expect.arrayContaining(['PAYMENT_REVERSED', 'PAYMENT_UNCERTAIN', 'FINALIZED']));
++    await copies(12, { restaurant: h.restaurantId, table: paid.visit.tableId, user: (await h.prisma.payment.findFirstOrThrow({ where: { billId: paid.billId } })).recordedByUserId });
++    const more = 12n * BigInt(paid.total);
++    Object.assign(summary, { settledCount: summary.settledCount + 12, collectedAmountMinor: String(BigInt(summary.collectedAmountMinor) + more) });
++    const first = await page('?view=history&limit=10');
++    expect(first.nextCursor).toBeTruthy();
++    for (const q of ['?view=active', '?view=history', '?view=history&limit=10', `?view=history&limit=10&cursor=${first.nextCursor}`]) expect((await page(q)).summary, q).toEqual(summary);
++  }, 60_000);
++
++  it('a bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost', async () => {
++    await copies(100, { restaurant: h.restaurantId, table: paid.visit.tableId, user: (await h.prisma.payment.findFirstOrThrow({ where: { billId: paid.billId } })).recordedByUserId });
++    const before = await walk('history', '50');
++    const first = await page('?view=history');
++    const [moved, late] = [before.ids.filter((id) => id !== paid.billId)[70]!, await h.payableVisit()];
++    const payment = await h.prisma.payment.findFirstOrThrow({ where: { billId: moved, status: 'EFFECTIVE' } });
++    const fix = await h.staff.manager.send('POST', `/billing/bills/${moved}/correct-payment-method`, { paymentId: payment.id, correctedMethod: 'CARD_EXTERNAL', reason: 'Paid by card', expectedVersion: (await h.prisma.bill.findUniqueOrThrow({ where: { id: moved } })).version });
++    expect(fix.status, fix.text).toBeLessThan(300);
++    expect((await pay(late)).status).toBe(201);
++    // Going on from the old cursor: everything that did not change is still there, once.
++    const rest: string[] = [];
++    let cursor = first.nextCursor;
++    while (cursor) {
++      const p = await page(`?view=history&cursor=${cursor}`);
++      rest.push(...p.bills.map((b) => b.id));
++      cursor = p.nextCursor;
++    }
++    const seen = [...first.bills.map((b) => b.id), ...rest];
++    expect(new Set(seen).size).toBe(seen.length);
++    expect(before.ids.filter((id) => !seen.includes(id)).every((id) => id === moved)).toBe(true);
++    // And the reload that the live event causes shows the rest.
++    const after = await walk('history');
++    expect(after.ids[0]).toBe(late.billId);
++    expect([...after.ids].sort()).toEqual(await settledIds());
++  }, 60_000);
++
++  it('bills that are settled while the pages are read are never shown twice or left out by the reload', async () => {
++    const due: Payable[] = [];
++    for (let i = 0; i < 6; i++) due.push(await h.payableVisit());
++    const [, ...walks] = await Promise.all([Promise.all(due.map(pay)), walk('history', '9'), walk('history', '11')]);
++    for (const w of walks) expect(new Set(w.ids).size).toBe(w.ids.length);
++    expect([...(await walk('history')).ids].sort()).toEqual(await settledIds());
++  }, 60_000);
++
++  it('more than 200 open bills: the first answer says so, and the next page has the rest', async () => {
++    await copies(205, hall, false);
++    const { ids, sizes } = await walk('active', '', hall.cashier);
++    expect(sizes).toEqual([200, 5]);
++    expect(new Set(ids).size).toBe(205);
++    expect((await page('?view=active', hall.cashier)).summary.outstandingCount).toBe(205);
++    expect(await h.prisma.bill.count({ where: { id: { in: ids }, restaurantId: hall.restaurant, status: { not: 'SETTLED' } } })).toBe(205);
++    // An older page cannot go on to the next one.
++    expect(outcome(await hall.cashier.send('GET', '/billing/bills?status=UNPAID_EXCEPTION'))).toEqual([409, 'PAGE_RELOAD_REQUIRED']);
++    expect((await hall.cashier.send('GET', '/billing/bills?status=PAYMENT_REVERSED')).status).toBe(200);
++  }, 60_000);
++
++  it('an open bill keeps its reasons why it cannot be paid yet', async () => {
++    const visit = await h.openVisit();
++    expect((await h.posOrder(visit)).status).toBe(201);
++    const mine = (await page('?view=active')).bills.find((b) => b.sessionId === visit.id)!;
++    expect(mine.blockers.map((b) => b.code)).toEqual(expect.arrayContaining(['SESSION_NOT_CLOSING', 'KITCHEN_PREPARATION_INCOMPLETE']));
++    expect(mine.blockerCount).toBe(mine.blockers.length);
++  });
++
++  it.each([
++    '?status=PAID', '?status=settled', '?status=DRAFT&status=SETTLED', '?view=all', '?view=', '?view=history&view=active', '?view=history&limit=0', '?view=history&limit=101',
++    '?view=active&limit=201', '?view=history&limit=ten', '?view=history&limit=-1', '?view=history&limit=1.5', '?view=history&limit=', '?limit=5', '?cursor=abc', '?view=history&status=SETTLED',
++    '?view=history&cursor=abc', '?view=history&cursor=', `?view=history&cursor=${Buffer.from('2026-99-99T00:00:00.000Z|x').toString('base64url')}`,
++    `?view=history&cursor=${Buffer.from("2026-12-25T00:00:00.000Z|' OR 1=1").toString('base64url')}`, `?view=history&cursor=${'A'.repeat(201)}`,
++  ])('a request it does not understand gets 400: %s', async (query) => {
++    expect(outcome(await h.staff.cashier.send('GET', `/billing/bills${query}`))).toEqual([400, 'VALIDATION_ERROR']);
++  });
++
++  it('shows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills', async () => {
++    const stranger = hall.cashier;
++    const [ours, their] = [(await walk('history')).ids, (await walk('history', '100', stranger)).ids];
++    expect([...ours].sort()).toEqual(await settledIds());
++    expect([...their].sort()).toEqual(await settledIds(hall.restaurant));
++    const summary = (await page('?view=history')).summary;
++    await copies(3, hall);
++    expect((await page('?view=history')).summary).toEqual(summary);
++    const foreign = (await page('?view=history', stranger)).nextCursor;
++    expect((await page(`?view=history&cursor=${foreign}`)).bills.every((b) => ours.includes(b.id))).toBe(true);
++    expect((await stranger.send('GET', `/billing/bills/${ours[0]}`)).status).toBe(404);
++    for (const view of ['active', 'history']) {
++      for (const who of ['waiter', 'kitchen'] as const) expect((await h.staff[who].send('GET', `/billing/bills?view=${view}`)).status).toBe(403);
++      for (const who of ['manager', 'owner'] as const) expect((await h.staff[who].send('GET', `/billing/bills?view=${view}`)).status).toBe(200);
++      expect((await h.stranger().send('GET', `/billing/bills?view=${view}`, undefined, newKey())).status).toBe(401);
++    }
++  }, 60_000);
++
++  it('the oldest settled bill still opens with its receipt', async () => {
++    const oldest = (await walk('history')).ids.at(-1)!;
++    const detail = await h.staff.cashier.send('GET', `/billing/bills/${oldest}`);
++    expect(detail.status).toBe(200);
++    expect(detail.body).toMatchObject({ id: oldest, status: 'SETTLED', receiptNumber: expect.any(String) });
++    expect((await h.staff.cashier.send('GET', `/billing/receipts/${detail.body.receiptId as string}`)).status).toBe(200);
++  });
++});
+diff --git a/apps/api/src/modules/orders/tests/visit-lock.int.test.ts b/apps/api/src/modules/orders/tests/visit-lock.int.test.ts
+new file mode 100644
+index 0000000..8ab7abd
+--- /dev/null
++++ b/apps/api/src/modules/orders/tests/visit-lock.int.test.ts
+@@ -0,0 +1,145 @@
++/**
++ * M3G CP20-C01, M3G-N-15: whoever waits for a busy visit gives up after 2 s, before others give up waiting for a database connection.
++ * Nothing is written then, and the same request can be sent again.
++ */
++import 'reflect-metadata';
++import pg from 'pg';
++import { afterAll, beforeAll, describe, expect, it } from 'vitest';
++import { newKey, outcome, startRaceHarness, type Answer, type RaceHarness, type Visit } from '../../../testing/race-harness.js';
++
++const BUSY = [503, 'VISIT_BUSY'];
++const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
++
++describe('a visit that is locked for long (PostgreSQL integration)', () => {
++  let h: RaceHarness;
++  let holder: pg.Client;
++  beforeAll(async () => {
++    h = await startRaceHarness('VL');
++    holder = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL });
++    await holder.connect();
++  }, 180_000);
++  afterAll(async () => {
++    await holder?.end();
++    await h?.stop();
++  });
++
++  /** Holds the visit until `until` is over. */
++  async function locked<T>(v: Visit, until: () => Promise<T>): Promise<T> {
++    await holder.query('BEGIN');
++    try {
++      await holder.query('SELECT 1 FROM dining_sessions WHERE id = $1 FOR UPDATE', [v.id]);
++      return await until();
++    } finally {
++      await holder.query('ROLLBACK');
++    }
++  }
++  const timed = async (request: () => Promise<Answer>) => {
++    const from = Date.now();
++    return { answer: await request(), ms: Date.now() - from };
++  };
++  const settle = (p: Awaited<ReturnType<RaceHarness['payableVisit']>>, key: string, body: object) =>
++    h.staff.cashier.send('POST', `/billing/bills/${p.billId}/settle`, { billRevisionId: p.revisionId, amountMinor: String(p.total), ...body }, key);
++
++  it('every change of it ends after 2 s with a name, writes nothing, and succeeds once when sent again with the same key', async () => {
++    const visit = await h.openVisit();
++    const phone = await h.phoneOf(visit);
++    const first = await h.guestOrder(phone, visit);
++    expect(first.status).toBe(201);
++    const [upi, cash, card, ready] = [await h.payableVisit(), await h.payableVisit(2), await h.payableVisit(3), await h.openVisit()];
++    expect((await h.posOrder(ready)).status).toBe(201);
++    await h.serveAll(ready);
++    const checkout = await h.beginCheckout(ready);
++    const table = [
++      ['order from the phone', visit, (key: string) => phone.send('POST', '/guest/orders', { qrId: visit.qr, observedSessionId: visit.id, items: [h.line()] }, key)],
++      ['order from the POS', visit, (key: string) => h.posOrder(visit, [h.line()], key)],
++      ['accept', visit, (key: string) => h.staff.waiter.send('POST', `/staff/orders/${first.body.id}/accept`, { expectedVersion: 1 }, key)],
++      ['request of the guest', visit, (key: string) => phone.send('POST', '/guest/service-requests', { requestType: 'WATER' }, key)],
++      ['begin of the checkout', ready, () => checkout()],
++      ['UPI payment', upi.visit, (key: string) => settle(upi, key, { method: 'UPI_EXTERNAL' })],
++      ['cash payment', cash.visit, (key: string) => settle(cash, key, { method: 'CASH', cashTenderMinor: '50000' })],
++      ['card payment', card.visit, (key: string) => settle(card, key, { method: 'CARD_EXTERNAL' })],
++    ] as const;
++    for (const [name, v, send] of table) {
++      const key = newKey();
++      const before = await h.everything();
++      const { answer, ms } = await locked(v, () => timed(() => send(key)));
++      expect(outcome(answer), name).toEqual(BUSY);
++      expect(ms, name).toBeGreaterThan(1_900);
++      expect(ms, name).toBeLessThan(2_900);
++      expect(await h.everything(), `${name} wrote nothing`).toEqual(before);
++      const again = [await send(key), await send(key)];
++      expect(again[0]!.status, `${name} ${again[0]!.text}`).toBeLessThan(300);
++      const made = ({ body }: Answer) => body.id ?? (body.payment as { id: string } | undefined)?.id ?? (body.request as { id: string } | undefined)?.id;
++      if (name !== 'accept' && name !== 'begin of the checkout') expect([made(again[1]!), typeof made(again[1]!)], name).toEqual([made(again[0]!), 'string']);
++    }
++    expect(await h.prisma.order.count({ where: { sessionId: visit.id } })).toBe(3);
++    for (const p of [upi, cash, card]) {
++      expect(await h.prisma.payment.count({ where: { billId: p.billId } })).toBe(1);
++      expect(await h.prisma.receipt.count({ where: { billId: p.billId } })).toBe(1);
++    }
++  }, 90_000);
++
++  it('twelve changes of it for five seconds do not disturb one other visit or screen', async () => {
++    const [busy, quiet] = [await h.openVisit(), await h.openVisit()];
++    const [phone, neighbour] = [await h.phoneOf(busy), await h.phoneOf(quiet)];
++    const others: Array<[string, () => Promise<Answer>]> = [
++      ['floor', () => h.staff.waiter.send('GET', '/staff/floor')],
++      ['orders', () => h.staff.waiter.send('GET', '/staff/orders?status=PENDING')],
++      ['bills', () => h.staff.manager.send('GET', '/billing/bills?view=active')],
++      ['kitchen', () => h.staff.kitchen.send('GET', '/kitchen/stations')],
++      ['neighbour reads', () => neighbour.send('GET', '/guest/orders')],
++      ['neighbour is served', () => h.posOrder(quiet)],
++    ];
++    const answers: Array<[string, Answer, number]> = [];
++    const keys = Array.from({ length: 12 }, () => newKey());
++    const send = (i: number) => (i < 2 ? phone.send('POST', '/guest/orders', { qrId: busy.qr, observedSessionId: busy.id, items: [h.line()] }, keys[i]!) : h.posOrder(busy, [h.line()], keys[i]!));
++    const held = await locked(busy, async () => {
++      const waiting = keys.map((_, i) => send(i));
++      const asked: Array<Promise<void>> = [];
++      for (let round = 0; round < 9; round++) {
++        await sleep(500);
++        for (const [name, ask] of others) asked.push(timed(ask).then(({ answer, ms }) => void answers.push([name, answer, ms])));
++      }
++      const l = await Promise.all(waiting);
++      await Promise.all(asked);
++      return l;
++    });
++    expect(answers.filter(([, a]) => a.status >= 300).map(([name, a]) => `${name} ${a.status} ${a.body.error?.code}`)).toEqual([]);
++    expect(answers).toHaveLength(54);
++    expect(new Set(held.map((a) => String(outcome(a))))).toEqual(new Set([String(BUSY)]));
++    expect(await h.prisma.order.count({ where: { sessionId: busy.id } })).toBe(0);
++    for (const i of keys.keys()) expect((await send(i)).status).toBe(201);
++    for (const i of keys.keys()) expect((await send(i)).status).toBe(201);
++    expect(await h.prisma.order.count({ where: { sessionId: busy.id } })).toBe(12);
++  }, 60_000);
++
++  it('a short wait ends as before: with the answer', async () => {
++    const visit = await h.openVisit();
++    let order: Promise<Answer>;
++    await locked(visit, async () => {
++      order = h.posOrder(visit);
++      await sleep(1_000);
++    });
++    expect((await order!).status).toBe(201);
++  });
++
++  it('two requests with the same key: the second waits for the first, or says so', async () => {
++    const visit = await h.openVisit();
++    const key = newKey();
++    const both = await locked(visit, () => Promise.all([h.posOrder(visit, [h.line()], key), h.posOrder(visit, [h.line()], key)]));
++    expect(both.map(outcome)).toEqual([BUSY, BUSY]);
++    const [a, b] = await Promise.all([h.posOrder(visit, [h.line()], key), h.posOrder(visit, [h.line()], key)]);
++    expect([a.status, b.status, b.body.id]).toEqual([201, 201, a.body.id]);
++    expect(await h.prisma.order.count({ where: { sessionId: visit.id } })).toBe(1);
++  }, 30_000);
++
++  it('the limit holds on every connection of the application, before and after a time-out, and nowhere else', async () => {
++    const seen = await Promise.all(Array.from({ length: 30 }, () => h.prisma.$transaction(async (tx) => {
++      const [row] = await tx.$queryRaw<Array<{ pid: number; l: string }>>`SELECT pg_backend_pid() AS pid, current_setting('lock_timeout') AS l, pg_sleep(0.05)::text`;
++      return row!;
++    })));
++    expect(new Set(seen.map((x) => x.pid)).size).toBeGreaterThan(5);
++    expect(new Set(seen.map((x) => x.l))).toEqual(new Set(['2s']));
++    expect((await h.watcher.query<{ lock_timeout: string }>('SHOW lock_timeout')).rows[0]!.lock_timeout).toBe('0');
++  });
++});
+diff --git a/apps/operations/src/features/cashier-billing/CashierBillingFeature.test.tsx b/apps/operations/src/features/cashier-billing/CashierBillingFeature.test.tsx
+new file mode 100644
+index 0000000..2de6692
+--- /dev/null
++++ b/apps/operations/src/features/cashier-billing/CashierBillingFeature.test.tsx
+@@ -0,0 +1,144 @@
++/** M3G CP20-C01, M3G-N-14: the bill screen with bills in pages. The money at the top is the server's, whatever is loaded. */
++import '@testing-library/jest-dom/vitest';
++import { useState } from 'react';
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
++import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import type { BillingBillSummaryDto } from '@dineflow/contracts';
++import { CashierBillingFeature, type CashierViewTab } from './CashierBillingFeature.tsx';
++
++const api = vi.hoisted(() => ({ getBillingBillsPage: vi.fn(), getBillingBillDetail: vi.fn(), finalizeBill: vi.fn(), settleBill: vi.fn() }));
++vi.mock('../../lib/api.ts', () => ({ opsApi: api }));
++vi.mock('../auth/context/AuthContext.tsx', () => ({ useAuth: () => ({ user: { permissions: ['billing:read', 'billing:settle'] } }) }));
++
++const bill = (id: string, status = 'SETTLED', over = {}) =>
++  ({ id, sessionId: `s-${id}`, sessionStatus: status === 'SETTLED' ? 'CLOSED' : 'CLOSING', sessionVersion: 1, tableNumber: id.toUpperCase(), areaName: 'Hall', guestCount: 2, status, currentRevisionId: `r-${id}`, subtotalMinor: '10000', adjustmentMinor: '0', cgstMinor: '250', sgstMinor: '250', totalMinor: '10500', currency: 'INR', version: 1, acceptedOrderCount: 1, acceptedItemCount: 1, billRequestId: null, billRequestStatus: null, blockerCount: 0, blockers: [], receiptId: status === 'SETTLED' ? `x-${id}` : null, receiptNumber: status === 'SETTLED' ? `RCP-${id}` : null, settledAt: null, paymentMethod: null, updatedAt: '2026-12-25T10:00:00.000Z', ...over }) as unknown as BillingBillSummaryDto;
++const detail = (b: BillingBillSummaryDto) => ({ ...b, items: [], revisions: [], payments: [], adjustments: [], methodCorrections: [], exceptions: [], canSettle: true, canSettleHistorical: false });
++
++/** The server: newest first, `size` on a page. */
++let open: BillingBillSummaryDto[];
++let settled: BillingBillSummaryDto[];
++let summary: { outstandingCount: number; outstandingAmountMinor: string; collectedAmountMinor: string; settledCount: number };
++let size: number;
++const serve = async (view: 'active' | 'history', cursor?: string | null) => {
++  const all = view === 'active' ? open : settled;
++  const from = Number(cursor ?? 0);
++  return { bills: all.slice(from, from + size), summary: { ...summary }, nextCursor: from + size < all.length ? String(from + size) : null };
++};
++let qc: QueryClient;
++const show = (first: CashierViewTab = 'queue') => {
++  const Page = () => {
++    const [tab, setTab] = useState<CashierViewTab>(first);
++    return <CashierBillingFeature activeTab={tab} onTabChange={setTab} connected />;
++  };
++  render(<QueryClientProvider client={qc}><Page /></QueryClientProvider>);
++};
++const shown = () => screen.queryAllByRole('button', { name: /^Select Table/ }).map((b) => /Table (\S+) bill/.exec(b.getAttribute('aria-label')!)![1]!);
++const older = () => screen.getByRole('button', { name: 'Load older bills' });
++
++beforeEach(() => {
++  qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
++  size = 3;
++  open = [bill('o1', 'FINALIZED'), bill('o2', 'DRAFT')];
++  settled = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7'].map((id) => bill(id));
++  summary = { outstandingCount: 2, outstandingAmountMinor: '21000', collectedAmountMinor: '73500', settledCount: 7 };
++  api.getBillingBillsPage.mockImplementation(serve);
++  api.getBillingBillDetail.mockImplementation(async (id: string) => detail([...open, ...settled].find((b) => b.id === id)!));
++});
++afterEach(() => {
++  cleanup();
++  qc.clear();
++  vi.resetAllMocks();
++});
++
++describe('bill screen', () => {
++  it('asks only for open bills in the queue, and shows number and money of all settled ones', async () => {
++    show();
++    await waitFor(() => expect(shown()).toEqual(['O1', 'O2']));
++    expect(screen.getByText('Collected (7)')).toBeVisible();
++    expect(screen.getByText('₹735.00')).toBeVisible();
++    expect(screen.getByRole('tab', { name: 'Transactions (7)' })).toBeVisible();
++    expect(api.getBillingBillsPage.mock.calls.every(([view]) => view === 'active')).toBe(true);
++    expect(screen.queryByRole('button', { name: /^Load/ })).toBeNull();
++  });
++
++  it('loads older bills page by page until all are shown', async () => {
++    show('transactions');
++    await waitFor(() => expect(shown()).toEqual(['H1', 'H2', 'H3']));
++    expect(screen.getByText('3 of 7 settled bills shown, newest first.', { exact: false })).toBeVisible();
++    fireEvent.click(older());
++    await waitFor(() => expect(shown()).toHaveLength(6));
++    fireEvent.click(older());
++    await waitFor(() => expect(shown()).toEqual(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7']));
++    expect(screen.getByText('7 of 7 settled bills shown', { exact: false })).toBeVisible();
++    expect(screen.queryByRole('button', { name: 'Load older bills' })).toBeNull();
++    fireEvent.click(screen.getByRole('button', { name: 'Select Table H7 bill' }));
++    expect(await screen.findByRole('heading', { name: /Table H7/ })).toBeVisible();
++  });
++
++  it('after a payment it never shows a collected amount made of the loaded bills', async () => {
++    show();
++    await screen.findByText('Collected (7)');
++    const texts: string[] = [];
++    const watch = new MutationObserver(() => texts.push(screen.getByText(/^Collected/).parentElement!.textContent!));
++    watch.observe(document.body, { childList: true, subtree: true, characterData: true });
++    api.settleBill.mockImplementation(async () => {
++      api.getBillingBillsPage.mockImplementation(async (view: 'active' | 'history', cursor?: string | null) => {
++        await new Promise((r) => setTimeout(r, 100)); // the answer to the payment is on screen before the lists are
++        return serve(view, cursor);
++      });
++      const paid = { ...open.shift()!, status: 'SETTLED' as const, version: 2, receiptNumber: 'RCP-o1' };
++      settled.unshift(paid);
++      summary = { outstandingCount: 1, outstandingAmountMinor: '10500', collectedAmountMinor: '84000', settledCount: 8 };
++      return { bill: detail(paid), payment: { method: 'CASH', amountMinor: '10500', status: 'EFFECTIVE' }, receipt: { receiptNumber: 'RCP-o1' } };
++    });
++    fireEvent.change(await screen.findByLabelText(/tender/i), { target: { value: '105' } });
++    fireEvent.click(screen.getByRole('button', { name: /review|record|settle/i }));
++    fireEvent.click(await screen.findByRole('button', { name: /confirm/i }));
++    await screen.findByText('Collected (8)');
++    await waitFor(() => expect(shown()).toEqual(['O2']));
++    watch.disconnect();
++    expect(new Set(texts)).toEqual(new Set(['Collected (7)₹735.00', 'Collected (8)₹840.00']));
++  });
++
++  it('keeps what is shown when older bills cannot be loaded, and can try again', async () => {
++    show('transactions');
++    await waitFor(() => expect(shown()).toHaveLength(3));
++    api.getBillingBillsPage.mockRejectedValueOnce(new Error('offline'));
++    fireEvent.click(older());
++    expect(await screen.findByText('More bills could not be loaded. Please try again.')).toBeVisible();
++    expect(shown()).toHaveLength(3);
++    fireEvent.click(older());
++    await waitFor(() => expect(shown()).toHaveLength(6));
++    expect(screen.queryByText(/could not be loaded/)).toBeNull();
++  });
++
++  it('shows a bill once when it is on two pages', async () => {
++    show('transactions');
++    await waitFor(() => expect(shown()).toHaveLength(3));
++    settled = [bill('new'), ...settled]; // pushes the third bill to the second page
++    fireEvent.click(older());
++    await waitFor(() => expect(shown()).toEqual(['H1', 'H2', 'H3', 'H4', 'H5']));
++  });
++
++  it('says when there are more open bills than one answer holds, and lets every one be reached', async () => {
++    open = ['a', 'b', 'c', 'd', 'e'].map((id) => bill(id, 'FINALIZED', { billRequestStatus: 'OPEN' }));
++    summary.outstandingCount = 5;
++    show();
++    await waitFor(() => expect(shown()).toEqual(['A', 'B', 'C']));
++    expect(screen.getByRole('tab', { name: 'Checkout queue (5)' })).toBeVisible();
++    expect(screen.getByText('3 of 5 open bills shown.', { exact: false })).toBeVisible();
++    expect(screen.getByText('3+')).toBeVisible();
++    fireEvent.click(screen.getByRole('button', { name: 'Load more open bills' }));
++    await waitFor(() => expect(shown()).toEqual(['A', 'B', 'C', 'D', 'E']));
++  });
++
++  it('works with a server that does not know pages yet', async () => {
++    api.getBillingBillsPage.mockImplementation(async () => ({ bills: [...open, ...settled], summary }));
++    show();
++    await waitFor(() => expect(shown()).toEqual(['O1', 'O2']));
++    fireEvent.click(screen.getByRole('tab', { name: 'Transactions (7)' }));
++    await waitFor(() => expect(shown()).toHaveLength(7));
++    expect(screen.queryByRole('button', { name: /^Load/ })).toBeNull();
++  });
++});
+diff --git a/apps/operations/src/features/cashier-billing/CashierBillingFeature.tsx b/apps/operations/src/features/cashier-billing/CashierBillingFeature.tsx
+index f78bb67..c1c9c4f 100644
+--- a/apps/operations/src/features/cashier-billing/CashierBillingFeature.tsx
++++ b/apps/operations/src/features/cashier-billing/CashierBillingFeature.tsx
+@@ -1,5 +1,5 @@
+ import { useState } from 'react';
+-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
++import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type InfiniteData } from '@tanstack/react-query';
+ import { ArrowLeft, CheckCircle2, CreditCard, Receipt as ReceiptIcon, RefreshCw, ShieldAlert } from 'lucide-react';
+ import { DineFlowApiError } from '@dineflow/api-client';
+ import type {
+@@ -75,15 +75,24 @@ export function CashierBillingFeature({
+   const [correctReason, setCorrectReason] = useState('');
+   const [correctOpen, setCorrectOpen] = useState(false);
+ 
+-  const billsQuery = useQuery({
+-    queryKey: ['billing', 'bills'],
+-    queryFn: () => opsApi.getBillingBills(),
+-    refetchInterval: connected ? false : 15_000,
++  const inPages = (view: 'active' | 'history') => ({
++    queryFn: ({ pageParam }: { pageParam: string | null }) => opsApi.getBillingBillsPage(view, pageParam),
++    initialPageParam: null as string | null,
++    getNextPageParam: (last: BillingBillsResponseDto) => last.nextCursor ?? undefined,
++    refetchInterval: connected ? (false as const) : 15_000,
+   });
++  const billsQuery = useInfiniteQuery({ queryKey: ['billing', 'bills'], ...inPages('active') });
++  // Settled bills are only loaded where they are shown. Their number and the money at the top come from the server.
++  const historyQuery = useInfiniteQuery({ queryKey: ['billing', 'history'], enabled: activeTab === 'transactions', ...inPages('history') });
++  const listQuery = activeTab === 'queue' ? billsQuery : historyQuery;
+ 
+-  const allBills = billsQuery.data?.bills ?? [];
+-  const queueBills = allBills.filter((b) => b.status !== 'SETTLED');
+-  const settledBills = allBills.filter((b) => b.status === 'SETTLED');
++  // A bill that changed between two pages can be on both: the first one is the newer.
++  const loaded = (data: InfiniteData<BillingBillsResponseDto> | undefined) => {
++    const seen = new Set<string>();
++    return (data?.pages ?? []).flatMap((p) => p.bills).filter((b) => !seen.has(b.id) && seen.add(b.id));
++  };
++  const queueBills = loaded(billsQuery.data).filter((b) => b.status !== 'SETTLED');
++  const settledBills = loaded(historyQuery.data).filter((b) => b.status === 'SETTLED');
+   const visibleList = activeTab === 'queue' ? queueBills : settledBills;
+ 
+   const effectiveSelectedId =
+@@ -127,9 +136,9 @@ export function CashierBillingFeature({
+ 
+   const reconcileBillingCache = (updated: BillingBillDetailDto) => {
+     qc.setQueryData(['billing', 'bill', updated.id], updated);
+-    qc.setQueriesData<BillingBillsResponseDto>({ queryKey: ['billing', 'bills'] }, (prev) => {
++    const inList = (prev: InfiniteData<BillingBillsResponseDto> | undefined) => {
+       if (!prev) return prev;
+-      const nextBills = prev.bills.map((b) =>
++      const update = (b: BillingBillSummaryDto) =>
+         b.id === updated.id
+           ? {
+               ...b,
+@@ -157,31 +166,11 @@ export function CashierBillingFeature({
+               paymentMethod: updated.paymentMethod,
+               updatedAt: updated.updatedAt,
+             }
+-          : b,
+-      );
+-      let outstandingCount = 0;
+-      let outstandingMinor = 0n;
+-      let collectedMinor = 0n;
+-      let settledCount = 0;
+-      for (const b of nextBills) {
+-        if (b.status !== 'SETTLED') {
+-          outstandingCount += 1;
+-          outstandingMinor += BigInt(b.totalMinor);
+-        } else {
+-          settledCount += 1;
+-          collectedMinor += BigInt(b.totalMinor);
+-        }
+-      }
+-      return {
+-        bills: nextBills,
+-        summary: {
+-          outstandingCount,
+-          outstandingAmountMinor: outstandingMinor.toString(),
+-          collectedAmountMinor: collectedMinor.toString(),
+-          settledCount,
+-        },
+-      };
+-    });
++          : b;
++      // The money at the top is about all bills, not only those loaded here: it stays as it is until the server answers.
++      return { ...prev, pages: prev.pages.map((page) => ({ ...page, bills: page.bills.map(update) })) };
++    };
++    for (const list of ['bills', 'history']) qc.setQueryData<InfiniteData<BillingBillsResponseDto>>(['billing', list], inList);
+   };
+ 
+   const beginMut = useMutation({
+@@ -409,7 +398,7 @@ export function CashierBillingFeature({
+     },
+   });
+ 
+-  const summary = billsQuery.data?.summary ?? {
++  const summary = billsQuery.data?.pages[0]?.summary ?? {
+     outstandingCount: 0,
+     outstandingAmountMinor: '0',
+     collectedAmountMinor: '0',
+@@ -479,6 +468,7 @@ export function CashierBillingFeature({
+           </p>
+           <p className="mt-1 text-2xl font-bold" style={{ color: 'var(--df-brand-text)' }}>
+             {billRequestsCount}
++            {billsQuery.hasNextPage ? '+' : ''}
+           </p>
+         </Panel>
+         <Panel>
+@@ -512,7 +502,7 @@ export function CashierBillingFeature({
+               setMobileShowDetail(false);
+             }}
+           >
+-            Checkout queue ({queueBills.length})
++            Checkout queue ({billsQuery.hasNextPage ? summary.outstandingCount : queueBills.length})
+           </Button>
+           <Button
+             role="tab"
+@@ -524,7 +514,7 @@ export function CashierBillingFeature({
+               setMobileShowDetail(false);
+             }}
+           >
+-            Transactions ({settledBills.length})
++            Transactions ({summary.settledCount})
+           </Button>
+         </div>
+         <Button
+@@ -544,13 +534,13 @@ export function CashierBillingFeature({
+         </div>
+       )}
+ 
+-      {billsQuery.isLoading ? (
++      {listQuery.isLoading ? (
+         <Panel>
+-          <StateBanner tone="info" message="Loading checkout queue..." />
++          <StateBanner tone="info" message={activeTab === 'queue' ? 'Loading checkout queue...' : 'Loading settled bills...'} />
+         </Panel>
+-      ) : billsQuery.isError ? (
++      ) : listQuery.isError && !listQuery.isFetchNextPageError ? (
+         <Panel>
+-          <StateBanner tone="danger" message={billsQuery.error.message} />
++          <StateBanner tone="danger" message={listQuery.error.message} />
+         </Panel>
+       ) : visibleList.length === 0 ? (
+         <Panel>
+@@ -618,6 +608,28 @@ export function CashierBillingFeature({
+                 </button>
+               );
+             })}
++            {(listQuery.hasNextPage || (listQuery.data?.pages.length ?? 0) > 1) && (
++              <div className="space-y-2 pt-1">
++                <p role="status" className="text-xs" style={{ color: 'var(--df-text-secondary)' }}>
++                  {activeTab === 'queue'
++                    ? `${queueBills.length} of ${summary.outstandingCount} open bills shown.`
++                    : `${settledBills.length} of ${summary.settledCount} settled bills shown, newest first.`}
++                </p>
++                {listQuery.isFetchNextPageError && (
++                  <StateBanner tone="danger" message="More bills could not be loaded. Please try again." />
++                )}
++                {listQuery.hasNextPage && (
++                  <Button
++                    variant="secondary"
++                    className="min-h-11 w-full"
++                    disabled={listQuery.isFetchingNextPage}
++                    onClick={() => void listQuery.fetchNextPage({ cancelRefetch: false })}
++                  >
++                    {listQuery.isFetchingNextPage ? 'Loading...' : activeTab === 'queue' ? 'Load more open bills' : 'Load older bills'}
++                  </Button>
++                )}
++              </div>
++            )}
+           </div>
+ 
+           {/* Bill inspector & contextual actions */}
+diff --git a/apps/operations/src/lib/coalescedRefresh.test.ts b/apps/operations/src/lib/coalescedRefresh.test.ts
+new file mode 100644
+index 0000000..d219f49
+--- /dev/null
++++ b/apps/operations/src/lib/coalescedRefresh.test.ts
+@@ -0,0 +1,233 @@
++/** M3G CP20-C01, M3G-N-13: live events reload a screen one request at a time, and never leave it on old data. */
++import { QueryClient, QueryClientProvider, QueryObserver, type QueryKey } from '@tanstack/react-query';
++import { act, cleanup, renderHook } from '@testing-library/react';
++import { createElement, type ReactNode } from 'react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { useOpsRealtime } from './realtime.ts';
++
++const wire = vi.hoisted(() => ({ handlers: new Map<string, (payload?: unknown) => void>(), closed: 0 }));
++vi.mock('socket.io-client', () => ({
++  io: () => ({
++    on: (name: string, f: (payload?: unknown) => void) => wire.handlers.set(name, f),
++    off: (name: string) => wire.handlers.delete(name),
++    disconnect: () => (wire.closed += 1),
++  }),
++}));
++
++let qc: QueryClient;
++let truth: number;
++let stops: Array<() => void>;
++const emit = (name: string, payload?: unknown) => wire.handlers.get(name)?.(payload);
++/** The restaurant changes, and the event says so. */
++const change = (type = 'kitchen.task.ready') => {
++  truth += 1;
++  emit('df:invalidation', { type });
++};
++const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
++
++/** A list on screen. The server reads its state when a request arrives and answers `takes` ms later. */
++function list(queryKey: QueryKey, takes: () => number, fails: () => boolean = () => false) {
++  const seen: number[] = [];
++  const asked = { n: 0, open: 0, most: 0 };
++  const observer = new QueryObserver<number>(qc, {
++    queryKey,
++    retry: false,
++    queryFn: async () => {
++      asked.n += 1;
++      asked.open += 1;
++      asked.most = Math.max(asked.most, asked.open);
++      const state = truth;
++      await new Promise((r) => setTimeout(r, takes()));
++      asked.open -= 1;
++      if (fails()) throw new Error('500');
++      return state;
++    },
++  });
++  stops.push(observer.subscribe((r) => r.data !== undefined && seen.at(-1) !== r.data && seen.push(r.data)));
++  return { asked, seen, shown: () => observer.getCurrentResult().data };
++}
++const live = () =>
++  renderHook(() => useOpsRealtime(true), {
++    wrapper: ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client: qc }, children),
++  });
++
++beforeEach(() => {
++  vi.useFakeTimers();
++  qc = new QueryClient();
++  truth = 0;
++  stops = [];
++  wire.handlers.clear();
++});
++afterEach(() => {
++  stops.forEach((stop) => stop());
++  cleanup();
++  qc.clear();
++  vi.useRealTimers();
++});
++
++describe('reloads after live events', () => {
++  it('answers 200 events during one slow reload with that reload and one more', async () => {
++    live();
++    const bills = list(['billing', 'bills'], () => 1000);
++    await pass(1500);
++    bills.asked.n = 0;
++    bills.asked.most = 0;
++    for (let i = 0; i < 200; i++) {
++      change();
++      await pass(2);
++    }
++    await pass(5000);
++    expect(bills.shown()).toBe(200);
++    expect(bills.asked.n).toBe(2);
++    expect(bills.asked.most).toBe(1);
++  });
++
++  it('keeps showing newer states while events never stop coming', async () => {
++    live();
++    const bills = list(['billing', 'bills'], () => 300);
++    await pass(500);
++    const before = bills.seen.length;
++    for (let i = 0; i < 300; i++) {
++      change('order.submitted');
++      await pass(100);
++    }
++    expect(bills.seen.length - before).toBeGreaterThan(80);
++    expect(truth - bills.shown()!).toBeLessThan(10);
++  });
++
++  it('does not count an answer that was already on its way when the event came', async () => {
++    live();
++    const bills = list(['billing', 'bills'], () => 400);
++    await pass(200);
++    change('bill.settled');
++    await pass(2000);
++    expect(bills.shown()).toBe(1);
++    // the same for a reload somebody else started later
++    void qc.refetchQueries({ queryKey: ['billing', 'bills'] });
++    await pass(100);
++    change('bill.settled');
++    await pass(2000);
++    expect(bills.shown()).toBe(2);
++  });
++
++  it.each([-1, 0, 1])('loses no event that comes %i ms from the moment an answer arrives', async (offset) => {
++    live();
++    const bills = list(['billing', 'bills'], () => 400);
++    await pass(1000);
++    change();
++    await pass(400 + offset);
++    change();
++    await pass(2000);
++    expect(bills.shown()).toBe(2);
++  });
++
++  it('shows a single change without any added delay', async () => {
++    live();
++    const bills = list(['staff', 'orders', 'PENDING'], () => 50);
++    await pass(200);
++    change('order.submitted');
++    await pass(51);
++    expect(bills.shown()).toBe(1);
++  });
++
++  it('tries again after a failure only when something happened meanwhile', async () => {
++    let broken = false;
++    live();
++    const bills = list(['billing', 'bills'], () => 200, () => broken);
++    await pass(500);
++    bills.asked.n = 0;
++    broken = true;
++    change();
++    await pass(5000);
++    expect(bills.asked.n).toBe(1);
++    change();
++    await pass(100);
++    change();
++    await pass(50);
++    broken = false;
++    await pass(5000);
++    expect(bills.shown()).toBe(3);
++  });
++
++  it('gives up on a request that hangs, and shows the change within 12 s', async () => {
++    let takes = 50;
++    live();
++    const bills = list(['billing', 'bills'], () => takes);
++    await pass(200);
++    takes = 10_000_000;
++    change();
++    await pass(10);
++    takes = 50;
++    change();
++    await pass(12_000);
++    expect(bills.shown()).toBe(2);
++  });
++
++  it('starts afresh after a reconnect, whatever still hangs, and shows what was missed', async () => {
++    let takes = 50;
++    live();
++    const tasks = list(['kitchen', 'tasks', 'st1'], () => takes);
++    await pass(200);
++    takes = 10_000_000;
++    change();
++    await pass(10);
++    act(() => emit('disconnect'));
++    truth += 5;
++    takes = 50;
++    act(() => emit('connect'));
++    await pass(100);
++    expect(tasks.shown()).toBe(6);
++  });
++
++  it('lets an action of the staff reload at once, and never shows an older answer after it', async () => {
++    live();
++    const bills = list(['billing', 'bills'], () => 500);
++    await pass(1000);
++    change();
++    await pass(100);
++    truth += 1; // the payment
++    bills.asked.n = 0;
++    void qc.invalidateQueries({ queryKey: ['billing'] });
++    expect(bills.asked.n).toBe(1);
++    await pass(501);
++    expect(bills.shown()).toBe(2);
++    await pass(3000);
++    expect(bills.seen).toEqual([0, 2]);
++  });
++
++  it('reloads only the lists the event is about, each on its own', async () => {
++    live();
++    const slow = list(['billing', 'bills'], () => 5000);
++    const quick = list(['kitchen', 'stations'], () => 50);
++    const other = list(['admin', 'menu'], () => 50);
++    await pass(6000);
++    slow.asked.n = quick.asked.n = other.asked.n = 0;
++    change();
++    await pass(60);
++    change();
++    await pass(60);
++    expect(quick.shown()).toBe(2);
++    expect(quick.asked.n).toBe(2);
++    expect(other.asked.n).toBe(0);
++    await pass(12_000);
++    expect(slow.shown()).toBe(2);
++    expect(slow.asked.n).toBe(2);
++  });
++
++  it.each([
++    ['the page is left', (page: { unmount: () => void }) => page.unmount()],
++    ['the access is taken away', () => act(() => emit('staff.revoked'))],
++    ['the data is thrown away at sign-out', () => qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'auth' })],
++  ])('sends nothing more when %s while a reload waits', async (_name, end) => {
++    const page = live();
++    const bills = list(['billing', 'bills'], () => 500);
++    await pass(1000);
++    change();
++    await pass(100);
++    change();
++    end(page); // the list itself may still be on screen somewhere
++    bills.asked.n = 0;
++    await pass(20_000);
++    expect(bills.asked.n).toBe(0);
++  });
++});
+diff --git a/apps/operations/src/lib/coalescedRefresh.ts b/apps/operations/src/lib/coalescedRefresh.ts
+new file mode 100644
+index 0000000..f7d75c5
+--- /dev/null
++++ b/apps/operations/src/lib/coalescedRefresh.ts
+@@ -0,0 +1,93 @@
++import { notifyManager, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
++
++/** A reload that takes longer than this no longer holds back a newer one. Doubled each time, so that slow answers still arrive. */
++const PATIENCE_MS = 10_000;
++
++interface Reload {
++  /** Something happened that the running reload may not contain. */
++  dirty: boolean;
++  /** The running reload, or null. */
++  running: object | null;
++  overdue: boolean;
++  patience: number;
++}
++
++export interface CoalescedRefresh {
++  /** Something changed on the server that these lists show. */
++  request: (queryKey: QueryKey) => void;
++  /** The page is left: forget what is waiting and accept nothing more. */
++  stop: () => void;
++}
++
++/**
++ * Reloads lists after live events, one request at a time for each list. Events during a reload are answered by one
++ * more reload after it, so every event is followed by a reload that began later, and no answer on its way is thrown
++ * away. Actions of the staff do not come through here: they reload at once.
++ */
++export function createCoalescedRefresh(client: QueryClient): CoalescedRefresh {
++  const reloads = new Map<Query, Reload>();
++  let stopped = false;
++
++  /** Still in use on this screen, and not thrown away at a sign-out or when the access was taken away. */
++  const onScreen = (query: Query) =>
++    client.getQueryCache().get(query.queryHash) === query && query.isActive() && !query.isDisabled();
++
++  function start(query: Query, reload: Reload, instead = false) {
++    // An answer that is already on its way may be older than the event: one more has to follow it.
++    reload.dirty = !instead && query.state.fetchStatus === 'fetching';
++    reload.overdue = false;
++    const mine = {};
++    reload.running = mine;
++    const timer = setTimeout(() => {
++      if (reload.running !== mine) return;
++      reload.overdue = true;
++      if (reload.dirty) startInstead(query, reload);
++    }, reload.patience);
++    void client
++      .refetchQueries({ queryKey: query.queryKey, exact: true, type: 'active' }, { cancelRefetch: instead })
++      .finally(() => {
++        clearTimeout(timer);
++        if (reload.running !== mine) return;
++        reload.running = null;
++        reload.patience = PATIENCE_MS;
++        if (reloads.get(query) !== reload) return;
++        if (reload.dirty && onScreen(query)) start(query, reload);
++        else reloads.delete(query);
++      });
++  }
++
++  function startInstead(query: Query, reload: Reload) {
++    if (reloads.get(query) !== reload) return;
++    if (!onScreen(query)) {
++      reloads.delete(query);
++      return;
++    }
++    reload.patience *= 2;
++    start(query, reload, true);
++  }
++
++  return {
++    request: (queryKey) => {
++      if (stopped) return;
++      notifyManager.batch(() => {
++        for (const query of client.getQueryCache().findAll({ queryKey })) {
++          query.invalidate(); // Lists that are not on screen reload when they are opened.
++          if (!onScreen(query)) continue;
++          const reload = reloads.get(query);
++          if (!reload) {
++            const first: Reload = { dirty: false, running: null, overdue: false, patience: PATIENCE_MS };
++            reloads.set(query, first);
++            start(query, first);
++          } else {
++            reload.dirty = true;
++            if (reload.overdue) startInstead(query, reload);
++          }
++        }
++      });
++    },
++    stop: () => {
++      stopped = true;
++      reloads.clear();
++    },
++  };
++}
+diff --git a/apps/operations/src/lib/realtime.ts b/apps/operations/src/lib/realtime.ts
+index bd2dc10..9c0267d 100644
+--- a/apps/operations/src/lib/realtime.ts
++++ b/apps/operations/src/lib/realtime.ts
+@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
+ import { useQueryClient } from '@tanstack/react-query';
+ import { io } from 'socket.io-client';
+ import type { RealtimeInvalidationEventDto } from '@dineflow/contracts';
++import { createCoalescedRefresh } from './coalescedRefresh.ts';
+ 
+ export function useOpsRealtime(enabled: boolean): { connected: boolean } {
+   const qc = useQueryClient();
+@@ -19,9 +20,11 @@ export function useOpsRealtime(enabled: boolean): { connected: boolean } {
+       reconnection: true,
+     });
+ 
++    const refresh = createCoalescedRefresh(qc);
++
+     const onConnect = () => {
+       setConnected(true);
+-      // Authoritative REST resync on connect/reconnect
++      // Authoritative REST resync on connect/reconnect. At once: what was asked before the gap may never be answered.
+       void qc.invalidateQueries({ queryKey: ['kitchen'] });
+       void qc.invalidateQueries({ queryKey: ['service'] });
+       void qc.invalidateQueries({ queryKey: ['staff'] });
+@@ -32,42 +35,48 @@ export function useOpsRealtime(enabled: boolean): { connected: boolean } {
+       setConnected(false);
+     };
+ 
++    /** Orders, dishes and requests change open bills only. A settled one changes through a bill event. */
++    const refreshOpenBills = () => {
++      refresh.request(['billing', 'bills']);
++      refresh.request(['billing', 'bill']);
++    };
++
+     const onInvalidation = (ev: RealtimeInvalidationEventDto) => {
+       if (ev.type.startsWith('kitchen.task.')) {
+-        void qc.invalidateQueries({ queryKey: ['kitchen'] });
+-        void qc.invalidateQueries({ queryKey: ['service', 'ready-items'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'sessions'] });
+-        void qc.invalidateQueries({ queryKey: ['billing'] });
++        refresh.request(['kitchen']);
++        refresh.request(['service', 'ready-items']);
++        refresh.request(['staff', 'sessions']);
++        refreshOpenBills();
+       } else if (ev.type.startsWith('order.')) {
+-        void qc.invalidateQueries({ queryKey: ['staff', 'orders'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
+-        void qc.invalidateQueries({ queryKey: ['kitchen'] });
+-        void qc.invalidateQueries({ queryKey: ['billing'] });
++        refresh.request(['staff', 'orders']);
++        refresh.request(['staff', 'floor']);
++        refresh.request(['kitchen']);
++        refreshOpenBills();
+       } else if (ev.type.startsWith('service.')) {
+-        void qc.invalidateQueries({ queryKey: ['service', 'requests'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
+-        void qc.invalidateQueries({ queryKey: ['billing'] });
++        refresh.request(['service', 'requests']);
++        refresh.request(['staff', 'floor']);
++        refreshOpenBills();
+       } else if (ev.type.startsWith('bill.')) {
+-        void qc.invalidateQueries({ queryKey: ['billing'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
++        refresh.request(['billing']);
++        refresh.request(['staff', 'floor']);
+       } else if (ev.type.startsWith('session.') || ev.type.startsWith('guest.')) {
+-        void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'orders'] });
+-        void qc.invalidateQueries({ queryKey: ['service'] });
+-        void qc.invalidateQueries({ queryKey: ['billing'] });
++        refresh.request(['staff', 'floor']);
++        refresh.request(['staff', 'orders']);
++        refresh.request(['service']);
++        refresh.request(['billing']);
+       } else if (ev.type.startsWith('menu.')) {
+-        void qc.invalidateQueries({ queryKey: ['kitchen', 'menu'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'menu'] });
+-        void qc.invalidateQueries({ queryKey: ['staff', 'pos-quote'] });
+-        void qc.invalidateQueries({ queryKey: ['admin', 'menu'] });
++        refresh.request(['kitchen', 'menu']);
++        refresh.request(['staff', 'menu']);
++        refresh.request(['staff', 'pos-quote']);
++        refresh.request(['admin', 'menu']);
+       } else if (ev.type.startsWith('table.')) {
+-        void qc.invalidateQueries({ queryKey: ['staff', 'floor'] });
++        refresh.request(['staff', 'floor']);
+       }
+     };
+ 
+     const onStationsUpdated = () => {
+       void qc.invalidateQueries({ queryKey: ['auth', 'me'] });
+-      void qc.invalidateQueries({ queryKey: ['kitchen'] });
++      refresh.request(['kitchen']);
+     };
+ 
+     const onRevoked = () => {
+@@ -86,6 +95,7 @@ export function useOpsRealtime(enabled: boolean): { connected: boolean } {
+     socket.on('staff.revoked', onRevoked);
+ 
+     return () => {
++      refresh.stop();
+       socket.off('connect', onConnect);
+       socket.off('disconnect', onDisconnect);
+       socket.off('df:invalidation', onInvalidation);
+diff --git a/docs/blueprint/v0.2/API_CONTRACTS.md b/docs/blueprint/v0.2/API_CONTRACTS.md
+index 1f765bc..a2e701f 100644
+--- a/docs/blueprint/v0.2/API_CONTRACTS.md
++++ b/docs/blueprint/v0.2/API_CONTRACTS.md
+@@ -7,7 +7,7 @@ Version 0.2, not a generated OpenAPI spec. All IDs and JSON are illustrative. Ba
+ - JSON camelCase, UUID identifiers, ISO 8601 UTC timestamps, money minor-unit decimal strings (e.g. `"28000"` = ₹280), quantities integer. Dates in analytics query interpreted using configured timezone. Never trust client totals or role.
+ - Same-origin secure HttpOnly cookies for staff/guest, CSRF header for mutations, origin verification. Credential and authorized resource scope derived on server. Guest and staff cookie names/scopes distinct. Login/join/bootstrap CSRF strategy must be explicitly tested. No secret tokens in URLs.
+ - Mutating create/financial commands accept `Idempotency-Key`; server scopes and persists payload hash/results. Commands targeting existing revision include `expectedVersion` or `billRevisionId`. Exact retry same key+payload returns original successful result after authorization; stale/conflicting mutation returns 409. Status transitions use explicit actions; no unrestricted status patch.
+-- 200 read/action, 201 created, 204 no body where specified; 400 malformed, 401 unauthenticated/expired, 403 forbidden role, 404 out-of-scope/not found, 409 conflict/state/version, 422 domain validation, 429 rate limit, 503 temporarily unavailable. Keep error envelope stable and avoid leaking private existence.
++- 200 read/action, 201 created, 204 no body where specified; 400 malformed, 401 unauthenticated/expired, 403 forbidden role, 404 out-of-scope/not found, 409 conflict/state/version, 422 domain validation, 429 rate limit, 503 temporarily unavailable (`VISIT_BUSY`: another change held the row for 2 s; `SERVICE_BUSY`: no database connection was free within 3 s; nothing was written, the same key may be sent again after checking what became of an order or payment). Keep error envelope stable and avoid leaking private existence.
+ - Pagination for history/list endpoints: `limit` capped, cursor stable, filters allowlisted. Active operational queues may use bounded snapshots. Return server time for timers; all actions reflect committed data.
+ 
+ ```json
+@@ -62,7 +62,9 @@ All paths below relative to `/api/v1`. `*` indicates idempotency or version chec
+ | POST /service/requests/:id/complete * | Assigned waiter | version → completed |
+ | POST /service/requests/:id/reassign * | Manager | waiterId/reason/version → reassigned |
+ | POST /service/requests/:id/cancel * | Authorized actor | reason/version → cancelled |
+-| GET /billing/bills | Cashier/manager | active/finalized/settled filters |
++| GET /billing/bills?view=active | Cashier/manager | every bill that is not settled, with blockers; `limit` ≤ 200 (default 200), `cursor` → `nextCursor`; summary over all bills |
++| GET /billing/bills?view=history | Cashier/manager | settled bills, last changed first, then id; `limit` ≤ 100 (default 50), `cursor` → `nextCursor` (null on the last page); same summary. A bill changed while paging moves to the front |
++| GET /billing/bills | Cashier/manager | for pages opened before views existed: the complete list, optional `status`; 409 `PAGE_RELOAD_REQUIRED` when it would exceed 200 settled or 200 open bills |
+ | GET /billing/bills/:id | Cashier/manager | lines, totals, revision, unresolved obligations |
+ | POST /billing/sessions/:id/begin-checkout * | Cashier/manager | version → CLOSING; draft bill if valid; resolve open BILL request atomically |
+ | POST /billing/bills/:id/adjustments * | Authorized | approved type/amount/reason/version; fiscal gate |
+diff --git a/packages/api-client/src/client/api-client.ts b/packages/api-client/src/client/api-client.ts
+index 326315a..03d5385 100644
+--- a/packages/api-client/src/client/api-client.ts
++++ b/packages/api-client/src/client/api-client.ts
+@@ -612,6 +612,11 @@ export class DineFlowApiClient {
+     return this.request(`/billing/bills${qs}`);
+   }
+ 
++  /** One page of the open bills or of the settled ones. */
++  getBillingBillsPage(view: 'active' | 'history', cursor?: string | null): Promise<BillingBillsResponseDto> {
++    return this.request(`/billing/bills?view=${view}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
++  }
++
+   getBillingBillDetail(billId: string): Promise<BillingBillDetailDto> {
+     return this.request(`/billing/bills/${encodeURIComponent(billId)}`);
+   }
+diff --git a/packages/contracts/src/billing/index.ts b/packages/contracts/src/billing/index.ts
+index 06db9f7..f7fe7b5 100644
+--- a/packages/contracts/src/billing/index.ts
++++ b/packages/contracts/src/billing/index.ts
+@@ -96,6 +96,32 @@ export const billStatusSchema = z.enum([
+ ]);
+ export type BillStatusDto = z.infer<typeof billStatusSchema>;
+ 
++/** Settled bills on one page of the history, and the most a request may ask for. */
++export const BILL_HISTORY_PAGE_SIZE = 50;
++export const BILL_HISTORY_PAGE_MAX = 100;
++/** Open bills in one answer; more follow on the next page. Also the most, of each kind, that the list without a view returns. */
++export const BILL_ACTIVE_PAGE_MAX = 200;
++
++/**
++ * GET /billing/bills. `view=active`: every bill that is not settled. `view=history`: the settled ones, newest first.
++ * Both come in pages. Without a view the answer is the complete list for pages opened before views existed.
++ */
++export const billListQuerySchema = z
++  .object({
++    view: z.enum(['active', 'history']).optional(),
++    status: billStatusSchema.or(z.literal('').transform(() => undefined)).optional(),
++    limit: z.string().regex(/^\d{1,4}$/, 'limit must be a whole number.').transform(Number).optional(),
++    cursor: z.string().min(1).max(200).optional(),
++  })
++  .superRefine((query, ctx) => {
++    const no = (message: string) => ctx.addIssue({ code: 'custom', message });
++    if (query.view && query.status) no('status cannot be combined with view.');
++    if (!query.view && (query.limit !== undefined || query.cursor)) no('limit and cursor need a view.');
++    const most = query.view === 'active' ? BILL_ACTIVE_PAGE_MAX : BILL_HISTORY_PAGE_MAX;
++    if (query.limit !== undefined && (query.limit < 1 || query.limit > most)) no(`limit must be between 1 and ${most}.`);
++  });
++export type BillListQuery = z.infer<typeof billListQuerySchema>;
++
+ export const billRevisionStatusSchema = z.enum(['CURRENT', 'SUPERSEDED']);
+ export type BillRevisionStatusDto = z.infer<typeof billRevisionStatusSchema>;
+ 
+@@ -328,6 +354,8 @@ export interface BillingBillsResponseDto {
+     collectedAmountMinor: string;
+     settledCount: number;
+   };
++  /** Asks for the next page of the same view; null on the last one. The summary always covers all bills. */
++  nextCursor?: string | null;
+ }
+ 
+ export interface BillingBillDetailDto extends BillingBillSummaryDto {

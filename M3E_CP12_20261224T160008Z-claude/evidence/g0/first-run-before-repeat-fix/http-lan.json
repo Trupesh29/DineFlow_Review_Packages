@@ -1,0 +1,311 @@
+{
+ "kind": "http-lan",
+ "channel": "playwright chromium",
+ "renderers": 3,
+ "capabilities": {
+  "origin": "http://192.168.56.1:64217",
+  "isSecureContext": false,
+  "webLocks": false,
+  "indexedDB": true,
+  "randomUUID": "undefined",
+  "getRandomValues": "function",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+ },
+ "ok": true,
+ "checks": [
+  {
+   "check": "capabilities are as this kind of origin really has them",
+   "ok": true,
+   "seen": {
+    "origin": "http://192.168.56.1:64217",
+    "isSecureContext": false,
+    "webLocks": false,
+    "indexedDB": true,
+    "randomUUID": "undefined",
+    "getRandomValues": "function",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
+   }
+  },
+  {
+   "check": "both tabs share one storage",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "and each sees what the other adds",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "100 times both tabs confirm the same order at once: one order each time, the other tab is told, nothing is left over",
+   "ok": true,
+   "seen": {
+    "once": 100,
+    "told": 100,
+    "left": 100,
+    "winners": {
+     "a": 73,
+     "b": 27
+    }
+   }
+  },
+  {
+   "check": "200 changes from two tabs at once: none lost",
+   "ok": true,
+   "seen": 200
+  },
+  {
+   "check": "an order that another tab changed meanwhile is not sent",
+   "ok": true,
+   "seen": {
+    "sent": false,
+    "why": "The table or its dishes changed first, so nothing was sent. Check the order and confirm again.",
+    "kind": "PosRefusal"
+   }
+  },
+  {
+   "check": "a tab that waited does not send by itself, during or after",
+   "ok": true,
+   "seen": {
+    "during": {
+     "sent": false,
+     "why": "This order is already on its way, or another one is not confirmed yet. Nothing was sent again.",
+     "kind": "PosRefusal"
+    },
+    "late": {
+     "sent": false,
+     "why": "The table or its dishes changed first, so nothing was sent. Check the order and confirm again.",
+     "kind": "PosRefusal"
+    }
+   }
+  },
+  {
+   "check": "a new press for the same dish is a second order with its own key",
+   "ok": true,
+   "seen": {
+    "sent": true,
+    "repeated": false,
+    "key": "a1c3d5a35ffc7fdb8bd9e0e5bc82e946",
+    "order": "ORD-102",
+    "ended": true
+   }
+  },
+  {
+   "check": "tab closed after the record, before sending: the other tab sees it",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "it is not sent again blindly; repeated on purpose it keeps its key: one order",
+   "ok": true,
+   "seen": {
+    "blind": {
+     "sent": false,
+     "why": "This order is already on its way, or another one is not confirmed yet. Nothing was sent again.",
+     "kind": "PosRefusal"
+    },
+    "r": {
+     "sent": true,
+     "repeated": true,
+     "key": "e1bb9e8feef7f7e5a4764b49be5dc23b",
+     "order": "ORD-103",
+     "ended": true
+    }
+   }
+  },
+  {
+   "check": "tab closed after the server had it, before the answer: record and dishes stay",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "settled by both tabs at once: taken out once, the extra one stays and is asked about",
+   "ok": true,
+   "seen": {
+    "ends": [
+     false,
+     true
+    ],
+    "d": {
+     "visit": {
+      "sessionId": "after",
+      "tableNumber": "T5",
+      "areaName": "Main Hall"
+     },
+     "lines": [
+      {
+       "lineId": "a1",
+       "lineKey": "dosa",
+       "menuItemId": "m1",
+       "menuItemName": "Plain Dosa",
+       "variantId": null,
+       "variantName": null,
+       "modifierOptionIds": [],
+       "modifierNames": [],
+       "quantity": 1,
+       "unitPriceMinor": "13000",
+       "pricingVersion": 1
+      }
+     ],
+     "revision": 3,
+     "review": true,
+     "settled": [
+      "a7317cdda9de51e580a2456043f19d33"
+     ]
+    }
+   }
+  },
+  {
+   "check": "a late answer of an earlier order touches neither the new record nor the new dish",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "record cannot be written: nothing is sent, the order stays, and it works afterwards",
+   "ok": true,
+   "seen": {
+    "sent": false,
+    "why": "This browser cannot store staff orders safely, so nothing was changed or sent. Reload the page or use another browser.",
+    "kind": "PosStorageError"
+   }
+  },
+  {
+   "check": "transaction ends without a commit: nothing is sent",
+   "ok": true,
+   "seen": {
+    "sent": false,
+    "why": "This browser cannot store staff orders safely, so nothing was changed or sent. Reload the page or use another browser.",
+    "kind": "PosStorageError"
+   }
+  },
+  {
+   "check": "no storage at all: nothing is sent, and staff are told",
+   "ok": true,
+   "seen": {
+    "sent": false,
+    "why": "This browser cannot store staff orders safely, so nothing was changed or sent. Reload the page or use another browser.",
+    "kind": "PosStorageError"
+   }
+  },
+  {
+   "check": "a record that cannot be read blocks until staff have looked; it is not dropped",
+   "ok": true,
+   "seen": {
+    "r": {
+     "sent": false,
+     "why": "An earlier order for this table cannot be read. Check the order list first.",
+     "kind": "PosRefusal"
+    },
+    "later": {
+     "sent": true,
+     "repeated": false,
+     "key": "6736060e156302d5fa0335d3026a846b",
+     "order": "ORD-107",
+     "ended": true
+    }
+   }
+  },
+  {
+   "check": "a record from before M3E blocks, keeps its key, and takes no newer dish with it",
+   "ok": true,
+   "seen": {
+    "blind": {
+     "sent": false,
+     "why": "This order is already on its way, or another one is not confirmed yet. Nothing was sent again.",
+     "kind": "PosRefusal"
+    },
+    "r": {
+     "sent": true,
+     "repeated": true,
+     "key": "old-key",
+     "order": "ORD-108",
+     "ended": true
+    }
+   }
+  },
+  {
+   "check": "sign-out in one tab ends the other: later changes are refused, nothing comes back, nothing is sent",
+   "ok": true,
+   "seen": {
+    "refused": 200,
+    "sent": {
+     "sent": false,
+     "why": "You were signed out here, or somebody else signed in. Nothing was changed or sent. Reload the page.",
+     "kind": "PosRefusal"
+    }
+   }
+  },
+  {
+   "check": "an order without an answer survives the sign-out",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "the same person signs in again: the old tab still cannot write",
+   "ok": true,
+   "seen": "PosRefusal"
+  },
+  {
+   "check": "another person signs in: the first one's orders are gone and cannot be sent",
+   "ok": true,
+   "seen": {
+    "gone": 0,
+    "r": {
+     "sent": false,
+     "why": "You were signed out here, or somebody else signed in. Nothing was changed or sent. Reload the page.",
+     "kind": "PosRefusal"
+    }
+   }
+  },
+  {
+   "check": "localStorage falls back to an older state, as after a crash: sent dishes come back and are removed again, nothing is sent twice",
+   "ok": true,
+   "seen": {
+    "back": 1,
+    "again": {
+     "sent": false,
+     "why": "The table or its dishes changed first, so nothing was sent. Check the order and confirm again.",
+     "kind": "PosRefusal"
+    }
+   }
+  },
+  {
+   "check": "control: looking first and writing afterwards makes two orders, and this probe sees it",
+   "ok": true,
+   "seen": 2
+  },
+  {
+   "check": "the whole browser is killed right after the record: it is there after the restart",
+   "ok": true,
+   "seen": {
+    "root": 41188,
+    "kept": {
+     "staffId": "w1",
+     "key": "7251bbc7fb73e7fba0fac45661d98c21",
+     "payload": "[{\"menuItemId\":\"m1\",\"variantId\":null,\"modifierOptionIds\":[],\"quantity\":1,\"expectedPricingVersion\":1}]",
+     "lines": [
+      {
+       "lineId": "p1",
+       "lineKey": "dosa",
+       "name": "Plain Dosa",
+       "quantity": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "check": "an order sent just before that does not come back as unsent",
+   "ok": true,
+   "seen": {
+    "cameBack": null,
+    "right": null,
+    "again": {
+     "sent": false,
+     "why": "The table or its dishes changed first, so nothing was sent. Check the order and confirm again.",
+     "kind": "PosRefusal"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+  "label": "g2",
+  "failed": 0,
+  "results": {
+    "lostTurnover": [
+      {
+        "name": "the next visit is not blocked or shown the previous one",
+        "ok": true,
+        "detail": {
+          "closed": 200,
+          "noBar": true,
+          "next": {
+            "orders": 1,
+            "lines": 1,
+            "qty": 1,
+            "tasks": 0,
+            "billQty": 0,
+            "subtotal": 0,
+            "audit": 1,
+            "outbox": 1
+          }
+        }
+      }
+    ],
+    "pos": [
+      {
+        "name": "a re-entered, larger order is blocked until the earlier one is checked",
+        "ok": true,
+        "detail": {
+          "orders": 1,
+          "lines": 1,
+          "qty": 1,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 0,
+          "outbox": 0
+        }
+      },
+      {
+        "name": "two Dosas billed once each, subtotal 26000",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 0,
+          "outbox": 0
+        }
+      }
+    ],
+    "duplicates": [
+      {
+        "name": "three concurrent water requests create one",
+        "ok": true,
+        "detail": {
+          "statuses": [
+            201,
+            409,
+            409
+          ],
+          "count": "1"
+        }
+      },
+      {
+        "name": "replayed request key returns the same request",
+        "ok": true,
+        "detail": {
+          "a": 201,
+          "b": 201
+        }
+      },
+      {
+        "name": "concurrent submissions with one key create one order",
+        "ok": true,
+        "detail": {
+          "before": 1,
+          "after": 2
+        }
+      },
+      {
+        "name": "both concurrent submissions get the same created order",
+        "ok": true,
+        "detail": {
+          "statuses": [
+            201,
+            201
+          ]
+        }
+      }
+    ],
+    "expiry": [
+      {
+        "name": "reload after the cookie expired clears the cart",
+        "ok": true,
+        "detail": {
+          "status": 401
+        }
+      }
+    ],
+    "revocation": [
+      {
+        "name": "live revocation clears the cart",
+        "ok": true,
+        "detail": {
+          "status": 200
+        }
+      },
+      {
+        "name": "no private orders remain on screen",
+        "ok": true
+      },
+      {
+        "name": "cart stays empty after reload",
+        "ok": true
+      },
+      {
+        "name": "old credential is refused by the server",
+        "ok": true,
+        "detail": {
+          "status": 401
+        }
+      }
+    ],
+    "reconnect": [
+      {
+        "name": "still shows the old state while disconnected",
+        "ok": true,
+        "detail": {
+          "ack": 201
+        }
+      },
+      {
+        "name": "reconnect brings the acknowledged state",
+        "ok": true
+      }
+    ],
+    "legacy": [
+      {
+        "name": "a previous-release cart is dropped without a credential",
+        "ok": true,
+        "detail": {
+          "lines": 0
+        }
+      },
+      {
+        "name": "a new first-visit cart survives the same answer",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      }
+    ]
+  }
+}

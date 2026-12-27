@@ -1,0 +1,16 @@
+Error: The M3B POS safety suite only runs against its own disposable database
+
+   at m3b\pos-draft-visit.spec.ts:21
+
+  19 | const REPORT = need('M3B_REPORT_DIR');
+  20 | if (!/^dineflow-m3b-[a-z0-9-]+$/.test(CONTAINER) || !/^dineflow_verify_m3b_[a-z0-9_]+$/.test(DB)) {
+> 21 |   throw new Error('The M3B POS safety suite only runs against its own disposable database');
+     |         ^
+  22 | }
+  23 |
+  24 | const sql = (query: string) =>
+    at Object.<anonymous> (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\pos-draft-visit.spec.ts:21:9)
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+

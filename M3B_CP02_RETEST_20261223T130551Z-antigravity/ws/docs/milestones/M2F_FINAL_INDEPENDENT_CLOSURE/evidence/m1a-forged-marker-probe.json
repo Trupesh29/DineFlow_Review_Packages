@@ -1,0 +1,37 @@
+{
+  "runId": "20261216T140616Z-a2074a58",
+  "database": "dineflow_verify_m1a_20261216t140616z_a2074a58",
+  "target": "run-owned disposable M1A database on local port 5433",
+  "migrationStatus": "PASS",
+  "negativeContext": {
+    "databaseUrlPresent": true,
+    "runIdEnvironmentPresent": false,
+    "ownedDatabaseEnvironmentPresent": false,
+    "residentMarkerRunId": "foreign-run-id",
+    "residentProofMatchesProvisionedRun": false
+  },
+  "m1aIntegrationTestExit": "FAIL_EXIT_UNKNOWN",
+  "testOutput": [
+    " ❯ src/test-records.int.test.ts (3 tests | 3 skipped) 20042ms",
+    " Test Files  1 failed (1)",
+    "      Tests  3 skipped (3)",
+    "   Duration  75.34s (import 69%, tests 29%, transform 2%)",
+    "⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯",
+    "HookTimeoutError: Hook timed out in 10000ms."
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m1a_20261216t140616z_a2074a58"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "cleanupError": null,
+  "conclusion": "The M1A integration guard rejected or failed under the forged-context probe; inspect captured test output."
+}

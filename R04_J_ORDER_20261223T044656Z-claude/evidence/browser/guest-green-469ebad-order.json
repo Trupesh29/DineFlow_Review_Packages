@@ -1,0 +1,307 @@
+{
+  "label": "green-469ebad-order",
+  "failed": 0,
+  "results": {
+    "edited": [
+      {
+        "name": "server committed the order whose answer was lost",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "orderQty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 2,
+          "outbox": 2
+        }
+      },
+      {
+        "name": "the edited cart is not sent before the earlier order is settled",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "orderQty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 2,
+          "outbox": 2
+        }
+      },
+      {
+        "name": "no quantity is billed beyond the two orders sent",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "orderQty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 2,
+          "outbox": 2
+        }
+      },
+      {
+        "name": "guest is shown the received order and only the extra Dosa stays",
+        "ok": true,
+        "detail": {
+          "told": true,
+          "remaining": [
+            1
+          ]
+        }
+      },
+      {
+        "name": "nothing is sent without a decision",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "orderQty": 2,
+          "tasks": 2,
+          "billQty": 2,
+          "subtotal": 26000,
+          "audit": 2,
+          "outbox": 2
+        }
+      },
+      {
+        "name": "three orders, three Dosas, three tasks, subtotal exactly 39000",
+        "ok": true,
+        "detail": {
+          "orders": 3,
+          "orderQty": 3,
+          "tasks": 3,
+          "billQty": 3,
+          "subtotal": 39000,
+          "audit": 3,
+          "outbox": 3
+        }
+      },
+      {
+        "name": "one audit and one outbox record per guest order",
+        "ok": true,
+        "detail": {
+          "orders": 3,
+          "orderQty": 3,
+          "tasks": 3,
+          "billQty": 3,
+          "subtotal": 39000,
+          "audit": 3,
+          "outbox": 3
+        }
+      },
+      {
+        "name": "no page errors",
+        "ok": true,
+        "detail": []
+      }
+    ],
+    "lost": [
+      {
+        "name": "server committed while the browser saw a failure",
+        "ok": true,
+        "detail": {
+          "dropped": 201,
+          "orders": "1"
+        }
+      },
+      {
+        "name": "retry after reload recovers the same single order",
+        "ok": true,
+        "detail": {
+          "signedIn": true,
+          "orders": "1"
+        }
+      },
+      {
+        "name": "cart is emptied once the order is known",
+        "ok": true
+      }
+    ],
+    "legacy": [
+      {
+        "name": "a previous-release cart is dropped without a credential",
+        "ok": true,
+        "detail": {
+          "lines": 0
+        }
+      },
+      {
+        "name": "a new first-visit cart survives the same answer",
+        "ok": true,
+        "detail": {
+          "lines": 1
+        }
+      }
+    ],
+    "initialEdited": [
+      {
+        "name": "no send button while the first order is unsettled",
+        "ok": true,
+        "detail": {
+          "orders": 1,
+          "lines": 1,
+          "qty": 1,
+          "tasks": 0,
+          "billQty": 0,
+          "subtotal": 0,
+          "audit": 1,
+          "outbox": 1
+        }
+      },
+      {
+        "name": "received order shown, phone signed back in, one Dosa left",
+        "ok": true,
+        "detail": {
+          "told": true,
+          "signedIn": true,
+          "cart": "1"
+        }
+      },
+      {
+        "name": "two orders, two Dosas, one record each",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 2,
+          "tasks": 0,
+          "billQty": 0,
+          "subtotal": 0,
+          "audit": 2,
+          "outbox": 2
+        }
+      }
+    ],
+    "closure": [
+      {
+        "name": "after the browser was closed the edited cart is still blocked",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 2,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 2,
+          "outbox": 2
+        }
+      },
+      {
+        "name": "dropping the extra leaves exactly the two sent orders",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 2,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 2,
+          "outbox": 2
+        }
+      }
+    ],
+    "tabs": [
+      {
+        "name": "second tab cannot send a changed cart while the first is sending",
+        "ok": true,
+        "detail": [
+          {
+            "state": "PENDING",
+            "kind": "ADDITIONAL",
+            "sessionId": "f068d2fb-60a2-4f6e-a183-bc7687193018",
+            "key": "c64c9868-7eb9-452a-9ad8-df8cb709c68a",
+            "bootstrapCsrf": null,
+            "payload": "[{\"menuItemId\":\"ceb215e3-6313-4f8c-a5dc-35b731d8a6c7\",\"variantId\":null,\"modifierOptionIds\":[],\"quantity\":1,\"instructions\":null,\"expectedPricingVersion\":1}]",
+            "lines": [
+              {
+                "lineKey": "ceb215e3-6313-4f8c-a5dc-35b731d8a6c7::BASE::::",
+                "name": "Plain Dosa",
+                "quantity": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "second tab cannot settle an order that is still being sent",
+        "ok": true,
+        "detail": {
+          "busy": true
+        }
+      },
+      {
+        "name": "both tabs end with one extra order and only the unsent Dosa",
+        "ok": true,
+        "detail": {
+          "c": {
+            "orders": 2,
+            "lines": 2,
+            "qty": 2,
+            "tasks": 1,
+            "billQty": 1,
+            "subtotal": 13000,
+            "audit": 2,
+            "outbox": 2
+          },
+          "cart": "1"
+        }
+      },
+      {
+        "name": "simultaneous submits create exactly one order",
+        "ok": true,
+        "detail": {
+          "orders": 3,
+          "lines": 3,
+          "qty": 3,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 3,
+          "outbox": 3
+        }
+      }
+    ],
+    "never": [
+      {
+        "name": "repeated retries reuse one key and create nothing",
+        "ok": true,
+        "detail": {
+          "keys": 1
+        }
+      },
+      {
+        "name": "guest is told it never arrived and keeps the edited cart",
+        "ok": true,
+        "detail": {
+          "told": true
+        }
+      },
+      {
+        "name": "the original request arriving late is refused",
+        "ok": true,
+        "detail": {
+          "status": 409,
+          "code": "SUBMISSION_VOIDED"
+        }
+      },
+      {
+        "name": "the intended order is then placed once",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 3,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 2,
+          "outbox": 2
+        }
+      }
+    ]
+  }
+}

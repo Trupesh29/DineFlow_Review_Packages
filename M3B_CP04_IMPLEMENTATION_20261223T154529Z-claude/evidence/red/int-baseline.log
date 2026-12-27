@@ -1,0 +1,883 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t160325z_cdffb377", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/orders/tests/release-pending-orders.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/ws/apps/api
+
+(node:57468) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"460c0bb4-9696-454a-be0b-de076584e441","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":158}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"ffe206d0-2a91-428f-85c4-011a6fb3fc39","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":243}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"25363e2e-fc46-46a6-84a7-13df1dc16b14","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":197}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"f4672e95-2c32-4a09-beb7-a4d2568f4fe3","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":62}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"178be9b5-5623-4ee6-ba2c-a49ca17514a3","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":255}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"159143cd-ab27-42c5-95aa-5684dc27696f","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":325}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+{"level":"info","requestId":"313e3160-6bad-46cc-b4cf-04f98d8f5964","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":168}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"68fae54b-9da5-4884-bb8d-776eefc9ef1d","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":250}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"59a9dbe3-599a-46b8-aa0b-b978abcb40b3","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":443}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"1615f71e-22eb-41a5-ad7d-11de5bcdb966","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":70}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"8f5f30f2-f360-44fb-837a-bac47b3f3815","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":34}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"24b7849a-8879-4a4c-bead-34677d60fd1e","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":236}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"0f405935-deb4-4061-9ed3-2fa10ffb3577","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":124}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"87f20c94-e512-475c-8378-c8f011b81f08","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":28}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+{"level":"info","requestId":"dadcde9c-3897-42b4-9c68-4e33024d60dd","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":87}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+{"level":"info","requestId":"b049fa60-e511-488a-aca5-19abc4bd33fd","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":173}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+{"level":"info","requestId":"60ccd184-c46b-42bf-9bd1-d85d3b83c531","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":408}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+{"level":"info","requestId":"ef0ca0e6-e048-4324-846f-1f2c1d688316","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":42}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+{"level":"info","requestId":"ad643241-a975-4251-bcd0-f5eb89c74484","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":110}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+{"level":"info","requestId":"77bd785f-187a-490d-8404-6f0572f7653a","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":416}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+{"level":"info","requestId":"95d2d36b-470f-43d7-badc-cb57412be611","method":"POST","path":"/api/v1/staff/sessions/b7b41b5b-5de0-49a1-932b-30a654e0a091/revoke-guest","statusCode":200,"durationMs":163}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"bd94d191-58bf-4699-b4c4-acb5061f0ff5","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":253}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"cfeec5fc-8235-4083-8390-5fa109a61ca7","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":318}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"425dd058-d517-47ac-ba20-664e9c174a25","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":60}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"a09237a4-3cc4-4802-bd2b-004523cc7bbc","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":110}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"da0bf04d-b595-4261-8804-8d12b7bb64bc","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":330}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"1457cfd7-bac0-4d7d-9bfa-21af14db1594","method":"POST","path":"/api/v1/staff/sessions/39ff772f-53b7-4d21-ac4b-e77a0ab7cedc/revoke-guest","statusCode":200,"durationMs":253}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+{"level":"info","requestId":"e67f0e77-2fed-4e3e-b4fe-0fbaaf01804b","method":"POST","path":"/api/v1/staff/orders/ca6878bc-3047-4a67-9101-de9760ebe057/accept","statusCode":409,"durationMs":235}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+{"level":"info","requestId":"4377542e-d090-4150-9c4c-f7417749c059","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":324}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+{"level":"info","requestId":"4579a169-cb38-41ab-aa58-71fa35593779","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":563}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+{"level":"info","requestId":"3cfba8fd-df94-4588-b384-0586e578e27c","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":94}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+{"level":"info","requestId":"ec935dd9-30e6-4770-bf16-8d1ca1e155a1","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":237}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+{"level":"info","requestId":"d749484b-ccda-4914-866a-b24cc18fe5f0","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":472}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+{"level":"info","requestId":"ea5b598f-a4a1-4383-aed9-3d3b63150aba","method":"POST","path":"/api/v1/staff/orders/b5bad178-40e2-4009-9fea-7774f0673e2d/accept","statusCode":409,"durationMs":380}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"4c0405fa-4097-40bb-b438-5af273e2126b","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":298}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"1ce484df-aecf-4b33-a87b-42270708f72a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":517}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"ceb01190-14ad-4bf4-b10f-a7c8966eb252","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":56}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"492ffb9e-3e04-46ad-8cf6-6fb923cf15a2","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":273}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"a807db36-73dc-4b8a-804d-7936389df597","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":652}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"0d6acc14-a970-4be6-b989-0dc19bf7a13b","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":81}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+{"level":"info","requestId":"ac1fa6be-28d5-4487-b1f1-3a951ae7a3b8","method":"POST","path":"/api/v1/staff/orders/c92432da-9a47-423d-845c-d84aa36e85bc/accept","statusCode":409,"durationMs":355}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"bb88829d-6796-4588-8b3a-8e33e7614cac","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":315}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"4b082639-6d70-4952-9832-c8edbb602f47","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":684}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"64bab54e-8f20-4410-a8cd-e051ee4e4468","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":92}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"f98306b0-3779-43ea-8ffb-9027e0889154","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":439}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"97947ced-c957-42f4-8970-7a4dfb204e2d","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":955}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"52d2a301-4da3-4fcd-91fe-f4aa4bd289b1","method":"POST","path":"/api/v1/staff/sessions/a6ebb1e5-4a33-4fa9-be07-d8d6cd90104c/revoke-guest","statusCode":200,"durationMs":789}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+{"level":"info","requestId":"3b5d5676-8d95-4e19-aef7-c121aa5620e4","method":"POST","path":"/api/v1/staff/orders/4ef90e1c-9678-45ab-8c4d-38129a04f57c/accept","statusCode":409,"durationMs":327}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"d08f7073-fa97-4379-912c-85581f0cc9fb","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":326}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"3991b0e8-4a9f-4fe0-b800-698cc43c3486","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":485}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"2f55cc56-6f21-4a9b-a447-8e7ea515cef9","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":72}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"adc7aa8b-172a-4e5b-8f71-eb88d22761e8","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":275}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"fdb53195-2967-49b5-b5a9-9f6aa8a67d42","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":704}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"a174aff0-522c-4881-99cf-7b5d3f4ef869","method":"GET","path":"/api/v1/guest/orders","statusCode":200,"durationMs":70}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+{"level":"info","requestId":"414ff38d-cea0-4789-9dde-ec4926312a08","method":"POST","path":"/api/v1/staff/orders/c5a4a122-3a8a-4e8d-b262-bebd51e0fe1e/accept","statusCode":200,"durationMs":899447}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"c897e705-1585-4f7a-ad04-6c94f6212ffa","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":312}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"70590ee5-35e8-4a85-a450-690d61bc8f17","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":812}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"feca3d07-1c55-4205-ae41-bdacebbe263a","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":130}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"a71d569b-427d-485d-8069-45d2a13aea2e","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":295}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"7a16045e-b278-4f9b-bb37-11611627477c","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":780}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"6bab4450-d444-4f13-a863-5d1b5df3f0e5","method":"POST","path":"/api/v1/staff/orders/be295c74-ceb1-41cd-9ad0-7e85ff521321/accept","statusCode":200,"durationMs":899349}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+{"level":"info","requestId":"f8d9015d-f4bb-4263-82ff-8cb4d1068412","method":"GET","path":"/api/v1/guest/orders","statusCode":200,"durationMs":30}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"5b2e3d4e-7a8e-4815-9158-526703640315","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":910}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"43b5a2d2-b305-4a50-aeb7-a946cf8d0124","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":491}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"8016cd1c-95ec-45ac-8d62-2152235f6d8a","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":93}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"9e90a5a5-fb1d-41ac-879a-91640a552b47","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":308}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"82e21f79-e512-4a0e-a633-6d36f1d280e0","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":718}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"5ca719bf-99e8-4a27-bf78-61048883acde","method":"GET","path":"/api/v1/guest/orders","statusCode":200,"durationMs":60}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+{"level":"info","requestId":"e54597bc-53d9-40d8-8a6f-523753f1f64b","method":"GET","path":"/api/v1/staff/orders","statusCode":200,"durationMs":60}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"9bff8b80-5d31-460a-ab81-d83881fa1dce","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":273}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"d696d947-ca2a-4ade-9eeb-e813f061ccb4","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":546}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"9ebaf145-246b-46c0-b0dc-9ab565e153ed","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":97}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"a7cbd82c-4527-4020-8a2b-aa08f0da8e37","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":365}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"52a801ea-1e3a-442d-b0c9-a7061041005f","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":1038}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"127c55c3-c14a-4327-b94a-549af7ab23a6","method":"POST","path":"/api/v1/staff/orders/b4725994-65a7-4f22-b156-6f0e97e9581c/accept","statusCode":200,"durationMs":898951}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"88229a92-dfc7-431b-9061-49b89241c805","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":262}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"3e306453-9f3b-4e0f-b580-31a8f40b22d3","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":394}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"39d9d65c-a921-40d4-8f15-cd1ed809c28d","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":51}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"02ad4dc2-af34-4c89-80d7-b2e60e32d1a2","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":240}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"bb4a9ef6-11a9-42df-91f3-a6ecc8cf1b32","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":767}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"99ac1bbb-5433-4eda-b28d-00eb1ac91dc8","method":"POST","path":"/api/v1/staff/orders/15e19bc6-b955-48f6-9a93-053f7be84692/accept","statusCode":200,"durationMs":899275}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"de0ca6e8-124e-47ae-a75e-36c0e7d55316","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":268}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"3678f6de-81ba-4170-b40a-ebda09f77621","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":464}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"ea706709-477b-4691-8f0c-762064147e15","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":60}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"ae2558b9-4f47-465d-89dc-10ce7e71ad1d","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":313}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"eef73f2d-96c1-47e9-9955-240730e98251","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":925}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"d081f2dd-d65e-4b76-a14b-1af338ae3a58","method":"POST","path":"/api/v1/staff/orders/cffcaddc-4b82-4c31-9a81-11b86f4048f9/accept","statusCode":200,"durationMs":899068}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"f006e640-69e9-489d-b8b5-7c0d38738107","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":327}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"7836a8bd-1354-4301-85e3-e468571135a3","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":501}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"6dd17392-fa23-4b39-a6b3-c481fa0be862","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":93}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"e3c968a6-3e48-4761-9607-5533d0236b09","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":321}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"3723b8db-8eff-483a-85c6-e83f038602f2","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":592}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+{"level":"info","requestId":"23f8befc-d1f0-4d5d-9d04-f845df1ed0a4","method":"POST","path":"/api/v1/staff/orders/aa786baf-3abf-4312-80fd-f138892af734/accept","statusCode":200,"durationMs":899405}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+{"level":"info","requestId":"d52b6981-2ceb-4b1a-bf3f-f3cee818eb06","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":287}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+{"level":"info","requestId":"e97ba7a3-7a5b-4951-9f0f-189cc2c8b381","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":569}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+{"level":"info","requestId":"088c0e8a-0bc8-4017-a3ec-8b05f93c7755","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":73}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+{"level":"info","requestId":"30d62f3e-61a0-4293-8e5c-df45580a16ad","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":239}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+{"level":"info","requestId":"91377748-70a7-42a0-bd9e-c539643dc86e","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":720}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+{"level":"info","requestId":"819e7cb9-ed4d-45c9-b4fe-2510867c1aea","method":"POST","path":"/api/v1/staff/orders/05f715c7-c51d-45a5-9a65-70f0577d5663/accept","statusCode":200,"durationMs":997}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"10c51ccf-cb35-4283-a905-4557eb55f27a","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":258}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"dbb9ba85-4d3b-416e-b973-1bbacc8d4fc8","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":567}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"64d2b100-e9c1-4a64-a350-4fdbe9dc1f84","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":95}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"91b883be-11c5-4f0f-a13b-13fdb5e5be75","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":297}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"5c565c87-49c9-48a4-8bb5-9b3ba5e23305","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":726}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"e8ae2ec2-be19-4754-838b-9ee9e7c3c757","method":"POST","path":"/api/v1/staff/orders/e2b58655-8add-460d-9c34-7e26584e2110/accept","statusCode":200,"durationMs":899288}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+{"level":"info","requestId":"0bd9b8a4-84a0-4944-b778-de3f9257bdb7","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":61}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+{"level":"info","requestId":"79793fb6-7c5b-4477-aa3f-3c3df9863c28","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":116}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+{"level":"info","requestId":"41c100f9-2d06-40ad-815f-c509f68fbdbd","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":18}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+{"level":"info","requestId":"46e8b41e-e79f-4d49-b68a-05affc5ae75e","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":90}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+{"level":"info","requestId":"24321e1b-c8aa-4fef-82ce-28daac2e63bf","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":242}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+{"level":"info","requestId":"8ec99494-da1b-40be-94f7-38afb2bae57b","method":"POST","path":"/api/v1/staff/orders/e5cfd1b8-f428-45f8-bbb5-2d0fa877dc5b/reject","statusCode":200,"durationMs":350}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"44b38a06-c57c-4c63-8768-e77515d81e1b","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":142}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"86f3cf7c-88bc-4803-84bf-1ea0cc316783","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":224}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"322d4447-827c-4aa8-85e0-4108e1dc8f56","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":51}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"f8445bae-e650-4983-8ec2-5f7c6e183462","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":141}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"cce58c5e-990a-4481-8b69-b841f1eb881d","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":258}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"8353ae4f-3a55-4054-b8de-25f5f223723f","method":"POST","path":"/api/v1/staff/orders/e08dd74c-84ff-4768-9056-040708cac212/reject","statusCode":200,"durationMs":899720}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+{"level":"info","requestId":"ea25ecb5-e412-4e46-8ae8-875f5db5e707","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":173}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+{"level":"info","requestId":"19a6b527-abe7-4020-bf1e-79911cc9b340","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":356}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+{"level":"info","requestId":"a48bf235-1ee0-4421-9999-6c12e2a9e2a7","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":36}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+{"level":"info","requestId":"23bd71f0-4605-4556-90e4-137dde2a6f69","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":132}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+{"level":"info","requestId":"a0eca686-0a37-4789-bcd0-76e654a17a75","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":258}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+{"level":"info","requestId":"7781d6f1-d42b-4a33-8655-91a963b2cf56","method":"POST","path":"/api/v1/guest/orders/bcd48249-c74e-4da4-817a-3d3b3d09fc89/withdraw","statusCode":200,"durationMs":226}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"742e9597-b648-4a87-89e3-7eeca86c0fb1","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":168}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"60a6bd97-afdd-47e6-80fb-fe6ae881a490","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":189}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"56b4e7b9-57ac-4e33-aa88-11679d6b7250","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":37}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"d25c0dcc-bb71-4e5f-ba86-80aa0e7b8682","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":114}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"7b297e9e-bf99-4368-8778-196b9af7258b","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":246}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+{"level":"info","requestId":"01ab6d23-aff8-4240-8232-c865a38f237b","method":"POST","path":"/api/v1/guest/orders/8654cb5c-f356-4e0c-8c60-de85831c62ed/withdraw","statusCode":200,"durationMs":899743}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"538a517d-573b-443f-a1a2-4780174646d2","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":145}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"1b66125f-8289-4e39-a8e8-c69f06e752c3","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":265}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"2ebccbc9-39dd-413c-acb7-266cefe92ff6","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":54}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"84116178-6d69-4f3f-9644-bc1b48bd5b53","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":144}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"b9fd06cb-ba99-40cc-8c5d-9b54712c98b1","method":"POST","path":"/api/v1/staff/sessions/1e749077-5480-4ce1-a459-7e989f60f53a/revoke-guest","statusCode":200,"durationMs":151}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"6dd372fe-f43a-441c-88b9-be5bba3cf499","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":49}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"995d21f3-692c-4c35-a707-ba80051a03ee","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":126}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"2bbc85e5-0499-477e-af88-b8d462f9bb48","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":24}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"91aa6ccc-86bb-4ba3-8823-f03607144211","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":113}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"ca666c70-68e2-4262-94c2-d7a015eda68a","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":133}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"938aceb2-65f6-4cb1-bbf6-a275ce10ed49","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":163}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"5b745e3c-a1f0-492e-94f6-1db8fa9a5593","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":230}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"49be796d-ac92-4e1c-8980-0e49b3eb4544","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":295}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"0c4b5069-a264-44a0-9f6e-e6dba978da30","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":325}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"c2eca350-4534-48e0-b4d0-0c9987e3e8ff","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":350}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"1ad88259-5b22-4b54-8dc4-adf23addf691","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":404}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"a1edd58a-a5c7-4249-805f-af57bcf52d8c","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":432}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"7ff7defe-0649-4ade-bbe9-9f28ca43a2c9","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":453}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+{"level":"info","requestId":"7ccf3da3-5008-4421-91e7-160cf5ac762c","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":494}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"63452553-4e31-4303-8da5-a2ea732abbcd","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":98}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"f3d2f630-9448-41a2-94fd-9c118530d568","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":234}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"4f13fe8c-9023-4ada-afb0-846e0d2c2195","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":37}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"8aa2d03b-040d-47b6-a83f-937c94e4548e","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":134}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"9eeb1c13-7fa2-4576-a7be-e64f3cb93bf7","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":30}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"b325021e-5f1b-46ca-bbec-7a8280aa2ca7","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":46}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"02c26ea1-b3bf-4689-968f-a6938c8bbe8d","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":115}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"c1302e13-363a-4045-8b4a-f073274f3793","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":158}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"242784ea-6937-4189-9fcf-6389c7d390fc","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":201}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"f5f82253-b86e-43b5-af59-836d4023d630","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":238}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"bb342a7e-2083-4ea0-ad60-8f8967d61442","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":276}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"98e9488f-b2d9-4cc6-89c7-d72acb611f4a","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":344}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"a6bc8a7f-76b4-4668-80dd-ee6c298f690b","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":387}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"87cd019e-2afc-4597-927b-0eb4da2b1fa7","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":414}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"9be94672-fcd4-4978-a0b2-f7e435976f8a","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":457}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"0d7840a0-c732-496b-9269-1562eefdc99d","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":482}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+{"level":"info","requestId":"2244a02a-0311-4d3b-a3b5-759af680ecb3","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":517}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration)
+{"level":"info","requestId":"4dc0311c-a59a-4841-8788-a4065e1f06ee","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":625}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration)
+{"level":"info","requestId":"dc03cc10-3d2a-402b-9f0d-72d925b1971b","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":673}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration)
+{"level":"info","requestId":"693537f3-2890-4a2d-9527-1150de71cb43","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":462}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration)
+{"level":"info","requestId":"11d74ce9-8667-4cc1-a9c8-b0040201cef9","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":506}
+
+stdout | src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration)
+{"level":"info","requestId":"ff536164-d614-4e9a-b5c0-d0c580cdc398","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":385}
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts (53 tests | 22 failed) 141360ms
+   ❯ M3B CP04 release and waiting orders (PostgreSQL integration) (53)
+     ❯ release (11)
+       × M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false) 1503ms
+       × M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true) 1363ms
+       × D-F: the reason stays with staff, on the socket and through delivered events 1481ms
+     ❯ M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone (12)
+       ❯ phone released (3)
+         × staff accept it, once 1639ms
+       ❯ phone expired (3)
+         × staff accept it, once 2142ms
+       ❯ phone expired, already noticed (3)
+         × staff accept it, once 2369ms
+     ❯ M3-S05: release against submission (2)
+       × submission first: the order stays and can be decided 3124ms
+     ❯ M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order (21)
+       × expiry during acceptance: the order is never accepted 3532ms
+       × acceptance decided in time: a sweep that saw it waiting announces nothing 4051ms
+       × two sweeps at once announce one expiry once 3927ms
+       ❯ the deadline while acceptance waits for the visit (2)
+         × exactly at the deadline is too late, and nothing is written 3654ms
+       ❯ the deadline while acceptance waits for the order (2)
+         × exactly at the deadline is too late, and nothing is written 2073ms
+       ❯ the deadline while acceptance waits for the menu (2)
+         × exactly at the deadline is too late, and nothing is written 3231ms
+       ❯ the deadline while acceptance waits for the bill (2)
+         × exactly at the deadline is too late, and nothing is written 3231ms
+       ❯ accept (3)
+         × does not overwrite an expiry that came first 2990ms
+         × is refused from the deadline on, also after waiting, and writes nothing 2624ms
+       ❯ reject (3)
+         × does not overwrite an expiry that came first 914ms
+         × is refused from the deadline on, also after waiting, and writes nothing 1248ms
+       ❯ withdraw (3)
+         × does not overwrite an expiry that came first 1259ms
+         × is refused from the deadline on, also after waiting, and writes nothing 1055ms
+     ❯ D-G (CP03-F-02): who may skip the table limit (4)
+       × not a phone that was released, even while it still shows its old cookie 1520ms
+       × not a phone that was expired, even while it still shows its old cookie 1142ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: false)
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > M3-I-ACC-07: the floor shows an expired phone, which blocks the table until released (noticed: true)
+AssertionError: expected 'NONE' to be 'EXPIRED' // Object.is equality
+
+Expected: "EXPIRED"
+Received: "NONE"
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:308:34
+    306|       expect(await floor(visit)).toBe('APPROVED');
+    307|       await expirePhone(visit, phone, noticed);
+    308|       expect(await floor(visit)).toBe('EXPIRED');
+       |                                  ^
+    309|       const other = new Actor();
+    310|       await other.bootstrap(visit);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > release > D-F: the reason stays with staff, on the socket and through delivered events
+AssertionError: expected [ …(2) ] to deep equally contain [ 'guest.revoked', …(1) ]
+
+- Expected
++ Received
+
+  [
++   [
++     "df:ready",
++     {
++       "kind": "guest",
++     },
++   ],
++   [
+      "guest.revoked",
+      {
+-     "reason": "released",
++       "reason": "Private staff note QZX-771",
+      },
++   ],
+  ]
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:339:26
+    337|       expect((await release(visit)).status).toBe(200);
+    338|       await old.closed;
+    339|       expect(old.frames).toContainEqual(['guest.revoked', { reason: 'r…
+       |                          ^
+    340|       // The next phone is in the visit's room before the recorded eve…
+    341|       const next = await claimed(visit);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone released > staff accept it, once
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired > staff accept it, once
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-ACC-09 (F-NEW-03): a waiting order outlives its phone > phone expired, already noticed > staff accept it, once
+AssertionError: expected [ 409, 'GUEST_CREDENTIAL_INVALID' ] to deeply equal [ 200 ]
+
+- Expected
++ Received
+
+  [
+-   200,
++   409,
++   "GUEST_CREDENTIAL_INVALID",
+  ]
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:371:48
+    369|         await end(w);
+    370|         const before = await credential(w.visit);
+    371|         expect(outcome(await accept(w.order))).toEqual([200]);
+       |                                                ^
+    372|         expect(await traces(w.order.id)).toEqual(ACCEPTED);
+    373|         await refused(() => accept(w.order), 409, 'ORDER_ALREADY_DECID…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-S05: release against submission > submission first: the order stays and can be decided
+AssertionError: expected [ 409, 'GUEST_CREDENTIAL_INVALID' ] to deeply equal [ 200 ]
+
+- Expected
++ Received
+
+  [
+-   200,
++   409,
++   "GUEST_CREDENTIAL_INVALID",
+  ]
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:418:86
+    416|       const [sent, released] = await inOrder(visit, () => phone.order(…
+    417|       expect([sent!.status, released!.status]).toEqual([201, 200]);
+    418|       expect(outcome(await accept({ id: sent!.body.id!, version: 1, de…
+       |                                                                                      ^
+    419|       expect(await traces(sent!.body.id!)).toEqual(ACCEPTED);
+    420|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > expiry during acceptance: the order is never accepted
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:443:29
+    441|         await expect.poll(async () => done || (await waiting()) === 2,…
+    442|       });
+    443|       expect(answer.status).toBe(409);
+       |                             ^
+    444|       expect((await read).status).toBe(200);
+    445|       expect(await traces(w.order.id)).toEqual(EXPIRED);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > acceptance decided in time: a sweep that saw it waiting announces nothing
+AssertionError: expected { status: 'ACCEPTED', tasks: 1, …(4) } to deeply equal { status: 'ACCEPTED', tasks: 1, …(4) }
+
+- Expected
++ Received
+
+@@ -3,10 +3,11 @@
+      "staff.order.accepted",
+    ],
+    "bill": 16800n,
+    "charges": 1,
+    "events": [
++     "order.expired",
+      "order.accepted",
+    ],
+    "status": "ACCEPTED",
+    "tasks": 1,
+  }
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:459:40
+    457|       expect(outcome(answer)).toEqual([200]);
+    458|       expect((await read).status).toBe(200);
+    459|       expect(await traces(w.order.id)).toEqual(ACCEPTED);
+       |                                        ^
+    460|     });
+    461|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > two sweeps at once announce one expiry once
+AssertionError: expected { status: 'EXPIRED', tasks: +0, …(4) } to deeply equal { status: 'EXPIRED', tasks: +0, …(4) }
+
+- Expected
++ Received
+
+@@ -2,9 +2,10 @@
+    "audit": [],
+    "bill": 0n,
+    "charges": 0,
+    "events": [
+      "order.expired",
++     "order.expired",
+    ],
+    "status": "EXPIRED",
+    "tasks": 0,
+  }
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:471:40
+    469|       await gate.query('COMMIT');
+    470|       expect((await Promise.all(reads)).map((r) => r.status)).toEqual(…
+    471|       expect(await traces(w.order.id)).toEqual(EXPIRED);
+       |                                        ^
+    472|     });
+    473|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the visit > exactly at the deadline is too late, and nothing is written
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the order > exactly at the deadline is too late, and nothing is written
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the menu > exactly at the deadline is too late, and nothing is written
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > the deadline while acceptance waits for the bill > exactly at the deadline is too late, and nothing is written
+AssertionError: expected [ 200 ] to deeply equal [ 409, 'ORDER_EXPIRED' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "ORDER_EXPIRED",
++   200,
+  ]
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:479:33
+    477|         const before = await everything();
+    478|         const answer = await whileWaiting(LOCK[lock](w), () => accept(…
+    479|         expect(outcome(answer)).toEqual([409, 'ORDER_EXPIRED']);
+       |                                 ^
+    480|         expect(changed(before, await everything())).toEqual([]);
+    481|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > does not overwrite an expiry that came first
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > does not overwrite an expiry that came first
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > does not overwrite an expiry that came first
+AssertionError: expected [ 200 ] to deeply equal [ 409, 'ORDER_ALREADY_DECIDED' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "ORDER_ALREADY_DECIDED",
++   200,
+  ]
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:503:39
+    501|         await gate.query('COMMIT');
+    502|         const before = await everything(TABLES.filter((t) => t !== 'or…
+    503|         expect(outcome(await answer)).toEqual([409, 'ORDER_ALREADY_DEC…
+       |                                       ^
+    504|         expect(changed(before, await everything(TABLES.filter((t) => t…
+    505|         expect(await traces(w.order.id)).toEqual({ ...UNTOUCHED, statu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > accept > is refused from the deadline on, also after waiting, and writes nothing
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > reject > is refused from the deadline on, also after waiting, and writes nothing
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > M3-I-SYNC-03 (F-NEW-07): one outcome for a waiting order > withdraw > is refused from the deadline on, also after waiting, and writes nothing
+AssertionError: expected [ 200 ] to deeply equal [ 409, 'ORDER_EXPIRED' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "ORDER_EXPIRED",
++   200,
+  ]
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:512:33
+    510|         const before = await everything();
+    511|         const answer = await whileWaiting(LOCK.visit(w), () => act(w),…
+    512|         expect(outcome(answer)).toEqual([409, 'ORDER_EXPIRED']);
+       |                                 ^
+    513|         expect(changed(before, await everything())).toEqual([]);
+    514|         clockAt(w.order.deadline - 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was released, even while it still shows its old cookie
+ FAIL  src/modules/orders/tests/release-pending-orders.int.test.ts > M3B CP04 release and waiting orders (PostgreSQL integration) > D-G (CP03-F-02): who may skip the table limit > not a phone that was expired, even while it still shows its old cookie
+AssertionError: expected [ 'TABLE_ALREADY_CLAIMED', …(10) ] to deeply equal [ 'RATE_LIMITED', …(10) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  [
+-   "RATE_LIMITED",
++   "TABLE_ALREADY_CLAIMED",
+    "TABLE_ALREADY_CLAIMED",
+    "TABLE_ALREADY_CLAIMED",
+    "TABLE_ALREADY_CLAIMED",
+    "TABLE_ALREADY_CLAIMED",
+    "TABLE_ALREADY_CLAIMED",
+
+ ❯ src/modules/orders/tests/release-pending-orders.int.test.ts:574:61
+    572|       sessions.resetRateLimiter();
+    573|       const answers = await Promise.all(Array.from({ length: 11 }, () …
+    574|       expect(answers.map((a) => a.body.error?.code).sort()).toEqual(['…
+       |                                                             ^
+    575|     });
+    576|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 31 passed (53)
+   Start at  21:33:39
+   Duration  143.23s (tests 99%, import 1%)
+
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/orders/tests/release-pending-orders.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

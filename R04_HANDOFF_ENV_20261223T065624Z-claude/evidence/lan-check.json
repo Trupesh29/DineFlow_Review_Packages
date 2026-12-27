@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-23T07:12:23.886Z",
+  "checks": [
+    {
+      "name": "LAN TLS certificate is the one issued for the approved IP",
+      "passed": true,
+      "detail": {
+        "fp": "0B:F7:50:DE:43:B2:89:83:B5:65:09:FC:04:DA:54:1C:C0:4F:8B:55:FF:48:06:04:99:60:05:5F:5E:25:5F:05",
+        "san": "DNS:localhost, IP Address:127.0.0.1, IP Address:10.214.128.35",
+        "validTo": "Dec 26 07:12:01 2026 GMT"
+      }
+    },
+    {
+      "name": "health ready via LAN HTTPS",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "staff sign-in accepted from the LAN origin (CORS/origin configured)",
+      "passed": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "API, Postgres and HTTP are not reachable on the LAN address",
+      "passed": true,
+      "detail": {
+        "api": "closed",
+        "postgres": "closed",
+        "http": "closed"
+      }
+    },
+    {
+      "name": "T3 guest page over LAN HTTPS is a secure context and the menu loads",
+      "passed": true,
+      "detail": {
+        "isSecureContext": true,
+        "randomUUID": "function",
+        "locks": "object"
+      }
+    },
+    {
+      "name": "staff login page loads over LAN HTTPS",
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "name": "recheck with wait: staff login page renders over LAN HTTPS",
+      "passed": true,
+      "detail": {
+        "note": "first attempt used non-waiting isVisible before render"
+      }
+    }
+  ],
+  "failed": 0
+}

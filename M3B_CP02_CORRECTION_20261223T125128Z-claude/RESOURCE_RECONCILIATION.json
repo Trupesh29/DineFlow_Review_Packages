@@ -1,0 +1,74 @@
+{
+ "result": "ONLY_THE_INTENDED_TEST_CHANGE",
+ "before": "2026-12-23T12:51:29.053Z",
+ "after": "2026-12-23T13:02:37.158Z",
+ "checks": {
+  "tracked files: unchanged by this correction": true,
+  "untracked files: only the QR integration test changed": true,
+  "untracked count 1123 (1118 earlier + 5)": true,
+  "exactly 1 of 16 candidate files changed": true,
+  "tracked diff equals the reviewed CP02 diff": true,
+  "git.head": true,
+  "git.tree": true,
+  "git.branch": true,
+  "git.dirty": true,
+  "git.staged": true,
+  "git.refs": true,
+  "git.worktrees": true,
+  "git.stash": true,
+  "containers": true,
+  "volumes": true,
+  "networks": true,
+  "listeners": true,
+  "dist": true,
+  "packages": true,
+  "historicalFiles120": true,
+  "protected95Tables": true,
+  "historicalDatabases12": true,
+  "databaseLists": true,
+  "ramanam10Migrations": true
+ },
+ "protectedTables": {
+  "dineflow-postgres-dev/dineflow_dev": 27,
+  "dineflow-postgres-dev/dineflow_ramanam": 39,
+  "dineflow-postgres-test/dineflow_test": 27,
+  "dineflow-m1a-postgres/dineflow_m1a_spike": 2
+ },
+ "diskFreeGiB": {
+  "before": [
+   "C=54.11",
+   "D=57.66",
+   "F=53.64"
+  ],
+  "after": [
+   "C=54.03",
+   "D=57.66",
+   "F=53.64"
+  ]
+ },
+ "cleanup": {
+  "databasesInIsolatedServer": [
+   "dineflow_verify_m3b_fd49c166",
+   "dineflow_verify_m3b_fd49c166_labels",
+   "postgres"
+  ],
+  "removed": {
+   "containers": [
+    "dineflow-m3b-fd49c166-pg"
+   ],
+   "volumes": [
+    "dineflow-m3b-fd49c166-data"
+   ],
+   "networks": [
+    "dineflow-m3b-fd49c166-net"
+   ]
+  },
+  "remaining": {
+   "containers": [],
+   "volumes": [],
+   "networks": []
+  }
+ },
+ "runNameNote": "The isolated container reused the name fd49c166 and label of the reviewer run, from a leftover state file. The reviewer had already removed those resources (12:47 UTC). These were created at 12:59 and removed at 13:02 by this run.",
+ "integrationDatabases": "Every run created and removed its own marked database on port 5435; the database list is unchanged"
+}

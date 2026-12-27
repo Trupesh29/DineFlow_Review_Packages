@@ -1,0 +1,171 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261216t090241z_8bd83260", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[alt-order] Executing src/modules/billing/tests/m2f.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:34952) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:33:12
+   Duration  110.08s (tests 95%, import 5%)
+
+[alt-order] Executing src/modules/billing/tests/m2e.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:8304) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:35:04
+   Duration  198.28s (tests 98%, import 2%)
+
+[alt-order] Executing src/modules/kitchen/tests/m2d.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:40664) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  14:38:24
+   Duration  64.15s (tests 92%, import 7%)
+
+[alt-order] Executing src/modules/orders/tests/m2c.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:63164) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"f560e6d5-d648-46f2-b0b2-fc78902ba2aa","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":655}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"4197cb55-36c1-4bc7-9169-133ecc930ea0","method":"GET","path":"/api/v1/staff/floor","statusCode":200,"durationMs":817}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"3066975c-518d-4a5b-b993-e2df389f7355","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1575}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"c0bbeb6b-cb8e-468c-b6e5-787394081cb5","method":"GET","path":"/api/v1/guest/menu?qrId=tbl_nZGy43HAeZ_WeITc","statusCode":200,"durationMs":558}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"5bce4e90-fd70-4cb9-92a0-abc74bc586dd","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":403,"durationMs":1}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"6e0e7c97-5662-4058-841b-80a263215f27","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":233}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"6cec9a3e-15db-4c50-86d8-000a15c8c43b","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":3090}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"462b6b09-b670-4c12-bf92-9d35e4f1c4d7","method":"POST","path":"/api/v1/staff/orders/54f04765-1462-48eb-a787-71269eaf36a7/accept","statusCode":200,"durationMs":3200}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"ed312493-3a57-402a-b743-df5b1bb766d8","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":476}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"563b1c64-a624-41db-9641-8e09e54cc86c","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":85}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"e808e6d0-9558-4e27-9441-d41a468e5255","method":"POST","path":"/api/v1/guest/sessions/replacement-request","statusCode":201,"durationMs":730}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"4e39361b-49ba-4472-be3f-2bf5edba291a","method":"POST","path":"/api/v1/staff/sessions/b2abbd51-ae2f-4b48-b93c-dc0f9f43793e/replace-guest","statusCode":200,"durationMs":1461}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"c87b1a33-a2fa-4c6c-bc42-d4584f25df28","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":800}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"274e52e6-ec7a-46aa-b934-57b16c015685","method":"GET","path":"/api/v1/guest/orders","statusCode":401,"durationMs":137}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"649e62ec-a8aa-4f7d-bfae-1703fad863c3","method":"POST","path":"/api/v1/guest/orders","statusCode":401,"durationMs":115}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+{"level":"info","requestId":"29047da9-f93f-4f88-902e-aea8e613b0e6","method":"GET","path":"/api/v1/guest/orders","statusCode":200,"durationMs":815}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration)
+{"level":"error","requestId":"8b2e8dbf-c2ce-4806-bedf-46771f651ee7","method":"POST","path":"/api/v1/guest/orders","statusCode":500,"durationMs":1311}
+
+stdout | src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration)
+{"level":"error","requestId":"23f0377a-20dc-4e24-9e2f-4e0994f79d68","method":"POST","path":"/api/v1/guest/orders/undefined/withdraw","statusCode":500,"durationMs":77}
+{"level":"error","requestId":"7f558b0b-459f-4b2b-a144-39c313255925","method":"POST","path":"/api/v1/staff/orders/undefined/accept","statusCode":500,"durationMs":80}
+
+ ❯ src/modules/orders/tests/m2c.int.test.ts (5 tests | 1 failed) 57017ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+   ❯ M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) (5)
+     × rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races 16133ms
+ FAIL  src/modules/orders/tests/m2c.int.test.ts > M2C Ordering Engine, Staff POS, Quotation, Security & Atomicity (PostgreSQL integration) > rejects untrusted Origin, expired pending orders, and enforces explicit replacement + accept-vs-withdraw races
+TestTimeoutError: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/orders/tests/m2c.int.test.ts:745:3
+    743|   }, 15_000);
+    744|
+    745|   it('rejects untrusted Origin, expired pending orders, and enforces e…
+       |   ^
+    746|     const waiter = await loginAs('waiter@ramanam.demo');
+    747|     const { table, session } = await openTable1(waiter);
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  14:39:29
+   Duration  61.11s (tests 94%, import 6%, transform 1%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --no-file-parallelism src/modules/orders/tests/m2c.int.test.ts
+[alt-order] FAILED: Command failed: pnpm --filter @dineflow/api exec vitest run --no-file-parallelism src/modules/orders/tests/m2c.int.test.ts
+[alt-order] Evidence: docs\evidence\verification-runs\M2F_ALT_ORDER\20261216T090241Z-8bd83260 | Final Status: FAIL

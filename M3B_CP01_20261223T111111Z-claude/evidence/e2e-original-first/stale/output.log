@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:193:1 › @stale checkout starts but the screen has not heard yet (9.1s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:193:1 › @stale checkout starts but the screen has not heard yet 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Table T5 is no longer open for ordering/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Table T5 is no longer open for ordering/) with timeout 5000ms
+      - waiting for getByText(/Table T5 is no longer open for ordering/)
+
+
+      211 |   expect(after, 'the server refuses and writes nothing').toEqual(before);
+      212 |   release();
+    > 213 |   await expect(blockedNotice(page, 'T5')).toBeVisible();
+          |                                           ^
+      214 |   await expect(line(page)).toBeVisible();
+      215 | });
+      216 |
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:213:43
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\stale\artifacts\m3b-pos-draft-visit--stale-5771d-he-screen-has-not-heard-yet\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:193:1 › @stale checkout starts but the screen has not heard yet 

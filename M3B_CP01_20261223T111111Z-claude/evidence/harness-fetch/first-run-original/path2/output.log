@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens (7.9s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens 
+
+    TypeError: fetch failed
+
+      61 | }
+      62 | async function call(actor: Actor | null, url: string, body: unknown) {
+    > 63 |   const res = await fetch(`${BASE}/api/v1${url}`, {
+         |               ^
+      64 |     method: 'POST',
+      65 |     headers: {
+      66 |       'content-type': 'application/json', origin: BASE, 'idempotency-key': crypto.randomUUID(),
+        at call (F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:63:15)
+        at openVisit (F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:78:15)
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:163:14
+    [cause]: Error: read ECONNRESET
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\path2\artifacts\m3b-pos-draft-visit--path2-3191e-en-and-an-earlier-one-opens\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:159:1 › @path2 no table was chosen and an earlier one opens 

@@ -1,0 +1,76 @@
+{
+ "workspace": "c2f",
+ "database": "dineflow_verify_int_20261224t100430z_0c218aaf",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 7,
+  "failed": 9,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/realtime/tests/guest-revoked-sync.int.test.ts",
+   "startedAt": "2026-12-24T10:04:34.711Z",
+   "seconds": 38,
+   "exit": 1,
+   "passed": 7,
+   "failed": 9,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) D-C04: what staff type when they release a phone is kept with the phone and in the audit record, and is nowhere else: not in the event, an answer, a log or on a socket",
+     "message": "AssertionError: expected { …(2) } to deeply equal { …(2) }",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) D-C04: what staff type when they release a phone an event stored before, with the text and more in it, is delivered without any of it and stays as it was stored",
+     "message": "Error: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) D-C04: what staff type when they release a phone closing a visit keeps its own reason, and staff are told once per phone",
+     "message": "Error: expected [] to deeply equal [ Array(1) ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told waiter, cashier, manager and owner of this restaurant, once; no kitchen, no phone, no neighbour",
+     "message": "Error: waiter: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told a neighbour’s own release stays with the neighbour",
+     "message": "Error: expected [ +0, +0, 1 ] to deeply equal [ 1, 1, 1 ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told an unknown event reaches nobody, and asking for a room by name grants nothing",
+     "message": "AssertionError: expected [ +0, +0, +0 ] to deeply equal [ 1, +0, +0 ]",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) M3-SYNC-04: who is told a waiter who was signed out or switched off is told nothing more and cannot come back",
+     "message": "Error: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) told only what is true two staff releasing together: one release, one event",
+     "message": "Error: expected +0 to be 1 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "M3C CP07 releasing a phone, live on staff screens (PostgreSQL integration) told only what is true an event that comes late, and again, after another phone took over: names the old phone, changes nothing, and leaves the new one alone",
+     "message": "Error: expected [] to deeply equal [ Array(1) ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

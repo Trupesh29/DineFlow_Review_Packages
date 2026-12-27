@@ -1,0 +1,31 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/operations
+
+ ❯ src/features/auth/SignOut.test.tsx (17 tests | 1 failed) 1842ms
+   ❯ other tabs, late answers, waiting requests (4)
+     × MF-30: a late answer to "who is signed in" brings nobody back, and leaves the token of the next person alone 148ms
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 106 passed (107)
+   Start at  01:18:53
+   Duration  6.60s (tests 40%, environment 29%, import 28%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/auth/SignOut.test.tsx > other tabs, late answers, waiting requests > MF-30: a late answer to "who is signed in" brings nobody back, and leaves the token of the next person alone
+AssertionError: expected 'csrf-old' to be 'csrf-w1' // Object.is equality
+
+Expected: "csrf-w1"
+Received: "csrf-old"
+
+ ❯ src/features/auth/SignOut.test.tsx:261:35
+    259|     await act(async () => late(old));
+    260|     await act(() => new Promise((r) => setTimeout(r, 20)));
+    261|     expect(opsApi.getCsrfToken()).toBe('csrf-w1');
+       |                                   ^
+    262|     expect(client.getQueryData<{ csrfToken: string }>(['auth', 'me'])?…
+    263|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

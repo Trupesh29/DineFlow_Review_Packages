@@ -1,0 +1,3 @@
+PASS A no-locks (true): tab 2 resends the same cart under tab 1's key, one order {"noLocks":true,"tab2SentSameKey":true,"ordersAdded":1,"lateStatus":201}
+PASS B no-locks (true): check voids the in-flight key, late original refused, one order {"noLocks":true,"outcome":"NOT_COMMITTED","resent":201,"newKey":true,"late":{"status":409,"body":{"error":{"code":"SUBMISSION_VOIDED","message":"This order was checked and had not been received. Please submit it again.","requestId":"9a60e893-ee80-411a-8892-59060013165b"}}},"ordersAdded":1}
+PASS B tab 1 does not resend after its late refusal {"t1State":[],"ordersAdded":1}

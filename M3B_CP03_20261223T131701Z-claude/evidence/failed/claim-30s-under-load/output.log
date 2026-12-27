@@ -1,0 +1,30 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\guest-claim.spec.ts:99:1 › @claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order (30.0s)
+
+
+  1) tests\e2e\m3b\guest-claim.spec.ts:99:1 › @claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:51900/guest/table/tbl_hVEwDjjIcO-3k3hH
+    Call log:
+      - navigating to "http://127.0.0.1:51900/guest/table/tbl_hVEwDjjIcO-3k3hH", waiting until "load"
+
+
+      70 | async function scan(context: BrowserContext) {
+      71 |   const page = await context.newPage();
+    > 72 |   await page.goto(`${BASE}/guest/table/${table.qr}`);
+         |              ^
+      73 |   await expect(page.getByRole('heading', { name: 'Ramanam' })).toBeVisible();
+      74 |   return page;
+      75 | }
+        at scan (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\guest-claim.spec.ts:72:14)
+        at phone (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\guest-claim.spec.ts:68:27)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\guest-claim.spec.ts:130:17
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP03_20261223T131701Z-claude\evidence\claim-final\claim\artifacts\m3b-guest-claim--claim-sca-5d98f-aff-still-confirm-the-order\error-context.md
+
+  1 failed
+    tests\e2e\m3b\guest-claim.spec.ts:99:1 › @claim scanning claims nothing; pressing Start Ordering does, and staff still confirm the order 

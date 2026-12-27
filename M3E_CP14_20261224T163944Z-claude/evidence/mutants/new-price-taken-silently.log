@@ -1,0 +1,1861 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx (21 tests | 3 failed) 5450ms
+   ❯ PF-01: a price that changed under the order (3)
+     × is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay 1099ms
+     × a second change is asked about again 1047ms
+     × a price refused by the server while sending leads to the same question, not to a second try 1049ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 86 passed (89)
+   Start at  22:22:47
+   Duration  8.06s (tests 53%, environment 24%, import 21%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > is shown old and new, holds the order, and counts only when staff accept it; quantity and note stay
+TestingLibraryElementError: Unable to find role="group" and name "Changed prices"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+            [36m>[39m
+              [0mNew table order[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Main Hall · Active visit[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-xs font-semibold"[39m
+          [36m>[39m
+            [0mActive table[0m
+            [0m [0m
+            [36m<select[39m
+              [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"s5"[39m
+              [36m>[39m
+                [0mTable [0m
+                [0mT5[0m
+                [0m ([0m
+                [0mMain Hall[0m
+                [0m)[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"Search POS menu"[39m
+            [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+            [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mPlain Dosa[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mThali[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Thali to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"pos-order-title"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+              [33mid[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [0mCurrent order[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Authorized staff entry[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"divide-y"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"py-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"font-medium"[39m
+                      [36m>[39m
+                        [0m2[0m
+                        [0m × [0m
+                        [0mPlain Dosa[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                    [36m>[39m
+                      [0m₹300[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One less Plain Dosa, note: crisp"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m−[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One more Plain Dosa, note: crisp"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m+[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1.5"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"text-xs font-semibold"[39m
+                      [33mfor[39m=[32m"_r_9_"[39m
+                    [36m>[39m
+                      [0mNote for [0m
+                      [0mPlain Dosa[0m
+                    [36m</label>[39m
+                    [36m<input[39m
+                      [33maria-describedby[39m=[32m"_r_9_-notice"[39m
+                      [33mclass[39m=[32m"mt-0.5 w-full rounded-lg border bg-white px-2.5 py-1.5 text-sm disabled:opacity-60"[39m
+                      [33mdata-pos-note[39m=[32m"true"[39m
+                      [33mid[39m=[32m"_r_9_"[39m
+                      [33mmaxlength[39m=[32m"240"[39m
+                      [33mstyle[39m=[32m"border-color: var(--df-border-control);"[39m
+                      [33mtype[39m=[32m"text"[39m
+                      [33mvalue[39m=[32m"crisp"[39m
+                    [36m/>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"mt-0.5 text-[11px]"[39m
+                      [33mid[39m=[32m"_r_9_-notice"[39m
+                      [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                    [36m>[39m
+                      [0mA note is a request to the kitchen, not an allergy guarantee. If the guest has an allergy, speak to the kitchen before you send.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mFood subtotal[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                  [36m>[39m
+                    [0m₹300[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mEst. total incl. 5% demo tax[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m₹315[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                  [33mid[39m=[32m"pos-confirm-reason"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mConfirm & send to kitchen[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-center text-[11px]"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mAuthorized staff order entry. No guest credential is required.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+            [36m>[39m
+              [0mNew table order[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Main Hall · Active visit[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-xs font-semibold"[39m
+          [36m>[39m
+            [0mActive table[0m
+            [0m [0m
+            [36m<select[39m
+              [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"s5"[39m
+              [36m>[39m
+                [0mTable [0m
+                [0mT5[0m
+                [0m ([0m
+                [0mMain Hall[0m
+                [0m)[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"Search POS menu"[39m
+            [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+            [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mPlain Dosa[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mThali[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Thali to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"pos-order-title"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+              [33mid[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [0mCurrent order[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Authorized staff entry[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"divide-y"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"py-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"font-medium"[39m
+                      [36m>[39m
+                        [0m2[0m
+                        [0m × [0m
+                        [0mPlain Dosa[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                    [36m>[39m
+                      [0m₹300[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One less Plain Dosa, note: crisp"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m−[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One more Plain Dosa, note: crisp"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m+[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1.5"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"text-xs font-semibold"[39m
+                      [33mfor[39m=[32m"_r_9_"[39m
+                    [36m>[39m
+                      [0mNote for [0m
+                      [0mPlain Dosa[0m
+                    [36m</label>[39m
+                    [36m<input[39m
+                      [33maria-describedby[39m=[32m"_r_9_-notice"[39m
+                      [33mclass[39m=[32m"mt-0.5 w-full rounded-lg border bg-white px-2.5 py-1.5 text-sm disabled:opacity-60"[39m
+                      [33mdata-pos-note[39m=[32m"true"[39m
+                      [33mid[39m=[32m"_r_9_"[39m
+                      [33mmaxlength[39m=[32m"240"[39m
+                      [33mstyle[39m=[32m"border-color: var(--df-border-control);"[39m
+                      [33mtype[39m=[32m"text"[39m
+                      [33mvalue[39m=[32m"crisp"[39m
+                    [36m/>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"mt-0.5 text-[11px]"[39m
+                      [33mid[39m=[32m"_r_9_-notice"[39m
+                      [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                    [36m>[39m
+                      [0mA note is a request to the kitchen, not an allergy guarantee. If the guest has an allergy, speak to the kitchen before you send.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mFood subtotal[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                  [36m>[39m
+                    [0m₹300[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mEst. total incl. 5% demo tax[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m₹315[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                  [33mid[39m=[32m"pos-confirm-reason"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mConfirm & send to kitchen[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-center text-[11px]"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mAuthorized staff order entry. No guest credential is required.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:185:33
+    183|     price = { minor: 15000, version: 2 };
+    184|     await act(() => client.invalidateQueries({ queryKey: ['staff', 'po…
+    185|     const review = await screen.findByRole('group', { name: 'Changed p…
+       |                                 ^
+    186|     expect(review).toHaveTextContent('Plain Dosa, note: crisp: ₹130 → …
+    187|     expect(review).toHaveTextContent('Food subtotal: ₹260 → ₹300');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > a second change is asked about again
+TestingLibraryElementError: Unable to find role="button" and name "Use the new prices"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+            [36m>[39m
+              [0mNew table order[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Main Hall · Active visit[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-xs font-semibold"[39m
+          [36m>[39m
+            [0mActive table[0m
+            [0m [0m
+            [36m<select[39m
+              [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"s5"[39m
+              [36m>[39m
+                [0mTable [0m
+                [0mT5[0m
+                [0m ([0m
+                [0mMain Hall[0m
+                [0m)[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"Search POS menu"[39m
+            [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+            [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mPlain Dosa[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mThali[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Thali to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"pos-order-title"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+              [33mid[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [0mCurrent order[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Authorized staff entry[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"divide-y"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"py-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"font-medium"[39m
+                      [36m>[39m
+                        [0m1[0m
+                        [0m × [0m
+                        [0mPlain Dosa[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                    [36m>[39m
+                      [0m₹150[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One less Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m−[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One more Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m+[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Add note for Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 rounded border px-2.5 py-0.5 text-xs font-semibold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mAdd note[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mFood subtotal[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                  [36m>[39m
+                    [0m₹150[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mEst. total incl. 5% demo tax[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m₹157.50[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                  [33mid[39m=[32m"pos-confirm-reason"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mConfirm & send to kitchen[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-center text-[11px]"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mAuthorized staff order entry. No guest credential is required.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+            [36m>[39m
+              [0mNew table order[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Main Hall · Active visit[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-xs font-semibold"[39m
+          [36m>[39m
+            [0mActive table[0m
+            [0m [0m
+            [36m<select[39m
+              [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"s5"[39m
+              [36m>[39m
+                [0mTable [0m
+                [0mT5[0m
+                [0m ([0m
+                [0mMain Hall[0m
+                [0m)[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"Search POS menu"[39m
+            [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+            [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mPlain Dosa[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mThali[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Thali to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"pos-order-title"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+              [33mid[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [0mCurrent order[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Authorized staff entry[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"divide-y"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"py-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"font-medium"[39m
+                      [36m>[39m
+                        [0m1[0m
+                        [0m × [0m
+                        [0mPlain Dosa[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                    [36m>[39m
+                      [0m₹150[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One less Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m−[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One more Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m+[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Add note for Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 rounded border px-2.5 py-0.5 text-xs font-semibold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mAdd note[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mFood subtotal[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                  [36m>[39m
+                    [0m₹150[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mEst. total incl. 5% demo tax[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m₹157.50[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                  [33mid[39m=[32m"pos-confirm-reason"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mConfirm & send to kitchen[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-center text-[11px]"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mAuthorized staff order entry. No guest credential is required.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:202:33
+    200|     price = { minor: 15000, version: 2 };
+    201|     await act(() => client.invalidateQueries({ queryKey: ['staff', 'po…
+    202|     const button = await screen.findByRole('button', { name: 'Use the …
+       |                                 ^
+    203|     price = { minor: 17000, version: 3 }; // changes again while staff…
+    204|     fireEvent.click(button);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-01: a price that changed under the order > a price refused by the server while sending leads to the same question, not to a second try
+TestingLibraryElementError: Unable to find role="button" and name "Use the new prices"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+            [36m>[39m
+              [0mNew table order[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Main Hall · Active visit[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-xs font-semibold"[39m
+          [36m>[39m
+            [0mActive table[0m
+            [0m [0m
+            [36m<select[39m
+              [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"s5"[39m
+              [36m>[39m
+                [0mTable [0m
+                [0mT5[0m
+                [0m ([0m
+                [0mMain Hall[0m
+                [0m)[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"Search POS menu"[39m
+            [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+            [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mPlain Dosa[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mThali[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Thali to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"pos-order-title"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+              [33mid[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [0mCurrent order[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Authorized staff entry[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"divide-y"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"py-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"font-medium"[39m
+                      [36m>[39m
+                        [0m1[0m
+                        [0m × [0m
+                        [0mPlain Dosa[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                    [36m>[39m
+                      [0m₹150[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One less Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m−[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One more Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m+[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Add note for Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 rounded border px-2.5 py-0.5 text-xs font-semibold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mAdd note[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mFood subtotal[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                  [36m>[39m
+                    [0m₹150[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mEst. total incl. 5% demo tax[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m₹157.50[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+                  [33mrole[39m=[32m"alert"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"12"[39m
+                      [33mcy[39m=[32m"12"[39m
+                      [33mr[39m=[32m"10"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"12"[39m
+                      [33mx2[39m=[32m"12"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"12"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"12"[39m
+                      [33mx2[39m=[32m"12.01"[39m
+                      [33my1[39m=[32m"16"[39m
+                      [33my2[39m=[32m"16"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0mPrice for Plain Dosa changed.[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                  [33mid[39m=[32m"pos-confirm-reason"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mConfirm & send to kitchen[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-center text-[11px]"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mAuthorized staff order entry. No guest credential is required.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"space-y-4"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"rounded-xl border p-6 "[39m
+        [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"flex flex-wrap items-center justify-between gap-3"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+            [36m>[39m
+              [0mNew table order[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Main Hall · Active visit[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"text-xs font-semibold"[39m
+          [36m>[39m
+            [0mActive table[0m
+            [0m [0m
+            [36m<select[39m
+              [33mclass[39m=[32m"ml-1 rounded-lg border bg-white px-2.5 py-1.5 text-sm font-medium"[39m
+              [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"s5"[39m
+              [36m>[39m
+                [0mTable [0m
+                [0mT5[0m
+                [0m ([0m
+                [0mMain Hall[0m
+                [0m)[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"min-w-0 space-y-3"[39m
+        [36m>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"Search POS menu"[39m
+            [33mclass[39m=[32m"w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm"[39m
+            [33mplaceholder[39m=[32m"Search Ramanam menu..."[39m
+            [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex gap-2 overflow-x-auto pb-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 shrink-0 whitespace-nowrap"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+            [36m>[39m
+              [0mAll[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid grid-cols-1 gap-2.5 sm:grid-cols-2"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mPlain Dosa[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Plain Dosa to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33mclass[39m=[32m"rounded-xl border p-6 min-w-0"[39m
+              [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"flex items-center justify-between gap-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                [36m>[39m
+                  [36m<p[39m
+                    [33mclass[39m=[32m"truncate font-bold"[39m
+                  [36m>[39m
+                    [0mThali[0m
+                  [36m</p>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-0.5 flex flex-wrap items-center gap-1.5"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"text-sm font-semibold"[39m
+                      [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                    [36m>[39m
+                      [0m₹130[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Add Thali to POS order"[39m
+                  [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"[39m
+                [36m>[39m
+                  [0m+ Add[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"rounded-xl border p-6 h-fit min-w-0 lg:sticky lg:top-4"[39m
+          [33mstyle[39m=[32m"background-color: var(--df-surface); border-color: var(--df-border-subtle);"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-labelledby[39m=[32m"pos-order-title"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"text-base font-bold"[39m
+              [33mid[39m=[32m"pos-order-title"[39m
+            [36m>[39m
+              [0mCurrent order[0m
+            [36m</h3>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-xs"[39m
+              [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+            [36m>[39m
+              [0mTable T5 · Authorized staff entry[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-3 space-y-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"divide-y"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"py-2"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"flex items-start justify-between gap-2 text-sm"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"min-w-0 flex-1"[39m
+                    [36m>[39m
+                      [36m<p[39m
+                        [33mclass[39m=[32m"font-medium"[39m
+                      [36m>[39m
+                        [0m1[0m
+                        [0m × [0m
+                        [0mPlain Dosa[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"shrink-0 font-semibold"[39m
+                    [36m>[39m
+                      [0m₹150[0m
+                    [36m</span>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"mt-1 flex items-center gap-2 text-xs"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One less Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m−[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"One more Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 min-w-9 rounded border px-2 py-0.5 text-sm font-bold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0m+[0m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-label[39m=[32m"Add note for Plain Dosa"[39m
+                      [33mclass[39m=[32m"min-h-9 rounded border px-2.5 py-0.5 text-xs font-semibold disabled:opacity-50"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [0mAdd note[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-1 border-t pt-2.5 text-sm"[39m
+                [33mstyle[39m=[32m"border-color: var(--df-border-subtle);"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between font-bold"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mFood subtotal[0m
+                  [36m</span>[39m
+                  [36m<span[39m
+                    [33mstyle[39m=[32m"color: var(--df-brand-primary);"[39m
+                  [36m>[39m
+                    [0m₹150[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex justify-between text-xs"[39m
+                  [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+                [36m>[39m
+                  [36m<span>[39m
+                    [0mEst. total incl. 5% demo tax[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m₹157.50[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"space-y-3"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"flex items-center gap-2 rounded-lg border-l-4 px-3 py-2 text-sm"[39m
+                  [33mrole[39m=[32m"alert"[39m
+                  [33mstyle[39m=[32m"background-color: var(--df-danger-surface); color: var(--df-danger-text); border-left-color: var(--df-danger-text);"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-circle-exclamation-point lucide-alert-circle lucide-circle-alert h-4 w-4 shrink-0"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"12"[39m
+                      [33mcy[39m=[32m"12"[39m
+                      [33mr[39m=[32m"10"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"12"[39m
+                      [33mx2[39m=[32m"12"[39m
+                      [33my1[39m=[32m"8"[39m
+                      [33my2[39m=[32m"12"[39m
+                    [36m/>[39m
+                    [36m<line[39m
+                      [33mx1[39m=[32m"12"[39m
+                      [33mx2[39m=[32m"12.01"[39m
+                      [33my1[39m=[32m"16"[39m
+                      [33my2[39m=[32m"16"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0mPrice for Plain Dosa changed.[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"space-y-3 empty:hidden"[39m
+                  [33mid[39m=[32m"pos-confirm-reason"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"pos-confirm-reason"[39m
+                [33mclass[39m=[32m"inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 w-full"[39m
+                [33mstyle[39m=[32m"background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"[39m
+              [36m>[39m
+                [0mConfirm & send to kitchen[0m
+              [36m</button>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"text-center text-[11px]"[39m
+                [33mstyle[39m=[32m"color: var(--df-text-secondary);"[39m
+              [36m>[39m
+                [0mAuthorized staff order entry. No guest credential is required.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:218:25
+    216|     };
+    217|     fireEvent.click(confirm());
+    218|     expect(await screen.findByRole('button', { name: 'Use the new pric…
+       |                         ^
+    219|     expect(sent).toHaveLength(1);
+    220|     expect(screen.getByText('1 × Plain Dosa')).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

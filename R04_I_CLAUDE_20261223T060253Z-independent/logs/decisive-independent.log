@@ -1,0 +1,15 @@
+PASS owned visit opened on T1 {"status":201}
+PASS initial Plain Dosa accepted {"status":200,"displayNumber":"ORD-061214-670"}
+PASS second order committed but its answer was lost {"status":201,"displayNumber":"ORD-061215-549"}
+PASS staff accepted the unanswered order {"status":200}
+PASS edited cart: Submit absent, Check earlier order shown, warning in role=status {"submitButtons":0,"warnText":"We could not confirm your earlier order (1 × Plain Dosa). It may already have reached the kitchen. Your cart has changed since, so we check that order before sending anything else."}
+PASS before confirmation: 2 orders, 2 Dosas, 26000 paise {"orders":2,"perOrderQty":"1,1","dosas":2,"tasks":2,"billQty":2,"subtotalMinor":26000,"payments":0,"voidedKeys":0}
+PASS check reports COMMITTED with the original order number and lines {"status":200,"outcome":"COMMITTED","sameOrder":true,"notice":"Your earlier order was received: ORD-061215-549, 1 × Plain Dosa. What is still in your cart has not been sent. Do you want to order it as well?"}
+PASS check made no mutation anywhere in the database {}
+PASS cart now holds only the 1 unsent Dosa; Submit still absent; explicit question shown {"cartQty":[1],"submitButtons":0}
+PASS explicit extra order: new key, one line of quantity 1 {"status":201,"sameKeyAsLost":false,"items":[1]}
+PASS after confirmation: 3 orders, 3 Dosas, 3 tasks, 39000 paise, no payment {"orders":3,"perOrderQty":"1,1,1","dosas":3,"tasks":3,"billQty":3,"subtotalMinor":39000,"payments":0,"voidedKeys":0}
+PASS no fourth Dosa and no 52000 subtotal {"dosas":3,"subtotal":39000}
+PASS global delta of the confirmed extra is exactly one order, line, task and bill line {"orders":1,"order_items":1,"kitchen_tasks":1,"bill_items":1,"audit_logs":2,"operational_events":2,"event_outbox":2,"idempotency_records":1}
+PASS order POSTs: initial, lost, extra only (no silent resend) ["/api/v1/guest/orders/quote","/api/v1/guest/orders/initial","/api/v1/guest/orders/quote","/api/v1/guest/orders","/api/v1/guest/orders/quote","/api/v1/guest/orders/reconcile","/api/v1/guest/orders/quote","/api/v1/guest/orders"]
+PASS no page exceptions or console errors {"pageErrors":[],"consoleErrors":["Failed to load resource: the server responded with a status of 401 (Unauthorized)","Failed to load resource: net::ERR_FAILED"]}

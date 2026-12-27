@@ -1,0 +1,73 @@
+﻿node.exe : $ node scripts/verification/verify-m2.mjs --profile targeted --domain verification_integrity
+At C:\Users\trupe\AppData\Roaming\npm\pnpm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/pnpm/bin/pnpm.mjs" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node scripts/...ation_integrity:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[verify:m2] >>> Stage "m2_unit_and_negative_controls": pnpm test:dev-config && node --test scripts/verification/m2g/*.test.mjs scripts/verification/m2h/*.test.mjs scripts/verification/harness-safety.test.mjs
+$ node --test scripts/dev/load-local-env.test.mjs scripts/dev/local-proxy.test.mjs scripts/dev/run-seed.test.mjs
+✔ development env fills missing values without overriding explicit process values (5.7046ms)
+✔ test configuration never inherits the persistent development database URL (2.2959ms)
+✔ production configuration is never supplemented from the local env file (2.3803ms)
+✔ routes guest, operations, API and Socket.IO polling through one origin (181.0607ms)
+✔ normalizes /ops to the operations base path (20.4428ms)
+✔ seed wrapper executes the compiled seed entry point directly with the intended environment (16.6337ms)
+✔ seed wrapper propagates a child failure exit code (1.3051ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 529.5527
+(node:72044) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (3.1781ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.6958ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (2.4198ms)
+✔ 4. rejects historical evidence directories as writable destinations (1.3057ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (16.832ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (18.0999ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.4145ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.6353ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (1.3608ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.5997ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (28169.0069ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (16172.4578ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (128269.7103ms)
+(node:36580) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///F:/DineFlow/tests/e2e/m2g/actors/actor-harness.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to F:\DineFlow\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ production listener distinguishes narrow expected controls and detects deliberate console errors (2.5281ms)
+✔ report directory is required, owned, canonical and paired with screenshots (183.9623ms)
+✔ valid observed report contracts and post-cleanup finalization (73.884ms)
+✔ missing, malformed and incomplete reports fail closed (14.4439ms)
+✔ console error and missing checkpoint fail closed (26.6499ms)
+✔ cleanup failure cannot finalize PASS (8.8495ms)
+✔ 1. refuses protected persistent databases and non-5435 endpoints before any action (19.5892ms)
+✔ 2. refuses missing, malformed, or mismatched ownership secret/proof and non-ramanam dataset (1.1773ms)
+✔ 3. live PostgreSQL forged-marker rejection and clean cleanup on simulated failure (26747.9423ms)
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+[verify:m2g:scenario] T1 Evidence: .verification-cache\m2g-cleanup-contract-FR3AGm\20261217T000000Z-abcdef12 | Final Status: FAIL
+✔ owned cleanup failure produces a FAIL manifest and rejects the aggregate (270.1602ms)
+✔ EI-01: run-directory collision rejects overwrite and rejects unsafe M2 dir paths (4.6009ms)
+✔ EI-02 & EI-03 & EI-04: checksum, missing report, malformed manifest, and dirty/changed source attribution reject reuse (49.3712ms)
+✔ EI-05: unsafe artifact path traversal and NUL byte rejection (2.8769ms)
+✔ EI-07: dual-method fingerprint detects controlled disposable DB content mutation with identical row count (24902.6301ms)
+✔ EI-06 & EI-08 & EI-09 & EI-11: forged proof, reconciliation failure, storage shortage and tag mismatch fail closed (546.3733ms)
+✔ EI-12: sensitive report fixture detected and redacted cleanly (1.966ms)
+✔ Registry, CLI profiles/selectors, EI-10 interrupted state preservation and financial ledger tamper rejection (675.7857ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172897.3133
+
+[verify:m2] Evidence: docs\evidence\verification-runs\M2\20261218T112419Z-56608b3b | Final Status: PASS

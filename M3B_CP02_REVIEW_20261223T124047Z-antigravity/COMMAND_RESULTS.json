@@ -1,0 +1,13 @@
+{
+  "runId": "M3B_CP02_REVIEW_20261223T124047Z-antigravity",
+  "commands": [
+    { "cmd": "db-fingerprint.mjs before review (incl. M1A 5433; diffs=[])", "exitCode": 0 },
+    { "cmd": "Verify CP02 index (186/186), diff SHA-256, 11 modified, 5 added, 1118 historical untracked", "exitCode": 0 },
+    { "cmd": "git archive -o head.tar HEAD && tar -xf && pnpm install --frozen-lockfile && build baseline", "exitCode": 0 },
+    { "cmd": "int.sh qr-management.int.test.ts on original CP01 (7 failed | 6 passed)", "exitCode": 1 },
+    { "cmd": "sync.sh && pnpm install --frozen-lockfile && build candidate && ops tests (41/41) && API unit (51/51)", "exitCode": 0 },
+    { "cmd": "int.sh full API integration suite (81 passed | 1 failed: event_outbox dispatcher hash)", "exitCode": 1 },
+    { "cmd": "qr-e2e.mjs (7/7), spec-e2e.mjs CP01 spot (3/3), 3-scenario.mjs T1 (PASS), env-down.mjs", "exitCode": 0 }
+  ],
+  "notRun": ["full M1/M2 gates", "physical phone QR scan", "paper print", "long-name browser test", "harness 109 (reused from author)"]
+}

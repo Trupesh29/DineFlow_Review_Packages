@@ -1,0 +1,24 @@
+// Roster, menu parity vs seed JSON, and invalid-login evidence (no credential guessing).
+import { readFileSync, writeFileSync } from 'node:fs';
+import { API, EVID, expect, loadResults, log, record, sql } from './lib.mjs';
+loadResults();
+const failures = [];
+const roster = sql(`SELECT u.login||'|'||string_agg(r.key::text, ',' ORDER BY r.key::text)||'|'||u.active FROM users u LEFT JOIN user_roles ur ON ur.user_id=u.id LEFT JOIN roles r ON r.id=ur.role_id GROUP BY u.login,u.active ORDER BY u.login;`).split('\n');
+const seedRaw = JSON.parse(readFileSync('F:/DineFlow/apps/api/prisma/seed-data/ramanam/menu-items.json', 'utf8'));
+const seed = Array.isArray(seedRaw) ? seedRaw : seedRaw.items ?? Object.values(seedRaw).flat();
+const db = sql(`SELECT name||'|'||coalesce(base_price_minor::text,'')||'|'||pricing_status FROM menu_items ORDER BY name;`).split('\n');
+const dbNames = new Set(db.map((r) => r.split('|')[0]));
+const seedNames = seed.map((i) => i.name);
+const missing = seedNames.filter((n) => !dbNames.has(n));
+const extra = [...dbNames].filter((n) => !seedNames.includes(n));
+const res = await fetch(`${API}/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:8096' }, body: JSON.stringify({ login: 'waiter@ramanam.demo', password: 'deliberately-wrong-R04H' }) });
+const body = await res.json().catch(() => null);
+const out = { roster, menu: { seedCount: seed.length, dbCount: db.length, missing, extra, saffron: sql(`SELECT count(*) FROM restaurants WHERE name ILIKE '%saffron%';`) }, invalidLogin: { status: res.status, code: body?.error?.code, requestId: body?.error?.requestId } };
+record('DATA', 'results', out);
+expect(roster.length === 6, `roster 6 users (${roster.length})`, failures);
+expect(seed.length === 106 && db.length === 106 && missing.length === 0 && extra.length === 0, 'menu parity 106', failures);
+expect(out.menu.saffron === '0', 'no Saffron House', failures);
+expect(res.status === 401, 'invalid login 401', failures);
+log(JSON.stringify(out, null, 1));
+writeFileSync(`${EVID}/data.txt`, failures.length ? failures.join('\n') : 'PASS');
+process.exit(failures.length ? 1 : 0);

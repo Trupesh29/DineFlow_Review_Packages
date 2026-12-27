@@ -1,0 +1,158 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx (21 tests | 1 failed) 2713ms
+   ❯ PF-04, PF-06: without a mouse and without seeing the screen (2)
+     × the options dialog has a name, takes the focus, keeps it, closes with Escape and gives it back 28ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 88 passed (89)
+   Start at  22:23:17
+   Duration  5.37s (tests 46%, environment 28%, import 24%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/WaiterPosPanel.notes.test.tsx > PF-04, PF-06: without a mouse and without seeing the screen > the options dialog has a name, takes the focus, keeps it, closes with Escape and gives it back
+AssertionError: expected <div …(4)><div …(1)>…(4)</div></div> to be null
+
+- Expected:
+null
+
++ Received:
+<div
+  aria-labelledby="pos-options-title"
+  aria-modal="true"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+  role="dialog"
+>
+  <div
+    class="max-h-full w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-xl"
+  >
+    <div
+      class="flex items-center justify-between"
+    >
+      <h3
+        class="text-lg font-bold"
+        id="pos-options-title"
+      >
+        Thali
+      </h3>
+      <button
+        aria-label="Close"
+        class="min-h-9 min-w-9 rounded-lg px-2 py-1 text-sm font-bold"
+        type="button"
+      >
+        ✕
+      </button>
+    </div>
+    <div
+      aria-label="Portion"
+      class="mt-3 space-y-1.5"
+      role="group"
+    >
+      <p
+        class="text-xs font-bold uppercase"
+        style="color: var(--df-text-secondary);"
+      >
+        Portion
+      </p>
+      <label
+        class="flex items-center justify-between rounded-lg border px-3 py-2 text-sm"
+      >
+        <span
+          class="flex items-center gap-2"
+        >
+          <input
+            checked=""
+            name="pos-variant"
+            type="radio"
+          />
+          Regular
+        </span>
+        <span>
+          ₹150
+        </span>
+      </label>
+      <label
+        class="flex items-center justify-between rounded-lg border px-3 py-2 text-sm"
+      >
+        <span
+          class="flex items-center gap-2"
+        >
+          <input
+            name="pos-variant"
+            type="radio"
+          />
+          Large
+        </span>
+        <span>
+          ₹200
+        </span>
+      </label>
+    </div>
+    <div
+      aria-label="Extra"
+      class="mt-3 space-y-1.5"
+      role="group"
+    >
+      <p
+        class="text-xs font-bold uppercase"
+        style="color: var(--df-text-secondary);"
+      >
+        Extra
+         (
+        0
+        –
+        1
+        )
+      </p>
+      <label
+        class="flex items-center justify-between rounded-lg border px-3 py-2 text-sm"
+      >
+        <span
+          class="flex items-center gap-2"
+        >
+          <input
+            name="pos-group-g1"
+            type="checkbox"
+          />
+          Curd
+        </span>
+        <span
+          class="text-xs"
+        >
+          +
+          ₹10
+        </span>
+      </label>
+    </div>
+    <div
+      class="mt-4 flex justify-end gap-2"
+    >
+      <button
+        class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "
+        style="background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control);"
+      >
+        Cancel
+      </button>
+      <button
+        class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 "
+        style="background-color: var(--df-brand-primary); color: rgb(255, 255, 255); border: 1px solid transparent;"
+      >
+        Add to order
+      </button>
+    </div>
+  </div>
+</div>
+
+ ❯ src/features/waiter-pos/WaiterPosPanel.notes.test.tsx:285:42
+    283|     expect(document.activeElement).toBe(last);
+    284|     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    285|     expect(screen.queryByRole('dialog')).toBeNull();
+       |                                          ^
+    286|     expect(document.activeElement).toBe(opener);
+    287|     expect(localStorage.getItem('dineflow-pos-cart-v1:r1:w1:s5')).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

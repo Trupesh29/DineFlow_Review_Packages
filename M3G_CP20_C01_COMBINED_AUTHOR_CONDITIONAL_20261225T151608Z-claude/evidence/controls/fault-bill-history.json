@@ -1,0 +1,36 @@
+{
+ "workspace": "g21",
+ "database": "dineflow_verify_int_20261225t154644z_c364ae3d",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 33,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/bill-history.int.test.ts",
+   "startedAt": "2026-12-25T15:46:47.830Z",
+   "seconds": 14,
+   "exit": 1,
+   "passed": 33,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "bill lists in pages (PostgreSQL integration) shows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills",
+     "message": "AssertionError: expected { bills: [ { …(31) }, …(49) ], …(2) } to match object { bills: [], nextCursor: null, …(1) }",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

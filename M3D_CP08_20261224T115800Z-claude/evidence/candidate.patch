@@ -1,0 +1,270 @@
+diff --git a/apps/api/prisma.config.ts b/apps/api/prisma.config.ts
+index 2e7773e..f27f5c8 100644
+--- a/apps/api/prisma.config.ts
++++ b/apps/api/prisma.config.ts
+@@ -1,3 +1,5 @@
++import { spawnSync } from 'node:child_process';
++import path from 'node:path';
+ import { defineConfig } from 'prisma/config';
+ import { loadLocalDevelopmentEnv } from '../../scripts/dev/load-local-env.mjs';
+ 
+@@ -17,6 +19,16 @@ if (!databaseUrl && !databaseFreeCommands.has(command) && !helpRequested) {
+   );
+ }
+ 
++// Every command that applies migrations passes through here, so the check for the order number sequence cannot be left out.
++if (databaseUrl && !helpRequested && process.argv.includes('migrate') && ['deploy', 'dev'].some((name) => process.argv.includes(name))) {
++  if (process.argv.some((arg) => arg === '--url' || arg.startsWith('--url='))) {
++    throw new Error('Pass the database through DATABASE_URL, not --url: the check before a migration reads DATABASE_URL.');
++  }
++  const check = path.resolve(import.meta.dirname, '../../scripts/verification/m3/order-sequence-preflight.mjs');
++  const { status } = spawnSync(process.execPath, [check], { stdio: ['ignore', 'ignore', 'inherit'], env: process.env });
++  if (status !== 0) throw new Error('No migration was started. See "Order number sequence REFUSED" above.');
++}
++
+ // Prisma client generation validates that a datasource URL exists but does not
+ // connect to PostgreSQL. This sentinel is used only for database-free commands.
+ const GENERATION_ONLY_URL =
+diff --git a/scripts/verification/m3/claim-transition-preflight.test.mjs b/scripts/verification/m3/claim-transition-preflight.test.mjs
+index 5643a45..9020335 100644
+--- a/scripts/verification/m3/claim-transition-preflight.test.mjs
++++ b/scripts/verification/m3/claim-transition-preflight.test.mjs
+@@ -88,7 +88,7 @@ test('recognises every migration file exactly as it is checked out here', () =>
+     const onDisk = createHash('sha256').update(readFileSync(new URL(`${m.name}/migration.sql`, dir))).digest('hex');
+     assert.ok(m.checksums.includes(onDisk), m.name);
+   }
+-  assert.equal(MIGRATIONS.length, 10);
++  assert.equal(MIGRATIONS.length, 11);
+ });
+ 
+ test('refuses when a database rule is missing, different or not in force', async () => {
+diff --git a/scripts/verification/m3/m3b-registry.mjs b/scripts/verification/m3/m3b-registry.mjs
+index 502c374..01e51dc 100644
+--- a/scripts/verification/m3/m3b-registry.mjs
++++ b/scripts/verification/m3/m3b-registry.mjs
+@@ -11,7 +11,7 @@ const GUEST_SITE = 'https://guest.example.test';
+ /** Every file is run completely, and must contain exactly this many checks. */
+ export const SUITES = Object.freeze([
+   { id: 'static', kind: 'static', files: { dependency: 5 } },
+-  { id: 'preflight', kind: 'node', files: { 'scripts/verification/m3/claim-transition-preflight.test.mjs': 9 } },
++  { id: 'preflight', kind: 'node', files: { 'scripts/verification/m3/claim-transition-preflight.test.mjs': 9, 'scripts/verification/m3/order-sequence-preflight.test.mjs': 6 } },
+   { id: 'controls', kind: 'node', files: { 'scripts/verification/m3/verify-m3b.test.mjs': 10 } },
+   {
+     id: 'api-unit', kind: 'vitest', cwd: 'apps/api',
+diff --git a/apps/api/prisma/migrations/20261224130000_m3d_order_display_number/migration.sql b/apps/api/prisma/migrations/20261224130000_m3d_order_display_number/migration.sql
+new file mode 100644
+index 0000000..c9cecb5
+--- /dev/null
++++ b/apps/api/prisma/migrations/20261224130000_m3d_order_display_number/migration.sql
+@@ -0,0 +1 @@
++CREATE SEQUENCE "public"."order_display_number_seq" AS BIGINT START WITH 1 INCREMENT BY 1 NO CYCLE CACHE 1;
+diff --git a/scripts/verification/m3/order-sequence-preflight.mjs b/scripts/verification/m3/order-sequence-preflight.mjs
+new file mode 100644
+index 0000000..d95cb54
+--- /dev/null
++++ b/scripts/verification/m3/order-sequence-preflight.mjs
+@@ -0,0 +1,85 @@
++/**
++ * M3-MIG-01: may the sequence for order numbers be created in this database? Only if nothing has its name, and no order of any
++ * restaurant already carries a number the sequence would give out (ORD- and at least six digits). Numbers like ORD-142233-417 do not match.
++ *
++ * prisma.config.ts runs this before every "migrate deploy" and "migrate dev", so a refusal comes before the first statement and
++ * leaves data and migration history as they were. Once the migration is applied there is nothing left to decide.
++ *
++ *   DATABASE_URL=... node scripts/verification/m3/order-sequence-preflight.mjs
++ *
++ * Reads only, never repairs or renumbers, prints no connection details, and treats every error or unexpected answer as a refusal.
++ */
++import { createRequire } from 'node:module';
++import process from 'node:process';
++import { pathToFileURL, URL } from 'node:url';
++
++const LIMIT_MS = 30_000;
++export const MIGRATION = '20261224130000_m3d_order_display_number';
++export const SEQUENCE = 'order_display_number_seq';
++
++const one = (result, field, type) => {
++  const value = result?.rows?.length === 1 ? result.rows[0]?.[field] : undefined;
++  if (typeof value !== type || (type === 'number' && !(Number.isInteger(value) && value >= 0))) throw new Error('unexpected');
++  return value;
++};
++
++/**
++ * @param {{ connect(): Promise<unknown>, query(sql: string): Promise<any>, end(): Promise<unknown> }} client
++ * @returns {Promise<{ ready: boolean, reason: string }>}
++ */
++export async function checkOrderSequence(client) {
++  let at = 'connection';
++  const has = async (table) => one(await client.query(`SELECT to_regclass('public.${table}') IS NOT NULL AS found`), 'found', 'boolean');
++  const decide = async () => {
++    at = 'migrations';
++    if (await has('_prisma_migrations')) {
++      const applied = one(await client.query(`SELECT count(*)::int AS n FROM public._prisma_migrations WHERE migration_name = '${MIGRATION}' AND finished_at IS NOT NULL AND rolled_back_at IS NULL`), 'n', 'number');
++      if (applied) return { ready: true, reason: 'the sequence migration is already applied' };
++    }
++    const problems = [];
++    at = 'name';
++    if (await has(SEQUENCE)) problems.push(`something named ${SEQUENCE} already exists and did not come from this migration`);
++    at = 'orders';
++    if (await has('orders')) {
++      const taken = one(await client.query(`SELECT count(*)::int AS n FROM public.orders WHERE display_number COLLATE "C" ~ '^ORD-[0-9]{6,}$'`), 'n', 'number');
++      if (taken) problems.push(`${taken} order(s) already have a number of the new form`);
++    }
++    return problems.length ? { ready: false, reason: problems.join('; ') } : { ready: true, reason: 'the name is free and no order has a number of the new form' };
++  };
++  try {
++    await client.connect();
++    await client.query('BEGIN TRANSACTION READ ONLY');
++    await client.query(`SET LOCAL statement_timeout = ${LIMIT_MS}`);
++    await client.query(`SET LOCAL lock_timeout = ${LIMIT_MS}`);
++    const result = await decide();
++    at = 'end of the check';
++    await client.query('ROLLBACK');
++    return result;
++  } catch (err) {
++    // Prisma creates a database that does not exist yet; there is no order in it.
++    if (at === 'connection' && err?.code === '3D000') return { ready: true, reason: 'the database does not exist yet' };
++    // The code only: messages can carry the host, user or database name.
++    return { ready: false, reason: `the check could not be completed (${at}: ${err?.code ?? 'no usable answer'})` };
++  } finally {
++    // A connection that never answered may never close either; the process ends regardless.
++    void Promise.resolve(client.end()).catch(() => {});
++  }
++}
++
++async function main() {
++  let result = { ready: false, reason: 'DATABASE_URL is not set' };
++  if (process.env.DATABASE_URL) {
++    try {
++      const { Client } = createRequire(new URL('../../../apps/api/package.json', import.meta.url))('pg');
++      const client = new Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: LIMIT_MS, query_timeout: LIMIT_MS + 1_000 });
++      client.on('error', () => {});
++      result = await checkOrderSequence(client);
++    } catch {
++      result = { ready: false, reason: 'the check could not be started' };
++    }
++  }
++  process.stderr.write(`Order number sequence ${result.ready ? 'READY' : 'REFUSED'}: ${result.reason}\n`);
++  process.exit(result.ready ? 0 : 1);
++}
++
++if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+diff --git a/scripts/verification/m3/order-sequence-preflight.test.mjs b/scripts/verification/m3/order-sequence-preflight.test.mjs
+new file mode 100644
+index 0000000..358de51
+--- /dev/null
++++ b/scripts/verification/m3/order-sequence-preflight.test.mjs
+@@ -0,0 +1,113 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { readdirSync, readFileSync } from 'node:fs';
++import { createServer } from 'node:net';
++import process from 'node:process';
++import test from 'node:test';
++import { fileURLToPath, URL } from 'node:url';
++import { checkOrderSequence, MIGRATION, SEQUENCE } from './order-sequence-preflight.mjs';
++
++const API = fileURLToPath(new URL('../../../apps/api', import.meta.url));
++const MIGRATIONS = new URL('../../../apps/api/prisma/migrations/', import.meta.url);
++const SECRET = 'do-not-print-me';
++const n = (value) => ({ rows: [{ n: value }] });
++const found = (value) => ({ rows: [{ found: value }] });
++const failure = (code) => Object.assign(new Error(`${SECRET} ${code}`), { code });
++
++/** A database at the ten earlier migrations with nothing in the way, except for what is passed; any answer may be an Error or something odd. */
++function fake({ connect, history = found(true), applied = n(0), name = found(false), orders = found(true), taken = n(0) } = {}) {
++  const statements = [];
++  const answer = (value) => {
++    if (value instanceof Error) throw value;
++    return value;
++  };
++  return {
++    statements,
++    connect: async () => answer(connect),
++    query: async (sql) => {
++      statements.push(sql);
++      if (sql.includes("to_regclass('public._prisma_migrations')")) return answer(history);
++      if (sql.includes(`to_regclass('public.${SEQUENCE}')`)) return answer(name);
++      if (sql.includes("to_regclass('public.orders')")) return answer(orders);
++      if (sql.includes('FROM public._prisma_migrations')) return answer(applied);
++      if (sql.includes('FROM public.orders')) return answer(taken);
++      return { rows: [] };
++    },
++    end: async () => {},
++  };
++}
++
++test('is ready when the name is free and no order has a number of the new form', async () => {
++  for (const state of [{}, { history: found(false), orders: found(false) }, { applied: n(1), name: found(true), taken: n(7) }]) {
++    assert.equal((await checkOrderSequence(fake(state))).ready, true);
++  }
++  assert.equal((await checkOrderSequence(fake({ connect: failure('3D000') }))).ready, true, 'a database that is still to be created');
++});
++
++test('refuses a taken name and taken numbers, and names both at once', async () => {
++  const name = await checkOrderSequence(fake({ name: found(true) }));
++  assert.deepEqual([name.ready, name.reason], [false, `something named ${SEQUENCE} already exists and did not come from this migration`]);
++  const taken = await checkOrderSequence(fake({ taken: n(3) }));
++  assert.deepEqual([taken.ready, taken.reason], [false, '3 order(s) already have a number of the new form']);
++  assert.equal((await checkOrderSequence(fake({ name: found(true), taken: n(1) }))).reason.split('; ').length, 2);
++});
++
++test('refuses on every kind of failure and never repeats the message', async () => {
++  const odd = [undefined, null, {}, { rows: [] }, { rows: [{}] }, { rows: [null] }, n('0'), n(-1), n(NaN), found('true')];
++  const cases = [
++    ...['ECONNREFUSED', '28P01'].map((code) => ({ connect: failure(code) })),
++    ...['history', 'applied', 'name', 'orders', 'taken'].flatMap((part) => [...odd, failure('57014'), failure('42501'), failure('3D000')].map((value) => ({ [part]: value ?? {} }))),
++  ];
++  for (const state of cases) {
++    const result = await checkOrderSequence(fake(state));
++    assert.equal(result.ready, false, JSON.stringify(state));
++    assert.ok(!result.reason.includes(SECRET));
++  }
++});
++
++test('reads inside a read-only transaction with time limits and changes nothing', async () => {
++  const client = fake();
++  await checkOrderSequence(client);
++  assert.equal(client.statements[0], 'BEGIN TRANSACTION READ ONLY');
++  assert.match(client.statements[1], /^SET LOCAL statement_timeout = [1-9]\d*$/);
++  assert.match(client.statements[2], /^SET LOCAL lock_timeout = [1-9]\d*$/);
++  assert.equal(client.statements.at(-1), 'ROLLBACK');
++  assert.ok(client.statements.slice(3, -1).every((s) => s.startsWith('SELECT ')));
++});
++
++test('the migration is the approved statement and nothing else, after all others', () => {
++  const names = readdirSync(MIGRATIONS, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
++  assert.equal(names.at(-1), MIGRATION);
++  assert.equal(
++    readFileSync(new URL(`${MIGRATION}/migration.sql`, MIGRATIONS), 'utf8').replaceAll('\r\n', '\n'),
++    `CREATE SEQUENCE "public"."${SEQUENCE}" AS BIGINT START WITH 1 INCREMENT BY 1 NO CYCLE CACHE 1;\n`,
++  );
++});
++
++test('no "migrate deploy" or "migrate dev" gets past a refusal, and other commands do not ask', async () => {
++  // Nothing listens here, so the check cannot be completed; Prisma itself would report P1001.
++  const port = await new Promise((r) => {
++    const s = createServer().listen(0, '127.0.0.1', () => {
++      const p = s.address().port;
++      s.close(() => r(p));
++    });
++  });
++  const prisma = (...args) => {
++    const r = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', ...args], {
++      cwd: API, encoding: 'utf8', env: { ...process.env, DATABASE_URL: `postgresql://user:${SECRET}@127.0.0.1:${port}/dineflow_verify_none`, CHECKPOINT_DISABLE: '1' },
++    });
++    return { exit: r.status, out: r.stdout + r.stderr };
++  };
++  for (const args of [['migrate', 'deploy'], ['migrate', 'deploy', '--schema', 'prisma/schema.prisma'], ['migrate', 'dev', '--create-only', '--name', 'none']]) {
++    const r = prisma(...args);
++    assert.notEqual(r.exit, 0);
++    assert.match(r.out, /Order number sequence REFUSED: the check could not be completed \(connection: ECONNREFUSED\)/);
++    assert.ok(!/P1001/.test(r.out) && !r.out.includes(SECRET), 'Prisma must not have reached the database');
++  }
++  const elsewhere = prisma('migrate', 'dev', '--url', `postgresql://user:${SECRET}@127.0.0.1:${port}/other`);
++  assert.notEqual(elsewhere.exit, 0);
++  assert.match(elsewhere.out, /--url/);
++  const status = prisma('migrate', 'status');
++  assert.ok(/P1001/.test(status.out) && !/Order number sequence/.test(status.out));
++  assert.equal(prisma('validate').exit, 0);
++});

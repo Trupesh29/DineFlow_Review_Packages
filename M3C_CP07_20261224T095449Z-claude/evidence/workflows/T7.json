@@ -1,0 +1,107 @@
+{
+ "id": "T7",
+ "result": "PASS",
+ "seconds": 9,
+ "redirectedReads": 2,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 1
+  },
+  "payments": [
+   "EFFECTIVE CASH 18900"
+  ],
+  "receipts": 1,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 10,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T7",
+  "name": "Connectivity Interruption & Authoritative Reconnect Convergence",
+  "tableNumber": "T7",
+  "status": "PASS",
+  "durationMs": 3919,
+  "positiveControls": [
+   "Offline interruption tolerated by staff/kitchen",
+   "Guest reconnect converges to SERVED",
+   "CASH ₹189.00 settled cleanly"
+  ],
+  "negativeControls": [
+   "No duplicate order on reconnect",
+   "T7 guest denied /staff/floor"
+  ],
+  "invariantsVerified": [
+   "INV-02",
+   "INV-04",
+   "INV-05",
+   "INV-06",
+   "INV-08"
+  ],
+  "expectedFinancial": {
+   "key": "T7",
+   "tableNumber": "T7",
+   "partyLabel": "T7 Connectivity Interruption & Recovery",
+   "lines": [
+    {
+     "itemId": "ram-item-crispy-cheese-idli",
+     "name": "Crispy Cheese Idli",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "18000",
+     "source": "QR"
+    }
+   ],
+   "adjustments": [],
+   "grossAcceptedMinor": "18000",
+   "adjustmentMinor": "0",
+   "adjustedSubtotalMinor": "18000",
+   "cgstMinor": "450",
+   "sgstMinor": "450",
+   "payableMinor": "18900",
+   "paymentMethod": "CASH",
+   "cashTenderMinor": "20000",
+   "changeMinor": "1100",
+   "closureOutcome": "SETTLED",
+   "settledHistorical": false,
+   "effectiveReceiptCount": 1
+  },
+  "observedFinancial": {
+   "session_id": "f0944039-bc5d-4912-936d-c9e675fcf681",
+   "session_status": "CLOSED",
+   "closure_outcome": "SETTLED",
+   "opened_at": "2026-12-24T10:30:35.925",
+   "bill_id": "6dd575d5-fcb0-4ef1-b505-20002e96febb",
+   "bill_status": "SETTLED",
+   "subtotal_minor": "18000",
+   "adjustment_minor": "0",
+   "cgst_minor": "450",
+   "sgst_minor": "450",
+   "total_minor": "18900",
+   "current_revision_id": "42b0f7cb-b331-454e-9129-df50d2ed7668",
+   "current_revisions": 1,
+   "effective_payments": 1,
+   "effective_paid_minor": "18900",
+   "effective_method": "CASH",
+   "effective_tender_minor": "20000",
+   "effective_change_minor": "1100",
+   "effective_receipts": 1,
+   "unresolved_requests": 0,
+   "unserved_tasks": 0
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3C_CP07_20261224T095449Z-claude/evidence/workflows/T7/t7-reconnected-settled-390.png"
+  ]
+ }
+}

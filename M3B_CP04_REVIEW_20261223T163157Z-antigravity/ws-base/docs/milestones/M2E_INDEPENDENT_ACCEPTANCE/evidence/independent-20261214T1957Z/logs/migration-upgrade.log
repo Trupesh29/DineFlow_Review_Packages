@@ -1,0 +1,45 @@
+[verify-m2b-upgrade] Pre-applied 20261212183405_m1b_foundation_init (34f2efbdc204...)
+[verify-m2b-upgrade] Pre-applied 20261212184924_m1c_identity_rbac_sessions (61c8ead025f6...)
+[verify-m2b-upgrade] Pre-applied 20261213121000_m2a_restaurant_menu_tables_f03 (3554344f64ff...)
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_upg_20261214t201615z_cc5bfe4c", schema "public" at "127.0.0.1:5435"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[verify-m2b-upgrade] Preserved after upgrade: {"qr":"tbl_rotated_keep_me","price":"31500","pver":3,"f03":1}
+[verify-m2b-upgrade] SQL constraint rejected as expected: duplicate active session on same table
+[verify-m2b-upgrade] SQL constraint rejected as expected: non-positive guest_count
+[verify-m2b-upgrade] SQL constraint rejected as expected: cross-restaurant dining session table
+[verify-m2b-upgrade] SQL constraint rejected as expected: two current primary waiters on same session
+[verify-m2b-upgrade] SQL constraint rejected as expected: two bills on same session
+[verify-m2b-upgrade] SQL constraint rejected as expected: negative monetary amount on bill
+[verify-m2b-upgrade] SQL constraint rejected as expected: two approved guest credentials on same session
+[verify-m2b-upgrade] SQL constraint rejected as expected: two live pending promotions on same session
+[verify-m2b-upgrade] Historical checksum 20261212183405_m1b_foundation_init: 34f2efbdc2046defc4998e42daf473bb2c8ec2fbabd93ba577eedffe05196d7b
+[verify-m2b-upgrade] Historical checksum 20261212184924_m1c_identity_rbac_sessions: 61c8ead025f6c4ed4f4be1c05375c69c162f517e0bdac3de76e710cba1f5c29b
+[verify-m2b-upgrade] Historical checksum 20261213121000_m2a_restaurant_menu_tables_f03: 3554344f64ff5e026a86b1f93c94014373065b26897f8bc03f0fa2ec09e84b54
+[verify-m2b-upgrade] ALL_UPGRADE_AND_CONSTRAINT_CHECKS_PASSED

@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\qr-management.spec.ts:208:1 › @states the printed code leads to the right page in every table state (30.4s)
+
+
+  1) tests\e2e\m3b\qr-management.spec.ts:208:1 › @states the printed code leads to the right page in every table state 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.goto: Target page, context or browser has been closed
+
+      213 |   const add = guest.getByRole('button', { name: /^Customize and add / });
+      214 |   const arrive = async () => {
+    > 215 |     await guest.goto(address);
+          |                 ^
+      216 |     await expect(guest.getByText(/Table T5/).first()).toBeVisible();
+      217 |     await expect(guest.getByText('Rasam', { exact: true }).first()).toBeVisible();
+      218 |   };
+        at arrive (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\qr-management.spec.ts:215:17)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m3b\qr-management.spec.ts:235:9
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP03_20261223T131701Z-claude\evidence\qr-cand\states\artifacts\m3b-qr-management--states--19192-t-page-in-every-table-state\error-context.md
+
+  1 failed
+    tests\e2e\m3b\qr-management.spec.ts:208:1 › @states the printed code leads to the right page in every table state 

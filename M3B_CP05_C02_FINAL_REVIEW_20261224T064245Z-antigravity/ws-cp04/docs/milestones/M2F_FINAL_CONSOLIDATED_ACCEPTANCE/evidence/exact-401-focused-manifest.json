@@ -1,0 +1,34 @@
+{
+  "runId": "20261217T101345Z-a5f41df9",
+  "dbName": "dineflow_verify_m2fgap_20261217t101345z_a5f41df9",
+  "source": "c526671dfbb1d8b685d740d8b3219fd683ab01f5",
+  "steps": [
+    {
+      "label": "migration",
+      "command": "pnpm --filter @dineflow/api prisma:migrate:deploy",
+      "code": 0,
+      "durationMs": 22028
+    },
+    {
+      "label": "targeted",
+      "command": "pnpm --filter @dineflow/api exec vitest run --no-file-parallelism src/modules/billing/tests/m2f.int.test.ts",
+      "code": 0,
+      "durationMs": 103283
+    }
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fgap_20261217t101345z_a5f41df9"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "databaseAbsent": true,
+  "status": "PASS"
+}

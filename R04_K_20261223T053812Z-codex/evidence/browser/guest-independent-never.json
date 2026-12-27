@@ -1,0 +1,44 @@
+{
+  "label": "independent-never",
+  "failed": 0,
+  "results": {
+    "never": [
+      {
+        "name": "repeated retries reuse one key and create nothing",
+        "ok": true,
+        "detail": {
+          "keys": 1
+        }
+      },
+      {
+        "name": "guest is told it never arrived and keeps the edited cart",
+        "ok": true,
+        "detail": {
+          "told": true
+        }
+      },
+      {
+        "name": "the original request arriving late is refused",
+        "ok": true,
+        "detail": {
+          "status": 409,
+          "code": "SUBMISSION_VOIDED"
+        }
+      },
+      {
+        "name": "the intended order is then placed once",
+        "ok": true,
+        "detail": {
+          "orders": 2,
+          "lines": 2,
+          "qty": 3,
+          "tasks": 1,
+          "billQty": 1,
+          "subtotal": 13000,
+          "audit": 2,
+          "outbox": 2
+        }
+      }
+    ]
+  }
+}

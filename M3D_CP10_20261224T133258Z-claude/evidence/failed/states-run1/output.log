@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3d\guest-visit.spec.ts:180:1 › @states the phone shows what became of every order, by itself and after a lost connection (2.6s)
+
+
+  1) tests\e2e\m3d\guest-visit.spec.ts:180:1 › @states the phone shows what became of every order, by itself and after a lost connection 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('WITHDRAWN')
+    Expected: visible
+    Error: strict mode violation: getByText('WITHDRAWN') resolved to 2 elements:
+        1) <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">…</span> aka getByText('WITHDRAWN', { exact: true })
+        2) <span>Note: Withdrawn by guest</span> aka getByText('Note: Withdrawn by guest')
+
+    Call log:
+      - Expect "toBeVisible" getByText('WITHDRAWN') with timeout 5000ms
+      - waiting for getByText('WITHDRAWN')
+
+
+      195 |   await send();
+      196 |   await guest.getByRole('button', { name: 'Withdraw order' }).click();
+    > 197 |   await expect(guest.getByText('WITHDRAWN')).toBeVisible();
+          |                                              ^
+      198 |
+      199 |   await send();
+      200 |   const waiter = await staff(browser, 'waiter');
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\dw\tests\e2e\m3d\guest-visit.spec.ts:197:46
+
+    Error Context: F:\DineFlow-Review-Packages\M3D_CP10_20261224T133258Z-claude\evidence\guest-visit-green\states\artifacts\m3d-guest-visit--states-th-83253-and-after-a-lost-connection\error-context.md
+
+  1 failed
+    tests\e2e\m3d\guest-visit.spec.ts:180:1 › @states the phone shows what became of every order, by itself and after a lost connection 

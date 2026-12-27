@@ -1,0 +1,34 @@
+{
+  "runId": "20261216T094649Z-922ed583",
+  "database": "dineflow_verify_m2fa_20261216t094649z_922ed583",
+  "observations": {
+    "A02": {
+      "cashierNoCharge": 403,
+      "unchangedSession": true,
+      "waiterNoCharge": 200,
+      "cashierMarkClean": 403
+    },
+    "A06": {
+      "validSameBill": true,
+      "crossBillCode": 1,
+      "crossBillConstraint": "bill_adjustments_restaurant_id_bill_id_bill_item_id_fkey",
+      "duplicateCode": 1,
+      "duplicateConstraint": "bill_adjustments_bill_item_id_key"
+    }
+  },
+  "error": "/kitchen/tasks/13292fdc-5ce9-449e-8965-1b75e6e772ae/start: fetch failed; read ECONNRESET",
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fa_20261216t094649z_922ed583"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "execution": "INCOMPLETE"
+}

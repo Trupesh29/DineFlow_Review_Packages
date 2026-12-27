@@ -1,0 +1,5 @@
+# M2B — Frontend Verification
+
+- **Waiter Live Floor (`B01`–`B04`):** `apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx` in `WaiterWorkspace.tsx` — displays real backend table counts, dining-area table grid (`AVAILABLE`/`OCCUPIED`/`CLEANING`/`DISABLED`), guest-count & primary-waiter activation form, active-visit details, and loading/error/conflict recovery.
+- **Guest Menu & QR States (`A01`–`A02`):** `apps/guest/src/features/guest-access/pages/GuestTablePage.tsx` — resolves `/guest/table/:qrId`, renders Hybrid Hospitality Menu with real categories/items/prices, active vs. browse-only inactive banners, invalid-QR error card, and device-replacement request UI when an approved device exists (no fake Submit Order button before M2C).
+- **Browser E2E (`tests/e2e/m2b-sessions-guest.spec.ts` + `m2a-owner-config.spec.ts`):** `2/2` passed on a clean disposable DB (`dineflow_verify_m2b_e2e_*`) behind same-origin Nginx `:8080`. Screenshots captured in `screenshots/`: `m2b-waiter-floor-1440.png`, `m2b-waiter-floor-390.png`, `m2b-guest-menu-active-390.png`, `m2b-guest-menu-inactive-390.png`.

@@ -1,0 +1,10 @@
+# search in the order path of the candidate
+none
+# same search on b2ae031 (control)
+b2ae031:apps/api/src/modules/orders/order-number.ts:5:const NUMBERS_PER_SECOND = 900;
+b2ae031:apps/api/src/modules/orders/order-number.ts:7:const MAX_ATTEMPTS = 2 * NUMBERS_PER_SECOND;
+b2ae031:apps/api/src/modules/orders/order-number.ts:15:  const at = new Date(now.getTime() + Math.floor(step / NUMBERS_PER_SECOND) * 1000);
+b2ae031:apps/api/src/modules/orders/order-number.ts:16:  const n = 100 + ((start + step) % NUMBERS_PER_SECOND);
+b2ae031:apps/api/src/modules/orders/order-number.ts:17:  return `ORD-${two(at.getUTCHours())}${two(at.getUTCMinutes())}${two(at.getUTCSeconds())}-${n}`;
+b2ae031:apps/api/src/modules/orders/order-number.ts:33:  const start = Math.floor(Math.random() * NUMBERS_PER_SECOND);
+b2ae031:apps/api/src/modules/orders/order-number.ts:37:      SELECT pg_try_advisory_xact_lock(${LOCK_SPACE}::int, hashtext(${`${data.restaurantId}:${displayNumber}`})) AS mine

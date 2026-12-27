@@ -1,0 +1,159 @@
+{
+ "id": "T3",
+ "result": "PASS",
+ "seconds": 14,
+ "redirectedReads": 4,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 1
+  },
+  "payments": [
+   "EFFECTIVE CASH 16800"
+  ],
+  "receipts": 1,
+  "exceptions": [
+   "POST_PREP_CANCELLATION RESOLVED",
+   "BLOCKED_PREPARATION RESOLVED",
+   "BLOCKED_PREPARATION RESOLVED",
+   "SERVED_WAIVER RESOLVED"
+  ],
+  "adjustments": [
+   "PRE_PREP_CANCEL 13000",
+   "POST_PREP_WAIVER 28000",
+   "SERVED_WAIVER 16000"
+  ],
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 10,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T3",
+  "name": "Kitchen Exception (Pre-Prep, Post-Prep Block Cancel, Unblock, Served Waiver, Close Guard)",
+  "tableNumber": "T3",
+  "status": "PASS",
+  "durationMs": 9102,
+  "positiveControls": [
+   "PRE_PREP_CANCEL",
+   "POST_PREP_WAIVER on blocked line",
+   "Block->Unblock recovery",
+   "SERVED_WAIVER",
+   "Settled ₹168.00 CASH"
+  ],
+  "negativeControls": [
+   "409 on blocked Mark ready",
+   "403 Waiter post-prep cancel",
+   "409 close with OPEN Water request"
+  ],
+  "invariantsVerified": [
+   "INV-03",
+   "INV-04",
+   "INV-05",
+   "INV-07",
+   "INV-09"
+  ],
+  "expectedFinancial": {
+   "key": "T3",
+   "tableNumber": "T3",
+   "partyLabel": "T3 Kitchen Exceptions & Recovery",
+   "lines": [
+    {
+     "itemId": "ram-item-vegetable-upma",
+     "name": "Vegetable Upma",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "13000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-malabari-parotta-with-kurma",
+     "name": "Malabari Parotta with Kurma",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "28000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-tomato-soup",
+     "name": "Tomato Soup",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "16000",
+     "source": "POS"
+    },
+    {
+     "itemId": "ram-item-rasam",
+     "name": "Rasam",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "16000",
+     "source": "POS"
+    }
+   ],
+   "adjustments": [
+    {
+     "type": "PRE_PREP_CANCEL",
+     "itemName": "Vegetable Upma",
+     "amountMinor": "13000"
+    },
+    {
+     "type": "POST_PREP_WAIVER",
+     "itemName": "Malabari Parotta with Kurma",
+     "amountMinor": "28000"
+    },
+    {
+     "type": "SERVED_WAIVER",
+     "itemName": "Tomato Soup",
+     "amountMinor": "16000"
+    }
+   ],
+   "grossAcceptedMinor": "73000",
+   "adjustmentMinor": "57000",
+   "adjustedSubtotalMinor": "16000",
+   "cgstMinor": "400",
+   "sgstMinor": "400",
+   "payableMinor": "16800",
+   "paymentMethod": "CASH",
+   "cashTenderMinor": "20000",
+   "changeMinor": "3200",
+   "closureOutcome": "SETTLED",
+   "settledHistorical": false,
+   "effectiveReceiptCount": 1
+  },
+  "observedFinancial": {
+   "session_id": "046f2b38-fa27-4fc4-bbff-cc9ccf9a09f0",
+   "session_status": "CLOSED",
+   "closure_outcome": "SETTLED",
+   "opened_at": "2026-12-25T06:44:33.101",
+   "bill_id": "1e538f19-b106-40af-86e6-091a9ca5ef20",
+   "bill_status": "SETTLED",
+   "subtotal_minor": "73000",
+   "adjustment_minor": "57000",
+   "cgst_minor": "400",
+   "sgst_minor": "400",
+   "total_minor": "16800",
+   "current_revision_id": "c6078a48-15ba-404b-b414-ee3a38d201ad",
+   "current_revisions": 1,
+   "effective_payments": 1,
+   "effective_paid_minor": "16800",
+   "effective_method": "CASH",
+   "effective_tender_minor": "20000",
+   "effective_change_minor": "3200",
+   "effective_receipts": 1,
+   "unresolved_requests": 0,
+   "unserved_tasks": 0
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3G_CP19_20261225T053936Z-claude/evidence/workflows/T3/t3-manager-adjustments-1440.png"
+  ]
+ }
+}

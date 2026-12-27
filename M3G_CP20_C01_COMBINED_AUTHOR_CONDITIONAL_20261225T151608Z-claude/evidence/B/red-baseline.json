@@ -1,0 +1,191 @@
+{
+ "workspace": "g20",
+ "database": "dineflow_verify_int_20261225t154151z_cb566da3",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 2,
+  "failed": 32,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/bill-history.int.test.ts",
+   "startedAt": "2026-12-25T15:41:54.534Z",
+   "seconds": 15,
+   "exit": 1,
+   "passed": 2,
+   "failed": 32,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "bill lists in pages (PostgreSQL integration) an empty history is one empty page",
+     "message": "AssertionError: expected { bills: [ { …(31) } ], …(1) } to match object { bills: [], nextCursor: null, …(1) }",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 1 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 50 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 51 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) with 123 settled bills, going through the pages shows each exactly once, newest first",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) the list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 409, 'PAGE_RELOAD_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) bills that are settled while the pages are read are never shown twice or left out by the reload",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) more than 200 open bills: the first answer says so, and the next page has the rest",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?status=PAID",
+     "message": "AssertionError: expected [ 500, 'INTERNAL_ERROR' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?status=settled",
+     "message": "AssertionError: expected [ 500, 'INTERNAL_ERROR' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?status=DRAFT&status=SETTLED",
+     "message": "AssertionError: expected [ 500, 'INTERNAL_ERROR' ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=all",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&view=active",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&limit=0",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&limit=101",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=active&limit=201",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&limit=ten",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&limit=-1",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&limit=1.5",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&limit=",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?limit=5",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?cursor=abc",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&status=SETTLED",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&cursor=abc",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&cursor=",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&cursor=MjAyNi05OS05OVQwMDowMDowMC4wMDBafHg",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&cursor=MjAyNi0xMi0yNVQwMDowMDowMC4wMDBafCcgT1IgMT0x",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) a request it does not understand gets 400: ?view=history&cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "message": "AssertionError: expected [ 200, undefined ] to deeply equal [ 400, 'VALIDATION_ERROR' ]",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) shows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills",
+     "message": "AssertionError: expected { bills: [], summary: { …(4) } } to match object { bills: [], nextCursor: null, …(1) }",
+     "diff": []
+    },
+    {
+     "test": "bill lists in pages (PostgreSQL integration) the oldest settled bill still opens with its receipt",
+     "message": "AssertionError: expected false to be true // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

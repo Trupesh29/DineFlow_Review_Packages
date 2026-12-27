@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "name": "all four ports bound to 127.0.0.1 only",
+      "passed": true,
+      "detail": [
+        "127.0.0.1:3068",
+        "127.0.0.1:5468",
+        "127.0.0.1:8118",
+        "127.0.0.1:8463"
+      ]
+    },
+    {
+      "name": "health ready over HTTP and HTTPS",
+      "passed": true,
+      "detail": {
+        "http": 200,
+        "https": 200
+      }
+    },
+    {
+      "name": "all six synthetic accounts sign in over HTTPS",
+      "passed": true,
+      "detail": {
+        "owner@ramanam.demo": "200 [\"OWNER\"]",
+        "manager@ramanam.demo": "200 [\"MANAGER\"]",
+        "waiter@ramanam.demo": "200 [\"WAITER\"]",
+        "cashier@ramanam.demo": "200 [\"CASHIER\"]",
+        "kitchen@ramanam.demo": "200 [\"KITCHEN\"]",
+        "kitchen-dosa@ramanam.demo": "200 [\"KITCHEN\"]"
+      }
+    },
+    {
+      "name": "HTTPS guest page is a secure context (randomUUID + Web Locks available)",
+      "passed": true,
+      "detail": {
+        "isSecureContext": true,
+        "randomUUID": "function",
+        "locks": "object"
+      }
+    },
+    {
+      "name": "plain HTTP on a non-loopback host is NOT a secure context (randomUUID missing): LAN must use HTTPS",
+      "passed": true,
+      "detail": {
+        "isSecureContext": false,
+        "randomUUID": "undefined",
+        "locks": "undefined"
+      }
+    },
+    {
+      "name": "waiter opens T8 over HTTPS",
+      "passed": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "name": "HTTPS guest order 201, waiter accept 200, guest auto-promotion 200 (from API request log; probe hung afterwards in page wait/browser close and was stopped by task id)",
+      "passed": true,
+      "detail": {
+        "bootstrap": 200,
+        "orderInitial": 201,
+        "accept": 200,
+        "promote": 200,
+        "source": "runtime/api.log"
+      }
+    }
+  ],
+  "tables": {
+    "T1": "tbl_ytdb3UzxcXloM3ve",
+    "T2": "tbl_qDYYgwhvhoJ4YdrJ",
+    "T3": "tbl_YxDwwRub41swfZbc",
+    "T4": "tbl_vihb-4bEKSHH6AXU",
+    "T5": "tbl_j36AdYYnSV5G6aT6",
+    "T6": "tbl_sDEl64l6QHh_WvJJ",
+    "T7": "tbl_IDUlpNg8pKnQf8zx",
+    "T8": "tbl_kYpuebl02olQxitA"
+  },
+  "error": "locator.waitFor: Error: strict mode violation: getByText(/Verified table access active/) resolved to 2 elements:\n    1) <span>Verified table access active. Browse, order, and …</span> aka getByText('Verified table access active. Browse, order, and track your dishes below.')\n    2) <span>Verified table access active. You can track order…</span> aka getByText('Verified table access active. You can track orders and submit additional orders')\n\nCall log:\n\u001b[2m  - waiting for getByText(/Verified table access active/) to be visible\u001b[22m\n\n    at F:\\DineFlow-Review-Packages\\R04_HANDOFF_ENV_20261223T065624Z-claude\\tools\\readiness.mjs:69:56",
+  "failed": 1,
+  "probeNote": "Probe process stopped via its background task after the smoke completed server-side; no Playwright processes remained."
+}

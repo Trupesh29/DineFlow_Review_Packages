@@ -1,0 +1,4 @@
+# bash repeat.sh <workspace> <log dir> <runs> <lanes>  Independent runs of the QR integration tests; every run has its own database. No retries.
+W=$1; L=$2; N=$3; K=$4; F=$W/apps/api/package.json; cp $F $L/package.json.keep; node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync(process.argv[1]));j.scripts['test:int:raw']='vitest run --no-file-parallelism src/modules/restaurant/tests/qr-management.int.test.ts';fs.writeFileSync(process.argv[1],JSON.stringify(j,null,2))" $F
+cd $W; seq -w 1 $N | xargs -P $K -I{} sh -c 's=$(date -u +%FT%TZ); node scripts/verification/run-int-tests.mjs > '$L'/run-{}.log 2>&1; e=$?; echo "{\"run\":\"{}\",\"startedAt\":\"$s\",\"finishedAt\":\"$(date -u +%FT%TZ)\",\"exit\":$e,\"tests\":\"$(sed "s/\x1b\[[0-9;]*m//g" '$L'/run-{}.log | grep -E "^ +Tests " | tr -s " ")\"}" | tee -a '$L'/results.jsonl'
+mv $L/package.json.keep $F

@@ -1,0 +1,1023 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// M1B migration baseline (preserved).
+model FoundationBaseline {
+  id        String   @id @default(uuid())
+  version   String   @unique
+  appliedAt DateTime @default(now()) @map("applied_at")
+
+  @@map("foundation_baselines")
+}
+
+// ---------------------------------------------------------------------------
+// M1C Identity, RBAC, Staff Sessions, Station Assignments & Security Audit
+// ---------------------------------------------------------------------------
+
+enum RoleKey {
+  WAITER
+  KITCHEN
+  CASHIER
+  MANAGER
+  OWNER
+}
+
+enum AuditActorType {
+  STAFF
+  GUEST
+  SYSTEM
+}
+
+model Restaurant {
+  id             String   @id @default(uuid())
+  name           String
+  tagline        String?
+  slug           String   @unique
+  currency       String   @default("INR")
+  timezone       String   @default("Asia/Kolkata")
+  demoCgstBps    Int      @default(250) @map("demo_cgst_bps")
+  demoSgstBps    Int      @default(250) @map("demo_sgst_bps")
+  taxPolicyLabel String   @default("DEMO_NON_FISCAL_5PCT") @map("tax_policy_label")
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  users           User[]
+  kitchenStations KitchenStation[]
+  staffSessions   StaffSession[]
+  auditLogs       AuditLog[]
+  diningAreas     DiningArea[]
+  tables          RestaurantTable[]
+  menuCategories  MenuCategory[]
+  menuItems       MenuItem[]
+  diningSessions  DiningSession[]
+  bills                    Bill[]
+  billRevisions            BillRevision[]
+  billAdjustments          BillAdjustment[]
+  payments                 Payment[]
+  paymentMethodCorrections PaymentMethodCorrection[]
+  receipts                 Receipt[]
+  exceptionRecords         ExceptionRecord[]
+  orders            Order[]
+  kitchenTasks      KitchenTask[]
+  serviceRequests   ServiceRequest[]
+  operationalEvents OperationalEvent[]
+
+  @@map("restaurants")
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  key         RoleKey  @unique
+  displayName String   @map("display_name")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  rolePermissions RolePermission[]
+  userRoles       UserRole[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String @map("role_id")
+  permissionId String @map("permission_id")
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  restaurantId String   @map("restaurant_id")
+  name         String
+  login        String
+  passwordHash String   @map("password_hash")
+  active       Boolean  @default(true)
+  version      Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  restaurant         Restaurant               @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  userRoles          UserRole[]
+  stationAssignments KitchenStaffAssignment[]
+  staffSessions      StaffSession[]
+  waiterAssignments  WaiterAssignment[]
+  submittedPosOrders Order[]            @relation("OrderSubmittedByStaff")
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, login])
+  @@index([login])
+  @@map("users")
+}
+
+model UserRole {
+  userId String @map("user_id")
+  roleId String @map("role_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model KitchenStation {
+  id           String   @id @default(uuid())
+  restaurantId String   @map("restaurant_id")
+  name         String
+  active       Boolean  @default(true)
+  version      Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  restaurant       Restaurant               @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  staffAssignments KitchenStaffAssignment[]
+  menuItems        MenuItem[]
+  orderItems       OrderItem[]
+  kitchenTasks     KitchenTask[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, name])
+  @@map("kitchen_stations")
+}
+
+model KitchenStaffAssignment {
+  userId       String   @map("user_id")
+  stationId    String   @map("station_id")
+  restaurantId String   @map("restaurant_id")
+  assignedAt   DateTime @default(now()) @map("assigned_at")
+
+  user    User           @relation(fields: [userId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  station KitchenStation @relation(fields: [stationId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@id([userId, stationId])
+  @@index([restaurantId])
+  @@map("kitchen_staff_assignments")
+}
+
+model StaffSession {
+  id            String    @id @default(uuid())
+  userId        String    @map("user_id")
+  restaurantId  String    @map("restaurant_id")
+  tokenHash     String    @unique @map("token_hash")
+  csrfTokenHash String    @map("csrf_token_hash")
+  expiresAt     DateTime  @map("expires_at")
+  revokedAt     DateTime? @map("revoked_at")
+  lastSeenAt    DateTime  @default(now()) @map("last_seen_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("staff_sessions")
+}
+
+model AuditLog {
+  id           String         @id @default(uuid())
+  restaurantId String?        @map("restaurant_id")
+  actorType    AuditActorType @map("actor_type")
+  actorId      String?        @map("actor_id")
+  action       String
+  targetType   String         @map("target_type")
+  targetId     String?        @map("target_id")
+  requestId    String?        @map("request_id")
+  details      Json           @default("{}")
+  occurredAt   DateTime       @default(now()) @map("occurred_at")
+
+  restaurant Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+
+  @@index([restaurantId, occurredAt])
+  @@index([action, occurredAt])
+  @@map("audit_logs")
+}
+
+// ---------------------------------------------------------------------------
+// M2A Restaurant Domain Foundation (Areas, Tables, Menu, Variants, Modifiers)
+// ---------------------------------------------------------------------------
+
+enum TableOperationalStatus {
+  AVAILABLE
+  OCCUPIED
+  CLEANING
+  DISABLED
+}
+
+model DiningArea {
+  id           String   @id @default(uuid())
+  restaurantId String   @map("restaurant_id")
+  name         String
+  sortOrder    Int      @default(0) @map("sort_order")
+  active       Boolean  @default(true)
+  version      Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  restaurant Restaurant        @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  tables     RestaurantTable[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, name])
+  @@map("dining_areas")
+}
+
+model RestaurantTable {
+  id                String                 @id @default(uuid())
+  restaurantId      String                 @map("restaurant_id")
+  areaId            String                 @map("area_id")
+  tableNumber       String                 @map("table_number")
+  capacity          Int
+  qrIdentifier      String                 @unique @map("qr_identifier")
+  operationalStatus TableOperationalStatus @default(AVAILABLE) @map("operational_status")
+  active            Boolean                @default(true)
+  gridX             Int?                   @map("grid_x")
+  gridY             Int?                   @map("grid_y")
+  version           Int                    @default(1)
+  createdAt         DateTime               @default(now()) @map("created_at")
+  updatedAt         DateTime               @updatedAt @map("updated_at")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  area       DiningArea @relation(fields: [areaId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  sessions   DiningSession[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, tableNumber])
+  @@index([restaurantId, areaId])
+  @@map("restaurant_tables")
+}
+
+model MenuCategory {
+  id           String    @id @default(uuid())
+  restaurantId String    @map("restaurant_id")
+  name         String
+  sortOrder    Int       @default(0) @map("sort_order")
+  archivedAt   DateTime? @map("archived_at")
+  version      Int       @default(1)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  items      MenuItem[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, name])
+  @@map("menu_categories")
+}
+
+enum MenuItemPricingStatus {
+  FIXED
+  PRICE_REQUIRED
+}
+
+model MenuItem {
+  id                String                @id @default(uuid())
+  restaurantId      String                @map("restaurant_id")
+  categoryId        String                @map("category_id")
+  stationId         String                @map("station_id")
+  externalKey       String?               @map("external_key")
+  name              String
+  description       String?
+  imageKey          String?               @map("image_key")
+  basePriceMinor    BigInt                @map("base_price_minor")
+  pricingStatus     MenuItemPricingStatus @default(FIXED) @map("pricing_status")
+  sourcePriceType   String                @default("FIXED") @map("source_price_type")
+  sortOrder         Int                   @default(0) @map("sort_order")
+  prepTargetSeconds Int                   @default(900) @map("prep_target_seconds")
+  dietaryTags       String[]              @default([]) @map("dietary_tags")
+  allergens         String[]              @default([])
+  available         Boolean               @default(true)
+  archivedAt        DateTime?             @map("archived_at")
+  pricingVersion    Int                   @default(1) @map("pricing_version")
+  version           Int                   @default(1)
+  createdAt         DateTime              @default(now()) @map("created_at")
+  updatedAt         DateTime              @updatedAt @map("updated_at")
+
+  restaurant     Restaurant      @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  category       MenuCategory    @relation(fields: [categoryId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  station        KitchenStation  @relation(fields: [stationId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  variants       MenuVariant[]
+  modifierGroups ModifierGroup[]
+  orderItems     OrderItem[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, externalKey])
+  @@index([restaurantId, categoryId])
+  @@index([restaurantId, stationId])
+  @@map("menu_items")
+}
+
+model MenuVariant {
+  id           String   @id @default(uuid())
+  restaurantId String   @map("restaurant_id")
+  menuItemId   String   @map("menu_item_id")
+  name         String
+  priceMinor   BigInt   @map("price_minor")
+  active       Boolean  @default(true)
+  version      Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  menuItem MenuItem @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([menuItemId, name])
+  @@map("menu_variants")
+}
+
+model ModifierGroup {
+  id           String   @id @default(uuid())
+  restaurantId String   @map("restaurant_id")
+  menuItemId   String   @map("menu_item_id")
+  name         String
+  minSelect    Int      @default(0) @map("min_select")
+  maxSelect    Int      @default(1) @map("max_select")
+  active       Boolean  @default(true)
+  version      Int      @default(1)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  menuItem MenuItem         @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  options  ModifierOption[]
+
+  @@unique([id, restaurantId])
+  @@unique([menuItemId, name])
+  @@map("modifier_groups")
+}
+
+model ModifierOption {
+  id              String   @id @default(uuid())
+  restaurantId    String   @map("restaurant_id")
+  groupId         String   @map("group_id")
+  name            String
+  priceDeltaMinor BigInt   @default(0) @map("price_delta_minor")
+  active          Boolean  @default(true)
+  version         Int      @default(1)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  group ModifierGroup @relation(fields: [groupId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+
+  @@unique([groupId, name])
+  @@map("modifier_options")
+}
+
+// ---------------------------------------------------------------------------
+// M2B Dining Sessions, Guest Credentials, Bootstrap, Minimum Bill & Outbox
+// ---------------------------------------------------------------------------
+
+enum DiningSessionStatus {
+  OPEN
+  CLOSING
+  CLOSED
+}
+
+enum DiningSessionClosureOutcome {
+  SETTLED
+  NO_CHARGE
+  UNPAID_EXCEPTION
+}
+
+enum GuestCredentialStatus {
+  PROVISIONAL
+  APPROVED
+  REVOKED
+  EXPIRED
+}
+
+enum BillStatus {
+  DRAFT
+  FINALIZED
+  SETTLED
+  PAYMENT_UNCERTAIN
+  PAYMENT_REVERSED
+  NO_CHARGE
+  UNPAID_EXCEPTION
+}
+
+enum OutboxStatus {
+  PENDING
+  LEASED
+  SENT
+  FAILED
+}
+
+model DiningSession {
+  id                   String                       @id @default(uuid())
+  restaurantId         String                       @map("restaurant_id")
+  tableId              String                       @map("table_id")
+  guestCount           Int                          @map("guest_count")
+  status               DiningSessionStatus          @default(OPEN)
+  closureOutcome       DiningSessionClosureOutcome? @map("closure_outcome")
+  closureReason        String?                      @map("closure_reason")
+  departureConfirmedAt DateTime?                    @map("departure_confirmed_at")
+  cgstBpsSnapshot      Int                          @map("cgst_bps_snapshot")
+  sgstBpsSnapshot      Int                          @map("sgst_bps_snapshot")
+  taxPolicyLabel       String                       @map("tax_policy_label")
+  openedByUserId       String                       @map("opened_by_user_id")
+  openedAt             DateTime                     @default(now()) @map("opened_at")
+  checkoutStartedAt    DateTime?                    @map("checkout_started_at")
+  closedByUserId       String?                      @map("closed_by_user_id")
+  closedAt             DateTime?                    @map("closed_at")
+  version              Int                          @default(1)
+  createdAt            DateTime                     @default(now()) @map("created_at")
+  updatedAt            DateTime                     @updatedAt @map("updated_at")
+
+  restaurant        Restaurant         @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  table             RestaurantTable    @relation(fields: [tableId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  waiterAssignments WaiterAssignment[]
+  guestBootstraps   GuestBootstrap[]
+  guestCredentials  GuestCredential[]
+  orders            Order[]
+  bill              Bill?
+  serviceRequests   ServiceRequest[]
+  exceptionRecords  ExceptionRecord[]
+
+  @@unique([id, restaurantId])
+  @@index([restaurantId, status])
+  @@index([tableId, status])
+  @@map("dining_sessions")
+}
+
+model WaiterAssignment {
+  id               String    @id @default(uuid())
+  restaurantId     String    @map("restaurant_id")
+  sessionId        String    @map("session_id")
+  waiterId         String    @map("waiter_id")
+  assignedByUserId String    @map("assigned_by_user_id")
+  assignedAt       DateTime  @default(now()) @map("assigned_at")
+  endedAt          DateTime? @map("ended_at")
+
+  session DiningSession @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  waiter  User          @relation(fields: [waiterId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+
+  @@index([sessionId, endedAt])
+  @@index([waiterId, endedAt])
+  @@map("waiter_assignments")
+}
+
+model GuestBootstrap {
+  id            String    @id @default(uuid())
+  restaurantId  String    @map("restaurant_id")
+  sessionId     String    @map("session_id")
+  tokenHash     String    @unique @map("token_hash")
+  csrfTokenHash String    @map("csrf_token_hash")
+  expiresAt     DateTime  @map("expires_at")
+  revokedAt     DateTime? @map("revoked_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  session     DiningSession     @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Cascade)
+  credentials GuestCredential[]
+
+  @@unique([id, restaurantId])
+  @@index([sessionId])
+  @@map("guest_bootstraps")
+}
+
+model GuestCredential {
+  id                    String                @id @default(uuid())
+  restaurantId          String                @map("restaurant_id")
+  sessionId             String                @map("session_id")
+  bootstrapId           String?               @map("bootstrap_id")
+  status                GuestCredentialStatus @default(PROVISIONAL)
+  tokenHash             String                @unique @map("token_hash")
+  csrfTokenHash         String                @map("csrf_token_hash")
+  correlationRef        String                @map("correlation_ref")
+  isReplacement         Boolean               @default(false) @map("is_replacement")
+  promotionAuthorizedAt DateTime?             @map("promotion_authorized_at")
+  promotionExpiresAt    DateTime?             @map("promotion_expires_at")
+  promotionConsumedAt   DateTime?             @map("promotion_consumed_at")
+  recoveryExpiresAt     DateTime?             @map("recovery_expires_at")
+  approvedByUserId      String?               @map("approved_by_user_id")
+  approvedAt            DateTime?             @map("approved_at")
+  revokedByUserId       String?               @map("revoked_by_user_id")
+  revokedAt             DateTime?             @map("revoked_at")
+  revokeReason          String?               @map("revoke_reason")
+  expiresAt             DateTime              @map("expires_at")
+  lastSeenAt            DateTime              @default(now()) @map("last_seen_at")
+  version               Int                   @default(1)
+  createdAt             DateTime              @default(now()) @map("created_at")
+  updatedAt             DateTime              @updatedAt @map("updated_at")
+
+  session   DiningSession   @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  bootstrap GuestBootstrap? @relation(fields: [bootstrapId, restaurantId], references: [id, restaurantId], onDelete: SetNull)
+  orders    Order[]         @relation("OrderSubmittedByGuest")
+
+  @@unique([id, restaurantId])
+  @@index([sessionId, status])
+  @@index([expiresAt])
+  @@map("guest_credentials")
+}
+
+model Bill {
+  id                String     @id @default(uuid())
+  restaurantId      String     @map("restaurant_id")
+  sessionId         String     @unique @map("session_id")
+  status            BillStatus @default(DRAFT)
+  currentRevisionId String?    @unique @map("current_revision_id")
+  subtotalMinor     BigInt     @default(0) @map("subtotal_minor")
+  adjustmentMinor   BigInt     @default(0) @map("adjustment_minor")
+  cgstMinor         BigInt     @default(0) @map("cgst_minor")
+  sgstMinor         BigInt     @default(0) @map("sgst_minor")
+  totalMinor        BigInt     @default(0) @map("total_minor")
+  currency          String     @default("INR")
+  version           Int        @default(1)
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  restaurant      Restaurant     @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  session         DiningSession  @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  currentRevision BillRevision?  @relation("BillCurrentRevision", fields: [currentRevisionId, id, restaurantId], references: [id, billId, restaurantId], onDelete: Restrict)
+  items           BillItem[]
+  revisions       BillRevision[]            @relation("BillRevisions")
+  adjustments     BillAdjustment[]
+  payments        Payment[]
+  methodCorrections PaymentMethodCorrection[]
+  receipts        Receipt[]
+
+  @@unique([id, restaurantId])
+  @@unique([sessionId, restaurantId])
+  @@unique([currentRevisionId, id, restaurantId])
+  @@map("bills")
+}
+
+model IdempotencyRecord {
+  id             String   @id @default(uuid())
+  actorScope     String   @map("actor_scope")
+  operation      String
+  idempotencyKey String   @map("idempotency_key")
+  requestHash    String   @map("request_hash")
+  responseStatus Int      @map("response_status")
+  responseBody   Json     @map("response_body")
+  createdAt      DateTime @default(now()) @map("created_at")
+  expiresAt      DateTime @map("expires_at")
+
+  @@unique([actorScope, operation, idempotencyKey])
+  @@index([expiresAt])
+  @@map("idempotency_records")
+}
+
+model OperationalEvent {
+  id               String         @id @default(uuid())
+  restaurantId     String         @map("restaurant_id")
+  eventType        String         @map("event_type")
+  aggregateType    String         @map("aggregate_type")
+  aggregateId      String         @map("aggregate_id")
+  aggregateVersion Int            @map("aggregate_version")
+  payload          Json           @default("{}")
+  actorType        AuditActorType @map("actor_type")
+  actorId          String?        @map("actor_id")
+  occurredAt       DateTime       @default(now()) @map("occurred_at")
+
+  restaurant Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  outbox     EventOutbox?
+
+  @@index([aggregateId, occurredAt])
+  @@index([restaurantId, occurredAt])
+  @@map("operational_events")
+}
+
+model EventOutbox {
+  id            String       @id @default(uuid())
+  eventId       String       @unique @map("event_id")
+  status        OutboxStatus @default(PENDING)
+  attempts      Int          @default(0)
+  nextAttemptAt DateTime     @default(now()) @map("next_attempt_at")
+  leaseUntil    DateTime?    @map("lease_until")
+  leaseOwner    String?      @map("lease_owner")
+  publishedAt   DateTime?    @map("published_at")
+  lastError     String?      @map("last_error")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  event OperationalEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@map("event_outbox")
+}
+
+// ---------------------------------------------------------------------------
+// M2C Ordering Engine, KitchenTask & BillItem Persistence
+// ---------------------------------------------------------------------------
+
+enum OrderSource {
+  QR
+  POS
+}
+
+enum OrderDecisionStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+  EXPIRED
+}
+
+enum KitchenTaskStatus {
+  QUEUED
+  PREPARING
+  READY
+  CANCELLED
+}
+
+model Order {
+  id                 String              @id @default(uuid())
+  restaurantId       String              @map("restaurant_id")
+  sessionId          String              @map("session_id")
+  displayNumber      String              @map("display_number")
+  source             OrderSource
+  submittedByGuestId String?             @map("submitted_by_guest_id")
+  submittedByStaffId String?             @map("submitted_by_staff_id")
+  decisionStatus     OrderDecisionStatus @default(PENDING) @map("decision_status")
+  decidedByUserId    String?             @map("decided_by_user_id")
+  decidedAt          DateTime?           @map("decided_at")
+  decisionReason     String?             @map("decision_reason")
+  submittedAt        DateTime            @default(now()) @map("submitted_at")
+  expiresAt          DateTime?           @map("expires_at")
+  version            Int                 @default(1)
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+
+  restaurant       Restaurant       @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  session          DiningSession    @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  submittedByGuest GuestCredential? @relation("OrderSubmittedByGuest", fields: [submittedByGuestId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  submittedByStaff User?            @relation("OrderSubmittedByStaff", fields: [submittedByStaffId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  items            OrderItem[]
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, displayNumber])
+  @@index([sessionId, submittedAt])
+  @@index([decisionStatus, submittedAt])
+  @@index([restaurantId, decisionStatus, submittedAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                      String    @id @default(uuid())
+  restaurantId            String    @map("restaurant_id")
+  orderId                 String    @map("order_id")
+  menuItemId              String    @map("menu_item_id")
+  stationId               String    @map("station_id")
+  nameSnapshot            String    @map("name_snapshot")
+  variantId               String?   @map("variant_id")
+  variantNameSnapshot     String?   @map("variant_name_snapshot")
+  quantity                Int
+  quotedUnitPriceMinor    BigInt    @map("quoted_unit_price_minor")
+  acceptedUnitPriceMinor  BigInt?   @map("accepted_unit_price_minor")
+  acceptedLineAmountMinor BigInt?   @map("accepted_line_amount_minor")
+  pricingVersionSnapshot  Int       @map("pricing_version_snapshot")
+  instructions            String?
+  cancelledAt             DateTime? @map("cancelled_at")
+  cancelledByUserId       String?   @map("cancelled_by_user_id")
+  cancelReason            String?   @map("cancel_reason")
+  createdAt               DateTime  @default(now()) @map("created_at")
+  updatedAt               DateTime  @updatedAt @map("updated_at")
+
+  order       Order               @relation(fields: [orderId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  menuItem    MenuItem            @relation(fields: [menuItemId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  station     KitchenStation      @relation(fields: [stationId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  modifiers   OrderItemModifier[]
+  kitchenTask KitchenTask?
+  billItem    BillItem?
+
+  @@unique([id, restaurantId])
+  @@index([orderId])
+  @@index([menuItemId])
+  @@map("order_items")
+}
+
+model OrderItemModifier {
+  id               String @id @default(uuid())
+  orderItemId      String @map("order_item_id")
+  modifierOptionId String @map("modifier_option_id")
+  nameSnapshot     String @map("name_snapshot")
+  priceDeltaMinor  BigInt @map("price_delta_minor")
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@unique([orderItemId, modifierOptionId])
+  @@map("order_item_modifiers")
+}
+
+model KitchenTask {
+  id                    String            @id @default(uuid())
+  restaurantId          String            @map("restaurant_id")
+  orderItemId           String            @unique @map("order_item_id")
+  stationId             String            @map("station_id")
+  status                KitchenTaskStatus @default(QUEUED)
+  isBlocked             Boolean           @default(false) @map("is_blocked")
+  blockedReason         String?           @map("blocked_reason")
+  blockedAt             DateTime?         @map("blocked_at")
+  blockedByUserId       String?           @map("blocked_by_user_id")
+  targetSecondsSnapshot Int               @map("target_seconds_snapshot")
+  queuedAt              DateTime          @default(now()) @map("queued_at")
+  startedAt             DateTime?         @map("started_at")
+  startedByUserId       String?           @map("started_by_user_id")
+  readyAt               DateTime?         @map("ready_at")
+  readyByUserId         String?           @map("ready_by_user_id")
+  servedAt              DateTime?         @map("served_at")
+  servedByUserId        String?           @map("served_by_user_id")
+  unblockedAt           DateTime?         @map("unblocked_at")
+  unblockedByUserId     String?           @map("unblocked_by_user_id")
+  cancelledAt           DateTime?         @map("cancelled_at")
+  cancelledByUserId     String?           @map("cancelled_by_user_id")
+  version               Int               @default(1)
+  createdAt             DateTime          @default(now()) @map("created_at")
+  updatedAt             DateTime          @updatedAt @map("updated_at")
+
+  restaurant Restaurant     @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  orderItem  OrderItem      @relation(fields: [orderItemId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  station    KitchenStation @relation(fields: [stationId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+
+  @@unique([orderItemId, restaurantId])
+  @@index([stationId, status, queuedAt])
+  @@index([restaurantId, status, queuedAt])
+  @@map("kitchen_tasks")
+}
+
+model BillItem {
+  id                  String    @id @default(uuid())
+  restaurantId        String    @map("restaurant_id")
+  billId              String    @map("bill_id")
+  orderItemId         String    @unique @map("order_item_id")
+  descriptionSnapshot String    @map("description_snapshot")
+  quantity            Int
+  unitPriceMinor      BigInt    @map("unit_price_minor")
+  lineAmountMinor     BigInt    @map("line_amount_minor")
+  voidedAt            DateTime? @map("voided_at")
+  voidedByUserId      String?   @map("voided_by_user_id")
+  voidReason          String?   @map("void_reason")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  bill       Bill            @relation(fields: [billId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  orderItem  OrderItem       @relation(fields: [orderItemId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  adjustment BillAdjustment?
+
+  @@unique([id, restaurantId])
+  @@unique([restaurantId, billId, id])
+  @@unique([orderItemId, restaurantId])
+  @@index([billId])
+  @@map("bill_items")
+}
+
+enum ServiceRequestType {
+  WATER
+  NAPKINS
+  ASSISTANCE
+  BILL
+}
+
+enum ServiceRequestStatus {
+  OPEN
+  ACKNOWLEDGED
+  COMPLETED
+  DISMISSED
+}
+
+model ServiceRequest {
+  id                   String               @id @default(uuid())
+  restaurantId         String               @map("restaurant_id")
+  sessionId            String               @map("session_id")
+  requestType          ServiceRequestType   @map("request_type")
+  status               ServiceRequestStatus @default(OPEN)
+  notes                String?
+  requestedByGuestId   String?              @map("requested_by_guest_id")
+  requestedByStaffId   String?              @map("requested_by_staff_id")
+  acknowledgedByUserId String?              @map("acknowledged_by_user_id")
+  acknowledgedAt       DateTime?            @map("acknowledged_at")
+  completedByUserId    String?              @map("completed_by_user_id")
+  completedAt          DateTime?            @map("completed_at")
+  dismissedByUserId    String?              @map("dismissed_by_user_id")
+  dismissedAt          DateTime?            @map("dismissed_at")
+  dismissReason        String?              @map("dismiss_reason")
+  version              Int                  @default(1)
+  createdAt            DateTime             @default(now()) @map("created_at")
+  updatedAt            DateTime             @updatedAt @map("updated_at")
+
+  restaurant Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  session    DiningSession @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+
+  @@unique([id, restaurantId])
+  @@index([restaurantId, status, createdAt])
+  @@index([sessionId, createdAt])
+  @@map("service_requests")
+}
+
+// ---------------------------------------------------------------------------
+// M2E Billing Revisions, Manual Payments & Immutable Receipts
+// ---------------------------------------------------------------------------
+
+enum BillRevisionStatus {
+  CURRENT
+  SUPERSEDED
+}
+
+enum PaymentStatus {
+  EFFECTIVE
+  UNCERTAIN
+  FAILED
+  REVERSED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI_EXTERNAL
+  CARD_EXTERNAL
+}
+
+enum ReceiptStatus {
+  EFFECTIVE
+  REVERSED
+}
+
+model BillRevision {
+  id                String             @id @default(uuid())
+  restaurantId      String             @map("restaurant_id")
+  billId            String             @map("bill_id")
+  revisionNumber    Int                @map("revision_number")
+  status            BillRevisionStatus @default(CURRENT)
+  subtotalMinor     BigInt             @map("subtotal_minor")
+  adjustmentMinor   BigInt             @default(0) @map("adjustment_minor")
+  cgstMinor         BigInt             @map("cgst_minor")
+  sgstMinor         BigInt             @map("sgst_minor")
+  totalMinor        BigInt             @map("total_minor")
+  snapshotJson      Json               @map("snapshot_json")
+  finalizedByUserId String             @map("finalized_by_user_id")
+  finalizedAt       DateTime           @default(now()) @map("finalized_at")
+
+  restaurant     Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  bill           Bill       @relation("BillRevisions", fields: [billId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  currentForBill Bill?      @relation("BillCurrentRevision")
+  payments       Payment[]
+
+  @@unique([billId, revisionNumber])
+  @@unique([id, billId, restaurantId])
+  @@index([restaurantId, finalizedAt])
+  @@map("bill_revisions")
+}
+
+model Payment {
+  id                String        @id @default(uuid())
+  restaurantId      String        @map("restaurant_id")
+  billId            String        @map("bill_id")
+  billRevisionId    String        @map("bill_revision_id")
+  status            PaymentStatus @default(EFFECTIVE)
+  method            PaymentMethod
+  amountMinor       BigInt        @map("amount_minor")
+  cashTenderMinor   BigInt?       @map("cash_tender_minor")
+  changeMinor       BigInt?       @map("change_minor")
+  externalReference String?       @map("external_reference")
+  recordedByUserId  String        @map("recorded_by_user_id")
+  recordedAt        DateTime      @default(now()) @map("recorded_at")
+  reversedByUserId  String?       @map("reversed_by_user_id")
+  reversedAt        DateTime?     @map("reversed_at")
+  reversalReason    String?       @map("reversal_reason")
+  resolvedByUserId  String?       @map("resolved_by_user_id")
+  resolvedAt        DateTime?     @map("resolved_at")
+
+  restaurant        Restaurant                @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  bill              Bill                      @relation(fields: [billId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  billRevision      BillRevision              @relation(fields: [billRevisionId, billId, restaurantId], references: [id, billId, restaurantId], onDelete: Restrict)
+  receipt           Receipt?
+  methodCorrections PaymentMethodCorrection[]
+
+  @@unique([id, billId, restaurantId])
+  @@index([restaurantId, recordedAt])
+  @@index([billId, recordedAt])
+  @@map("payments")
+}
+
+model Receipt {
+  id            String        @id @default(uuid())
+  restaurantId  String        @map("restaurant_id")
+  billId        String        @map("bill_id")
+  paymentId     String        @unique @map("payment_id")
+  receiptNumber String        @map("receipt_number")
+  status        ReceiptStatus @default(EFFECTIVE)
+  snapshotJson  Json          @map("snapshot_json")
+  issuedAt      DateTime      @default(now()) @map("issued_at")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  bill       Bill       @relation(fields: [billId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  payment    Payment    @relation(fields: [paymentId, billId, restaurantId], references: [id, billId, restaurantId], onDelete: Restrict)
+
+  @@unique([restaurantId, receiptNumber])
+  @@unique([paymentId, billId, restaurantId])
+  @@index([billId, issuedAt])
+  @@map("receipts")
+}
+
+// ---------------------------------------------------------------------------
+// M2F Exception Records, Financial Adjustments & Payment-Method Corrections
+// ---------------------------------------------------------------------------
+
+enum BillAdjustmentType {
+  PRE_PREP_CANCEL
+  POST_PREP_WAIVER
+  SERVED_WAIVER
+}
+
+enum ExceptionStatus {
+  OPEN
+  RESOLVED
+}
+
+enum ExceptionType {
+  BLOCKED_PREPARATION
+  POST_PREP_CANCELLATION
+  SERVED_WAIVER
+  PAYMENT_UNCERTAINTY
+  SETTLEMENT_REVERSAL
+  PAYMENT_METHOD_CORRECTION
+  UNPAID_DEPARTURE
+}
+
+model BillAdjustment {
+  id               String             @id @default(uuid())
+  restaurantId     String             @map("restaurant_id")
+  billId           String             @map("bill_id")
+  billItemId       String             @unique @map("bill_item_id")
+  adjustmentType   BillAdjustmentType @map("adjustment_type")
+  amountMinor      BigInt             @map("amount_minor")
+  reason           String
+  adjustedByUserId String             @map("adjusted_by_user_id")
+  createdAt        DateTime           @default(now()) @map("created_at")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  bill       Bill       @relation(fields: [billId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  billItem   BillItem   @relation(fields: [restaurantId, billId, billItemId], references: [restaurantId, billId, id], onDelete: Restrict)
+
+  @@unique([billItemId, restaurantId])
+  @@unique([restaurantId, billId, billItemId])
+  @@index([billId, createdAt])
+  @@index([restaurantId, createdAt])
+  @@map("bill_adjustments")
+}
+
+model ExceptionRecord {
+  id               String          @id @default(uuid())
+  restaurantId     String          @map("restaurant_id")
+  sessionId        String?         @map("session_id")
+  resourceType     String          @map("resource_type")
+  resourceId       String          @map("resource_id")
+  exceptionType    ExceptionType   @map("exception_type")
+  status           ExceptionStatus @default(OPEN)
+  reason           String
+  reportedByUserId String          @map("reported_by_user_id")
+  reportedAt       DateTime        @default(now()) @map("reported_at")
+  resolvedByUserId String?         @map("resolved_by_user_id")
+  resolvedAt       DateTime?       @map("resolved_at")
+  outcome          String?
+  detailsJson      Json?           @map("details_json")
+
+  restaurant Restaurant     @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  session    DiningSession? @relation(fields: [sessionId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+
+  @@index([restaurantId, status, reportedAt])
+  @@index([sessionId, reportedAt])
+  @@index([resourceType, resourceId, status])
+  @@map("exception_records")
+}
+
+model PaymentMethodCorrection {
+  id                String        @id @default(uuid())
+  restaurantId      String        @map("restaurant_id")
+  billId            String        @map("bill_id")
+  paymentId         String        @map("payment_id")
+  previousMethod    PaymentMethod @map("previous_method")
+  correctedMethod   PaymentMethod @map("corrected_method")
+  reason            String
+  correctedByUserId String        @map("corrected_by_user_id")
+  correctedAt       DateTime      @default(now()) @map("corrected_at")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  bill       Bill       @relation(fields: [billId, restaurantId], references: [id, restaurantId], onDelete: Restrict)
+  payment    Payment    @relation(fields: [paymentId, billId, restaurantId], references: [id, billId, restaurantId], onDelete: Restrict)
+
+  @@index([paymentId, correctedAt])
+  @@index([billId, correctedAt])
+  @@map("payment_method_corrections")
+}

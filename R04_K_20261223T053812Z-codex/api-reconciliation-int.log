@@ -1,0 +1,63 @@
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:11640) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:24848) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"info","requestId":"e71b7a40-2529-4772-85ee-780af7ac164e","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":139}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"info","requestId":"076c6242-73fc-4728-8520-625f11e8f0be","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":36}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"info","requestId":"9be573bc-7813-4278-832d-3d0980049f7a","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":6}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"info","requestId":"9caa863c-4f4d-4309-ae50-e520d06c4d05","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":49}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"info","requestId":"caae706e-83c6-44d2-b8f3-eb65c3c9f7d8","method":"POST","path":"/api/v1/staff/orders/133c7ac9-bc24-49e5-8d5f-4bd3b71a56fa/accept","statusCode":200,"durationMs":67}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"info","requestId":"b4e1746b-af48-40e0-8e4e-9c05ee880ab1","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":16}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+{"level":"error","requestId":"c0b20dfc-1747-409e-be20-0a7a08a8eda3","method":"POST","path":"/api/v1/staff/sessions/6c00baa0-9317-46b5-bce3-2cbc424a79a8/pos-orders","statusCode":500,"durationMs":35}
+
+ ❯ src/modules/orders/tests/reconciliation.int.test.ts (6 tests | 1 failed) 5075ms
+   ❯ unanswered order submissions are settled before anything else (PostgreSQL integration) (6)
+     × settles a staff POS order the same way, per staff member 398ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a staff POS order the same way, per staff member
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ src/modules/orders/tests/reconciliation.int.test.ts:292:25
+    290|     const key = newKey();
+    291|     const sent = await post(path, { items: v.items }, as(v.waiter), ke…
+    292|     expect(sent.status).toBe(201);
+       |                         ^
+    293|     const before = await ledger();
+    294|     const answer = await check(v.waiter, key);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed (9)
+   Start at  11:17:11
+   Duration  15.12s (tests 84%, import 15%, transform 2%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --no-file-parallelism src/modules/orders/tests/reconciliation.int.test.ts src/modules/orders/tests/idempotency.int.test.ts
+[int-one] db=dineflow_verify_diag_20261223t054707z_94f5eac9 exit=1 cleanupOk=true

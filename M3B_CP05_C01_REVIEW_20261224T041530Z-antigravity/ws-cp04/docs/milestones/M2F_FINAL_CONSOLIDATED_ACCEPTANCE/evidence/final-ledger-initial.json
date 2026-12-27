@@ -1,0 +1,116 @@
+{
+  "sourceSha": "c526671dfbb1d8b685d740d8b3219fd683ab01f5",
+  "startedAt": "2026-12-17T09:47:39.859Z",
+  "steps": [
+    {
+      "command": "pnpm typecheck",
+      "startedAt": "2026-12-17T09:47:40.061Z",
+      "durationMs": 44573,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "01-pnpm-typecheck.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "pnpm lint",
+      "startedAt": "2026-12-17T09:48:24.696Z",
+      "durationMs": 33446,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "02-pnpm-lint.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "pnpm test",
+      "startedAt": "2026-12-17T09:48:58.221Z",
+      "durationMs": 13529,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "03-pnpm-test.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "pnpm test:dev-config",
+      "startedAt": "2026-12-17T09:49:11.821Z",
+      "durationMs": 2064,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "04-pnpm-test-dev-config.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "node --test scripts/verification/harness-safety.test.mjs",
+      "startedAt": "2026-12-17T09:49:13.950Z",
+      "durationMs": 85771,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "05-node-test-scripts-verification-harness-safety-test-mjs.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "pnpm build",
+      "startedAt": "2026-12-17T09:50:39.771Z",
+      "durationMs": 30804,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "06-pnpm-build.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "pnpm test:int",
+      "startedAt": "2026-12-17T09:51:10.619Z",
+      "durationMs": 110201,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "07-pnpm-test-int.log",
+      "evidenceAdded": []
+    },
+    {
+      "command": "node scripts/verification/run-int-tests-altorder.mjs",
+      "startedAt": "2026-12-17T09:53:00.849Z",
+      "durationMs": 91454,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "08-node-scripts-verification-run-int-tests-altorder-mjs.log",
+      "evidenceAdded": [
+        "M2F_ALT_ORDER/20261217T095300Z-0462eada"
+      ]
+    },
+    {
+      "command": "node scripts/verification/verify-m2f-upgrade.mjs",
+      "startedAt": "2026-12-17T09:54:32.332Z",
+      "durationMs": 23695,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "09-node-scripts-verification-verify-m2f-upgrade-mjs.log",
+      "evidenceAdded": [
+        "M2F_UPGRADE/20261217T095432Z-91213ab2"
+      ]
+    },
+    {
+      "command": "pnpm verify:m2f:ramanam",
+      "startedAt": "2026-12-17T09:54:56.054Z",
+      "durationMs": 35788,
+      "exitCode": 0,
+      "failedToStart": null,
+      "log": "10-pnpm-verify-m2f-ramanam.log",
+      "evidenceAdded": [
+        "M2F_RAMANAM/20261217T095456Z-954eab0b"
+      ]
+    },
+    {
+      "command": "pnpm verify:m2d:ramanam",
+      "startedAt": "2026-12-17T09:55:31.872Z",
+      "durationMs": 29918,
+      "exitCode": 1,
+      "failedToStart": null,
+      "log": "11-pnpm-verify-m2d-ramanam.log",
+      "evidenceAdded": [
+        "M2D_RAMANAM/20261217T095532Z-bf4255c4"
+      ]
+    }
+  ],
+  "completedAt": "2026-12-17T09:56:01.791Z",
+  "status": "FAIL",
+  "error": "Gate failed: pnpm verify:m2d:ramanam"
+}

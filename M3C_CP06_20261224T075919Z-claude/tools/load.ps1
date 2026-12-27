@@ -1,0 +1,6 @@
+# powershell -File load.ps1 <out.csv> <stop file>  About every 8 s: CPU, available memory, paging, disk queue, and the five busiest programs. Reads only.
+param($Out,$Stop) $n=(Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors; $prev=@{}; 'utc,cpu,availableMB,pagesPerSec,diskQueue,busiest' | Out-File $Out -Encoding ascii
+$c='\Processor(_Total)\% Processor Time','\Memory\Available MBytes','\Memory\Pages/sec','\PhysicalDisk(_Total)\Avg. Disk Queue Length'
+while(-not (Test-Path $Stop)){ $s=(Get-Counter $c -SampleInterval 1).CounterSamples; $now=Get-Date; $d=foreach($p in Get-Process){ if($p.CPU -ne $null){ $o=$prev[$p.Id]; if($o){ [pscustomobject]@{n=$p.ProcessName;v=($p.CPU-$o[0])/(($now-$o[1]).TotalSeconds)/$n*100} }; $prev[$p.Id]=@($p.CPU,$now) } }
+$top=($d|Group-Object n|ForEach-Object{[pscustomobject]@{n=$_.Name;v=($_.Group|Measure-Object v -Sum).Sum}}|Sort-Object v -Descending|Select-Object -First 5|ForEach-Object{"$($_.n) $([math]::Round($_.v))%"}) -join '; '
+"$($now.ToUniversalTime().ToString('HH:mm:ss')),$([math]::Round($s[0].CookedValue)),$([math]::Round($s[1].CookedValue)),$([math]::Round($s[2].CookedValue)),$([math]::Round($s[3].CookedValue,1)),$top" | Out-File $Out -Append -Encoding ascii; Start-Sleep -Seconds 6 }

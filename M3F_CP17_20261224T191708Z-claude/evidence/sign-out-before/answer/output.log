@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\sign-out.spec.ts:88:3 › @answer MF-26, MF-27: the server did it, but its answer is lost (2.6s)
+
+
+  1) tests\e2e\m3f\sign-out.spec.ts:88:3 › @answer MF-26, MF-27: the server did it, but its answer is lost 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Failed to fetch",
+    + ]
+
+       at m3f\support.ts:19
+
+      17 | export function expectNoProblems() {
+      18 |   expect(seen.answers, 'answers were really watched').toBeGreaterThan(5);
+    > 19 |   expect(seen.problems).toEqual([]);
+         |                         ^
+      20 | }
+      21 | export async function newPage(browser: Browser, width = 1280, height = 900) {
+      22 |   const context = await browser.newContext({ viewport: { width, height } });
+        at expectNoProblems (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\support.ts:19:25)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\sign-out.spec.ts:135:5
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP17_20261224T191708Z-claude\evidence\sign-out-before\answer\artifacts\m3f-sign-out--answer-MF-26-75145-d-it-but-its-answer-is-lost\error-context.md
+
+  1 failed
+    tests\e2e\m3f\sign-out.spec.ts:88:3 › @answer MF-26, MF-27: the server did it, but its answer is lost 

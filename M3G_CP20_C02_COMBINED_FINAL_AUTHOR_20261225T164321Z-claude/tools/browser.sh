@@ -1,0 +1,2 @@
+# bash browser.sh <suite> <spec> <run> <tag...>  Browser tests of the copy, one at a time, each with its own database.
+cd "$(dirname "$0")"; trap 'node rename.mjs m3g > /dev/null' EXIT; node rename.mjs m3b > /dev/null || exit 1; export SUITE=$1 SPEC=$2 RUN=$3; shift 3; W=$M3B_ROOT; for t in "$@"; do node m3b-e2e.mjs new $W/apps/api ${OPS:-$W/apps/operations/dist} $W/apps/guest/dist $t 2>&1 | tail -2 | cut -c1-${WIDE:-700}; done

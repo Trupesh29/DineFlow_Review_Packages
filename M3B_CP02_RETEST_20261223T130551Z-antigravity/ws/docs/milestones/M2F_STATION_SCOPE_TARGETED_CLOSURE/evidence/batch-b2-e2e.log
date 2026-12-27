@@ -1,0 +1,220 @@
+﻿=== BATCH B2 (SHA: ba85b20f44a11c9459f063eb93875ac9baf1edd8) ===
+=== START verify:m2f:ramanam ===
+node.exe : $ node scripts/verification/verify-m2f-ramanam.mjs
+At C:\Users\trupe\AppData\Roaming\npm\pnpm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/pnpm/bin/pnpm.mjs" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node scripts/...m2f-ramanam.mjs:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2fr_20261217t083509z_f32ea707", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:118:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › Waiter queued cancel (₹340), Kitchen block disabled DOM + unblock, Manager post-start cancel, Reversal+Re-settle, and Closure+Mark clean (desktop + 390px) (32.8s)
+  ok 2 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:390:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › F04 (V03): stale close response does not overwrite newer Family B visit or AVAILABLE table across two Waiter workspaces (4.7s)
+  ok 3 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:475:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10: guest browser revocation clears private UI, query cache, and localStorage cart across reload, back navigation, and Family B activation (7.5s)
+  ok 4 tests\e2e\m2f-exceptions-recovery-closure.spec.ts:568:3 › M2F Ramanam — Corrections, Staff Cancellation, Financial Recovery & Table Turnover › A10 Extended: Settled receipt, Orders/Service/Bill/Cart clearing, in-flight stale GET guard, Back/Forward history, forced WS reconnect, Family B isolation, and 320px/390px keyboard check (14.8s)
+
+  4 passed (1.1m)
+[verify:m2f:ramanam] DB proof: {"settled_closed_sessions" : 2, "no_charge_closed_sessions" : 3, "unpaid_closed_sessions" : 1, "pre_prep_cancellations" : 2, "post_prep_waivers" : 1, "current_revisions" : 3, "reversed_receipts" : 1, "effective_receipts" : 3, "failed_payments" : 1, "reversed_payments" : 1, "effective_payments" : 3, "resolved_exceptions" : 4, "t1_final_total_minor" : "8400", "t2_final_total_minor" : "0", "t3_final_total_minor" : "13650", "t6_final_total_minor" : "8400"}
+[verify:m2f:ramanam] Evidence: docs\evidence\verification-runs\M2F_RAMANAM\20261217T083509Z-f32ea707 | Final Status: PASS
+=== START verify:m2d:ramanam ===
+node.exe : $ node scripts/verification/verify-m2d-ramanam.mjs
+At C:\Users\trupe\AppData\Roaming\npm\pnpm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/pnpm/bin/pnpm.mjs" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node scripts/...m2d-ramanam.mjs:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2dr_20261217t083700z_4c49fb06", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  ok 1 tests\e2e\m2d-operations.spec.ts:9:3 › M2D Ramanam — Kitchen Preparation, Serving, Service Requests & Connected Operations › Full Ramanam M2D lifecycle: M2C ₹745.50 setup, station KDS, live Socket.IO updates, serving, water request, BILL -> CLOSING, and responsive checks (23.1s)
+
+  1 passed (26.8s)
+[verify:m2d:ramanam] DB proof: {"orders" : 4, "tasks_ready_served" : 5, "ready_unserved" : 0, "bill_items" : 5, "bills" : 2, "tables" : [{"table" : "T1", "sessionStatus" : "CLOSING", "billStatus" : "DRAFT", "subtotalMinor" : "71000", "cgstMinor" : "1775", "sgstMinor" : "1775", "totalMinor" : "74550", "acceptedOrders" : 3, "servedTasks" : 4, "billItems" : 4}, {"table" : "T2", "sessionStatus" : "CLOSING", "billStatus" : "DRAFT", "subtotalMinor" : "17000", "cgstMinor" : "425", "sgstMinor" : "425", "totalMinor" : "17850", "acceptedOrders" : 1, "servedTasks" : 1, "billItems" : 1}], "water_completed" : 1, "bill_open" : 2}
+[verify:m2d:ramanam] Evidence: docs\evidence\verification-runs\M2D_RAMANAM\20261217T083700Z-4c49fb06 | Final Status: PASS
+=== START verify:m2e:ramanam ===
+node.exe : $ node scripts/verification/verify-m2e-ramanam.mjs
+At C:\Users\trupe\AppData\Roaming\npm\pnpm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/pnpm/bin/pnpm.mjs" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node scripts/...m2e-ramanam.mjs:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2er_20261217t083759z_364ffe6d", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness (39.0s)
+
+
+  1) tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: 'Finalize bill' })
+    Expected: enabled
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: 'Finalize bill' }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Finalize bill' })
+
+
+      198 |     // 12. Cashier reviews T1 bill -> Finalizes -> Guest receives FINALIZED update -> Cash ₹800 -> ₹54.50 change
+      199 |     await cashierPage.getByRole('button', { name: 'Select Table T1 bill' }).click();
+    > 200 |     await expect(cashierPage.getByRole('button', { name: 'Finalize bill' })).toBeEnabled({ timeout: 10000 });
+          |                                                                              ^
+      201 |     await cashierPage.screenshot({ path: `${SHOT_DIR}/m2e-cashier-bill-review-1440.png`, fullPage: false });
+      202 |
+      203 |     await cashierPage.getByRole('button', { name: 'Finalize bill' }).click();
+        at F:\DineFlow\tests\e2e\m2e-billing-settlement.spec.ts:200:78
+
+    Error Context: docs\evidence\verification-runs\M2E_RAMANAM\20261217T083759Z-364ffe6d\playwright-artifacts\m2e-billing-settlement-M2E-fe631-d-7-viewport-responsiveness\error-context.md
+
+  1 failed
+    tests\e2e\m2e-billing-settlement.spec.ts:32:3 › M2E Ramanam — Billing, Finalization, Manual Settlement & Immutable Receipts › Scenarios A & B & Card: T1 ₹745.50 (CASH ₹800 -> ₹54.50 change), T2 ₹178.50 (UPI_EXTERNAL) isolation, T3 (CARD_EXTERNAL), and 7-viewport responsiveness 
+[verify:m2e:ramanam] FAILED: Command failed: pnpm exec playwright test tests/e2e/m2e-billing-settlement.spec.ts 
+--workers=1 
+--output="F:\DineFlow\docs\evidence\verification-runs\M2E_RAMANAM\20261217T083759Z-364ffe6d\playwright-artifacts"
+[verify:m2e:ramanam] Evidence: docs\evidence\verification-runs\M2E_RAMANAM\20261217T083759Z-364ffe6d | Final Status: FAIL
+[ELIFECYCLE] Command failed with exit code 1.

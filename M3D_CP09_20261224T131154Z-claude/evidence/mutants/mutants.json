@@ -1,0 +1,203 @@
+[
+ {
+  "name": "full-lock-again",
+  "file": "apps/api/src/modules/menu/menu-quotation.service.ts",
+  "edits": [
+   [
+    "        FOR NO KEY UPDATE",
+    "        FOR UPDATE"
+   ]
+  ],
+  "tests": [
+   "shared-dishes"
+  ],
+  "expect": "highest dish first: both succeed",
+  "failed": 4,
+  "passed": 4,
+  "by": [
+   "M3D CP09 orders for the same dishes (PostgreSQL integration) M3-S02: a guest order being written and a staff POS for the same dishes, highest dish first: both succeed",
+   "M3D CP09 orders for the same dishes (PostgreSQL integration) M3-S02: a guest order being written and a staff POS for the same dishes, lowest dish first: both succeed",
+   "M3D CP09 orders for the same dishes (PostgreSQL integration) M3-S02: a guest order being written and a staff accept for the same dishes, highest dish first: both succeed",
+   "M3D CP09 orders for the same dishes (PostgreSQL integration) M3-S02: a guest order being written and a staff accept for the same dishes, lowest dish first: both succeed"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "no-dish-lock",
+  "file": "apps/api/src/modules/menu/menu-quotation.service.ts",
+  "edits": [
+   [
+    "options?.lockMenuItems) {",
+    "options?.lockMenuItems && itemsInput.length > 99) {"
+   ]
+  ],
+  "tests": [
+   "shared-dishes"
+  ],
+  "expect": "menu change",
+  "failed": 2,
+  "passed": 6,
+  "by": [
+   "M3D CP09 orders for the same dishes (PostgreSQL integration) M3-S08, M3-S09: a menu change under way (sold out) is waited for, then POS and acceptance are refused and nothing is charged",
+   "M3D CP09 orders for the same dishes (PostgreSQL integration) M3-S08, M3-S09: a menu change under way (another price) is waited for, then POS and acceptance are refused and nothing is charged"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "highest-plus-one",
+  "file": "apps/api/src/modules/orders/order-number.ts",
+  "edits": [
+   [
+    "SELECT nextval('public.order_display_number_seq')::text AS n",
+    "SELECT (coalesce(max(substr(display_number, 5)::bigint), 0) + 1)::text AS n FROM orders WHERE display_number ~ '^ORD-[0-9]{6,}$'"
+   ]
+  ],
+  "tests": [
+   "order-number"
+  ],
+  "expect": "many at once",
+  "failed": 12,
+  "passed": 6,
+  "by": [
+   "M3D CP09 order display numbers (PostgreSQL integration) regression: guest and POS, two visits, one moment: both are placed, with the next two numbers",
+   "M3D CP09 order display numbers (PostgreSQL integration) regression: POS and guest, two visits, one moment: both are placed, with the next two numbers",
+   "M3D CP09 order display numbers (PostgreSQL integration) regression: POS and POS, two visits, one moment: both are placed, with the next two numbers",
+   "M3D CP09 order display numbers (PostgreSQL integration) an order still being written is not waited for; given up, it leaves nothing but a gap",
+   "M3D CP09 order display numbers (PostgreSQL integration) many at once, guests and POS, through two application instances: all placed, all different, all where they belong",
+   "M3D CP09 order display numbers (PostgreSQL integration) guest: a repeated request is the same order and takes no second number; another key is another order",
+   "M3D CP09 order display numbers (PostgreSQL integration) POS: a repeated request is the same order and takes no second number; another key is another order",
+   "M3D CP09 order display numbers (PostgreSQL integration) grows past six digits and past what a JavaScript number can hold, without losing a digit",
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is missing; afterwards the same request succeeds",
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence has no number left; afterwards the same request succeeds",
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is something else (a fault of another kind is not disguised); afterwards the same request succeeds",
+   "M3D CP09 order display numbers (PostgreSQL integration) a sequence that was put back repeats a number: that order is refused, not renumbered, and stores nothing"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "javascript-number",
+  "file": "apps/api/src/modules/orders/order-number.ts",
+  "edits": [
+   [
+    "row.n.padStart",
+    "String(Number(row.n)).padStart"
+   ]
+  ],
+  "tests": [
+   "order-number"
+  ],
+  "expect": "without losing a digit",
+  "failed": 1,
+  "passed": 17,
+  "by": [
+   "M3D CP09 order display numbers (PostgreSQL integration) grows past six digits and past what a JavaScript number can hold, without losing a digit"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "cut-to-six",
+  "file": "apps/api/src/modules/orders/order-number.ts",
+  "edits": [
+   [
+    "row.n.padStart(6, '0')",
+    "row.n.padStart(6, '0').slice(0, 6)"
+   ]
+  ],
+  "tests": [
+   "order-number"
+  ],
+  "expect": "without losing a digit",
+  "failed": 1,
+  "passed": 17,
+  "by": [
+   "M3D CP09 order display numbers (PostgreSQL integration) grows past six digits and past what a JavaScript number can hold, without losing a digit"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "fallback-number",
+  "file": "apps/api/src/modules/orders/order-number.ts",
+  "edits": [
+   [
+    "if (code && SEQUENCE_UNUSABLE.has(code)) throw unavailable(`the sequence cannot be used (${code})`);",
+    "if (code && SEQUENCE_UNUSABLE.has(code)) return `ORD-${Date.now()}`;"
+   ]
+  ],
+  "tests": [
+   "order-number"
+  ],
+  "expect": "stores nothing, for guest and POS",
+  "failed": 2,
+  "passed": 16,
+  "by": [
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is missing; afterwards the same request succeeds",
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence has no number left; afterwards the same request succeeds"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "every-fault-disguised",
+  "file": "apps/api/src/modules/orders/order-number.ts",
+  "edits": [
+   [
+    "if (code && SEQUENCE_UNUSABLE.has(code))",
+    "if (code)"
+   ]
+  ],
+  "tests": [
+   "order-number"
+  ],
+  "expect": "is something else",
+  "failed": 1,
+  "passed": 17,
+  "by": [
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is something else (a fault of another kind is not disguised); afterwards the same request succeeds"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "number-before-replay",
+  "file": "apps/api/src/modules/orders/orders.service.ts",
+  "edits": [
+   [
+    "        const existing = await findIdempotencyRecord(tx, actorScope, operation, idempotencyKey);\n        if (existing) {\n          assertSameRequest(existing, reqHash, 'Idempotency-Key was reused with a different order payload.');",
+    "        const existing = await findIdempotencyRecord(tx, actorScope, operation, idempotencyKey);\n        await tx.$queryRaw`SELECT nextval('public.order_display_number_seq')::text AS n`;\n        if (existing) {\n          assertSameRequest(existing, reqHash, 'Idempotency-Key was reused with a different order payload.');"
+   ]
+  ],
+  "tests": [
+   "order-number"
+  ],
+  "expect": "takes no second number",
+  "failed": 10,
+  "passed": 8,
+  "by": [
+   "M3D CP09 order display numbers (PostgreSQL integration) regression: guest and guest, two visits, one moment: both are placed, with the next two numbers",
+   "M3D CP09 order display numbers (PostgreSQL integration) regression: guest and POS, two visits, one moment: both are placed, with the next two numbers",
+   "M3D CP09 order display numbers (PostgreSQL integration) regression: POS and guest, two visits, one moment: both are placed, with the next two numbers",
+   "M3D CP09 order display numbers (PostgreSQL integration) an order still being written is not waited for; given up, it leaves nothing but a gap",
+   "M3D CP09 order display numbers (PostgreSQL integration) many at once, guests and POS, through two application instances: all placed, all different, all where they belong",
+   "M3D CP09 order display numbers (PostgreSQL integration) guest: a repeated request is the same order and takes no second number; another key is another order",
+   "M3D CP09 order display numbers (PostgreSQL integration) a refused request takes no number and stores nothing",
+   "M3D CP09 order display numbers (PostgreSQL integration) grows past six digits and past what a JavaScript number can hold, without losing a digit",
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence is missing; afterwards the same request succeeds",
+   "M3D CP09 order display numbers (PostgreSQL integration) stores nothing, for guest and POS, when the sequence has no number left; afterwards the same request succeeds"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

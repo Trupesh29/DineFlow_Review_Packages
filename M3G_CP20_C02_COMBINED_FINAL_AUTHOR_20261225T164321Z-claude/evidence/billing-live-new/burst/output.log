@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3g\billing-live.spec.ts:78:1 › @burst while events keep coming the screens follow, ask little, and a payment goes through at once (7.7s)
+
+
+  1) tests\e2e\m3g\billing-live.spec.ts:78:1 › @burst while events keep coming the screens follow, ask little, and a payment goes through at once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByText(/^Collected \(/).locator('..')
+    Expected: "Collected (1)₹168.00"
+    Received: "Collected (0)₹0.00"
+    Timeout:  3000ms
+
+    Call log:
+      - Expect "toHaveText" getByText(/^Collected \(/).locator('..') with timeout 3000ms
+      - waiting for getByText(/^Collected \(/).locator('..')
+        10 × locator resolved to <section class="rounded-xl border p-6 ">…</section>
+           - unexpected value "Collected (0)₹0.00"
+
+
+      129 |       paidAfter = Date.now() - pressed;
+      130 |       await expect(collected(cashier)).toHaveText('Collected (1)₹168.00');
+    > 131 |       await expect(collected(manager)).toHaveText('Collected (1)₹168.00', { timeout: 3_000 });
+          |                                        ^
+      132 |       expect(until, 'orders were still coming in').toBe(0);
+      133 |     })(),
+      134 |   ]);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g22\tests\e2e\m3g\billing-live.spec.ts:131:40
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g22\tests\e2e\m3g\billing-live.spec.ts:114:3
+
+    Error Context: F:\DineFlow-Review-Packages\M3G_CP20_C02_COMBINED_FINAL_AUTHOR_20261225T164321Z-claude\evidence\billing-live-new\burst\artifacts\m3g-billing-live--burst-wh-21342-ayment-goes-through-at-once\error-context.md
+
+  1 failed
+    tests\e2e\m3g\billing-live.spec.ts:78:1 › @burst while events keep coming the screens follow, ask little, and a payment goes through at once 

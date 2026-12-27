@@ -1,0 +1,116 @@
+{
+ "checks": [
+  {
+   "check": "migrated",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "first 1, then 2, over two connections",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "an open transaction holding a number makes nobody wait",
+   "ok": true,
+   "seen": {
+    "lost": "3",
+    "during": "4",
+    "waited": 2
+   }
+  },
+  {
+   "check": "after the rollback the number is not given again and no order is left",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "10 rounds of 4 processes, 20 connections, 1,000 numbers each: all different, none seen before",
+   "ok": true,
+   "seen": {
+    "ok": 10,
+    "distinct": 10000
+   }
+  },
+  {
+   "check": "after a restart it goes on, never back",
+   "ok": true,
+   "seen": {
+    "last": "10005",
+    "after": "10006"
+   }
+  },
+  {
+   "check": "above 2^53 every digit is kept as text; a JavaScript number would lose it",
+   "ok": true,
+   "seen": "9007199254740993"
+  },
+  {
+   "check": "999999 is followed by 1000000",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "control: SQL lpad to six would cut it",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "at the BIGINT maximum it stops with 2200H and does not start again",
+   "ok": true,
+   "seen": {
+    "top": "9223372036854775807",
+    "over": "2200H",
+    "again": "2200H"
+   }
+  },
+  {
+   "check": "an application role needs USAGE, and with it cannot move the sequence",
+   "ok": true,
+   "seen": {
+    "denied": "42501",
+    "allowed": {
+     "n": "10007"
+    },
+    "set": "42501",
+    "alter": "42501"
+   }
+  },
+  {
+   "check": "a full backup brings rows and position back together",
+   "ok": true,
+   "seen": [
+    "catalog sequences: 1:f9d2b778572e7dc0a31e5555a8a39f6b -> 1:2335d80c9768ff31c5feb6394620ed5a",
+    "catalog databaseAcl: 1:77834c4aeaea727052eac33196752f22 -> 1:0326c948a426e601f41945650dd59099"
+   ]
+  },
+  {
+   "check": "without the position the sequence would begin at 1 again: unsafe",
+   "ok": true,
+   "seen": "1|false"
+  },
+  {
+   "check": "a repeated number is refused by the unique index",
+   "ok": true,
+   "seen": {
+    "ok": false,
+    "error": "fixture: exit 3 ERROR:  duplicate key value violates unique constraint \"orders_restaurant_id_display_number_key\"\nDETAIL:  Key (restaurant_id, display_number)=(1c46904b-c29a-425c-9c21-6532dcc03069, ORD-010006) already exists.\n"
+   }
+  },
+  {
+   "check": "operator recovery: positioned at the highest number, the next one is free",
+   "ok": true,
+   "seen": null
+  }
+ ],
+ "runs": [
+  {
+   "label": "migrate",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_22045d51_m_seq",
+   "exit": 0,
+   "ms": 1692,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_22045d51_m_seq\", schema \"public\" at \"127.0.0.1:63704\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  }
+ ]
+}

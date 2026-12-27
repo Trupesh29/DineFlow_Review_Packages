@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\menu-live.spec.ts:241:1 › @old MF-23 M3-S15 M3-S21: answers of the last visit, held back over a turnover, change nothing for the next, four times (7.5s)
+
+
+  1) tests\e2e\m3f\menu-live.spec.ts:241:1 › @old MF-23 M3-S15 M3-S21: answers of the last visit, held back over a turnover, change nothing for the next, four times 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      253 |     const old = { visit, number: sql(`SELECT display_number FROM orders ORDER BY created_at DESC LIMIT 1`) };
+      254 |     // Really held: the old order, and the old visit as this phone's own.
+    > 255 |     await expect.poll(() => answers.texts.some((x) => x.includes(old.number)) && answers.texts.some((x) => x.includes('"status":"APPROVED"') && x.includes(old.visit))).toBe(true);
+          |                                                                                                                                                                         ^
+      256 |     expect(sql(`SELECT count(*) FROM orders`)).toBe(String(Number(mark) + 1));
+      257 |     // The party leaves: its dish is cancelled, so that the visit can simply be closed.
+      258 |     const item = sql(`SELECT i.id || '|' || k.version FROM order_items i JOIN kitchen_tasks k ON k.order_item_id = i.id JOIN orders o ON o.id = i.order_id WHERE o.session_id = '${visit}'`).split('|');
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\menu-live.spec.ts:255:169
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP16_20261224T185033Z-claude\evidence\menu-live-mutant-MF-23-no-protection-of-the-visit-at-all\old\artifacts\m3f-menu-live--old-MF-23-M-e538a-ing-for-the-next-four-times\error-context.md
+
+  1 failed
+    tests\e2e\m3f\menu-live.spec.ts:241:1 › @old MF-23 M3-S15 M3-S21: answers of the last visit, held back over a turnover, change nothing for the next, four times 

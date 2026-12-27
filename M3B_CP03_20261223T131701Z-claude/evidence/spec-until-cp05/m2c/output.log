@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m2c-ordering.spec.ts:9:3 › M2C Ordering Engine, Staff POS, Conflicts & Guest Isolation › Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and browser isolation (1.5m)
+
+
+  1) tests\e2e\m2c-ordering.spec.ts:9:3 › M2C Ordering Engine, Staff POS, Conflicts & Guest Isolation › Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and browser isolation 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: /Submit order/ })
+
+
+      75 |
+      76 |       // Submit initial order
+    > 77 |       await guestPageA.getByRole('button', { name: /Submit order/ }).click();
+         |                                                                      ^
+      78 |       await expect(guestPageA.getByText(/Awaiting waiter verification/i)).toBeVisible({ timeout: 10000 });
+      79 |       const rawRefText = await guestPageA.locator('text=/DF-[A-Z0-9]{4}/').first().textContent();
+      80 |       const refMatch = rawRefText?.match(/DF-[A-Z0-9]{4}/);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\tests\e2e\m2c-ordering.spec.ts:77:70
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP03_20261223T131701Z-claude\evidence\spec-until-cp05\m2c\artifacts\m2c-ordering-M2C-Ordering--5d40a-rawal-and-browser-isolation\error-context.md
+
+  1 failed
+    tests\e2e\m2c-ordering.spec.ts:9:3 › M2C Ordering Engine, Staff POS, Conflicts & Guest Isolation › Scenario A, B, C, D: QR ordering, verification, promotion, additional order, Staff POS, rejection/withdrawal, and browser isolation 

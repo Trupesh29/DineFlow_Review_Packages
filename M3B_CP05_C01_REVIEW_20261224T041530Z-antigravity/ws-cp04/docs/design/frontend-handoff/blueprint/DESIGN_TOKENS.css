@@ -1,0 +1,84 @@
+/* DineFlow v0.2 reference tokens — approved design direction; not integrated or browser tested. */
+:root {
+  --df-brand-primary: #7a2e2e;
+  --df-brand-hover: #642424;
+  --df-brand-subtle: #f2e3df;
+  --df-accent: #c66a3d;
+  --df-canvas-hospitality: #f9f5ef;
+  --df-canvas-workspace: #f7f5f2;
+  --df-canvas: var(--df-canvas-workspace);
+  --df-surface: #ffffff;
+  --df-text-primary: #292521;
+  --df-text-secondary: #62574d;
+  --df-border-subtle: #ded3c8;
+  --df-border-control: #95877b;
+  --df-focus-ring: #7a2e2e;
+  --df-sage: #52765c;
+  --df-success-text: #405b43;
+  --df-success-surface: #e4ede5;
+  --df-warning-text: #805414;
+  --df-warning-surface: #f8ecd7;
+  --df-danger-text: #b42318;
+  --df-danger-surface: #f4e3e0;
+  --df-info-text: #345b80;
+  --df-info-surface: #e6edf4;
+  --df-checkout-text: #5f456f;
+  --df-checkout-surface: #eee7f3;
+  --df-neutral-text: #62574d;
+  --df-neutral-surface: #eae8e5;
+  --df-font-ui: Manrope, system-ui, sans-serif;
+  --df-font-editorial: 'Playfair Display', Georgia, serif;
+  --df-display: 4rem;
+  --df-display-mobile: 2.375rem;
+  --df-h1: 2rem;
+  --df-h2: 1.5rem;
+  --df-h3: 1.25rem;
+  --df-body-lg: 1rem;
+  --df-body: .875rem;
+  --df-label: .8125rem;
+  --df-caption: .75rem;
+  --df-space-1: 4px;
+  --df-space-2: 8px;
+  --df-space-3: 12px;
+  --df-space-4: 16px;
+  --df-space-5: 20px;
+  --df-space-6: 24px;
+  --df-space-8: 32px;
+  --df-space-10: 40px;
+  --df-space-12: 48px;
+  --df-space-16: 64px;
+  --df-space-24: 96px;
+  --df-radius-sm: 4px;
+  --df-radius-md: 8px;
+  --df-radius-lg: 12px;
+  --df-radius-editorial: 16px;
+  --df-control-compact: 32px;
+  --df-control-standard: 40px;
+  --df-control-touch: 44px;
+  --df-control-kitchen: 48px;
+  --df-motion-fast: 120ms;
+  --df-motion-hover: 160ms;
+  --df-motion-standard: 200ms;
+  --df-motion-panel: 240ms;
+  --df-motion-reveal: 320ms;
+  --df-motion-flow: 500ms;
+  --df-content-gap: var(--df-space-4);
+}
+[data-experience="hospitality"] {
+  --df-canvas: var(--df-canvas-hospitality);
+  --df-content-gap: var(--df-space-6);
+}
+[data-experience="operations"], [data-experience="intelligence"] {
+  --df-canvas: var(--df-canvas-workspace);
+  --df-content-gap: var(--df-space-4);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --df-motion-fast: 0ms;
+    --df-motion-hover: 0ms;
+    --df-motion-standard: 0ms;
+    --df-motion-panel: 0ms;
+    --df-motion-reveal: 0ms;
+    --df-motion-flow: 0ms;
+  }
+}

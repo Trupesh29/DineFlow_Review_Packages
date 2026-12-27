@@ -1,0 +1,147 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261222t174905z_be8e1640", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[alt-order] Executing src/realtime/tests/realtime-auth-revocation.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:53452) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:19:09
+   Duration  10.03s (tests 86%, import 12%, transform 2%)
+
+[alt-order] Executing src/modules/billing/tests/m2f.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:65248) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:19:20
+   Duration  10.83s (tests 87%, import 11%, transform 2%)
+
+[alt-order] Executing src/modules/billing/tests/m2e.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:27328) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:19:32
+   Duration  11.86s (tests 89%, import 10%, transform 2%)
+
+[alt-order] Executing src/modules/kitchen/tests/m2d.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:45736) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:19:45
+   Duration  7.64s (tests 82%, import 15%, transform 2%)
+
+[alt-order] Executing src/modules/orders/tests/m2c.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:11784) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:19:53
+   Duration  5.79s (tests 76%, import 20%, transform 4%)
+
+[alt-order] Executing src/modules/sessions/tests/m2b.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:20:00
+   Duration  4.76s (tests 73%, import 23%, transform 4%)
+
+[alt-order] Executing src/modules/restaurant/tests/m2a.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:27764) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:20:06
+   Duration  7.15s (tests 81%, import 16%, transform 3%)
+
+[alt-order] Executing src/modules/auth/tests/auth.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  23:20:14
+   Duration  7.08s (tests 82%, import 15%, transform 3%)
+
+[alt-order] Executing src/modules/health/tests/health.int.test.ts...
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:20:22
+   Duration  1.92s (import 62%, tests 27%, transform 10%)
+
+[alt-order] Evidence: docs\evidence\verification-runs\M2F_ALT_ORDER\20261222T174905Z-be8e1640 | Final Status: PASS

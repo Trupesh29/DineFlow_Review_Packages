@@ -1,0 +1,14 @@
+K01
+M01
+STATUS-01
+OWNER
+file:///F:/DineFlow-Review-Packages/R04_H_CONT_20261222T164405Z-claude/tools/lib.mjs:54
+  if (r.status !== 200) throw new Error(`login ${login} -> ${r.status} ${JSON.stringify(r.json)}`);
+                              ^
+
+Error: login owner@ramanam.demo -> 429 {"error":{"code":"RATE_LIMITED","message":"Too many sign-in attempts. Please wait and try again.","requestId":"22481e50-4460-427b-8c37-65bace70556f","details":{"retryAfterSeconds":7}}}
+    at login (file:///F:/DineFlow-Review-Packages/R04_H_CONT_20261222T164405Z-claude/tools/lib.mjs:54:31)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///F:/DineFlow-Review-Packages/R04_H_CONT_20261222T164405Z-claude/tools/verify-ui.mjs:457:17
+
+Node.js v24.13.1

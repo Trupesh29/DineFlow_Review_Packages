@@ -1,0 +1,2 @@
+// Reads a CSV text into objects by header.
+export const csv = (t) => { const rows = []; let r = [''], q = false; t = t.replace(/^\ufeff/, ''); for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { r[r.length - 1] += '"'; i++; } else q = false; } else r[r.length - 1] += c; } else if (c === '"') q = true; else if (c === ',') r.push(''); else if (c === '\n') { rows.push(r); r = ['']; } else if (c !== '\r') r[r.length - 1] += c; } const [h, ...b] = rows; return b.map((x) => Object.fromEntries(h.map((k, i) => [k, x[i]]))); };

@@ -1,0 +1,52 @@
+{
+  "frozenAt": "2026-12-23T11:05:44Z",
+  "baselinePackage": "M3A_20261223T093930Z-claude",
+  "countsBeforeAndAfter": {
+    "requirementsTotal": 58,
+    "uniqueRequirementIds": 58,
+    "plannedTestsTotal": 109,
+    "uniquePlannedTestIds": 109,
+    "syncScenarios": 17,
+    "syncTestIds": 21,
+    "executedTests": 0,
+    "assertionsDeletedOrWeakened": 0
+  },
+  "milestoneTestDelta": [
+    {
+      "testId": "M3-I-SYNC-03",
+      "title": "Expiry against acceptance",
+      "finding": "F-NEW-07",
+      "previousSeverity": "P3",
+      "frozenSeverity": "P2",
+      "previousMilestone": "M3F",
+      "frozenMilestone": "M3B",
+      "acceptanceContract": "Deterministic barrier for expiry vs acceptance preserving 15-min pending-order deadline; atomic state/version/deadline guard verified against actual locking/transaction contract; zero kitchen/billing/audit/outbox side effects on rejected transition."
+    }
+  ],
+  "retainedWithoutReassignment": [
+    {
+      "testId": "M3-S10",
+      "milestone": "M3F",
+      "note": "Stays in M3F for the integrated multi-way confirmation race suite (rejection, withdrawal, expiry, cancellation)."
+    },
+    {
+      "reqId": "M3-ACC-05",
+      "milestone": "M3B"
+    },
+    {
+      "reqId": "M3-ACC-07",
+      "milestone": "M3B"
+    },
+    {
+      "reqId": "M3-SYNC-05",
+      "milestone": "M3F"
+    }
+  ],
+  "optionalUnapprovedScope": [
+    {
+      "decision": "D-09",
+      "finding": "F-NEW-09",
+      "status": "DEFERRED unless separately authorized before M3D"
+    }
+  ]
+}

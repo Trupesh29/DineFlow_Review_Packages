@@ -1,0 +1,41 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t184415z_4c36357b",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 10,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/receipt-number.int.test.ts",
+   "startedAt": "2026-12-24T18:44:19.362Z",
+   "seconds": 33,
+   "exit": 1,
+   "passed": 10,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: the same request twice at once: both get the same receipt; other content or another key is refused (ten times)",
+     "message": "AssertionError: expected [ 500, 'INTERNAL_ERROR' ] to deeply equal [ 409, 'BILL_ALREADY_SETTLED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) M3-S13: one payment and one receipt MF-05: two people pay the same bill at once, both ways round: one is stored, the other is told",
+     "message": "AssertionError: expected [ 201, 500, 'INTERNAL_ERROR' ] to deeply equal [ 201, 409, 'BILL_ALREADY_SETTLED' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

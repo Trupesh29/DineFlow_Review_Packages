@@ -1,0 +1,69 @@
+{
+ "workspace": "b5",
+ "database": "dineflow_verify_int_20261223t173656z_2693579f",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 20,
+  "failed": 5,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/legacy-first-order.int.test.ts",
+   "startedAt": "2026-12-23T17:36:59.434Z",
+   "seconds": 13,
+   "exit": 1,
+   "passed": 16,
+   "failed": 4,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) the retired route answers 410 for every kind of visit, says what to do, and writes nothing",
+     "message": "AssertionError: expected [ 201 ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) the retired route answers the same without a cookie, a token, a key or a usable body, and still refuses a foreign origin first",
+     "message": "AssertionError: expected [ 401, 'BOOTSTRAP_REQUIRED' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) the retired route needs no database: it answers while every table it used is locked",
+     "message": "AssertionError: expected null to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05 retired first-order route and the orders it left (PostgreSQL integration) the retired route does not repeat a stored answer",
+     "message": "AssertionError: expected [ 409, 'IDEMPOTENCY_CONFLICT' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/billing/tests/m2e-red.int.test.ts",
+   "startedAt": "2026-12-23T17:37:12.011Z",
+   "seconds": 12,
+   "exit": 1,
+   "passed": 4,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) executes T1 ₹745.50 (CASH) + T2 ₹178.50 (UPI_EXTERNAL) + T3 (CARD_EXTERNAL), enforces blockers, immutability, and connected Socket.IO room isolation",
+     "message": "AssertionError: expected [ 400, 17000n ] to deeply equal [ 200, 25000n ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

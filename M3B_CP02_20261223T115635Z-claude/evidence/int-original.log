@@ -1,0 +1,272 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t120132z_dffa2e82", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.1                       │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/restaurant/tests/qr-management.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/ws/apps/api
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is OPEN and changes nothing
+{"level":"info","requestId":"0c618d34-246b-4272-92f0-999810abcf07","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":113}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is OPEN and changes nothing
+{"level":"info","requestId":"1031653f-9fd8-4b40-b209-5d5ca0924486","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":238}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is OPEN and changes nothing
+{"level":"info","requestId":"c6a88f46-bac1-49ff-b90d-c0ecde254928","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":207}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is OPEN and changes nothing
+{"level":"info","requestId":"24eaf450-c071-4075-be74-d15167acea2b","method":"POST","path":"/api/v1/admin/tables/bf6c7a24-2e7c-4c65-8621-6e808b494488/rotate-qr","statusCode":200,"durationMs":167}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is CLOSING and changes nothing
+{"level":"info","requestId":"eabdaf33-3b38-408c-860b-b632fa1357cf","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":145}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is CLOSING and changes nothing
+{"level":"info","requestId":"900ff20e-4075-4c28-b270-0721b5cd4a1a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":297}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is CLOSING and changes nothing
+{"level":"info","requestId":"6342aed1-c8d4-4591-b077-6e112de755de","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":116}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is CLOSING and changes nothing
+{"level":"info","requestId":"3ed187bd-028a-44dd-8e51-6b0c8635d612","method":"POST","path":"/api/v1/admin/tables/9030e15d-f681-4fcb-bee2-2ee2715fd038/rotate-qr","statusCode":200,"durationMs":133}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses even when the guest device of the visit has expired
+{"level":"info","requestId":"4977543b-a509-437e-a767-03c17e2341df","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":59}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses even when the guest device of the visit has expired
+{"level":"info","requestId":"bba9c15d-4775-487d-a0e5-871e14adef13","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":153}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses even when the guest device of the visit has expired
+{"level":"info","requestId":"4614a8af-55f9-4bf2-975e-50b4cd07640b","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":76}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses even when the guest device of the visit has expired
+{"level":"info","requestId":"4af3ef80-39a9-4315-903a-d15bdefcaa7e","method":"POST","path":"/api/v1/admin/tables/934aca5f-c713-44c8-8ddd-8dfc1e97c7aa/rotate-qr","statusCode":200,"durationMs":99}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > visit first: rotation is refused and the visit keeps its locator
+{"level":"info","requestId":"205fb832-5253-410c-af01-98ca165e881d","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":121}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > visit first: rotation is refused and the visit keeps its locator
+{"level":"info","requestId":"a8d69a9c-c127-42e5-9534-b3baeaeb19a7","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":318}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > visit first: rotation is refused and the visit keeps its locator
+{"level":"info","requestId":"0c9f102f-fe16-4971-ac86-08662a14ea17","method":"POST","path":"/api/v1/admin/tables/11aa09be-4044-4a64-8edf-9e64fd2f11c0/rotate-qr","statusCode":409,"durationMs":256}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > rotation when no visit is active > gives a new locator, retires the old one and records who and why, but never the locator
+{"level":"info","requestId":"908f8b68-3f58-4943-be3f-492e687a506a","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":85}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > rotation when no visit is active > gives a new locator, retires the old one and records who and why, but never the locator
+{"level":"info","requestId":"79b4683b-8792-449b-9ad0-b67b3049daf6","method":"POST","path":"/api/v1/admin/tables/5faa93db-7a77-4224-9c21-35afb2ec7483/rotate-qr","statusCode":400,"durationMs":59}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-01: locators and guest addresses > gives each new table its own opaque locator and an address on the guest site
+{"level":"info","requestId":"e102adf5-fbed-4f5a-9ae9-e242c74bcdaf","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":58}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-01: locators and guest addresses > gives each new table its own opaque locator and an address on the guest site
+{"level":"info","requestId":"3e9dc311-e393-4171-a315-a4a7ca3614c2","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":86}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-01: locators and guest addresses > gives no address, rather than a guessed one, when none is configured
+{"level":"info","requestId":"2fbb17e5-d935-4a90-98b6-aa66a4bcab2c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":82}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration)
+{"level":"info","requestId":"0130bfd2-7bcc-4213-a168-b8a03172e542","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":602}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration)
+{"level":"info","requestId":"11cb69e1-b690-428f-95a2-c29c2d1ca355","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":455}
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts (13 tests | 7 failed) 26182ms
+   ❯ M3B CP02 table QR management (PostgreSQL integration) (13)
+     ❯ M3-I-QR-02: rotation during an active visit (F-NEW-05) (3)
+       × refuses while the visit is OPEN and changes nothing 956ms
+       × refuses while the visit is CLOSING and changes nothing 820ms
+       × refuses even when the guest device of the visit has expired 511ms
+     ❯ M3-I-QR-03: rotation against opening a visit, both orders (3)
+       × visit first: rotation is refused and the visit keeps its locator 503ms
+     ❯ rotation when no visit is active (2)
+       × gives a new locator, retires the old one and records who and why, but never the locator 168ms
+     ❯ M3-I-QR-01: locators and guest addresses (4)
+       × gives each new table its own opaque locator and an address on the guest site 169ms
+       × gives no address, rather than a guessed one, when none is configured 95ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is OPEN and changes nothing
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses while the visit is CLOSING and changes nothing
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:147:28
+    145|         const before = await everything();
+    146|         const res = await rotate(fresh);
+    147|         expect(res.status).toBe(409);
+       |                            ^
+    148|         expect(res.body.error?.code).toBe('TABLE_HAS_ACTIVE_VISIT');
+    149|         expect(await everything()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-02: rotation during an active visit (F-NEW-05) > refuses even when the guest device of the visit has expired
+AssertionError: expected [ 200, undefined ] to deeply equal [ 409, 'TABLE_HAS_ACTIVE_VISIT' ]
+
+- Expected
++ Received
+
+  [
+-   409,
+-   "TABLE_HAS_ACTIVE_VISIT",
++   200,
++   undefined,
+  ]
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:166:50
+    164|       const before = await everything();
+    165|       const res = await rotate(await current(table.id));
+    166|       expect([res.status, res.body.error?.code]).toEqual([409, 'TABLE_…
+       |                                                  ^
+    167|       expect(await everything()).toEqual(before);
+    168|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > visit first: rotation is refused and the visit keeps its locator
+AssertionError: expected [ 409, 'STALE_VERSION' ] to deeply equal [ 409, 'TABLE_HAS_ACTIVE_VISIT' ]
+
+- Expected
++ Received
+
+  [
+    409,
+-   "TABLE_HAS_ACTIVE_VISIT",
++   "STALE_VERSION",
+  ]
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:176:60
+    174|       const [opened, rotated] = await inOrder(table, () => openVisit(t…
+    175|       expect(opened!.status).toBe(201);
+    176|       expect([rotated!.status, rotated!.body.error?.code]).toEqual([40…
+       |                                                            ^
+    177|       expect((await current(table.id)).qrIdentifier).toBe(table.qrIden…
+    178|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > rotation when no visit is active > gives a new locator, retires the old one and records who and why, but never the locator
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:206:26
+    204|       const table = await newTable();
+    205|       const res = await rotate(table, owner, { reason: 'Sticker was st…
+    206|       expect(res.status).toBe(200);
+       |                          ^
+    207|       expect(res.body.qrIdentifier).toMatch(/^tbl_[A-Za-z0-9_-]{16}$/);
+    208|       expect(res.body.qrIdentifier).not.toBe(table.qrIdentifier);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-01: locators and guest addresses > gives each new table its own opaque locator and an address on the guest site
+AssertionError: expected undefined to be 'https://guest.example.test/guest/tabl…' // Object.is equality
+
+- Expected:
+"https://guest.example.test/guest/table/tbl_VW7496O6m9RGDNz6"
+
++ Received:
+undefined
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:237:25
+    235|       for (const t of [a, b]) {
+    236|         expect(t.qrIdentifier).toMatch(/^tbl_[A-Za-z0-9_-]{16}$/);
+    237|         expect(t.qrUrl).toBe(`https://guest.example.test/guest/table/$…
+       |                         ^
+    238|         expect(t.qrIdentifier).not.toContain(t.tableNumber);
+    239|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-01: locators and guest addresses > gives no address, rather than a guessed one, when none is configured
+AssertionError: expected undefined to be null
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:249:27
+    247|     it('gives no address, rather than a guessed one, when none is conf…
+    248|       const table = await newTable();
+    249|       expect(table.qrUrl).toBeNull();
+       |                           ^
+    250|       const cfg = await config();
+    251|       expect(cfg.guestAddress).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 6 passed (13)
+   Start at  17:31:44
+   Duration  41.54s (tests 65%, import 26%, transform 9%)
+
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\ws\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/restaurant/tests/qr-management.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

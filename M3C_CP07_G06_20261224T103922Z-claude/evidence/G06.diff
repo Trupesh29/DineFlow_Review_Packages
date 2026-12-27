@@ -1,0 +1,18 @@
+diff --git a/docs/decisions/G06_DIRECT_CLAIM.md b/docs/decisions/G06_DIRECT_CLAIM.md
+index b18f607..642eada 100644
+--- a/docs/decisions/G06_DIRECT_CLAIM.md
++++ b/docs/decisions/G06_DIRECT_CLAIM.md
+@@ -39,12 +39,12 @@ A guest may browse without access. Pressing **Start Ordering** claims the table'
+ | 10: replacement by verified handover | Superseded by release, then claim |
+ | 11: lifetimes | The 8-hour limit and staff involvement after expiry are kept. The 15-minute provisional stage ends |
+ | 12: token security | Kept. The promotion exchange is no longer used |
+-| 13: safe retry and stale-tab protection | Kept for claims and for orders. The first-order route is retired: it always answers `410 CLAIM_REQUIRED`, stores nothing and repeats no earlier answer. The separate check of a first order whose answer was lost stays until M3C |
++| 13: safe retry and stale-tab protection | Kept for claims and for orders. The first-order route is retired: it always answers `410 CLAIM_REQUIRED`, stores nothing and repeats no earlier answer. The separate check of a first order whose answer was lost stays until its retirement is reassessed in M3G |
+ | 14, 15: abuse limits, realtime access | Kept |
+ 
+ ## Orders left from before
+ 
+-An order sent by a phone that nobody verified cannot be accepted once another phone holds the visit, or once its own access has ended. Nothing accepts, rejects or cancels it automatically, except the ordinary 15-minute expiry. Staff reject it first, and may enter it in POS only after the server has recorded that it was rejected or has expired. A visit cannot be closed while such an order waits.
++An order sent by a phone that nobody verified can never be accepted. Nothing accepts, rejects or cancels it automatically, except the ordinary 15-minute expiry. Staff reject it first, and may enter it in POS only after the server has recorded that it was rejected or has expired. A visit cannot be closed while such an order waits.
+ 
+ ## Accepted risk

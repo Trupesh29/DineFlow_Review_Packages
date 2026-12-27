@@ -1,0 +1,89 @@
+{
+ "at": "2026-12-23T18:58:41.224Z",
+ "ro": {
+  "dineflow-postgres-dev": "on",
+  "dineflow-postgres-test": "on",
+  "dineflow-m1a-postgres": "on"
+ },
+ "against": "R04 final acceptance after-a13.json",
+ "r04CapturedAt": "2026-12-23T18:51:48.038Z",
+ "diffs": [],
+ "protectedTables": {
+  "dineflow-postgres-dev/dineflow_dev": 27,
+  "dineflow-postgres-dev/dineflow_ramanam": 39,
+  "dineflow-postgres-test/dineflow_test": 27,
+  "dineflow-m1a-postgres/dineflow_m1a_spike": 2
+ },
+ "protectedTableTotal": 95,
+ "otherDatabaseTables": {
+  "dineflow-postgres-test/dineflow_verify_int_20261216t070428z_1cee86a1": 39,
+  "dineflow-postgres-test/dineflow_verify_int_20261216t071002z_5ba5d7fb": 39,
+  "dineflow-postgres-test/dineflow_verify_int_20261216t071553z_9ef0b487": 39,
+  "dineflow-postgres-test/dineflow_verify_int_20261216t072147z_5e7b54d7": 39,
+  "dineflow-postgres-test/dineflow_verify_m2fr_20261215t203954z_16b91e4f": 39,
+  "dineflow-postgres-test/dineflow_verify_m2fr_20261215t212635z_2d23e475": 39,
+  "dineflow-postgres-test/dineflow_verify_ram_20261213t153346z_74068f49": 27,
+  "dineflow-postgres-test/dineflow_verify_ram_20261213t160546z_13bc1895": 27,
+  "dineflow-postgres-test/dineflow_verify_ui_20261214t151937z_017758e1": 33,
+  "dineflow-postgres-test/dineflow_verify_ui_20261214t152225z_060cefa5": 33,
+  "dineflow-m1a-postgres/dineflow_verify_m1a_20261213t132527z_02ea452a": 2,
+  "dineflow-m1a-postgres/dineflow_verify_m1a_20261216t151000z_f05real1": 3
+ },
+ "rows": {
+  "restaurant_tables": 8,
+  "dining_areas": 2,
+  "menu_categories": 16,
+  "menu_items": 106,
+  "kitchen_stations": 4,
+  "users": 5,
+  "dining_sessions": 0,
+  "orders": 0,
+  "payments": 0,
+  "receipts": 0
+ },
+ "mig": {
+  "files": [
+   {
+    "migration": "20261212183405_m1b_foundation_init",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261212184924_m1c_identity_rbac_sessions",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261213121000_m2a_restaurant_menu_tables_f03",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261213140000_m2b_sessions_guest_credentials_bill",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261213153000_m2a_ramanam_pricing_tagline_order",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261213190000_m2c_ordering_engine",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261214090000_m2d_service_requests",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261215000000_m2e_billing_revisions_payments_receipts",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261216000000_m2f_exceptions_and_adjustments",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   },
+   {
+    "migration": "20261216120000_m2f_adjustment_bill_fk",
+    "state": "APPLIED_CHECKSUM_MATCH"
+   }
+  ],
+  "appliedWithoutFile": []
+ }
+}

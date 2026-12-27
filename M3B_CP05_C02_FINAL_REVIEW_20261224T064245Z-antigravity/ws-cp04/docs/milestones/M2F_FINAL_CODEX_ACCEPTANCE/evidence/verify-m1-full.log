@@ -1,0 +1,863 @@
+$ node scripts/verification/verify-m1.mjs
+[2026-12-16T18:12:02.860Z] === STAGE 1: PREFLIGHT ===
+[2026-12-16T18:12:02.861Z] $ git rev-parse HEAD
+[2026-12-16T18:12:03.125Z] $ pnpm -v
+[2026-12-16T18:12:06.478Z] $ docker version --format "{{.Server.Version}}"
+[2026-12-16T18:12:08.686Z] $ docker context show
+[2026-12-16T18:12:09.431Z] Run ID: 20261216T181202Z-578b6045 | Git SHA: d67bb90e2873f83fab16e85ad02035431e10b286 | Host Node: v24.13.1 | pnpm: 11.29.1 | Docker: 29.5.3 (desktop-linux)
+[2026-12-16T18:12:09.431Z] $ docker compose up -d --wait
+ Container dineflow-postgres-dev Running 
+ Container dineflow-postgres-test Running 
+ Container dineflow-postgres-dev Waiting 
+ Container dineflow-postgres-test Waiting 
+ Container dineflow-postgres-test Healthy 
+ Container dineflow-postgres-dev Healthy 
+[2026-12-16T18:12:27.059Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_test -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T18:12:31.204Z] $ docker exec dineflow-m1a-postgres psql -U dineflow_spike -d dineflow_m1a_spike -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T18:12:33.283Z] Verified isolated DB servers (read-only check): test=dineflow_test:dineflow_test:socket, m1a=dineflow_m1a_spike:dineflow_spike:socket. Persistent dineflow_dev (5434) will not be mutated.
+[2026-12-16T18:12:33.449Z] All required verification ports (3000, 3011, 3012, 5174, 5175, 8080, 8443) are free.
+[2026-12-16T18:12:33.451Z] === STAGE 2: NODE 24.24.0 ALPINE CLEAN FROZEN INSTALL & BUILD ===
+[2026-12-16T18:12:33.453Z] $ git ls-files
+[2026-12-16T18:12:45.718Z] $ docker run --rm -v "F:/DineFlow/.verification-cache/clean-src-20261216T181202Z-578b6045:/src:ro" -v "F:/DineFlow/.verification-cache/pnpm-store:/pnpm-store" -v "F:/DineFlow/.verification-cache/pnpm-cache:/pnpm-cache" node:24.24.0-alpine sh -lc "cp -a /src /work && cd /work && node -v && corepack enable && corepack prepare pnpm@11.29.1 --activate && pnpm fetch --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm install --frozen-lockfile --store-dir /pnpm-store --cache-dir /pnpm-cache && pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api prisma:generate && pnpm typecheck && pnpm lint && pnpm build && pnpm test"
+v24.24.0
+Preparing pnpm@11.29.1 for immediate activation...
+? Verifying lockfile against supply-chain policies (554 entries)...
+Importing packages to virtual store
+Already up to date
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Progress: resolved 517, reused 0, downloaded 0, added 0
+Progress: resolved 517, reused 7, downloaded 0, added 0
+Progress: resolved 517, reused 11, downloaded 0, added 0
+Progress: resolved 517, reused 13, downloaded 0, added 0
+Progress: resolved 517, reused 17, downloaded 0, added 0
+Progress: resolved 517, reused 20, downloaded 0, added 0
+Progress: resolved 517, reused 21, downloaded 0, added 0
+Progress: resolved 517, reused 26, downloaded 0, added 0
+Progress: resolved 517, reused 30, downloaded 0, added 0
+Progress: resolved 517, reused 34, downloaded 0, added 0
+Progress: resolved 517, reused 38, downloaded 0, added 0
+Progress: resolved 517, reused 49, downloaded 0, added 0
+Progress: resolved 517, reused 65, downloaded 0, added 0
+Progress: resolved 517, reused 73, downloaded 0, added 0
+Progress: resolved 517, reused 77, downloaded 0, added 0
+Progress: resolved 517, reused 81, downloaded 0, added 0
+Progress: resolved 517, reused 86, downloaded 0, added 0
+Progress: resolved 517, reused 99, downloaded 0, added 0
+Progress: resolved 517, reused 107, downloaded 0, added 0
+Progress: resolved 517, reused 111, downloaded 0, added 0
+Progress: resolved 517, reused 112, downloaded 0, added 0
+Progress: resolved 517, reused 115, downloaded 0, added 0
+Progress: resolved 517, reused 123, downloaded 0, added 0
+Progress: resolved 517, reused 133, downloaded 0, added 0
+Progress: resolved 517, reused 139, downloaded 0, added 0
+Progress: resolved 517, reused 141, downloaded 0, added 0
+Progress: resolved 517, reused 144, downloaded 0, added 0
+Progress: resolved 517, reused 155, downloaded 0, added 0
+Progress: resolved 517, reused 162, downloaded 0, added 0
+Progress: resolved 517, reused 178, downloaded 0, added 0
+Progress: resolved 517, reused 202, downloaded 0, added 0
+Progress: resolved 517, reused 210, downloaded 0, added 0
+Progress: resolved 517, reused 221, downloaded 0, added 0
+✓ Lockfile passes supply-chain policies (554 entries in 35.4s)
+Progress: resolved 517, reused 239, downloaded 0, added 0
+Progress: resolved 517, reused 275, downloaded 0, added 0
+Progress: resolved 517, reused 285, downloaded 0, added 0
+Progress: resolved 517, reused 292, downloaded 0, added 0
+Progress: resolved 517, reused 298, downloaded 0, added 0
+Progress: resolved 517, reused 302, downloaded 0, added 0
+Progress: resolved 517, reused 308, downloaded 0, added 0
+Progress: resolved 517, reused 313, downloaded 0, added 0
+Progress: resolved 517, reused 326, downloaded 0, added 0
+Progress: resolved 517, reused 331, downloaded 0, added 0
+Progress: resolved 517, reused 335, downloaded 0, added 0
+Progress: resolved 517, reused 339, downloaded 0, added 0
+Progress: resolved 517, reused 351, downloaded 0, added 0
+Progress: resolved 517, reused 381, downloaded 0, added 0
+Progress: resolved 517, reused 415, downloaded 0, added 0
+Progress: resolved 517, reused 442, downloaded 0, added 0
+Progress: resolved 517, reused 479, downloaded 0, added 0
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 517, reused 511, downloaded 0, added 2
+Progress: resolved 517, reused 513, downloaded 0, added 8
+Progress: resolved 517, reused 514, downloaded 0, added 13
+Progress: resolved 517, reused 514, downloaded 0, added 14
+Progress: resolved 517, reused 514, downloaded 0, added 15
+Progress: resolved 517, reused 514, downloaded 0, added 16
+Progress: resolved 517, reused 514, downloaded 0, added 17
+Progress: resolved 517, reused 514, downloaded 0, added 18
+Progress: resolved 517, reused 515, downloaded 0, added 18
+Progress: resolved 517, reused 515, downloaded 0, added 19
+Progress: resolved 517, reused 516, downloaded 0, added 19
+Progress: resolved 517, reused 516, downloaded 0, added 22
+Progress: resolved 517, reused 516, downloaded 0, added 23
+Progress: resolved 517, reused 516, downloaded 0, added 24
+Progress: resolved 517, reused 516, downloaded 0, added 25
+Progress: resolved 517, reused 516, downloaded 0, added 26
+Progress: resolved 517, reused 516, downloaded 0, added 27
+Progress: resolved 517, reused 516, downloaded 0, added 28
+Progress: resolved 517, reused 516, downloaded 0, added 29
+Progress: resolved 517, reused 516, downloaded 0, added 30
+Progress: resolved 517, reused 516, downloaded 0, added 31
+Progress: resolved 517, reused 516, downloaded 0, added 32
+Progress: resolved 517, reused 516, downloaded 0, added 34
+Progress: resolved 517, reused 516, downloaded 0, added 37
+Progress: resolved 517, reused 516, downloaded 0, added 39
+Progress: resolved 517, reused 516, downloaded 0, added 40
+Progress: resolved 517, reused 516, downloaded 0, added 41
+Progress: resolved 517, reused 516, downloaded 0, added 42
+Progress: resolved 517, reused 516, downloaded 0, added 43
+Progress: resolved 517, reused 516, downloaded 0, added 44
+Progress: resolved 517, reused 516, downloaded 0, added 45
+Progress: resolved 517, reused 516, downloaded 0, added 46
+Progress: resolved 517, reused 516, downloaded 0, added 47
+Progress: resolved 517, reused 516, downloaded 0, added 48
+Progress: resolved 517, reused 516, downloaded 0, added 49
+Progress: resolved 517, reused 516, downloaded 0, added 50
+Progress: resolved 517, reused 516, downloaded 0, added 51
+Progress: resolved 517, reused 516, downloaded 0, added 55
+Progress: resolved 517, reused 516, downloaded 0, added 56
+Progress: resolved 517, reused 516, downloaded 0, added 59
+Progress: resolved 517, reused 517, downloaded 0, added 59
+Progress: resolved 517, reused 517, downloaded 0, added 60
+Progress: resolved 517, reused 517, downloaded 0, added 61
+Progress: resolved 517, reused 517, downloaded 0, added 62
+Progress: resolved 517, reused 517, downloaded 0, added 63
+Progress: resolved 517, reused 517, downloaded 0, added 64
+Progress: resolved 517, reused 517, downloaded 0, added 65
+Progress: resolved 517, reused 517, downloaded 0, added 66
+Progress: resolved 517, reused 517, downloaded 0, added 67
+Progress: resolved 517, reused 517, downloaded 0, added 68
+Progress: resolved 517, reused 517, downloaded 0, added 69
+Progress: resolved 517, reused 517, downloaded 0, added 70
+Progress: resolved 517, reused 517, downloaded 0, added 71
+Progress: resolved 517, reused 517, downloaded 0, added 72
+Progress: resolved 517, reused 517, downloaded 0, added 73
+Progress: resolved 517, reused 517, downloaded 0, added 74
+Progress: resolved 517, reused 517, downloaded 0, added 75
+Progress: resolved 517, reused 517, downloaded 0, added 76
+Progress: resolved 517, reused 517, downloaded 0, added 78
+Progress: resolved 517, reused 517, downloaded 0, added 81
+Progress: resolved 517, reused 517, downloaded 0, added 82
+Progress: resolved 517, reused 517, downloaded 0, added 83
+Progress: resolved 517, reused 517, downloaded 0, added 84
+Progress: resolved 517, reused 517, downloaded 0, added 85
+Progress: resolved 517, reused 517, downloaded 0, added 86
+Progress: resolved 517, reused 517, downloaded 0, added 87
+Progress: resolved 517, reused 517, downloaded 0, added 88
+Progress: resolved 517, reused 517, downloaded 0, added 90
+Progress: resolved 517, reused 517, downloaded 0, added 91
+Progress: resolved 517, reused 517, downloaded 0, added 92
+Progress: resolved 517, reused 517, downloaded 0, added 93
+Progress: resolved 517, reused 517, downloaded 0, added 94
+Progress: resolved 517, reused 517, downloaded 0, added 95
+Progress: resolved 517, reused 517, downloaded 0, added 96
+Progress: resolved 517, reused 517, downloaded 0, added 97
+Progress: resolved 517, reused 517, downloaded 0, added 98
+Progress: resolved 517, reused 517, downloaded 0, added 100
+Progress: resolved 517, reused 517, downloaded 0, added 101
+Progress: resolved 517, reused 517, downloaded 0, added 103
+Progress: resolved 517, reused 517, downloaded 0, added 104
+Progress: resolved 517, reused 517, downloaded 0, added 105
+Progress: resolved 517, reused 517, downloaded 0, added 106
+Progress: resolved 517, reused 517, downloaded 0, added 107
+Progress: resolved 517, reused 517, downloaded 0, added 108
+Progress: resolved 517, reused 517, downloaded 0, added 109
+Progress: resolved 517, reused 517, downloaded 0, added 110
+Progress: resolved 517, reused 517, downloaded 0, added 111
+Progress: resolved 517, reused 517, downloaded 0, added 112
+Progress: resolved 517, reused 517, downloaded 0, added 114
+Progress: resolved 517, reused 517, downloaded 0, added 115
+Progress: resolved 517, reused 517, downloaded 0, added 116
+Progress: resolved 517, reused 517, downloaded 0, added 117
+Progress: resolved 517, reused 517, downloaded 0, added 118
+Progress: resolved 517, reused 517, downloaded 0, added 119
+Progress: resolved 517, reused 517, downloaded 0, added 120
+Progress: resolved 517, reused 517, downloaded 0, added 121
+Progress: resolved 517, reused 517, downloaded 0, added 122
+Progress: resolved 517, reused 517, downloaded 0, added 123
+Progress: resolved 517, reused 517, downloaded 0, added 124
+Progress: resolved 517, reused 517, downloaded 0, added 125
+Progress: resolved 517, reused 517, downloaded 0, added 126
+Progress: resolved 517, reused 517, downloaded 0, added 127
+Progress: resolved 517, reused 517, downloaded 0, added 128
+Progress: resolved 517, reused 517, downloaded 0, added 129
+Progress: resolved 517, reused 517, downloaded 0, added 130
+Progress: resolved 517, reused 517, downloaded 0, added 131
+Progress: resolved 517, reused 517, downloaded 0, added 132
+Progress: resolved 517, reused 517, downloaded 0, added 133
+Progress: resolved 517, reused 517, downloaded 0, added 134
+Progress: resolved 517, reused 517, downloaded 0, added 136
+Progress: resolved 517, reused 517, downloaded 0, added 137
+Progress: resolved 517, reused 517, downloaded 0, added 138
+Progress: resolved 517, reused 517, downloaded 0, added 139
+Progress: resolved 517, reused 517, downloaded 0, added 140
+Progress: resolved 517, reused 517, downloaded 0, added 141
+Progress: resolved 517, reused 517, downloaded 0, added 143
+Progress: resolved 517, reused 517, downloaded 0, added 144
+Progress: resolved 517, reused 517, downloaded 0, added 148
+Progress: resolved 517, reused 517, downloaded 0, added 149
+Progress: resolved 517, reused 517, downloaded 0, added 156
+Progress: resolved 517, reused 517, downloaded 0, added 161
+Progress: resolved 517, reused 517, downloaded 0, added 163
+Progress: resolved 517, reused 517, downloaded 0, added 164
+Progress: resolved 517, reused 517, downloaded 0, added 166
+Progress: resolved 517, reused 517, downloaded 0, added 175
+Progress: resolved 517, reused 517, downloaded 0, added 177
+Progress: resolved 517, reused 517, downloaded 0, added 179
+Progress: resolved 517, reused 517, downloaded 0, added 180
+Progress: resolved 517, reused 517, downloaded 0, added 181
+Progress: resolved 517, reused 517, downloaded 0, added 183
+Progress: resolved 517, reused 517, downloaded 0, added 187
+Progress: resolved 517, reused 517, downloaded 0, added 189
+Progress: resolved 517, reused 517, downloaded 0, added 191
+Progress: resolved 517, reused 517, downloaded 0, added 193
+Progress: resolved 517, reused 517, downloaded 0, added 195
+Progress: resolved 517, reused 517, downloaded 0, added 197
+Progress: resolved 517, reused 517, downloaded 0, added 199
+Progress: resolved 517, reused 517, downloaded 0, added 200
+Progress: resolved 517, reused 517, downloaded 0, added 201
+Progress: resolved 517, reused 517, downloaded 0, added 202
+Progress: resolved 517, reused 517, downloaded 0, added 204
+Progress: resolved 517, reused 517, downloaded 0, added 206
+Progress: resolved 517, reused 517, downloaded 0, added 207
+Progress: resolved 517, reused 517, downloaded 0, added 208
+Progress: resolved 517, reused 517, downloaded 0, added 209
+Progress: resolved 517, reused 517, downloaded 0, added 210
+Progress: resolved 517, reused 517, downloaded 0, added 211
+Progress: resolved 517, reused 517, downloaded 0, added 212
+Progress: resolved 517, reused 517, downloaded 0, added 214
+Progress: resolved 517, reused 517, downloaded 0, added 215
+Progress: resolved 517, reused 517, downloaded 0, added 216
+Progress: resolved 517, reused 517, downloaded 0, added 217
+Progress: resolved 517, reused 517, downloaded 0, added 219
+Progress: resolved 517, reused 517, downloaded 0, added 223
+Progress: resolved 517, reused 517, downloaded 0, added 226
+Progress: resolved 517, reused 517, downloaded 0, added 229
+Progress: resolved 517, reused 517, downloaded 0, added 230
+Progress: resolved 517, reused 517, downloaded 0, added 231
+Progress: resolved 517, reused 517, downloaded 0, added 233
+Progress: resolved 517, reused 517, downloaded 0, added 235
+Progress: resolved 517, reused 517, downloaded 0, added 242
+Progress: resolved 517, reused 517, downloaded 0, added 247
+Progress: resolved 517, reused 517, downloaded 0, added 254
+Progress: resolved 517, reused 517, downloaded 0, added 258
+Progress: resolved 517, reused 517, downloaded 0, added 266
+Progress: resolved 517, reused 517, downloaded 0, added 268
+Progress: resolved 517, reused 517, downloaded 0, added 273
+Progress: resolved 517, reused 517, downloaded 0, added 275
+Progress: resolved 517, reused 517, downloaded 0, added 276
+Progress: resolved 517, reused 517, downloaded 0, added 277
+Progress: resolved 517, reused 517, downloaded 0, added 278
+Progress: resolved 517, reused 517, downloaded 0, added 279
+Progress: resolved 517, reused 517, downloaded 0, added 281
+Progress: resolved 517, reused 517, downloaded 0, added 282
+Progress: resolved 517, reused 517, downloaded 0, added 283
+Progress: resolved 517, reused 517, downloaded 0, added 286
+Progress: resolved 517, reused 517, downloaded 0, added 287
+Progress: resolved 517, reused 517, downloaded 0, added 288
+Progress: resolved 517, reused 517, downloaded 0, added 290
+Progress: resolved 517, reused 517, downloaded 0, added 291
+Progress: resolved 517, reused 517, downloaded 0, added 292
+Progress: resolved 517, reused 517, downloaded 0, added 293
+Progress: resolved 517, reused 517, downloaded 0, added 295
+Progress: resolved 517, reused 517, downloaded 0, added 296
+Progress: resolved 517, reused 517, downloaded 0, added 297
+Progress: resolved 517, reused 517, downloaded 0, added 298
+Progress: resolved 517, reused 517, downloaded 0, added 299
+Progress: resolved 517, reused 517, downloaded 0, added 300
+Progress: resolved 517, reused 517, downloaded 0, added 301
+Progress: resolved 517, reused 517, downloaded 0, added 302
+Progress: resolved 517, reused 517, downloaded 0, added 304
+Progress: resolved 517, reused 517, downloaded 0, added 306
+Progress: resolved 517, reused 517, downloaded 0, added 308
+Progress: resolved 517, reused 517, downloaded 0, added 310
+Progress: resolved 517, reused 517, downloaded 0, added 312
+Progress: resolved 517, reused 517, downloaded 0, added 314
+Progress: resolved 517, reused 517, downloaded 0, added 315
+Progress: resolved 517, reused 517, downloaded 0, added 317
+Progress: resolved 517, reused 517, downloaded 0, added 318
+Progress: resolved 517, reused 517, downloaded 0, added 319
+Progress: resolved 517, reused 517, downloaded 0, added 320
+Progress: resolved 517, reused 517, downloaded 0, added 321
+Progress: resolved 517, reused 517, downloaded 0, added 322
+Progress: resolved 517, reused 517, downloaded 0, added 325
+Progress: resolved 517, reused 517, downloaded 0, added 326
+Progress: resolved 517, reused 517, downloaded 0, added 327
+Progress: resolved 517, reused 517, downloaded 0, added 329
+Progress: resolved 517, reused 517, downloaded 0, added 330
+Progress: resolved 517, reused 517, downloaded 0, added 331
+Progress: resolved 517, reused 517, downloaded 0, added 332
+Progress: resolved 517, reused 517, downloaded 0, added 333
+Progress: resolved 517, reused 517, downloaded 0, added 334
+Progress: resolved 517, reused 517, downloaded 0, added 335
+Progress: resolved 517, reused 517, downloaded 0, added 336
+Progress: resolved 517, reused 517, downloaded 0, added 337
+Progress: resolved 517, reused 517, downloaded 0, added 338
+Progress: resolved 517, reused 517, downloaded 0, added 339
+Progress: resolved 517, reused 517, downloaded 0, added 340
+Progress: resolved 517, reused 517, downloaded 0, added 341
+Progress: resolved 517, reused 517, downloaded 0, added 344
+Progress: resolved 517, reused 517, downloaded 0, added 345
+Progress: resolved 517, reused 517, downloaded 0, added 346
+Progress: resolved 517, reused 517, downloaded 0, added 347
+Progress: resolved 517, reused 517, downloaded 0, added 348
+Progress: resolved 517, reused 517, downloaded 0, added 349
+Progress: resolved 517, reused 517, downloaded 0, added 350
+Progress: resolved 517, reused 517, downloaded 0, added 351
+Progress: resolved 517, reused 517, downloaded 0, added 352
+Progress: resolved 517, reused 517, downloaded 0, added 353
+Progress: resolved 517, reused 517, downloaded 0, added 356
+Progress: resolved 517, reused 517, downloaded 0, added 357
+Progress: resolved 517, reused 517, downloaded 0, added 359
+Progress: resolved 517, reused 517, downloaded 0, added 362
+Progress: resolved 517, reused 517, downloaded 0, added 363
+Progress: resolved 517, reused 517, downloaded 0, added 366
+Progress: resolved 517, reused 517, downloaded 0, added 369
+Progress: resolved 517, reused 517, downloaded 0, added 371
+Progress: resolved 517, reused 517, downloaded 0, added 373
+Progress: resolved 517, reused 517, downloaded 0, added 377
+Progress: resolved 517, reused 517, downloaded 0, added 383
+Progress: resolved 517, reused 517, downloaded 0, added 385
+Progress: resolved 517, reused 517, downloaded 0, added 389
+Progress: resolved 517, reused 517, downloaded 0, added 394
+Progress: resolved 517, reused 517, downloaded 0, added 395
+Progress: resolved 517, reused 517, downloaded 0, added 398
+Progress: resolved 517, reused 517, downloaded 0, added 401
+Progress: resolved 517, reused 517, downloaded 0, added 402
+Progress: resolved 517, reused 517, downloaded 0, added 404
+Progress: resolved 517, reused 517, downloaded 0, added 406
+Progress: resolved 517, reused 517, downloaded 0, added 409
+Progress: resolved 517, reused 517, downloaded 0, added 415
+Progress: resolved 517, reused 517, downloaded 0, added 421
+Progress: resolved 517, reused 517, downloaded 0, added 426
+Progress: resolved 517, reused 517, downloaded 0, added 434
+Progress: resolved 517, reused 517, downloaded 0, added 444
+Progress: resolved 517, reused 517, downloaded 0, added 447
+Progress: resolved 517, reused 517, downloaded 0, added 453
+Progress: resolved 517, reused 517, downloaded 0, added 456
+Progress: resolved 517, reused 517, downloaded 0, added 461
+Progress: resolved 517, reused 517, downloaded 0, added 466
+Progress: resolved 517, reused 517, downloaded 0, added 467
+Progress: resolved 517, reused 517, downloaded 0, added 468
+Progress: resolved 517, reused 517, downloaded 0, added 469
+Progress: resolved 517, reused 517, downloaded 0, added 471
+Progress: resolved 517, reused 517, downloaded 0, added 472
+Progress: resolved 517, reused 517, downloaded 0, added 475
+Progress: resolved 517, reused 517, downloaded 0, added 476
+Progress: resolved 517, reused 517, downloaded 0, added 477
+Progress: resolved 517, reused 517, downloaded 0, added 478
+Progress: resolved 517, reused 517, downloaded 0, added 479
+Progress: resolved 517, reused 517, downloaded 0, added 480
+Progress: resolved 517, reused 517, downloaded 0, added 481
+Progress: resolved 517, reused 517, downloaded 0, added 482
+Progress: resolved 517, reused 517, downloaded 0, added 484
+Progress: resolved 517, reused 517, downloaded 0, added 485
+Progress: resolved 517, reused 517, downloaded 0, added 486
+Progress: resolved 517, reused 517, downloaded 0, added 489
+Progress: resolved 517, reused 517, downloaded 0, added 490
+Progress: resolved 517, reused 517, downloaded 0, added 492
+Progress: resolved 517, reused 517, downloaded 0, added 494
+Progress: resolved 517, reused 517, downloaded 0, added 497
+Progress: resolved 517, reused 517, downloaded 0, added 498
+Progress: resolved 517, reused 517, downloaded 0, added 499
+Progress: resolved 517, reused 517, downloaded 0, added 500
+Progress: resolved 517, reused 517, downloaded 0, added 501
+Progress: resolved 517, reused 517, downloaded 0, added 502
+Progress: resolved 517, reused 517, downloaded 0, added 503
+Progress: resolved 517, reused 517, downloaded 0, added 505
+Progress: resolved 517, reused 517, downloaded 0, added 506
+Progress: resolved 517, reused 517, downloaded 0, added 507
+Progress: resolved 517, reused 517, downloaded 0, added 508
+Progress: resolved 517, reused 517, downloaded 0, added 509
+Progress: resolved 517, reused 517, downloaded 0, added 510
+Progress: resolved 517, reused 517, downloaded 0, added 511
+Progress: resolved 517, reused 517, downloaded 0, added 512
+Progress: resolved 517, reused 517, downloaded 0, added 513
+Progress: resolved 517, reused 517, downloaded 0, added 514
+Progress: resolved 517, reused 517, downloaded 0, added 515
+Progress: resolved 517, reused 517, downloaded 0, added 516
+Progress: resolved 517, reused 517, downloaded 0, added 517
+Progress: resolved 517, reused 517, downloaded 0, added 517, done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../argon2@0.45.3/node_modules/argon2 install$ cross-env ZERO_AR_DATE=1 node-gyp-build
+.../node_modules/prisma preinstall: Done
+.../argon2@0.45.3/node_modules/argon2 install: Done
+
+Scope: all 8 workspace projects
+? Verifying lockfile against supply-chain policies (554 entries)...
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Update available! 11.29.1 → 12.29.0.
+Changelog: https://pnpm.io/v/12.29.0
+To update, run: curl -fsSL https://get.pnpm.io/install.sh | sh -
+✓ Lockfile passes supply-chain policies (554 entries in 30s)
+
+devDependencies:
++ @eslint/js 10.0.1
++ @playwright/test 1.66.0
++ eslint 10.17.0
++ eslint-plugin-react-hooks 7.1.1
++ globals 17.15.0
++ typescript 6.0.3
++ typescript-eslint 8.75.0
+
+Done in 38.7s using pnpm v11.29.1
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 1.97s
+
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+$ eslint apps packages
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2389 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.28 kB
+dist/assets/index-DGH06e-P.css   20.37 kB │ gzip:   4.91 kB
+dist/assets/index-XYJuy03z.js   407.45 kB │ gzip: 122.09 kB
+
+✓ built in 633ms
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2503 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-YCvaIiyp.css   21.77 kB │ gzip:   5.23 kB
+dist/assets/index-DqxN_iW5.js   591.60 kB │ gzip: 165.77 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.20s
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/guest test$ vitest run
+apps/operations test$ vitest run
+apps/api test:  RUN  v5.1.2 /work/apps/api
+apps/guest test:  RUN  v5.1.2 /work/apps/guest
+apps/operations test:  RUN  v5.1.2 /work/apps/operations
+apps/api test:  ✓ src/database/test-db-guard.unit.test.ts (5 tests) 93ms
+apps/api test:  ✓ src/modules/outbox/tests/outbox.dispatcher.unit.test.ts (2 tests) 40ms
+apps/api test:  ✓ src/modules/billing/tests/m2e.unit.test.ts (3 tests) 46ms
+apps/api test:  ✓ src/modules/billing/tests/m2f.unit.test.ts (4 tests) 46ms
+apps/api test:  ✓ src/modules/orders/tests/m2c.unit.test.ts (4 tests) 36ms
+apps/api test:  ✓ src/modules/health/tests/health.unit.test.ts (5 tests) 84ms
+apps/guest test:  ✓ src/app/App.test.tsx (1 test) 581ms
+apps/guest test:    ✓ Guest Foundation Shell (1)
+apps/guest test:      ✓ renders public root shell and verifies API readiness state 565ms
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  18:39:01
+apps/guest test:    Duration  13.22s (environment 53%, import 32%, transform 10%, tests 5%)
+apps/guest test: Done
+apps/api test:  ✓ src/modules/auth/tests/auth.unit.test.ts (11 tests) 4235ms
+apps/api test:    ✓ M1C Auth & Security (unit) (11)
+apps/api test:      ✓ hashes and verifies passwords with Argon2id 1998ms
+apps/api test:      ✓ auto-discovers all registered NestJS controllers and enforces unambiguous authorization policies 2183ms
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  18:39:01
+apps/api test:    Duration  14.26s (import 70%, transform 18%, tests 11%)
+apps/api test: Done
+apps/operations test:  ✓ src/app/App.test.tsx (1 test) 834ms
+apps/operations test:    ✓ Operations Auth & Shell Foundation (1)
+apps/operations test:      ✓ redirects unauthenticated /ops/ to Sign in to DineFlow without flashing protected content 827ms
+apps/operations test:  Test Files  1 passed (1)
+apps/operations test:       Tests  1 passed (1)
+apps/operations test:    Start at  18:39:02
+apps/operations test:    Duration  14.36s (environment 47%, import 33%, transform 14%, tests 6%)
+apps/operations test: Done
+[2026-12-16T18:39:45.858Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-16T18:39:45.868Z] $ node --test scripts/verification/harness-safety.test.mjs
+(node:82200) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (14.7714ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.979ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (36.0791ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.7186ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (11.5256ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (27.9745ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.3936ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (14.8653ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (3.343ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (2.7524ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (25306.0879ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (15303.5225ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (153604.5543ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195046.9045
+[2026-12-16T18:43:01.745Z] $ pnpm --filter @dineflow/contracts build
+$ tsc -p tsconfig.json
+[2026-12-16T18:43:11.388Z] $ pnpm --filter @dineflow/api-client build
+$ tsc -p tsconfig.json
+[2026-12-16T18:43:19.163Z] $ pnpm --filter @dineflow/ui build
+$ tsc -p tsconfig.json
+[2026-12-16T18:43:26.561Z] $ pnpm --filter @dineflow/api prisma:generate
+$ prisma generate
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 2.00s
+
+[2026-12-16T18:43:40.878Z] $ pnpm typecheck
+$ pnpm -r --if-present typecheck
+Scope: 7 of 8 workspace projects
+packages/contracts typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck$ tsc -p tsconfig.json --noEmit
+packages/ui typecheck: Done
+packages/contracts typecheck: Done
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck$ tsc -p tsconfig.json --noEmit
+packages/api-client typecheck: Done
+apps/guest typecheck$ tsc -b --noEmit
+apps/operations typecheck$ tsc -b --noEmit
+apps/guest typecheck: Done
+apps/operations typecheck: Done
+apps/api typecheck: Done
+[2026-12-16T18:44:49.021Z] $ pnpm lint
+$ eslint apps packages
+[2026-12-16T18:45:40.770Z] $ pnpm build
+$ pnpm --filter @dineflow/contracts build && pnpm --filter @dineflow/api-client build && pnpm --filter @dineflow/ui build && pnpm --filter @dineflow/api build && pnpm --filter @dineflow/guest build && pnpm --filter @dineflow/operations build
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.json
+$ tsc -p tsconfig.build.json
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2389 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.28 kB
+dist/assets/index-DGH06e-P.css   20.37 kB │ gzip:   4.91 kB
+dist/assets/index-XYJuy03z.js   407.45 kB │ gzip: 122.09 kB
+
+✓ built in 2.99s
+$ tsc -b && vite build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2503 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-YCvaIiyp.css   21.77 kB │ gzip:   5.23 kB
+dist/assets/index-DqxN_iW5.js   591.60 kB │ gzip: 165.77 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.48s
+[2026-12-16T18:47:28.178Z] $ pnpm test
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/operations test$ vitest run
+apps/guest test$ vitest run
+apps/api test:  RUN  v5.1.2 F:/DineFlow/apps/api
+apps/operations test:  RUN  v5.1.2 F:/DineFlow/apps/operations
+apps/guest test:  RUN  v5.1.2 F:/DineFlow/apps/guest
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  00:17:33
+apps/api test:    Duration  15.41s (import 87%, tests 8%, transform 4%, worker 1%)
+apps/api test: Done
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  00:17:33
+apps/guest test:    Duration  17.21s (environment 50%, import 47%, transform 2%, tests 1%)
+apps/guest test: Done
+apps/operations test:  Test Files  1 passed (1)
+apps/operations test:       Tests  1 passed (1)
+apps/operations test:    Start at  00:17:33
+apps/operations test:    Duration  17.70s (environment 49%, import 47%, transform 3%, tests 1%)
+apps/operations test: Done
+[2026-12-16T18:47:52.560Z] $ docker exec dineflow-postgres-test psql -U dineflow_test -d dineflow_verify_s3_20261216t181202z_578b6045 -tAc "SELECT current_database()||':'||current_user||':'||COALESCE(inet_server_port()::text,'socket')"
+[2026-12-16T18:47:52.853Z] $ pnpm --filter @dineflow/api prisma:migrate:deploy
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_s3_20261216t181202z_578b6045", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[2026-12-16T18:47:58.214Z] $ pnpm test:int
+$ pnpm --filter @dineflow/api test:int
+$ node ../../scripts/verification/run-int-tests.mjs
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts (5 tests | 5 skipped) 60308ms
+(node:69760) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"1c7c3c27-b95e-4869-9d6f-0d3e82a1138e","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":778}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"ebcc89d6-b6ea-4c73-8311-32443746c9c4","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":585}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"23d07bb2-33e0-4649-8ff9-ad148cdc8636","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":1166}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"110a3467-181d-4e61-a711-d8c1e5516d52","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":54}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"fe407fee-ed7d-403f-a8bc-9780cac782ed","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":943}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"2dec64de-0d6c-4300-93fd-00a53004998b","method":"POST","path":"/api/v1/staff/orders/8ef91edf-f55e-4a2d-9854-11dd2e89d2bc/accept","statusCode":200,"durationMs":2126}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"78652a99-c442-4bbf-a206-8d80976f708d","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":525}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"67f7ac5a-919d-46f0-8411-c2eef1975fb5","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":654}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"4139e64e-4888-4292-833f-77f57afc931e","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":677}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"f557635f-3e6c-49a4-a710-18e01cb48288","method":"POST","path":"/api/v1/kitchen/tasks/1030901e-4195-4433-ae53-aee719763498/start","statusCode":201,"durationMs":1531}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"251bc0d3-47a1-419e-8d7e-843a4146e366","method":"POST","path":"/api/v1/kitchen/tasks/1030901e-4195-4433-ae53-aee719763498/ready","statusCode":201,"durationMs":1439}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"acf48936-8194-4751-8cd9-43ab6aae2690","method":"POST","path":"/api/v1/service/ready-items/1030901e-4195-4433-ae53-aee719763498/serve","statusCode":201,"durationMs":1062}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"886ad69f-9029-4994-a78b-19ba06b4ca30","method":"POST","path":"/api/v1/staff/sessions/e484d3a3-3c1c-4eee-a7d1-e3e045413eda/pos-orders","statusCode":201,"durationMs":2001}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"f7161f87-7385-4f0b-acd0-d35da0b0a1ad","method":"POST","path":"/api/v1/billing/sessions/e484d3a3-3c1c-4eee-a7d1-e3e045413eda/begin-checkout","statusCode":201,"durationMs":3647}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"76c84c00-3338-460f-a54a-b8605a1eb172","method":"POST","path":"/api/v1/kitchen/tasks/ea0ab041-60f1-4458-8870-df84ef480b4d/start","statusCode":201,"durationMs":1827}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"1a3edcfe-01fd-4e23-afc4-478a51ec4304","method":"POST","path":"/api/v1/kitchen/tasks/ea0ab041-60f1-4458-8870-df84ef480b4d/ready","statusCode":201,"durationMs":1261}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"425faee1-9a1f-44ac-8b33-33ea420594bd","method":"POST","path":"/api/v1/service/ready-items/ea0ab041-60f1-4458-8870-df84ef480b4d/serve","statusCode":201,"durationMs":638}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"36db1ce2-ffcb-40de-ad1b-45792eb47e76","method":"GET","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82","statusCode":200,"durationMs":733}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"8fcb612b-e9cc-46e2-84e8-7bb9e0079cfa","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/finalize","statusCode":201,"durationMs":1613}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"1821105f-bb95-41bd-bd7c-6f97022bb96d","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/finalize","statusCode":409,"durationMs":1932}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"d5669fd4-37f4-456b-8872-32d2ba9da9a0","method":"GET","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82","statusCode":200,"durationMs":546}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"error","requestId":"72a18a7c-d593-47c0-abee-269829d7a03e","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/settle","statusCode":500,"durationMs":943}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"error","requestId":"42b29afe-ce32-4c50-92c6-88f6bfd090d7","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/settle","statusCode":500,"durationMs":774}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"error","requestId":"a34873e2-ecee-40ba-a9b4-95ea6f803cf9","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/settle","statusCode":500,"durationMs":874}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"09430c2e-83a0-4c50-b65f-a85550fa45c5","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/settle","statusCode":201,"durationMs":1338}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"afe5b302-98d6-48ae-8377-36ee6b209ce8","method":"POST","path":"/api/v1/billing/bills/64ecc010-4e37-41a1-ab96-52b266579b82/settle","statusCode":409,"durationMs":1590}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"62ebbe36-6c0e-4a5d-a7ed-52116b484858","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":700}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"f737de32-cf87-4355-9727-d9bc73e90959","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":1106}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"4c8f7fa1-1c3d-4b61-96fb-e6f4949a7d64","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":911}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"9cfbba16-9760-4fab-8004-ba3a155b99f0","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":205}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"4a73df03-4ac5-471a-83fd-5f3f27b2c193","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":1188}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"5b1af54c-c369-47f4-a0fb-6fc5dfa73db1","method":"POST","path":"/api/v1/staff/orders/798d6d5e-21ad-466f-9034-55bafa445278/accept","statusCode":200,"durationMs":2409}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"681b3fb1-b962-4fd3-be25-af5dade0ceb3","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":672}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"9462787d-35c1-460e-b5bf-c27a5226e385","method":"POST","path":"/api/v1/kitchen/tasks/c90ecffa-787f-4ffd-99da-18604e41c81f/start","statusCode":201,"durationMs":1581}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"480f4f7d-f9a5-4abc-850d-2d9a3001c05a","method":"POST","path":"/api/v1/kitchen/tasks/c90ecffa-787f-4ffd-99da-18604e41c81f/ready","statusCode":201,"durationMs":1697}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"7acd4336-7a14-4821-b699-08d0cf987c6b","method":"POST","path":"/api/v1/service/ready-items/c90ecffa-787f-4ffd-99da-18604e41c81f/serve","statusCode":201,"durationMs":1119}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"7d363daa-484a-48a2-a005-48ddae84f550","method":"POST","path":"/api/v1/billing/sessions/d814833b-5341-4e85-9fdd-2f9ffced8e35/begin-checkout","statusCode":201,"durationMs":1846}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"88e5f590-0123-45dd-ab63-5367585115ff","method":"POST","path":"/api/v1/billing/bills/0e729ce4-a1a7-40a7-ba39-dec538e2d9f5/finalize","statusCode":201,"durationMs":1689}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"69513e22-5f79-48e0-941b-078ec4e9e7f2","method":"POST","path":"/api/v1/billing/bills/0e729ce4-a1a7-40a7-ba39-dec538e2d9f5/settle","statusCode":201,"durationMs":1908}
+
+stdout | src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+{"level":"info","requestId":"edf5df01-37ab-42fc-8ea1-472f89a66594","method":"POST","path":"/api/v1/billing/bills/0e729ce4-a1a7-40a7-ba39-dec538e2d9f5/settle","statusCode":409,"durationMs":2224}
+
+ ❯ src/modules/billing/tests/m2e.int.test.ts (5 tests | 1 failed) 229905ms
+   ❯ M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) (5)
+     × enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints 45148ms
+(node:3972) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41732) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ src/modules/auth/tests/auth.int.test.ts (13 tests | 13 skipped) 30076ms
+(node:46184) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/auth/tests/auth.int.test.ts > M1C Staff Auth, RBAC, Scope & Security (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/auth/tests/auth.int.test.ts:34:3
+     32|   const demoPass = 'DineFlowDemo!2026';
+     33|
+     34|   beforeAll(async () => {
+       |   ^
+     35|     if (!process.env.TEST_DATABASE_URL) {
+     36|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration)
+HookTimeoutError: Hook timed out in 60000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts:33:3
+     31|   const demoPass = 'DineFlowDemo!2026';
+     32|
+     33|   beforeAll(async () => {
+       |   ^
+     34|     if (!process.env.TEST_DATABASE_URL) {
+     35|       throw new Error('TEST_DATABASE_URL must be set to a run-owned di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/billing/tests/m2e.int.test.ts > M2E Billing, Checkout Blockers, Finalization, Manual Settlement, Receipts & Security (PostgreSQL integration) > enforces concurrency races, idempotency replay/conflict, failure-injection rollback, and live PostgreSQL financial constraints
+TestTimeoutError: Test timed out in 45000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/billing/tests/m2e.int.test.ts:936:3
+
+ Test Files  3 failed | 5 passed (8)
+      Tests  1 failed | 27 passed | 18 skipped (46)
+   Start at  00:18:03
+   Duration  600.66s (tests 80%, import 20%)
+
+    934|   }, 60000);
+    935|
+    936|   it('enforces concurrency races, idempotency replay/conflict, failure…
+       |   ^
+    937|     const setup = await setupTableWithSingleDosa('T5');
+    938|     const cashier = await loginAs('cashier@ramanam.demo');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int: `node ../../scripts/verification/run-int-tests.mjs`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.
+[2026-12-16T18:58:07.860Z] VERIFICATION FAILED: Command failed: pnpm test:int
+[2026-12-16T18:58:11.091Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261216T181202Z-578b6045 | Final Status: FAIL
+[ELIFECYCLE] Command failed with exit code 1.

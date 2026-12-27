@@ -1,0 +1,28 @@
+1. guest-claim.int.test.ts exit 1 passed 2 failed 26 notRun 0 35s
+    x ves the pressing browser access, and records exactly one credential, audit entry and event | AssertionError: expected 404 to be 200 // Object.is equality
+    x ful claim needs no waiter, but every guest order still does, and staff POS works beside it | AssertionError: expected 404 to be 200 // Object.is equality
+    x ) M3-S03: only one browser per visit the first of two wins, in whichever order they arrive | TestTimeoutError: Test timed out in 5000ms.
+    x 3-S03: only one browser per visit one of ten wins and nothing is left behind by the others | AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(4) ] to deeply equal [ 200, 409, 409, 409, 409, 409, …(4) ]
+    x uses a second holder even without the service, and the service turns that into a plain 409 | TypeError: Cannot read properties of undefined (reading 'id')
+    x er visit the losing browser keeps the menu and nothing else, over HTTP and over the socket | AssertionError: /guest/session: expected 401 to be 200 // Object.is equality
+    x me browser M3-I-ACC-02: repeats a claim whose answer was lost, without a second credential | AssertionError: expected 404 to be 200 // Object.is equality
+    x ntegration) the same browser cannot repeat it after five minutes: only staff can help then | AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'TABLE_ALREADY_CLAIMED' ]
+    x integration) the same browser two tabs pressing at once end with one credential that works | TestTimeoutError: Test timed out in 5000ms.
+    x ng access back when another tab replaced its bootstrap, by showing the credential it holds | AssertionError: expected 'UNAUTHENTICATED' to be 'CSRF_INVALID' // Object.is equality
+    x on) the same browser stays signed in across refreshes and is not affected by others trying | AssertionError: expected { error: { …(3) } } to match object { status: 'APPROVED', …(1) }
+    x  is open refuses during checkout, after closing, before opening and for the previous party | AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 409, 'SESSION_NOT_OPEN' ]
+    x e page shows, and only while it is open refuses an unknown, disabled or foreign table code | AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 404, 'INVALID_QR' ]
+    x tegration) M3-I-ACC-04: forged and incomplete requests refuses them all and writes nothing | AssertionError: expected [ 404, 'HTTP_404' ] to deeply equal [ 401, 'BOOTSTRAP_REQUIRED' ]
+    x on) M3-I-ACC-04: forged and incomplete requests re-reads the bootstrap once it is its turn | TestTimeoutError: Test timed out in 5000ms.
+    x  against closing the visit claim first: closing ends the access at once, on the socket too | TestTimeoutError: Test timed out in 5000ms.
+    x aim against closing the visit closing first: the claim is refused and leaves no credential | TestTimeoutError: Test timed out in 5000ms.
+    x  place until staff release it refuses everyone, the same browser included (expiry noticed) | AssertionError: expected 404 to be 200 // Object.is equality
+    x ntil staff release it refuses everyone, the same browser included (expiry not yet noticed) | AssertionError: expected 404 to be 200 // Object.is equality
+    x e direct claims is closed for a visit that was ever claimed, also after expiry and release | AssertionError: expected [ 201, undefined ] to deeply equal [ 409, 'CLAIM_REQUIRED' ]
+    x nverified credential into access, and its stored answer and check still work after a claim | AssertionError: expected 404 to be 200 // Object.is equality
+    x llows ten attempts on one table, then asks to wait, without touching other tables or staff | AssertionError: expected [ 404, 404, 404, 404, 404, 404, …(5) ] to deeply equal [ 200, 409, 409, 409, 409, 409, …(5) ]
+    x  a minute per table) lets the rightful browser recover while others have used up the table | AssertionError: expected 404 to be 429 // Object.is equality
+    x  a minute per table) allows forty a minute behind one address: a full room on shared Wi-Fi | AssertionError: expected [] to have a length of 5 but got +0
+    x per address, 10 a minute per table) believes a forwarded address only from a trusted proxy | AssertionError: expected 404 to be 429 // Object.is equality
+    x ect guest claim (PostgreSQL integration) notices the changes these checks rely on noticing | TypeError: Cannot read properties of undefined (reading 'id')
+NOT OK {"files":1,"passed":2,"failed":26,"notRun":0,"timeouts":5}  

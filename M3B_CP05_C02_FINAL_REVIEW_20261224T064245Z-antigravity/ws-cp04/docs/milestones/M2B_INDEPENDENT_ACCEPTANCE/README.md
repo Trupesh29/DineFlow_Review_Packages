@@ -1,0 +1,34 @@
+# M2B focused independent acceptance
+
+**Verdict: M2B CONDITIONAL — SPECIFIC BLOCKERS REMAIN**
+
+**Audited application commit:** `072c211ddacff7f446922df62723d8ee290324a7`
+**Date:** 13 December 2026. Remote CI was not run. No application source was changed.
+
+## Executed evidence
+
+| Check | Observed result |
+| --- | --- |
+| Fresh M1→M2B migration | PASS, exit 0 on `dineflow_verify_m2b_codex_20261213_a91f`; all four migrations applied. M2B file starts `2D 2D 20`, without UTF-8 BOM. Four partial unique indexes and four selected CHECK/composite FK constraints were queried in PostgreSQL and present. Historical M1 and M2A migration files have zero diff against their accepted baselines. |
+| Full committed `pnpm verify:m1` | **FAIL, exit 1**, run `20261213T143234Z-b4036e2a`. Node 24.24.0 clean install, typecheck, lint, build and 18 unit/component tests passed; host typecheck, lint, build and unit tests passed. Stage 3 integration stopped: two suites failed their hardcoded database-name guard, 6 tests passed and 16 skipped. Later stages were not executed. The committed [manifest](../../evidence/verification-runs/M1/20261213T143234Z-b4036e2a/manifest.json) records `FAIL` and successful harness cleanup. |
+| Standalone committed M2B PostgreSQL integration | PASS, exit 0, 3/3 tests on the same disposable database with `TEST_DATABASE_URL` set. These tests assert the concurrent open response pair `[201,409]`, draft bill/outbox creation, guest promotion/replacement/recovery happy paths, staff/guest cookie separation, and one outbox retry/success cycle. |
+| Committed M2B + M2A browser specs | PASS, exit 0, 2/2 tests using fresh `dineflow_verify_m2b_web_13a9`, same-origin local Nginx, and production frontend builds. [Screenshots](screenshots/) include 1440px and 390px waiter floor, active and inactive guest menu, and M2A owner regression. The fresh inactive guest screenshot shows loaded dishes; the prior implementation screenshot captured `Loading dishes...`. |
+| Cleanup | Both audit databases were dropped; the browser Nginx container was removed. Read-only checks returned no matching databases or audit container. Persistent development database and unrelated containers were not modified. |
+
+The browser execution used the audit-only [runner](run-browser.mjs) to provision and remove its own database and proxy. It did not modify the committed `verify:m1` command or application source. The first runner launch failed on Windows `pnpm` executable lookup before migration and cleaned its created database; the corrected runner then passed.
+
+## Material blockers
+
+1. **The committed full regression cannot run safely on a disposable Stage 3 database.** [Stage 3](../../../scripts/verification/verify-m1.mjs#L191) invokes `pnpm test:int` without provisioning a run-owned database or setting `TEST_DATABASE_URL`. The [M1C](../../../apps/api/src/modules/auth/tests/auth.int.test.ts#L59) and [M2A](../../../apps/api/src/modules/restaurant/tests/m2a.int.test.ts#L56) suites accept only the persistent database name `dineflow_test`; the [M2B suite](../../../apps/api/src/modules/sessions/tests/m2b.int.test.ts#L76) deletes M2B rows in whichever database it targets. The safe disposable override caused the observed exit 1. Running without it would mutate persistent test data. Correct the test guards and harness together, then rerun the unchanged committed command with a run-owned Stage 3 database.
+2. **A table configuration race can invalidate an active visit.** [Session activation](../../../apps/api/src/modules/sessions/sessions.service.ts#L219) locks `restaurant_tables` before checking and opening the visit. [Table update](../../../apps/api/src/modules/restaurant/restaurant.service.ts#L359) reads the active session without a matching table lock, then [updates the table](../../../apps/api/src/modules/restaurant/restaurant.service.ts#L408). Under PostgreSQL `READ COMMITTED`, an update can read “no session” while activation is uncommitted, wait for activation's row lock, then disable, move, or shrink the now occupied table. This is a source-derived concurrency defect; a controlled live race was not run. Lock the same table row before the active-session check and revalidate after obtaining it.
+3. **Outbox errors are truncated, not redacted.** [The dispatcher](../../../apps/api/src/modules/outbox/outbox.dispatcher.ts#L116) writes the first 240 characters of the transport exception to `last_error`. An exception containing a URL credential, token, or private payload would persist that value. The committed M2B test exercises one retry and successful mocked delivery, not redaction, expired lease reclaim, stale-worker acknowledgement, or terminal failure. Replace raw exception storage with a fixed safe error code or verified sanitizer and test it.
+
+## Scope and remaining evidence
+
+The M2B migration declares one active visit per table, one primary waiter, one approved guest credential, one pending promotion, positive guest count, nonnegative bill amounts, and composite restaurant ownership. The fresh migration and schema catalog checks passed. A populated M2A→M2B upgrade with record-by-record preservation and direct invalid-row insertion was **not independently executed** in this run. Source review found atomic session/bill/audit/outbox creation in one transaction, token hashing and 32-byte generation, browser-bound bootstrap and recovery, strict staff/guest guard separation, and replacement revocation at successful promotion. Those are inspection findings, not comprehensive live acceptance of the requested failure and expiry paths.
+
+The committed browser test confirms a waiter can open a table and see persistence after reload, an unauthorized Kitchen user cannot enter the Waiter workspace, and an active guest menu and invalid QR state render. The inactive menu was fully loaded in the fresh screenshot, but the test only waits for the browse-only banner before capture. It does not assert disabled or rotated QR behavior, horizontal overflow, or every control at mobile width. Visual refinement against A01–A02 and B01–B04 remains a focused frontend follow-up; the current real-data screens are usable and do not expose an order-submit control.
+
+Approved G03–G05 policies remain the governing requirements. Active M2 documentation reflects B-R01–B07 in the API, transaction, database and acceptance plans; one wording ambiguity remains in the state machine, which allows revocation “at promotion (or approval)” while the selected implementation revokes at promotion. Clarify that wording for M2C. `ExceptionRecord` is scheduled in the M2D migration before dependent M2D/M2E features. First-order provisional issuance, actual Socket.IO gateway delivery and connected-socket revocation are M2C+ gates; the M2B test uses an internal provisional fixture and a mocked outbox transport.
+
+No M2C work was started.

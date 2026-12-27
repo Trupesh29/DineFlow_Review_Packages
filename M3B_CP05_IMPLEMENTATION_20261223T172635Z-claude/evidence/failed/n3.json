@@ -1,0 +1,58 @@
+{
+ "workspace": "ws",
+ "database": "dineflow_verify_int_20261223t175409z_2f8d9f47",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 31,
+  "failed": 3,
+  "notRun": 0,
+  "timeouts": 3
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/sessions/tests/guest-claim.int.test.ts",
+   "startedAt": "2026-12-23T17:54:26.942Z",
+   "seconds": 51,
+   "exit": 0,
+   "passed": 28,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/orders/tests/reconciliation.int.test.ts",
+   "startedAt": "2026-12-23T17:55:18.172Z",
+   "seconds": 44,
+   "exit": 1,
+   "passed": 3,
+   "failed": 3,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "unanswered order submissions are settled before anything else (PostgreSQL integration) reports a committed additional order as it now stands and writes nothing",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "unanswered order submissions are settled before anything else (PostgreSQL integration) settles a submit and a check that arrive together one way only",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "unanswered order submissions are settled before anything else (PostgreSQL integration) settles a staff POS order the same way, per staff member",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    }
+   ],
+   "timeouts": 3
+  }
+ ]
+}

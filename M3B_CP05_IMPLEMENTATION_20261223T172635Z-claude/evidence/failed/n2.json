@@ -1,0 +1,53 @@
+{
+ "workspace": "ws",
+ "database": "dineflow_verify_int_20261223t174953z_090d6d40",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 2,
+  "passed": 7,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 2
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/idempotency.int.test.ts",
+   "startedAt": "2026-12-23T17:50:33.584Z",
+   "seconds": 41,
+   "exit": 0,
+   "passed": 3,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/orders/tests/reconciliation.int.test.ts",
+   "startedAt": "2026-12-23T17:51:14.265Z",
+   "seconds": 44,
+   "exit": 1,
+   "passed": 4,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "unanswered order submissions are settled before anything else (PostgreSQL integration) settles a submit and a check that arrive together one way only",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "unanswered order submissions are settled before anything else (PostgreSQL integration) settles a staff POS order the same way, per staff member",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    }
+   ],
+   "timeouts": 2
+  }
+ ]
+}

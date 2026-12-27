@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\pos-draft-visit.spec.ts:142:1 › @path1 checkout starts on the chosen table while another is open (9.2s)
+
+
+  1) tests\e2e\m3b\pos-draft-visit.spec.ts:142:1 › @path1 checkout starts on the chosen table while another is open 
+
+    Error: no order leaves the browser
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "6c5d8e5f-b04b-4adb-bb0c-d28c173e4257",
+    + ]
+
+      150 |   await page.screenshot({ path: path.join(REPORT, 'path1.png'), fullPage: true });
+      151 |   record('path1', { intendedVisit: t5, otherVisit: t2, ...run });
+    > 152 |   expect(run.requests, 'no order leaves the browser').toEqual([]);
+          |                                                       ^
+      153 |   expect(run.after, 'nothing is written anywhere').toEqual(run.before);
+      154 |   await expect(blockedNotice(page, 'T5')).toBeVisible();
+      155 |   await expect(confirm(page)).toBeDisabled();
+        at F:\DineFlow\tests\e2e\m3b\pos-draft-visit.spec.ts:152:55
+
+    Error Context: ..\DineFlow-Review-Packages\M3B_CP01_20261223T111111Z-claude\evidence\e2e-original\path1\artifacts\m3b-pos-draft-visit--path1-2ab2a-table-while-another-is-open\error-context.md
+
+  1 failed
+    tests\e2e\m3b\pos-draft-visit.spec.ts:142:1 › @path1 checkout starts on the chosen table while another is open 

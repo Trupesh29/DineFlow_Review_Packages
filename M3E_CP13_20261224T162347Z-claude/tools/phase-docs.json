@@ -1,0 +1,94 @@
+{
+ "notRun": "See the CP12 package, or belongs to CP14 or the final run",
+ "ledger": {
+  "ME-09": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json; evidence/mutants/mutants.json",
+   "checkout and close, both ways round, ten times each, three runs: 60 races"
+  ],
+  "ME-14": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-lan/again/output.log",
+   "ten double presses in each of four LAN runs and one secure run"
+  ],
+  "ME-15": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-lan/again/output.log; evidence/pos-tabs-lan/lost/output.log",
+   "ten lost answers a run"
+  ],
+  "ME-16": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-lan/same/output.log; evidence/pos-tabs-secure/same/output.log; evidence/pos-tabs-bypass/same/output.log",
+   "20 rounds a run, alternating order; three LAN runs and one secure"
+  ],
+  "ME-17": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-18": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json; evidence/mutants/mutants.json",
+   "three runs"
+  ],
+  "ME-19": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json",
+   "three runs"
+  ],
+  "ME-20": [
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json",
+   "five each way, three runs"
+  ],
+  "ME-35": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-lan/refuse/output.log",
+   "in the real application"
+  ],
+  "ME-36": [
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-lan/same/output.log; evidence/pos-tabs-lan/slow/output.log; evidence/pos-tabs-lan/lost/output.log; evidence/pos-tabs-lan/refuse/output.log; evidence/pos-tabs-lan/people/output.log",
+   "real plain HTTP address, isSecureContext false in every run"
+  ]
+ },
+ "extra": [
+  [
+   "CP13-X1",
+   "M3-POS-07",
+   "R1",
+   "Without the coordination the same test makes two orders",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-bypass/same/output.log; evidence/mutants/coordination-bypass.diff",
+   "fails in round 1, as it must"
+  ],
+  [
+   "CP13-X2",
+   "M3-POS-07",
+   "R1",
+   "A record written before M3E is repeated with its key",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/pos-tabs-lan/old/output.log",
+   ""
+  ],
+  [
+   "CP13-X3",
+   "M3-POS-07",
+   "R1",
+   "A key 48 hours past its expiry still finds its order",
+   "",
+   "AUTHOR_VERIFIED",
+   "evidence/int/pos-orders-3.json",
+   ""
+  ]
+ ],
+ "handoff": "Repeat the browser tests with `WEB_HOST=<an address of this computer that is not loopback>`; the test itself checks that the page is not secure and has no Web Locks. The control build is made by the one-line change in `evidence/mutants/coordination-bypass.diff`.\n\nCounts per round come from PostgreSQL: orders, tasks, bill lines, keys, audit entries, outbox entries.",
+ "docs": {
+  "EXECUTIVE_RESULT.md": "# M3E CP13: one order across tabs, and who may place one\n\n**Author gate: PASS.** Uncommitted, not deployable, not independently reviewed.\n\n- **Two tabs, one order.** Both tabs press Confirm at the same moment, 20 rounds a run, order alternating: 20 orders, 20 keys, 20 tasks, 20 audit and 20 outbox entries, bill 336000 paise. The same on plain HTTP over the network and on a secure origin.\n- Ten double presses and ten lost answers a run, with both tabs repeating at once: never a second order.\n- A tab that ends before sending or before the answer leaves one order, found again by the others.\n- Without a durable record nothing is sent.\n- **Server:** waiter, manager and owner may order; kitchen, cashier, guest, nobody and another restaurant may not, and leave no row anywhere. In checkout, paid and closed visits refuse. 18 checks, three runs.\n- **Controls:** a build without the coordination makes two orders in the first round. Three broken server guards are caught.\n\nThe server's production code is unchanged. Only a test file and its registration were added.",
+  "FINDINGS_AND_DECISIONS.md": "# Findings and decisions\n\n| Id | Finding | State |\n|---|---|---|\n| CP13-F-01 | The browser test `@lost` failed in two of its first four runs. Cause measured (`evidence/failed/paused-request.json`): a request held by a Playwright route reaches the server when its tab closes, 20 of 20. The product was right. | Test corrected: the page itself holds the request. Eight clean runs of it since then |\n| CP13-F-02 | Two of my expectations in the new server test were wrong: a waiter may not close an unpaid visit (403), and a checkout that arrives after the order begins normally with the order on the bill (201). | Tests corrected, failed runs kept in `evidence/failed` |\n| CP13-F-03 | In some rounds the second tab sees the record first and repeats it with the same key. Then two requests reach the server and one order exists. That is intended. | No change |",
+  "RISK_AND_SCOPE.md": "# Risk and scope\n\nRisk R1. This phase adds tests only: one API integration file, one browser file, their registration.\n\nTwo browsers, devices or profiles do not share storage. Two people can each send an order for a table, as before.\n\nCarried forward unchanged: see the CP12 package.",
+  "REUSE_DECISIONS.md": "# Reuse\n\nThe row-lock method of `release-pending-orders.int.test.ts` and the clone-per-test browser harness were taken over. No new dependency."
+ }
+}

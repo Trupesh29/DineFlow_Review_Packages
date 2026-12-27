@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/fx/apps/guest
+
+ ❯ src/features/guest-access/pages/GuestCartPrivacy.test.tsx (18 tests | 1 failed) 3993ms
+   ❯ a late answer cannot restore a revoked credential (1)
+     × does not put the CSRF token back after revocation 239ms
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 99 passed (100)
+   Start at  01:18:12
+   Duration  13.71s (import 38%, tests 32%, environment 29%, transform 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/guest-access/pages/GuestCartPrivacy.test.tsx > a late answer cannot restore a revoked credential > does not put the CSRF token back after revocation
+AssertionError: expected last "vi.fn()" call to have been called with [ '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
++   "csrf-1",
+  ]
+
+ ❯ src/features/guest-access/pages/GuestCartPrivacy.test.tsx:313:30
+    311|     await act(async () => late.resolve(guestSession('s1')));
+    312|     await settle();
+    313|     expect(api.setCsrfToken).toHaveBeenLastCalledWith('');
+       |                              ^
+    314|     expect(cartNames(SCOPE)).toEqual([]);
+    315|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

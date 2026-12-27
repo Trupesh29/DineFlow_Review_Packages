@@ -1,0 +1,22 @@
+# M2H and consolidated M2 local freeze
+
+**Decision (22 December 2026): M2H VERIFIED AND FROZEN — M2 ACCEPTED AND FROZEN.** The owner explicitly authorized this local freeze after independent acceptance. This decision applies only to application/test/harness commit `a781987bf0d9f4871066c6e7a63ba2244891cc6d`, tree `073a7a579953442a29c322191efa550532a17cc6`, on `feat/m2f-exceptions-closure`. Local annotated `m2h-verified` and `m2-verified` tags identify that accepted commit. The later documentation-only freeze commit records this decision and is **not** the tested application identity. No remote publication, deployment, or M3 work is authorized by this record.
+
+## Acceptance basis
+
+- Official complete default `pnpm verify:m2`: parent run `20261222T080551Z-0543da88`, exit 0, status PASS, `acceptanceEligible: true`, `mandatoryBlockingGapsCount: 0`, `freezeEligibleByPolicy: true`. The M2F upgrade stage was `REUSED_VALID` under the actual source-impact policy; the other mandatory stages passed, including M1, reverse integration, synthetic controls, concurrent and responsive M2G, M2D/E/F browser paths, T1–T8, and final reconciliation. See [official run evidence](../../evidence/verification-runs/M2/20261222T080551Z-0543da88/) and the [independent requirement and stage ledger](INDEPENDENT_FINAL_ACCEPTANCE/20261222T084041Z-codex/REQUIREMENT_AND_STAGE_LEDGER.md).
+- [Independent final review](INDEPENDENT_FINAL_ACCEPTANCE/20261222T084041Z-codex/INDEPENDENT_ACCEPTANCE_REPORT.md), `20261222T084041Z-codex`: accepted the exact candidate and found no material mandatory defect. Its 64-entry [evidence index](INDEPENDENT_FINAL_ACCEPTANCE/20261222T084041Z-codex/EVIDENCE_INDEX.json) was rechecked against path, byte count and SHA-256 before this decision: 64/64 matched. The official parent manifest and stage ledger were inspected separately.
+- Coverage: 49 `VERIFIED_FRESH`, one `VERIFIED_MIXED`, zero failed or unverified, one approved deferral, one nonmandatory manual pending item; zero mandatory blocking gaps. The mandatory synthetic gate passed 7 dev-config and 71 Node tests. Official isolated T1–T8 each passed with positive and negative controls and owned cleanup.
+- [Independent finance reconciliation](INDEPENDENT_FINAL_ACCEPTANCE/20261222T084041Z-codex/INDEPENDENT_FINANCIAL_RECONCILIATION.md): ₹2,567.26 payable and paid, nine effective payments/receipts, zero discrepancy and zero unsettled liability. Protected-state before/after snapshots and parent reconciliation showed no differences in 89 table fingerprints, four catalogs, 120 historical files, eight prior tags or recorded DB inventories; no owned M2G resource remained.
+- All 14 5xx entries in ten official M2G proxy logs were startup `/api/v1/health/ready` 502 probes before readiness. Independent browser diagnostics found zero unexpected browser 5xx or page errors. This classification does not waive any unexpected browser 5xx.
+
+## Open boundaries preserved
+
+- `M2-UX-02` physical phone/LAN rehearsal is `MANUAL_PENDING`, nonmandatory for this software freeze. The demo smoke used unchanged predecessor `e6b7492`; `dev:local` was not rerun. A physical presentation rehearsal still needs its own recorded observation.
+- `G05-REQ-11` is an approved M4 deferral, not an implemented or verified M2 feature.
+- Historical failed/interrupted runs remain failed evidence. The F-H01 host-gateway 504 initiating cause is unproven; the new M2G container topology only removes that hop from M2G verification. Earlier F-H03/F-H04/F-H05 uncertainty and the older controlled-risk index's two disclosed schema byte gaps (54/56 intact entries) remain recorded. The independent review could not directly inspect the then-current Docker inventory from its sandbox; retained official protected-state evidence passed.
+- Residual P2 items are maintained in the [M2 technical-debt register](M2_TECHNICAL_DEBT_REGISTER.md). These are accepted limitations of this exact run, not claims that the underlying hardening is complete.
+
+## Publication boundary
+
+The [pre-M3 GitHub publication audit](PRE_M3_PUBLICATION_AUDIT.md) is the next local review. It must establish deliberate handling for untracked evidence and publication scope before any later owner-authorized push. This freeze created only documentation and local tags; it did not rerun acceptance or alter application source, verification code, persistent databases, historical evidence, production policy or earlier tags.

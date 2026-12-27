@@ -1,0 +1,200 @@
+[
+ {
+  "name": "MF-01-one-attempt-only",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-01",
+  "edits": [
+   [
+    "const ATTEMPTS = 6;",
+    "const ATTEMPTS = 1;"
+   ]
+  ]
+ },
+ {
+  "name": "MF-02-look-first-then-insert",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "at the same moment; the first is stored",
+  "edits": [
+   [
+    "    const stored = await tx.$queryRaw",
+    "    if (await tx.receipt.findFirst({ where: { restaurantId, receiptNumber } })) continue;\n    const stored = await tx.$queryRaw"
+   ],
+   [
+    "      ON CONFLICT (restaurant_id, receipt_number) DO NOTHING\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "MF-03-only-the-direct-payment",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-03",
+  "edits": [
+   [
+    "        const receiptRow = await insertReceiptInTx(\n          tx,\n          { restaurantId: bill.restaurantId, billId: bill.id, paymentId: payment.id, issuedAt: now },\n          (number) => snapshotFor(number) as unknown as Prisma.InputJsonValue,\n        );",
+    "        const { randomBytes } = await import('node:crypto');\n        const plain = `RCP-${now.toISOString().slice(0, 10).replaceAll('-', '')}-${randomBytes(3).toString('hex').toUpperCase()}`;\n        const receiptRow = await tx.receipt.create({ data: { restaurantId: bill.restaurantId, billId: bill.id, paymentId: payment.id, receiptNumber: plain, snapshotJson: snapshotFor(plain) as unknown as Prisma.InputJsonValue, issuedAt: now } });"
+   ]
+  ]
+ },
+ {
+  "name": "MF-04-payment-outside-the-transaction",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-04",
+  "edits": [
+   [
+    "      const payment = await tx.payment.create({\n        data: {\n          restaurantId: bill.restaurantId,\n          billId: bill.id,\n          billRevisionId: bill.currentRevision.id,\n          status: 'EFFECTIVE',",
+    "      const payment = await this.prisma.payment.create({\n        data: {\n          restaurantId: bill.restaurantId,\n          billId: bill.id,\n          billRevisionId: bill.currentRevision.id,\n          status: 'EFFECTIVE',"
+   ]
+  ]
+ },
+ {
+  "name": "MF-05-key-not-remembered",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-05",
+  "edits": [
+   [
+    "          return existing.responseBody as unknown as SettleBillResponseDto;\n        }\n      }\n\n      if (input.outcome",
+    "          idempotencyKey = undefined;\n        }\n      }\n\n      if (input.outcome"
+   ]
+  ]
+ },
+ {
+  "name": "MF-07-number-unique-for-everybody",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-07",
+  "edits": [
+   [
+    "    const stored = await tx.$queryRaw",
+    "    if (await tx.receipt.findFirst({ where: { receiptNumber } })) continue;\n    const stored = await tx.$queryRaw"
+   ]
+  ]
+ },
+ {
+  "name": "MF-08-one-paisa",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-08",
+  "edits": [
+   [
+    "          status: 'EFFECTIVE',\n          method: input.method,\n          amountMinor: requestedAmountMinor,",
+    "          status: 'EFFECTIVE',\n          method: input.method,\n          amountMinor: requestedAmountMinor + (input.method === 'CASH' ? 0n : 1n),"
+   ]
+  ]
+ },
+ {
+  "name": "MF-14-paid-twice",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-05",
+  "edits": [
+   [
+    "      if (bill.status === 'SETTLED') {",
+    "      if (bill.status === ('NEVER' as string)) {"
+   ],
+   [
+    "where: { billId: bill.id, status: { in: ['EFFECTIVE', 'UNCERTAIN'] } },",
+    "where: { billId: bill.id, status: 'UNCERTAIN' },"
+   ],
+   [
+    "      } else if (bill.status === 'FINALIZED' ||",
+    "      } else if (bill.status === 'SETTLED' || bill.status === 'FINALIZED' ||"
+   ]
+  ]
+ },
+ {
+  "name": "X-any-conflict-is-ignored",
+  "file": "apps/api/src/modules/billing/receipt-number.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "any other rule",
+  "edits": [
+   [
+    "ON CONFLICT (restaurant_id, receipt_number) DO NOTHING",
+    "ON CONFLICT DO NOTHING"
+   ]
+  ]
+ },
+ {
+  "name": "MF-09-guest-order-skips-open-check",
+  "file": "apps/api/src/modules/orders/orders.service.ts",
+  "tests": [
+   "order-races"
+  ],
+  "expect": "MF-09",
+  "edits": [
+   [
+    "      if (session.status !== 'OPEN') {\n        throw new ConflictException({\n          error: { code: 'SESSION_NOT_OPEN', message: 'Dining session is not open",
+    "      if (session.status === ('NEVER' as string)) {\n        throw new ConflictException({\n          error: { code: 'SESSION_NOT_OPEN', message: 'Dining session is not open"
+   ]
+  ]
+ },
+ {
+  "name": "MF-11-decided-without-condition",
+  "file": "apps/api/src/modules/orders/pending-order.ts",
+  "tests": [
+   "order-races"
+  ],
+  "expect": "the first counts",
+  "edits": [
+   [
+    "  assertDecidable(order, expectedVersion, new Date(), expiredMessage);\n}",
+    "  void order;\n}"
+   ],
+   [
+    "      decisionStatus: 'PENDING',\n      version: expectedVersion,\n      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "MF-10-staff-order-skips-open-check",
+  "file": "apps/api/src/modules/orders/order-acceptance.service.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "ME-09",
+  "edits": [
+   [
+    "    if (session.status !== 'OPEN') {\n      throw new ConflictException({\n        error: { code: 'SESSION_NOT_OPEN', message: 'POS orders",
+    "    if (session.status === ('NEVER' as string)) {\n      throw new ConflictException({\n        error: { code: 'SESSION_NOT_OPEN', message: 'POS orders"
+   ]
+  ]
+ },
+ {
+  "name": "MF-13-only-the-last-order-is-billed",
+  "file": "apps/api/src/modules/orders/order-acceptance.service.ts",
+  "tests": [
+   "pos-orders"
+  ],
+  "expect": "ME-20",
+  "edits": [
+   [
+    "      where: { billId: params.billId, restaurantId: params.restaurantId },\n      select: { lineAmountMinor: true },",
+    "      where: { billId: params.billId, restaurantId: params.restaurantId },\n      orderBy: { createdAt: 'desc' }, take: 1,\n      select: { lineAmountMinor: true },"
+   ]
+  ]
+ }
+]

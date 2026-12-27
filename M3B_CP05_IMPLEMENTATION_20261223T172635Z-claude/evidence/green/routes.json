@@ -1,0 +1,671 @@
+{
+ "routes": [
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/login",
+   "anonymous": 400,
+   "code": "VALIDATION_ERROR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/auth/me",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/logout",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/health/live",
+   "anonymous": 200,
+   "code": null,
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/health/ready",
+   "anonymous": 200,
+   "code": null,
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ops/workspace/waiter",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ops/workspace/kitchen/stations/{stationId}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ops/workspace/cashier",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ops/workspace/owner",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/config",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/settings/tax",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/dining-areas",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/dining-areas/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/tables",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/tables/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/tables/{id}/rotate-qr",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/stations",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/stations/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/admin/users/{id}/stations",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/menu",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/menu/categories",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/menu/categories/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/menu/items",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/menu/items/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/menu/items/{id}/variants",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/admin/menu/variants/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/menu/items/{id}/modifier-groups",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/menu/items/{id}/availability",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/kitchen/menu/items/{id}/availability",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/staff/floor",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/staff/sessions/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/approve-guest",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/replace-guest",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/revoke-guest",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/close",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/tables/{id}/mark-clean",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/tables/{qrId}",
+   "anonymous": 200,
+   "code": null,
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/menu",
+   "anonymous": 404,
+   "code": "INVALID_QR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/sessions/bootstrap",
+   "anonymous": 400,
+   "code": "VALIDATION_ERROR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/sessions/claim",
+   "anonymous": 400,
+   "code": "VALIDATION_ERROR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/sessions/replacement-request",
+   "anonymous": 400,
+   "code": "VALIDATION_ERROR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/session",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/session/promote",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/session/recover",
+   "anonymous": 400,
+   "code": "VALIDATION_ERROR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/orders/quote",
+   "anonymous": 200,
+   "code": null,
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/orders/initial",
+   "anonymous": 410,
+   "code": "CLAIM_REQUIRED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/orders/initial/reconcile",
+   "anonymous": 400,
+   "code": "VALIDATION_ERROR",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/orders/reconcile",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/orders",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/orders",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/orders/{id}/withdraw",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/staff/menu",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/pos-quote",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/staff/orders",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/staff/orders/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/orders/{id}/accept",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/orders/{id}/reject",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/pos-orders",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/sessions/{id}/pos-orders/reconcile",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/staff/order-items/{id}/cancel",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/kitchen/stations",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/kitchen/stations/{id}/tasks",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/kitchen/tasks/{id}/start",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/kitchen/tasks/{id}/ready",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/kitchen/tasks/{id}/block",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/kitchen/tasks/{id}/unblock",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/service/ready-items",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/service/ready-items/{id}/serve",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/service/requests",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/service/requests/{id}/acknowledge",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/service/requests/{id}/complete",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/service/requests/{id}/dismiss",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/service-requests",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/guest/service-requests",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/billing/bills",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/billing/bills/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/sessions/{id}/begin-checkout",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/finalize",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/settle",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/adjustments",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/reopen",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/resolve-uncertainty",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/reverse-settlement",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/bills/{id}/correct-payment-method",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/billing/receipts/{id}",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/bill",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/guest/receipt",
+   "anonymous": 401,
+   "code": "UNAUTHENTICATED",
+   "wrote": "nothing"
+  }
+ ],
+ "retired": [
+  {
+   "name": "empty",
+   "status": 410,
+   "code": "CLAIM_REQUIRED",
+   "cookie": 0,
+   "wroteNothing": true
+  },
+  {
+   "name": "object",
+   "status": 410,
+   "code": "CLAIM_REQUIRED",
+   "cookie": 0,
+   "wroteNothing": true
+  },
+  {
+   "name": "array",
+   "status": 410,
+   "code": "CLAIM_REQUIRED",
+   "cookie": 0,
+   "wroteNothing": true
+  },
+  {
+   "name": "wrong types",
+   "status": 410,
+   "code": "CLAIM_REQUIRED",
+   "cookie": 0,
+   "wroteNothing": true
+  },
+  {
+   "name": "not JSON",
+   "status": 400,
+   "code": "HTTP_400",
+   "cookie": 0,
+   "wroteNothing": true
+  },
+  {
+   "name": "too large",
+   "status": 413,
+   "code": "HTTP_413",
+   "cookie": 0,
+   "wroteNothing": true
+  },
+  {
+   "name": "foreign origin",
+   "status": 403,
+   "code": "UNTRUSTED_ORIGIN",
+   "cookie": 0,
+   "wroteNothing": true
+  }
+ ]
+}

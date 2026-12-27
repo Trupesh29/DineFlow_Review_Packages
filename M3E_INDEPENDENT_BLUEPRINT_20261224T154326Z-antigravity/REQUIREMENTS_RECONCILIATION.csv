@@ -1,0 +1,8 @@
+req_id,priority,mandatory,source_status,checkpoint,risk,title,residual_gap,test_ids
+M3-POS-01,P1,true,MISSING,CP12,R1,"Each POS cart belongs to a visit id, not a table number, and is independent","Single React cart state emptied on switch/reload","ME-01; ME-02; ME-05; ME-13"
+M3-POS-02,P1,true,MISSING,CP12,R1,"The target visit is explicit and can never change under a filled cart","WaiterPosPanel.tsx:96 falls back to openTables[0]","ME-03; ME-04; ME-06; ME-07; ME-08"
+M3-POS-03,P1,true,PARTIAL,CP12,R1,"A delayed response affects only the visit that sent it","R04I-C-04 A->B->A late response trims new cart (WaiterPosPanel.tsx:175)","ME-09; ME-10; ME-11; ME-12"
+M3-POS-07,P1,true,PARTIAL,CP13,R1,"A duplicate POS submission creates one order, also from two tabs","posSubmission.ts has no Web Lock (unlike guest orderSubmission.ts:45-60)","ME-14; ME-15; ME-16; ME-21"
+M3-POS-05,P1,true,IMPLEMENTED,CP13,R1,"Authorized POS confirmation goes straight to kitchen under same rules as guest orders; no overrides","Already enforced server-side; verify permissions & races","ME-17; ME-18; ME-19; ME-20"
+M3-NOTE-02,P1,true,MISSING,CP14,R2; privacy R1,"POS staff can enter notes","No note UI field; line key omits notes; omit field when empty for idempotency","ME-22..ME-27"
+M3-POS-04,P2,true,PARTIAL,CP14,R2,"Fast search, category and quantity entry; unresolved-order warning always visible with reason","Warning can scroll out of view; PF-01..06 UX/a11y gaps","ME-28..ME-32"

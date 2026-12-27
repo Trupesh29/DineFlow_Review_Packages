@@ -1,0 +1,76 @@
+[
+ {
+  "name": "MF-15-told-before-the-commit",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "tests": [
+   "menu-events"
+  ],
+  "expect": "MF-15",
+  "edits": [
+   [
+    "    await this.outbox.enqueueInTx(tx, {\n      restaurantId: staff.restaurantId,\n      eventType: what.type",
+    "    await this.outbox.enqueueInTx(this.prisma as never, {\n      restaurantId: staff.restaurantId,\n      eventType: what.type"
+   ]
+  ],
+  "failed": 8,
+  "passed": 3,
+  "by": [
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a new category: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a category renamed: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a new dish: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a new price: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a dish that moves to another station: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a new portion: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a portion with a new price: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a new choice: stored, one event; undone, none"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-16-told-to-every-room",
+  "file": "apps/api/src/realtime/realtime.gateway.ts",
+  "tests": [
+   "menu-events"
+  ],
+  "expect": "MF-16",
+  "edits": [
+   [
+    "      for (const sid of stationIds) rooms.push(`station:${sid}`);\n      rooms.push(\n",
+    "      rooms.push(\n        `restaurant:${ev.restaurantId}:staff`,\n"
+   ]
+  ],
+  "failed": 1,
+  "passed": 10,
+  "by": [
+   "M3F CP16 menu events (PostgreSQL integration) MF-16, MF-17: a new price and a move reach waiter, manager, owner, the stations concerned and phones of open visits; nobody else, and never a price"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-17-only-the-new-station",
+  "file": "apps/api/src/modules/menu/menu.service.ts",
+  "tests": [
+   "menu-events"
+  ],
+  "expect": "moves to another station",
+  "edits": [
+   [
+    "stationIds: [existing.stationId, updated.stationId]",
+    "stationIds: [updated.stationId]"
+   ]
+  ],
+  "failed": 2,
+  "passed": 9,
+  "by": [
+   "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a dish that moves to another station: stored, one event; undone, none",
+   "M3F CP16 menu events (PostgreSQL integration) MF-16, MF-17: a new price and a move reach waiter, manager, owner, the stations concerned and phones of open visits; nobody else, and never a price"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

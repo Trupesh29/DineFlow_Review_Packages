@@ -1,0 +1,2 @@
+# bash step.sh <log dir> <name> <command...>
+L=$1; n=$2; shift 2; s=$(date -u +%FT%TZ); "$@" > $L/$n.log 2>&1; e=$?; echo "{\"name\":\"$n\",\"command\":\"$(echo $* | sed 's/"/\\"/g')\",\"startedAt\":\"$s\",\"finishedAt\":\"$(date -u +%FT%TZ)\",\"exit\":$e}" >> $L/results.jsonl; echo "$n exit $e $(sed 's/\x1b\[[0-9;]*m//g' $L/$n.log | grep -hE '^ +Tests |Test Files|problems' | tr -s ' ' | tr '\n' ';')"

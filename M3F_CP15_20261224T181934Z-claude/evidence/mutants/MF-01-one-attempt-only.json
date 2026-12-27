@@ -1,0 +1,56 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t183126z_215eae3b",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 7,
+  "failed": 5,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/billing/tests/receipt-number.int.test.ts",
+   "startedAt": "2026-12-24T18:31:31.064Z",
+   "seconds": 30,
+   "exit": 1,
+   "passed": 7,
+   "failed": 5,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01 M3-I-FIN-03: the second payment takes the next free number",
+     "message": "AssertionError: {\"error\":{\"code\":\"RECEIPT_NUMBER_UNAVAILABLE\",\"message\":\"No receipt number was free, so the payment was not recorded. Please try again.\",\"requestId\":\"825c2a7b-6dc4-4ed7-8277-c0d8ff668744\"}}: expected [ 20",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-01: five taken numbers in a row, and the sixth is stored",
+     "message": "AssertionError: {\"error\":{\"code\":\"RECEIPT_NUMBER_UNAVAILABLE\",\"message\":\"No receipt number was free, so the payment was not recorded. Please try again.\",\"requestId\":\"2982e935-f7f9-4c1d-955e-f174698dd314\"}}: expected 503 ",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-02: at the same moment; the first is stored: the second waits for it and takes another number (ten times)",
+     "message": "AssertionError: {\"error\":{\"code\":\"RECEIPT_NUMBER_UNAVAILABLE\",\"message\":\"No receipt number was free, so the payment was not recorded. Please try again.\",\"requestId\":\"07fa2fbf-07cb-4d14-86ce-8027f301a3f8\"}}: expected [ 20",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-03: a payment that was uncertain and is confirmed gets its number the same way",
+     "message": "AssertionError: {\"error\":{\"code\":\"RECEIPT_NUMBER_UNAVAILABLE\",\"message\":\"No receipt number was free, so the payment was not recorded. Please try again.\",\"requestId\":\"de31cf3e-73f0-48f1-a5d7-ba3db1f457c6\"}}: expected 503 ",
+     "diff": []
+    },
+    {
+     "test": "M3F CP15 receipts and payments (PostgreSQL integration) F-NEW-08: a number that exists already MF-04: six taken numbers: 503, not one row is different, and the same request succeeds later",
+     "message": "AssertionError: six attempts, no more: expected [ 1, 6 ] to deeply equal [ 6, 1 ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

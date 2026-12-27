@@ -1,0 +1,117 @@
+{
+ "checks": [
+  {
+   "check": "read-only readiness on the original",
+   "pass": true,
+   "detail": {
+    "http": {
+     "health live": 200,
+     "health ready": 200,
+     "guest table by existing QR": 200,
+     "guest menu by existing QR": 200,
+     "unknown QR refused": 404,
+     "staff floor without sign-in": 401,
+     "billing without sign-in": 401,
+     "administration without sign-in": 401,
+     "kitchen without sign-in": 401,
+     "guest bill without access": 401,
+     "page /": 200,
+     "page /ops/": 200
+    },
+    "menu": {
+     "items": 106,
+     "categories": 16
+    },
+    "models": 38,
+    "readOnly": "on"
+   }
+  },
+  {
+   "check": "prisma migrate status: up to date",
+   "pass": true
+  },
+  {
+   "check": "readiness changed nothing in the original",
+   "pass": true
+  },
+  {
+   "check": "the 9 older permissions are the same rows as before",
+   "pass": true
+  },
+  {
+   "check": "the 21 older role grants are the same rows as before",
+   "pass": true
+  },
+  {
+   "check": "post-upgrade backup copies identical",
+   "pass": true
+  },
+  {
+   "check": "isolated copy equals the upgraded original",
+   "pass": true
+  }
+ ],
+ "readiness": {
+  "http": {
+   "health live": 200,
+   "health ready": 200,
+   "guest table by existing QR": 200,
+   "guest menu by existing QR": 200,
+   "unknown QR refused": 404,
+   "staff floor without sign-in": 401,
+   "billing without sign-in": 401,
+   "administration without sign-in": 401,
+   "kitchen without sign-in": 401,
+   "guest bill without access": 401,
+   "page /": 200,
+   "page /ops/": 200
+  },
+  "models": {
+   "foundationBaseline": 0,
+   "restaurant": 1,
+   "role": 5,
+   "permission": 19,
+   "rolePermission": 45,
+   "user": 5,
+   "userRole": 5,
+   "kitchenStation": 4,
+   "kitchenStaffAssignment": 4,
+   "staffSession": 3,
+   "auditLog": 3,
+   "diningArea": 2,
+   "restaurantTable": 8,
+   "menuCategory": 16,
+   "menuItem": 106,
+   "menuVariant": 0,
+   "modifierGroup": 9,
+   "modifierOption": 25,
+   "diningSession": 0,
+   "waiterAssignment": 0,
+   "guestBootstrap": 0,
+   "guestCredential": 0,
+   "bill": 0,
+   "idempotencyRecord": 0,
+   "operationalEvent": 0,
+   "eventOutbox": 0,
+   "order": 0,
+   "orderItem": 0,
+   "orderItemModifier": 0,
+   "kitchenTask": 0,
+   "billItem": 0,
+   "serviceRequest": 0,
+   "billRevision": 0,
+   "payment": 0,
+   "receipt": 0,
+   "billAdjustment": 0,
+   "exceptionRecord": 0,
+   "paymentMethodCorrection": 0
+  },
+  "failures": [],
+  "menu": {
+   "items": 106,
+   "categories": 16
+  },
+  "readOnlySession": "on",
+  "modelCount": 38
+ }
+}

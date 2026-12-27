@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\menu-live.spec.ts:169:1 › @reconnect MF-21 M3-S14 M3-T10: what happened while the line was cut is on every screen once it is back, ten times (21.1s)
+
+
+  1) tests\e2e\m3f\menu-live.spec.ts:169:1 › @reconnect MF-21 M3-S14 M3-T10: what happened while the line was cut is on every screen once it is back, ten times 
+
+    Error: guest 1
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByText(/ORD-000001\b/).first()
+    Expected: visible
+    Timeout: 12000ms
+    Error: element(s) not found
+
+    Call log:
+      - guest 1 getByText(/ORD-000001\b/).first() with timeout 12000ms
+      - waiting for getByText(/ORD-000001\b/).first()
+
+
+      204 |     const soon = { timeout: 12_000 }; // sooner than any screen asks by itself
+      205 |     await expect(guestPrice(screens.waiter.page, 300 + round), `waiter ${round}`).toBeVisible(soon);
+    > 206 |     await expect(guest.getByText(new RegExp(`${number}\\b`)).first(), `guest ${round}`).toBeVisible(soon);
+          |                                                                                         ^
+      207 |     await expect(screens.kitchen.page.getByText(number, { exact: true }).first(), `kitchen ${round}`).toBeVisible(soon);
+      208 |     for (const name of ['cashier', 'manager', 'owner'] as const) await expect(screens[name].page.getByText(new RegExp(`₹${rupees.replace('.', '\\.').replace(/\\\.00$/, '(\\.00)?')}`)).first(), `${name} ${round}`).toBeVisible(soon);
+      209 |     if (round <= tables.length) await expect(screens.floor.page.getByRole('button', { name: new RegExp(`^${tables[round - 1]}\\b.*(OCCUPIED|Occupied|guests)`, 's') }).first(), `floor ${round}`).toBeVisible(soon);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\menu-live.spec.ts:206:89
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP16_20261224T185033Z-claude\evidence\menu-live-mutant-MF-21-nothing-read-on-reconnect\reconnect\artifacts\m3f-menu-live--reconnect-M-975ea-n-once-it-is-back-ten-times\error-context.md
+
+  1 failed
+    tests\e2e\m3f\menu-live.spec.ts:169:1 › @reconnect MF-21 M3-S14 M3-T10: what happened while the line was cut is on every screen once it is back, ten times 

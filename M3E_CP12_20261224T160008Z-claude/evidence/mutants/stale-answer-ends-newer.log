@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/posCarts.test.ts (24 tests | 1 failed) 39ms
+   ❯ what a sent order takes with it (4)
+     × an old answer does not end a newer order 7ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 67 passed (68)
+   Start at  21:45:11
+   Duration  4.39s (tests 48%, environment 31%, import 19%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/posCarts.test.ts > what a sent order takes with it > an old answer does not end a newer order
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/features/waiter-pos/posCarts.test.ts:84:68
+     82|     await add(w1, 's5', line('b'));
+     83|     const second = await begin(w1, 's5');
+     84|     expect(await endSubmission(w1, 's5', first.attempt.key, true)).toB…
+       |                                                                    ^
+     85|     expect(readPosSubmission('s5')?.key).toBe(second.attempt.key);
+     86|     expect(saved(w1, 's5')?.lines.map((l) => l.lineId)).toEqual(['b']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

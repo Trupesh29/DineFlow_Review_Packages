@@ -1,0 +1,103 @@
+{
+  "runId": "20261216T105731Z-b7e8bfc0",
+  "database": "dineflow_verify_m2fa_20261216t105731z_b7e8bfc0",
+  "observations": {
+    "A02": {
+      "cashierNoCharge": 403,
+      "unchangedSession": true,
+      "waiterNoCharge": 200,
+      "cashierMarkClean": 403,
+      "ownerNoCharge": 200,
+      "ownerMarkClean": 200
+    },
+    "A06": {
+      "validSameBill": true,
+      "crossBillCode": 1,
+      "crossBillConstraint": "bill_adjustments_restaurant_id_bill_id_bill_item_id_fkey",
+      "duplicateCode": 1,
+      "duplicateConstraint": "bill_adjustments_bill_item_id_key"
+    },
+    "A04": {
+      "cashierUnpaid": 403,
+      "managerUnpaid": 200,
+      "persisted": {
+        "session": "CLOSED",
+        "outcome": "UNPAID_EXCEPTION",
+        "request": "OPEN",
+        "table": "CLEANING"
+      },
+      "expected": "409 OPEN_OPERATIONS_REMAIN with request still open",
+      "markCleanAfterUnexpectedClosure": 200
+    },
+    "A10": {
+      "approvedConnected": true,
+      "privatePositiveEvent": true,
+      "revoked": true,
+      "disconnected": true,
+      "oldGuestAccess": 401,
+      "subsequentFamilyEvents": 0,
+      "redacted": true
+    },
+    "A03": {
+      "historicalClose": 200,
+      "cashierDenied": 403,
+      "paid": 201,
+      "reversed": 201,
+      "reopen": 409,
+      "repaid": 201,
+      "history": {
+        "session": "CLOSED",
+        "outcome": "UNPAID_EXCEPTION",
+        "credentials": [
+          "REVOKED"
+        ],
+        "effectivePayments": 1,
+        "reversedPayments": 1,
+        "effectiveReceipts": 1,
+        "reversedReceipts": 1
+      },
+      "familyUnchanged": true,
+      "oldGuestAccess": 401
+    },
+    "A09HistoricalConcurrency": {
+      "settle": 201,
+      "orderCreated": true,
+      "tableUnchanged": true,
+      "subsequent": {
+        "session": "OPEN",
+        "table": "OCCUPIED",
+        "orders": 2,
+        "payments": 0
+      }
+    },
+    "A03PreviouslyPaid": {
+      "closed": 200,
+      "reversed": 201,
+      "cashierDenied": 403,
+      "repaid": 201,
+      "history": {
+        "session": "CLOSED",
+        "outcome": "SETTLED",
+        "effective": 1,
+        "reversed": 1,
+        "receipts": 1,
+        "reversedReceipts": 1
+      }
+    }
+  },
+  "error": null,
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 1,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fa_20261216t105731z_b7e8bfc0"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "execution": "COMPLETE"
+}

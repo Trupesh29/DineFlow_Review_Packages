@@ -1,0 +1,31 @@
+{
+  "milestone": "M2F",
+  "verdict": "M2F CONDITIONAL — SPECIFIC DEFECTS OR ESSENTIAL VERIFICATION GAPS REMAIN",
+  "testedSourceSha": "8dd3d9f237680d616bf07681e9dcc2dda494a7e2",
+  "evidenceSha": "d67bb90e2873f83fab16e85ad02035431e10b286",
+  "branch": "feat/m2f-exceptions-closure",
+  "trackedSourceModified": false,
+  "findings": [
+    {"id":"F01/A04","status":"PARTIAL","runIds":["20261216T175457Z-d3961eaf","20261216T181202Z-578b6045"],"reason":"OPEN/ACKNOWLEDGED blockers pass, but request-vs-close ordering is an uncontrolled race and full side-effect snapshots are absent."},
+    {"id":"F02/A03/A09","status":"PARTIAL","runIds":["20261216T175457Z-d3961eaf"],"reason":"Late DB fault and core rollback/retry pass; complete lifecycle, outbox and private-event rollback assertions are absent."},
+    {"id":"F03/V05","status":"PASS_SCOPED","runIds":["20261216T180902Z-66df75a4"],"reason":"Real pre-cancel orders GET held and released; Cancel control remains 2 to 1. Broader projection/version matrix remains partial."},
+    {"id":"F04/V03","status":"PASS","runIds":["20261216T180902Z-66df75a4","20261216T194353Z-7480b5dc"],"reason":"Held committed close response preserves AVAILABLE and newer Family B OCCUPIED UI while callback refetch is held."},
+    {"id":"F05","status":"PASS","runIds":["20261216T172849Z-e02eb71f","20261216T173553Z-909d97e2"],"reason":"Twenty negative ownership variants and genuine positive control pass; actual connection mismatch rejects; cleanup stays proof-aware."},
+    {"id":"A01/A02/A05/A06/A07/A08","status":"PASS_RETAINED_SCOPE","reason":"Preserved from previous independent closure within its original verified scope; no material regression demonstrated."},
+    {"id":"A10","status":"PARTIAL","runIds":["20261216T174713Z-d042c949","20261216T175457Z-d3961eaf"],"reason":"API/socket tests cover important revocation controls, but default order times out and browser private-state clearing was not executed."},
+    {"id":"REGRESSION","status":"FAIL","runIds":["20261216T174713Z-d042c949","20261216T175457Z-d3961eaf","20261216T181202Z-578b6045"],"reason":"Standard integration, alternate order and complete M1 verification each exit nonzero."},
+    {"id":"M2D_BROWSER_RUNNER","status":"FAIL","runIds":["20261216T191623Z-22343134","20261216T192703Z-1b473249"],"reason":"HTTP stack readiness fails before browser tests; cleanup passes, startup cause unavailable in suppressed logs."}
+  ],
+  "resourceSafety": {
+    "baselineTimestamp": "2026-12-16T17:02:09.185Z",
+    "finalTimestamp": "2026-12-16T19:50:16.046Z",
+    "protectedDatabaseListsEqual": true,
+    "protectedTableFingerprintsEqual": true,
+    "volumesEqual": true,
+    "networksEqual": true,
+    "containerIdentitiesEqual": true,
+    "runOwnedF04ResourcesCleaned": true,
+    "ownershipProofRecorded": false
+  },
+  "actionsNotPerformed": ["freeze", "tag", "push", "hosted CI", "M2G"]
+}

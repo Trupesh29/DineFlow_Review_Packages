@@ -1,0 +1,282 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_r04h_20261222t143224z_e715f6f0", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+
+ RUN  v5.1.2 F:/DineFlow/apps/api
+
+(node:49436) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"001bf0ce-62e8-4313-a2c0-6c93689c8b0b","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":158}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"9017e95b-2c21-4c46-bc25-52e31de0dd06","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":138}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"73d98fc9-7050-4938-8244-768f08eec7a5","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":132}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"d4dedd4b-8716-429f-a952-3b8c62875153","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":129}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"51329386-1cd6-4563-a58e-2c3137325501","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":56}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"df21371f-546d-40bc-9af2-9f6766eb71c7","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":11}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"8ea6a7f9-3adc-4408-b333-0ae23ac68145","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":92}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"94302365-313b-41fc-b1e5-cbdca4fca220","method":"POST","path":"/api/v1/staff/orders/1c0b9783-8044-43cf-9f82-0319f19c5182/accept","statusCode":200,"durationMs":110}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"9d99b4a5-3803-4e4f-8033-14974ee9f268","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":28}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"68621d55-fe1e-4d0c-a93e-0775320fdd3f","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":40}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"7fe31eec-153f-4351-9aff-f06c29f1d285","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":8}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"6f5b40ed-2912-4047-992e-8f09a05beb7a","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":62}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"49c31682-8949-4322-8e28-4f6669d05d23","method":"POST","path":"/api/v1/staff/orders/7153b8d4-9355-49cd-8344-c80639446ce7/accept","statusCode":200,"durationMs":75}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"83ef7e17-c938-4a0a-a10b-2051b1dde5ee","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":17}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"2ec6a57a-8f2b-4d85-be85-807b8fcd975f","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":37}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"747ad774-64c4-48f7-a916-7ac63fb450a4","method":"POST","path":"/api/v1/kitchen/tasks/4939b05c-9735-46c9-ae0c-f8fcfb7635d2/start","statusCode":201,"durationMs":49}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"5da606c6-d79d-498c-a256-8a9f1891e5f4","method":"POST","path":"/api/v1/kitchen/tasks/4939b05c-9735-46c9-ae0c-f8fcfb7635d2/ready","statusCode":201,"durationMs":42}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"d221776d-0aad-46a0-b5e5-52611b8c61d9","method":"POST","path":"/api/v1/service/ready-items/4939b05c-9735-46c9-ae0c-f8fcfb7635d2/serve","statusCode":201,"durationMs":29}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"dda0c452-99ae-480d-ab7d-22b95afd9ef3","method":"POST","path":"/api/v1/kitchen/tasks/014caaef-ea62-4d92-b000-846c817877d1/start","statusCode":201,"durationMs":52}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"714cebd1-f1db-44dc-8473-5a8170d305d8","method":"POST","path":"/api/v1/kitchen/tasks/014caaef-ea62-4d92-b000-846c817877d1/ready","statusCode":201,"durationMs":38}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"6c3d28b9-2c4e-46ef-8349-e7f035d9d390","method":"POST","path":"/api/v1/service/ready-items/014caaef-ea62-4d92-b000-846c817877d1/serve","statusCode":201,"durationMs":27}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"a75a5252-cb30-4f6a-a46b-54f4424741b9","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":49}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+{"level":"info","requestId":"c55803ac-e061-41d9-8af4-3484a0023e1f","method":"GET","path":"/api/v1/billing/bills/fc7f36fd-43c2-4146-a00b-291b9e0e2e02","statusCode":200,"durationMs":52}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"057b81c1-16c8-4fde-9377-724c35722102","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":141}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"6979063c-18d1-4a0c-bba8-fa3677b15368","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":133}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"1861e77f-e08c-4882-8c13-2b6b3f7a3542","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":152}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"f7410f44-bcca-40ce-aa8d-e3030091d0cf","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":35}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"1fc02675-1633-4c03-be2f-38fe45e7e593","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":8}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"183d2a54-5f59-408b-8c93-00e99fe06899","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":57}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"d4c0e8d7-0c13-4caa-b8d8-e0defa693263","method":"POST","path":"/api/v1/staff/orders/69ab2135-094e-47f5-a356-dad964307ab9/accept","statusCode":200,"durationMs":89}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"181cc5e9-841c-4d2b-b7d2-439d60cfa8a6","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":16}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"aa0ce5ce-3ee3-42c0-8819-879f97954132","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":52}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+{"level":"info","requestId":"9b5eb7c9-eda2-4e18-ab4e-2dca39b1e8a4","method":"GET","path":"/api/v1/billing/bills/c04705c6-2eba-449c-b8ad-507c88dc5f5a","statusCode":200,"durationMs":38}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"c1f99942-cd95-4237-af56-02c3abdabbf3","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":133}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"9f191c04-6eac-4bf5-bbc0-c7ec7e2acd97","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":126}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"21b9aa58-7bc0-426c-b7c2-5e9d08a890a8","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":129}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"e23b94fb-cd16-44f0-8bdc-de8f747105cf","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":130}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"c6ee57be-fd67-44a6-9d74-649477ca0a8a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":32}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"ee291389-c978-4345-a711-8ab7fa64130c","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":6}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"68cb0c51-1f8a-431a-b7df-e6c7f51bb9ed","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":50}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"d90a3159-5e5a-46be-9582-d827ee57da5e","method":"POST","path":"/api/v1/staff/orders/1125f1c5-41c5-4c24-b411-d54973ee834f/accept","statusCode":200,"durationMs":77}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"e6a74d89-9089-480f-aca0-4248758c8010","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":16}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"68e034f7-0e0e-4379-b751-fc44fdef8520","method":"POST","path":"/api/v1/kitchen/tasks/fde640f2-d275-4c85-8857-6bcf00f74d00/start","statusCode":201,"durationMs":47}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"a49b961f-9b17-4f30-9954-5c7508e7c5be","method":"POST","path":"/api/v1/kitchen/tasks/fde640f2-d275-4c85-8857-6bcf00f74d00/ready","statusCode":201,"durationMs":38}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"1f99ba1b-b0b7-41ea-861c-5bf86e73f0ad","method":"POST","path":"/api/v1/service/ready-items/fde640f2-d275-4c85-8857-6bcf00f74d00/serve","statusCode":201,"durationMs":28}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"e9a34ceb-8581-4c78-a0fd-3f1135658dfc","method":"POST","path":"/api/v1/kitchen/tasks/4dc4b11d-3072-4cb3-b645-691bfc91e768/start","statusCode":201,"durationMs":38}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"2da562dd-87b2-44e8-a7df-cf58d5c80ff5","method":"POST","path":"/api/v1/kitchen/tasks/4dc4b11d-3072-4cb3-b645-691bfc91e768/ready","statusCode":201,"durationMs":40}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"7e449ebf-498f-48a8-a298-baef96a40f3c","method":"POST","path":"/api/v1/service/ready-items/4dc4b11d-3072-4cb3-b645-691bfc91e768/serve","statusCode":201,"durationMs":31}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"8a322821-b691-4296-aebf-d2f8b737439d","method":"POST","path":"/api/v1/guest/service-requests","statusCode":201,"durationMs":36}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"44bffef5-77a6-4bc0-96ba-cb828024e05a","method":"GET","path":"/api/v1/billing/bills/845cc643-c0ce-490e-a000-beb38be3926a","statusCode":200,"durationMs":25}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"f1f8f5c5-44e6-466e-8637-e721c96e8ed0","method":"POST","path":"/api/v1/billing/bills/845cc643-c0ce-490e-a000-beb38be3926a/finalize","statusCode":201,"durationMs":61}
+
+stdout | src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+{"level":"info","requestId":"cce69588-b75f-4fe2-a6e9-b48faa252e38","method":"POST","path":"/api/v1/billing/sessions/61f11930-0974-48bf-a049-597043343e42/begin-checkout","statusCode":409,"durationMs":70}
+
+ ❯ src/modules/billing/tests/r04h.int.test.ts (4 tests | 3 failed) 7077ms
+   ❯ R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) (4)
+     × L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over 1523ms
+     × L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged 799ms
+     × L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request 1125ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: OPEN and ACKNOWLEDGED BILL requests block direct finalize with zero side effects; checkout resolves the request and the visit turns over
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/modules/billing/tests/r04h.int.test.ts:305:34
+    303|       expect(detail.billRequestStatus).toBe(state);
+    304|       expect(detail.totalMinor).toBe('19950');
+    305|       expect(detail.canFinalize).toBe(false);
+       |                                  ^
+    306|       expect(detail.canBeginCheckout).toBe(true);
+    307|       const blocker = detail.blockers.find((b) => b.code === 'BILL_REQ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: finalize also reports other pending-work blockers alongside the BILL request, and normal no-request checkout is unchanged
+AssertionError: expected [ 'KITCHEN_PREPARATION_INCOMPLETE' ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "BILL_REQUEST_REQUIRES_CHECKOUT",
+    "KITCHEN_PREPARATION_INCOMPLETE",
+  ]
+
+ ❯ src/modules/billing/tests/r04h.int.test.ts:426:19
+    424|     const d = await billDetail(cashier, v.session.billId);
+    425|     const codes = d.blockers.map((b) => b.code).sort();
+    426|     expect(codes).toEqual(['BILL_REQUEST_REQUIRES_CHECKOUT', 'KITCHEN_…
+       |                   ^
+    427|     const fin = await staffPost(cashier, `/billing/bills/${v.session.b…
+    428|     expect(fin.status).toBe(409);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/modules/billing/tests/r04h.int.test.ts > R04-H billing request lifecycle and zero-value closure (PostgreSQL integration) > L01: concurrent begin-checkout and finalize never leave a non-draft bill with an active BILL request
+AssertionError: expected 409 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 409
+
+ ❯ src/modules/billing/tests/r04h.int.test.ts:460:31
+    458|         staffPost(manager, `/billing/bills/${v.session.billId}/finaliz…
+    459|       ]);
+    460|       expect(beginRes.status).toBe(201);
+       |                               ^
+    461|       expect([201, 409]).toContain(finRes.status);
+    462|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  20:02:28
+   Duration  8.38s (tests 86%, import 11%, transform 3%)
+
+undefined
+F:\DineFlow\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --no-file-parallelism src/modules/billing/tests/r04h.int.test.ts
+[r04h-int] {"label":"l01-red-prefix","scope":"DIAGNOSTIC_ONLY","acceptanceEligible":false,"runId":"20261222T143224Z-e715f6f0","ownedDb":"dineflow_verify_r04h_20261222t143224z_e715f6f0","files":["src/modules/billing/tests/r04h.int.test.ts"],"startedAtUtc":"2026-12-22T14:32:24.397Z","endedAtUtc":"2026-12-22T14:32:36.941Z","durationSec":13,"exitCode":1,"cleanupOk":true,"cleanupErrors":[]}

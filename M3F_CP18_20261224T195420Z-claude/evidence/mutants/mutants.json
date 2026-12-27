@@ -1,0 +1,129 @@
+[
+ {
+  "name": "MF-34-words-for-expired-too",
+  "file": "apps/operations/src/features/waiter-floor/WaiterFloorPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-floor"
+  ],
+  "expect": "MF-34",
+  "edits": [
+   [
+    "  EXPIRED: 'Phone expired, waiting for release',",
+    "  EXPIRED: 'No phone yet',"
+   ]
+  ],
+  "failed": 4,
+  "by": [
+   "tells an expired phone apart from one that was never there 1029ms",
+   "C06-F-06, MF-34: EXPIRED in a visit that is OPEN says \"Phone expired, waiting for release\"; release offered: true 1006ms",
+   "src/features/waiter-floor/ReleasePhoneForm.test.tsx > guest access on the floor > tells an expired phone apart from one that was never there",
+   "src/features/waiter-floor/ReleasePhoneForm.test.tsx > guest access on the floor > C06-F-06, MF-34: EXPIRED in a visit that is OPEN says \"Phone expired, waiting for release\"; release offered: true"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-35-sage-text-on-sage-tint",
+  "file": "packages/design-tokens/tokens.css",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/theme"
+  ],
+  "expect": "WAITER: text at least",
+  "edits": [
+   [
+    "  --df-brand-text: #3d5944;",
+    "  --df-brand-text: #52765c;"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "WAITER: text at least 4.5 to 1, edges and focus at least 3 to 1 3ms",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > WAITER: text at least 4.5 to 1, edges and focus at least 3 to 1"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-35-peach-as-text",
+  "file": "packages/design-tokens/tokens.css",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/theme"
+  ],
+  "expect": "OWNER: text at least",
+  "edits": [
+   [
+    "  --df-brand-subtle: #efdfd2;\n  --df-brand-text: #292521;",
+    "  --df-brand-subtle: #efdfd2;\n  --df-brand-text: #efdfd2;"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1 3ms",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-35-peach-button-without-edge",
+  "file": "packages/design-tokens/tokens.css",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/theme"
+  ],
+  "expect": "OWNER: text at least",
+  "edits": [
+   [
+    "  --df-brand-edge: #95877b;",
+    "  --df-brand-edge: transparent;"
+   ]
+  ],
+  "failed": 2,
+  "by": [
+   "OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1 3ms",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ },
+ {
+  "name": "MF-36-one-value-removed",
+  "file": "packages/design-tokens/tokens.css",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/theme"
+  ],
+  "expect": "MF-36",
+  "edits": [
+   [
+    "  --df-surface-muted: #f7f5f2;\n",
+    ""
+   ]
+  ],
+  "failed": 12,
+  "by": [
+   "KITCHEN: text at least 4.5 to 1, edges and focus at least 3 to 1 3ms",
+   "CASHIER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms",
+   "WAITER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms",
+   "OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms",
+   "MANAGER: text at least 4.5 to 1, edges and focus at least 3 to 1 0ms",
+   "MF-36 F-NEW-11: every colour name in use has a value 7ms",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > KITCHEN: text at least 4.5 to 1, edges and focus at least 3 to 1",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > CASHIER: text at least 4.5 to 1, edges and focus at least 3 to 1",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > WAITER: text at least 4.5 to 1, edges and focus at least 3 to 1",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > OWNER: text at least 4.5 to 1, edges and focus at least 3 to 1",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > MANAGER: text at least 4.5 to 1, edges and focus at least 3 to 1",
+   "src/theme/roleColours.test.ts > MF-35 M3-U-THM-01: role colours > MF-36 F-NEW-11: every colour name in use has a value"
+  ],
+  "ran": true,
+  "caught": true,
+  "restored": true
+ }
+]

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "acceptedSourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+  "branch": "feat/m2f-exceptions-closure",
+  "dataset": "ramanam",
+  "runs": [
+    {
+      "scope": "full verify:m1",
+      "runId": "20261218T082251Z-c19dfcfb",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "cleanup": true,
+      "manifest": "machine-evidence/m1-manifest.json",
+      "log": "verify-m1-final-5.log"
+    },
+    {
+      "scope": "M2G concurrent master",
+      "runId": "20261218T083600Z-ae57ae37",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "cleanup": true,
+      "checkpoints": "CP01-CP09",
+      "invariants": "INV-01-INV-10",
+      "reports": [
+        "machine-evidence/scenario-results.json",
+        "machine-evidence/financial-ledger.json",
+        "machine-evidence/invariant-matrix.json"
+      ],
+      "manifest": "machine-evidence/manifest.json"
+    },
+    {
+      "scope": "M2G responsive",
+      "runId": "20261218T100224Z-dfcdad96",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "checks": "24/24",
+      "cleanup": true,
+      "report": "machine-evidence/responsive-qa-results.json",
+      "manifest": "machine-evidence/m2g-responsive-manifest.json",
+      "screenshots": "screenshots/"
+    },
+    {
+      "scope": "M2D browser lifecycle",
+      "runId": "20261218T095134Z-51cc592f",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "cleanup": true,
+      "manifest": "machine-evidence/m2d-manifest.json"
+    },
+    {
+      "scope": "M2E billing and settlement browser",
+      "runId": "20261218T095645Z-559b7afd",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "cleanup": true,
+      "manifest": "machine-evidence/m2e-manifest.json"
+    },
+    {
+      "scope": "M2F exception and closure browser",
+      "runId": "20261218T095220Z-15528263",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "tests": "4/4",
+      "cleanup": true,
+      "manifest": "machine-evidence/m2f-manifest.json"
+    },
+    {
+      "scope": "alternate-order API integration",
+      "runId": "20261218T095829Z-770ad459",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "tests": "56/56",
+      "cleanup": true,
+      "manifest": "machine-evidence/alternate-order-manifest.json"
+    },
+    {
+      "scope": "M2F populated database upgrade (reused; no migration/schema paths changed)",
+      "runId": "20261217T153140Z-fe12082c",
+      "sourceCheckpoint": "3a434b097b3581638b7743f019f360c9eda8f7e0",
+      "status": "PASS",
+      "cleanup": true,
+      "manifest": "machine-evidence/m2f-populated-upgrade-manifest.json"
+    },
+    {
+      "scope": "M2G isolated T1-T8 scenarios (shared runner/source scope unchanged)",
+      "runIds": [
+        "20261217T194407Z-4b0c21be",
+        "20261217T194633Z-c2776bd5",
+        "20261217T194813Z-edf2527f",
+        "20261217T195327Z-a12b0786",
+        "20261217T195554Z-00c2af2c",
+        "20261217T195800Z-4002d25a",
+        "20261217T200028Z-c9f3f764",
+        "20261217T200236Z-403ac334"
+      ],
+      "status": "PASS",
+      "cleanup": true
+    },
+    {
+      "scope": "M1A ownership safety probes, unique per-run IDs",
+      "runId": "final verify:m1 Stage 3",
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "tests": "13/13",
+      "log": "harness-safety-unique-runs.log"
+    },
+    {
+      "scope": "M2G report, diagnostic and cleanup contracts",
+      "runId": null,
+      "sourceSha": "6a4a8da890d3a818154bc6830bd54cfe97249bd4",
+      "status": "PASS",
+      "tests": "7/7",
+      "log": "report-diagnostics-cleanup-final.log"
+    }
+  ],
+  "resources": {
+    "protectedDatabaseTables": {
+      "tables": 89,
+      "historicalPreMatches": 89,
+      "historicalPostMatches": 89,
+      "mismatches": 0
+    },
+    "historicalFiles": {
+      "checked": 120,
+      "mismatches": 0,
+      "record": "historical-file-checks-final.json"
+    },
+    "priorAnnotatedTags": 7,
+    "dockerResourceChangesFromImmediateFinalBaseline": 0,
+    "reconciliation": "resource-reconciliation.json"
+  },
+  "screenshots": [
+    "screenshots/resp-guest-320.png",
+    "screenshots/resp-waiter-320.png",
+    "screenshots/resp-kitchen-768.png",
+    "screenshots/resp-cashier-390.png",
+    "screenshots/resp-owner-390.png",
+    "screenshots/resp-owner-1920.png"
+  ],
+  "manualPending": [
+    "physical phone QR and LAN rehearsal"
+  ],
+  "tag": {
+    "name": "m2g-verified",
+    "type": "annotated",
+    "object": "c54a7c52523b697f254ee0857cc6edc5626b8a10",
+    "commit": "6a4a8da890d3a818154bc6830bd54cfe97249bd4"
+  },
+  "screenshotHashManifest": "screenshots/SHA256SUMS.json",
+  "tagVerification": "machine-evidence/tag-verification.json",
+  "sourceDiff": "source-diff-3a-to-accepted.txt",
+  "correctionCommits": "m2g-correction-commits.txt"
+}

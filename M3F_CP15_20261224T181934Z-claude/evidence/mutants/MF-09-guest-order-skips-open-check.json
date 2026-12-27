@@ -1,0 +1,36 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t183734z_5a440681",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 7,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-races.int.test.ts",
+   "startedAt": "2026-12-24T18:37:38.458Z",
+   "seconds": 15,
+   "exit": 1,
+   "passed": 7,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP15 races between orders, decisions and checkout (PostgreSQL integration) MF-09 M3-S07: a guest order against checkout, each way round, ten times",
+     "message": "AssertionError: expected [ 201, 201, undefined ] to deeply equal [ 201, 409, 'SESSION_NOT_OPEN' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

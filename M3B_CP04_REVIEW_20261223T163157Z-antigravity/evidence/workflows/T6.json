@@ -1,0 +1,164 @@
+{
+ "id": "T6",
+ "result": "PASS",
+ "seconds": 12,
+ "redirectedReads": 3,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 2
+  },
+  "bills": {
+   "SETTLED": 2
+  },
+  "payments": [
+   "EFFECTIVE CASH 16800",
+   "EFFECTIVE UPI_EXTERNAL 14176"
+  ],
+  "receipts": 2,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [],
+  "expectedConsoleErrors": 15,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T6",
+  "name": "Family A/B Turnover, Held Stale Response & Guest Privacy",
+  "tableNumber": "T6",
+  "status": "PASS",
+  "durationMs": 7889,
+  "positiveControls": [
+   "Family A ₹168.00 CASH",
+   "Clean turnover",
+   "Family B ₹141.76 UPI half-up tax",
+   "Zero leaked cache/cart"
+  ],
+  "negativeControls": [
+   "Held pre-closure /guest/orders does not repopulate",
+   "Held Waiter2 floor does not regress B",
+   "Family A token 401 across B"
+  ],
+  "invariantsVerified": [
+   "INV-01",
+   "INV-05",
+   "INV-07",
+   "INV-08"
+  ],
+  "expectedFinancial": {
+   "t6a": {
+    "key": "T6-A",
+    "tableNumber": "T6",
+    "partyLabel": "T6 Family A Turnover & Privacy",
+    "lines": [
+     {
+      "itemId": "ram-item-ginger-tea",
+      "name": "Ginger Tea",
+      "station": "Beverages",
+      "quantity": 2,
+      "unitPriceMinor": "8000",
+      "source": "QR"
+     }
+    ],
+    "adjustments": [],
+    "grossAcceptedMinor": "16000",
+    "adjustmentMinor": "0",
+    "adjustedSubtotalMinor": "16000",
+    "cgstMinor": "400",
+    "sgstMinor": "400",
+    "payableMinor": "16800",
+    "paymentMethod": "CASH",
+    "cashTenderMinor": "20000",
+    "changeMinor": "3200",
+    "closureOutcome": "SETTLED",
+    "settledHistorical": false,
+    "effectiveReceiptCount": 1
+   },
+   "t6b": {
+    "key": "T6-B",
+    "tableNumber": "T6",
+    "partyLabel": "T6 Family B Fresh Isolation Visit",
+    "lines": [
+     {
+      "itemId": "ram-item-butter-idli",
+      "name": "Butter Idli",
+      "station": "Idli & Steaming",
+      "quantity": 1,
+      "unitPriceMinor": "13500",
+      "source": "QR"
+     }
+    ],
+    "adjustments": [],
+    "grossAcceptedMinor": "13500",
+    "adjustmentMinor": "0",
+    "adjustedSubtotalMinor": "13500",
+    "cgstMinor": "338",
+    "sgstMinor": "338",
+    "payableMinor": "14176",
+    "paymentMethod": "UPI_EXTERNAL",
+    "cashTenderMinor": null,
+    "changeMinor": null,
+    "closureOutcome": "SETTLED",
+    "settledHistorical": false,
+    "effectiveReceiptCount": 1
+   }
+  },
+  "observedFinancial": {
+   "t6a": {
+    "session_id": "5f65f7ff-a5fc-4ccb-9478-e1409136868c",
+    "session_status": "CLOSED",
+    "closure_outcome": "SETTLED",
+    "opened_at": "2026-12-23T16:44:55.524",
+    "bill_id": "e8b7d4ca-f3dd-4f28-8448-5f057c97cf61",
+    "bill_status": "SETTLED",
+    "subtotal_minor": "16000",
+    "adjustment_minor": "0",
+    "cgst_minor": "400",
+    "sgst_minor": "400",
+    "total_minor": "16800",
+    "current_revision_id": "f7d7f7f5-3681-4eb5-ba0b-4576eceee410",
+    "current_revisions": 1,
+    "effective_payments": 1,
+    "effective_paid_minor": "16800",
+    "effective_method": "CASH",
+    "effective_tender_minor": "20000",
+    "effective_change_minor": "3200",
+    "effective_receipts": 1,
+    "unresolved_requests": 0,
+    "unserved_tasks": 0
+   },
+   "t6b": {
+    "session_id": "1e0ac300-cf5b-4e9c-bb69-aef7008feaa1",
+    "session_status": "CLOSED",
+    "closure_outcome": "SETTLED",
+    "opened_at": "2026-12-23T16:44:59.135",
+    "bill_id": "a931d0b2-ec08-471c-94b9-6658093cff88",
+    "bill_status": "SETTLED",
+    "subtotal_minor": "13500",
+    "adjustment_minor": "0",
+    "cgst_minor": "338",
+    "sgst_minor": "338",
+    "total_minor": "14176",
+    "current_revision_id": "08338e59-e79e-46cf-8ceb-ed2d5fb00d76",
+    "current_revisions": 1,
+    "effective_payments": 1,
+    "effective_paid_minor": "14176",
+    "effective_method": "UPI_EXTERNAL",
+    "effective_tender_minor": null,
+    "effective_change_minor": null,
+    "effective_receipts": 1,
+    "unresolved_requests": 0,
+    "unserved_tasks": 0
+   }
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3B_CP04_REVIEW_20261223T163157Z-antigravity/evidence/workflows/T6/t6-family-b-isolated-390.png"
+  ]
+ }
+}

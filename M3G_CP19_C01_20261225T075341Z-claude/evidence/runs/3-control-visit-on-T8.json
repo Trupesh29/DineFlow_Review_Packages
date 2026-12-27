@@ -1,0 +1,16 @@
+[
+ {
+  "file": "sessions/tests/m2b.int.test.ts",
+  "exit": 0,
+  "seededTablesWithAVisitAfterwards": "T1:OPEN"
+ },
+ {
+  "sql": "UPDATE dining_sessions SET table_id=(SELECT id FROM restaurant_tables WHERE table_number='T8') WHERE status='OPEN'",
+  "seededTablesWithAVisitAfterwards": "T8:OPEN"
+ },
+ {
+  "file": "restaurant/tests/m2a.int.test.ts",
+  "exit": 1,
+  "seededTablesWithAVisitAfterwards": "none"
+ }
+]

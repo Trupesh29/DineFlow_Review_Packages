@@ -1,0 +1,65 @@
+{
+  "milestone": "M2F",
+  "phase": 3,
+  "candidateSha": "d76dc461f0fe04b995425c45e79cfb48706b9bdd",
+  "branch": "feat/m2f-exceptions-closure",
+  "verdict": "M2F CONDITIONAL — SPECIFIC DEFECTS OR ESSENTIAL VERIFICATION GAPS REMAIN",
+  "findings": [
+    {
+      "id": "RT-01",
+      "severity": "MATERIAL_SECURITY_REGRESSION",
+      "status": "REPRODUCED",
+      "source": [
+        "apps/api/src/modules/auth/auth.service.ts:240",
+        "apps/api/src/realtime/realtime.gateway.ts:74",
+        "apps/api/src/realtime/realtime.gateway.ts:82",
+        "apps/api/src/realtime/realtime.gateway.ts:111",
+        "apps/api/src/realtime/realtime.gateway.ts:112",
+        "apps/api/src/realtime/realtime-revocation.service.ts:23",
+        "apps/api/src/realtime/realtime-revocation.service.ts:52"
+      ],
+      "runId": "20261217T051156Z-6484f1de",
+      "evidence": "evidence/realtime-auth-race/20261217T051156Z-6484f1de/race-result.json",
+      "reproduction": "Pause a real staff socket after validateSessionToken returns and before gateway identity assignment; revoke its user session; scanner matches zero; release; socket joins Manager room and receives private bill.finalized invalidation while unaffected Waiter receives positive control.",
+      "requiredCorrection": "Coordinate pending authentication/room-join operations with session revocation and revalidate current authorization before df:ready/private room membership; prove the same forced interleaving cannot join or receive private delivery."
+    },
+    {
+      "id": "F01",
+      "severity": "REQUIRED_VERIFICATION_GAP",
+      "status": "PARTIAL",
+      "runId": "20261217T051447Z-5fc09e5c",
+      "reason": "Both lock queue orderings and OPEN/ACKNOWLEDGED blockers pass, but complete scoped lifecycle/financial/credential/audit/outbox rows and private delivery are not compared for each rejected/concurrent case."
+    },
+    {
+      "id": "F02",
+      "severity": "REQUIRED_VERIFICATION_GAP",
+      "status": "PARTIAL",
+      "runId": "20261217T051447Z-5fc09e5c",
+      "reason": "Real late database failure, selected snapshot equality and retry pass, but snapshots are not complete row sets and the private event observer lacks a positive-control event."
+    },
+    {
+      "id": "A10",
+      "severity": "REQUIRED_VERIFICATION_GAP",
+      "status": "PARTIAL",
+      "runId": "20261217T051739Z-892dba73",
+      "reason": "Live closure, cart/UI clear, reload route denial and Family B isolation pass; back/forward/history restoration, forced reconnect and private query-cache/content removal are not exercised."
+    }
+  ],
+  "preserved": {
+    "F03": "Conditional deferral preserved; no regression demonstrated.",
+    "F04": "Closed within prior independently verified scope; relevant reconciliation source unchanged; current browser scenario passes.",
+    "F05": "Closed within prior independently verified scope; ownership guard and shared cleanup implementation unchanged; current owned-resource cleanup passes.",
+    "M2G": "Not started."
+  },
+  "resources": {
+    "comparison": "evidence/resource-comparison-phase3-final-after.json",
+    "pass": true,
+    "persistentDatabaseMutations": 0,
+    "ownedDatabaseCleanupFailures": 0,
+    "secretsRecorded": false
+  },
+  "fullRegression": {
+    "status": "NOT_RUN_AFTER_MATERIAL_RT-01_REPRODUCTION",
+    "reason": "Stop unnecessary expensive regression after a material defect was demonstrated; targeted M2F/M2D checks and build were completed."
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "workspace": "g21",
+ "database": "dineflow_verify_int_20261225t155451z_040b89f9",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 4,
+  "failed": 1,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/visit-lock.int.test.ts",
+   "startedAt": "2026-12-25T15:54:54.772Z",
+   "seconds": 30,
+   "exit": 1,
+   "passed": 4,
+   "failed": 1,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "a visit that is locked for long (PostgreSQL integration) every change of it ends after 2 s with a name, writes nothing, and succeeds once when sent again with the same key",
+     "message": "AssertionError: UPI payment: expected '{\"bill\":{\"id\":\"d1efc0dd-6522-41eb-b4d…' to deeply equal '{\"bill\":{\"id\":\"d1efc0dd-6522-41eb-b4d…'",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3e\pos-tabs.spec.ts:57:1 › @slow the second tab confirms while the first waits for its answer, in both orders (8.1s)
+
+
+  1) tests\e2e\m3e\pos-tabs.spec.ts:57:1 › @slow the second tab confirms while the first waits for its answer, in both orders 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/confirmed and sent to kitchen/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/confirmed and sent to kitchen/) with timeout 5000ms
+      - waiting for getByText(/confirmed and sent to kitchen/)
+
+
+      69 |     // Staff press anyway: the same order is asked for under the same key, so the server answers with the first one.
+      70 |     await confirm(second).click();
+    > 71 |     await expect(second.getByText(/confirmed and sent to kitchen/)).toBeVisible();
+         |                                                                     ^
+      72 |     await held[0]!();
+      73 |     await settled(first, second);
+      74 |     await first.unroute('**/pos-orders');
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3e\pos-tabs.spec.ts:71:69
+
+    Error Context: F:\DineFlow-Review-Packages\M3E_CP13_20261224T162347Z-claude\evidence\pos-tabs-bypass\slow\artifacts\m3e-pos-tabs--slow-the-sec-aabb2-r-its-answer-in-both-orders\error-context.md
+
+  1 failed
+    tests\e2e\m3e\pos-tabs.spec.ts:57:1 › @slow the second tab confirms while the first waits for its answer, in both orders 

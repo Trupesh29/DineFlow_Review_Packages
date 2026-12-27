@@ -1,0 +1,1176 @@
+{
+  "schemaVersion": 1,
+  "profile": "acceptance",
+  "totalRequirements": 52,
+  "summary": {
+    "VERIFIED_FRESH": 47,
+    "VERIFIED_MIXED": 1,
+    "VERIFIED_REUSED": 0,
+    "PARTIAL": 2,
+    "FAILED": 0,
+    "DEFERRED_APPROVED": 1,
+    "MANUAL_PENDING": 1,
+    "NOT_VERIFIED": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "allMandatoryRequirementsVerified": false,
+  "stageGates": [
+    {
+      "stageId": "preflight",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m2_unit_and_negative_controls",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m1_foundation_complete",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "altorder_integration",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m2g_concurrent_master",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m2g_responsive_and_a11y",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m2f_upgrade",
+      "status": "REUSED_VALID",
+      "passed": true
+    },
+    {
+      "stageId": "m2d_browser",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m2e_browser",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "stageId": "m2f_browser",
+      "status": "FAIL",
+      "passed": false
+    },
+    {
+      "stageId": "m2g_isolated_scenarios",
+      "status": "MISSING",
+      "passed": false
+    },
+    {
+      "stageId": "post_run_reconciliation",
+      "status": "PASS",
+      "passed": true
+    }
+  ],
+  "acceptanceEligible": false,
+  "mandatoryBlockingGapsCount": 4,
+  "blockingGaps": [
+    {
+      "id": "M2-UX-01",
+      "disposition": "PARTIAL",
+      "stages": [
+        "m1_foundation_complete:PASS",
+        "m2g_responsive_and_a11y:PASS",
+        "m2g_isolated_scenarios:MISSING"
+      ]
+    },
+    {
+      "id": "M2-VER-01",
+      "disposition": "PARTIAL",
+      "stages": [
+        "m2_unit_and_negative_controls:PASS",
+        "m2g_isolated_scenarios:MISSING",
+        "post_run_reconciliation:PASS"
+      ]
+    },
+    {
+      "kind": "MANDATORY_STAGE",
+      "stageId": "m2f_browser",
+      "status": "FAIL"
+    },
+    {
+      "kind": "MANDATORY_STAGE",
+      "stageId": "m2g_isolated_scenarios",
+      "status": "MISSING"
+    }
+  ],
+  "rows": [
+    {
+      "id": "M2-CFG-01",
+      "domain": "config",
+      "title": "Ramanam dataset integrity, tables, categories, fixed/PRICE_REQUIRED items, stations and owner admin config",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-06",
+      "domain": "config",
+      "title": "F-03 same-restaurant station assignment integrity in app transactions and composite DB foreign keys",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "M1-SEC-01",
+      "domain": "identity_rbac",
+      "title": "Staff opaque Argon2id/SHA-256 auth, fail-closed RBAC, CSRF, origin validation, proxy-aware rate limiting and spoof rejection",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-01",
+      "domain": "sessions_privacy",
+      "title": "Permanent opaque table QR identifiers with admin disable/rotation and zero secret inference",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-02",
+      "domain": "sessions_privacy",
+      "title": "Staff-activated dining sessions with single active OPEN/CLOSING visit per physical table",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-03",
+      "domain": "sessions_privacy",
+      "title": "Public browse-only mode for unactivated/disabled QR tables blocking ordinary ordering",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-04",
+      "domain": "sessions_privacy",
+      "title": "Zero-friction guest browser menu, cart and server quotation without OTP, PIN or login",
+      "mandatory": true,
+      "risk": "MEDIUM",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-05",
+      "domain": "sessions_privacy",
+      "title": "Provisional guest isolation restricting visibility to own pending submission only",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-06",
+      "domain": "sessions_privacy",
+      "title": "Human-readable physical correlation reference displayed identically on guest and waiter screens",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-07",
+      "domain": "sessions_privacy",
+      "title": "Distinct server approval vs order acceptance allowing browser approval even if order fails validation",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-08",
+      "domain": "sessions_privacy",
+      "title": "Approved guest session tracking, additional submissions, service requests, bill and receipt access",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-09",
+      "domain": "sessions_privacy",
+      "title": "Single APPROVED guest credential uniqueness enforced by partial unique index",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-10",
+      "domain": "sessions_privacy",
+      "title": "Atomic staff-authorized guest browser replacement revoking prior credential immediately",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-11",
+      "domain": "sessions_privacy",
+      "title": "Credential TTLs (15m provisional/window, 8h approved) and immediate revocation on session closure",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-12",
+      "domain": "sessions_privacy",
+      "title": "Opaque 32-byte guest token security, SHA-256 storage, HttpOnly/CSRF/Origin and single-use promotion",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-13",
+      "domain": "sessions_privacy",
+      "title": "Bootstrap idempotency retry & observedSessionId stale-tab rejection across table turnover",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-14",
+      "domain": "sessions_privacy",
+      "title": "Bounded submission abuse limits and uninterrupted staff POS fallback",
+      "mandatory": true,
+      "risk": "MEDIUM",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G03-REQ-15",
+      "domain": "realtime_concurrency",
+      "title": "Authorized guest Socket.IO subscription & immediate post-revocation notification blocking",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-01",
+      "domain": "finance",
+      "title": "One logical consolidated Bill per dining session combining QR and POS orders with single current BillRevision",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-02",
+      "domain": "finance",
+      "title": "Immutable accepted OrderItem/BillItem price and modifier snapshots insulated from later menu price edits",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-03",
+      "domain": "ordering",
+      "title": "Server authoritative quotation validation rejecting stale pricingVersion or unavailable items",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-04",
+      "domain": "finance",
+      "title": "Charge inclusion/exclusion (exclude draft carts, PENDING/REJECTED/EXPIRED/WITHDRAWN and valid BillAdjustments)",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-05",
+      "domain": "finance",
+      "title": "INR integer minor-unit paise BigInt arithmetic prohibiting float math",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-06",
+      "domain": "finance",
+      "title": "Snapshotted non-fiscal 5% demo tax policy (250 bps CGST + 250 bps SGST) at session open",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-07",
+      "domain": "finance",
+      "title": "Consolidated bill-level half-up tax formula & single adjustment deduction",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-08",
+      "domain": "finance",
+      "title": "Controlled checkout workflow (begin-checkout, CLOSING blocks new food, fulfillment blockers, immutable BillRevision)",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-09",
+      "domain": "finance",
+      "title": "Manual CASH (tender/change), UPI_EXTERNAL and CARD_EXTERNAL settlement recording",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-10",
+      "domain": "finance",
+      "title": "Settlement uniqueness (one EFFECTIVE payment per bill), idempotency key fidelity and amount match",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-11",
+      "domain": "finance",
+      "title": "Immutable demonstration receipts with unique receiptNumber, REVERSED watermark on reversal, no public URL",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-12",
+      "domain": "finance",
+      "title": "Excluded payment gateway/split/promo/tip features enforced out of scope",
+      "mandatory": true,
+      "risk": "LOW",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        }
+      ]
+    },
+    {
+      "id": "G04-REQ-13",
+      "domain": "finance",
+      "title": "Financial reporting semantics separating tender, effective collection, unpaid exception and no-charge",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-01",
+      "domain": "ordering",
+      "title": "Waiter POS direct atomic acceptance validating price, availability and OPEN session",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-02",
+      "domain": "kitchen",
+      "title": "Station-based kitchen task routing and strict per-station authorization",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-03",
+      "domain": "waiter_service",
+      "title": "Explicit waiter serving confirmation (SERVED) distinct from kitchen READY",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-04",
+      "domain": "waiter_service",
+      "title": "Hybrid waiter coordination recording responsible actorId on shared actions",
+      "mandatory": true,
+      "risk": "MEDIUM",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-05",
+      "domain": "waiter_service",
+      "title": "Session-scoped service requests (WATER, NAPKINS, ASSISTANCE, BILL) and close blockers",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "M2-REQ-07",
+      "domain": "realtime_concurrency",
+      "title": "NestJS modular monolith + transactional outbox + single-instance Socket.IO invalidation",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-01",
+      "domain": "exceptions",
+      "title": "Role separation and immutable history for exceptions with structured ExceptionRecords",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-02",
+      "domain": "exceptions",
+      "title": "Routine waiter QUEUED cancellation, manager post-start cancellation, and served waiver",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-03",
+      "domain": "exceptions",
+      "title": "Pre-acceptance unavailability rejection and post-acceptance kitchen blocked/unblocked task flow",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-04",
+      "domain": "exceptions",
+      "title": "Auditable BillAdjustment records referencing matching Bill's BillItem only",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-05",
+      "domain": "exceptions",
+      "title": "Checkout reopening, finalized unpaid bill revision superseding and blocked reopening after settlement reversal",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-06",
+      "domain": "exceptions",
+      "title": "Payment uncertainty (PAYMENT_UNCERTAIN) blocking further settlement until resolved CONFIRMED or FAILED",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-07",
+      "domain": "exceptions",
+      "title": "Manager settlement reversal & metadata correction preserving audit trail without revenue duplication",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-08",
+      "domain": "exceptions",
+      "title": "Abandoned/adjusted-zero NO_CHARGE visit closure without fake zero-rupee payments",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-09",
+      "domain": "exceptions",
+      "title": "Manager UNPAID_EXCEPTION closure, isolated table reuse and historical Manager settlement (G05-A03)",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "altorder_integration",
+          "status": "PASS",
+          "runId": "20261222T161643Z-15caeec8"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-10",
+      "domain": "exceptions",
+      "title": "Independent Session / Bill / Table (CLEANING -> AVAILABLE) lifecycles & stale close fencing",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_FRESH",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_concurrent_master",
+          "status": "PASS",
+          "runId": "20261222T161805Z-6f93a4d0"
+        }
+      ]
+    },
+    {
+      "id": "G05-REQ-11",
+      "domain": "exceptions",
+      "title": "Exception workspace UI deferred cleanly to M4 (OPEN UNPAID_DEPARTURE record preserved)",
+      "mandatory": false,
+      "risk": "LOW",
+      "disposition": "DEFERRED_APPROVED",
+      "limitations": "Dedicated exception resolution workspace deferred to M4 per owner-approved G05-REQ-11"
+    },
+    {
+      "id": "M2-UX-01",
+      "domain": "product_experience",
+      "title": "Six-role responsive UI, keyboard focus/labels baseline, per-row pending isolation and reconnect convergence",
+      "mandatory": true,
+      "risk": "HIGH",
+      "disposition": "PARTIAL",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2g_responsive_and_a11y",
+          "status": "PASS",
+          "runId": "20261222T162238Z-0eb4eebd"
+        },
+        {
+          "stageId": "m2g_isolated_scenarios",
+          "status": "NOT_RUN",
+          "runId": null
+        }
+      ]
+    },
+    {
+      "id": "M2-UX-02",
+      "domain": "product_experience",
+      "title": "Physical smartphone QR scan and live LAN Wi-Fi rehearsal prior to SGP presentation",
+      "mandatory": false,
+      "risk": "LOW",
+      "disposition": "MANUAL_PENDING",
+      "limitations": "Physical phone Wi-Fi AP/firewall check requires manual execution at demo venue"
+    },
+    {
+      "id": "M1-INF-01",
+      "domain": "infrastructure_persistence",
+      "title": "Migrations, frozen Node 24.24.0 Alpine build, restart session persistence, DB health 503 and M1A spike compatibility",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "VERIFIED_MIXED",
+      "stageRefs": [
+        {
+          "stageId": "m1_foundation_complete",
+          "status": "PASS",
+          "runId": "20261222T160617Z-86b609df"
+        },
+        {
+          "stageId": "m2f_upgrade",
+          "status": "REUSED_VALID",
+          "runId": "20261217T153140Z-fe12082c"
+        }
+      ]
+    },
+    {
+      "id": "M2-VER-01",
+      "domain": "verification_integrity",
+      "title": "Unified verify:m2 orchestration, cryptographic ownership, report contracts, storage preflight, EI-01..EI-12 negative controls and resource reconciliation",
+      "mandatory": true,
+      "risk": "CRITICAL",
+      "disposition": "PARTIAL",
+      "stageRefs": [
+        {
+          "stageId": "m2_unit_and_negative_controls",
+          "status": "PASS",
+          "runId": null
+        },
+        {
+          "stageId": "m2g_isolated_scenarios",
+          "status": "NOT_RUN",
+          "runId": null
+        },
+        {
+          "stageId": "post_run_reconciliation",
+          "status": "PASS",
+          "runId": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"step":"baseline_git","command":"git rev-parse / status / ls-files","exit":0,"tier":"FRESH_INDEPENDENT"}
+{"step":"patch_check","command":"git apply --check --stat candidate.patch","exit":0,"tier":"FRESH_INDEPENDENT","files":16,"insertions":1217,"deletions":103}
+{"step":"for_update_scan","command":"python regex scan apps/api/src/**/*.ts","exit":0,"tier":"FRESH_INDEPENDENT","productionForUpdateSites":56}
+{"step":"load_raw_recalc","command":"python parse W8-r1..r5, FLOOD, FLOODHELD logs & report.json","exit":0,"tier":"FRESH_INDEPENDENT","floodOthersFailed":0,"floodHeldOthersFailed":169,"floodHeldOthersTotal":800}
+{"step":"sealed_package_integrity","command":"python verify_integrity.py","exit":0,"tier":"FRESH_INDEPENDENT","note":"Cumulative results recorded in EVIDENCE_INTEGRITY_REVIEW.md"}
+{"step":"db_fingerprints","command":"none (read-only review, no DB connection)","exit":null,"tier":"NOT_RUN"}

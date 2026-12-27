@@ -1,0 +1,51 @@
+{
+ "workspace": "c2f",
+ "database": "dineflow_verify_int_20261224t052156z_c537cd46",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 9,
+  "failed": 4,
+  "notRun": 0,
+  "timeouts": 4
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-24T05:22:10.695Z",
+   "seconds": 67,
+   "exit": 1,
+   "passed": 9,
+   "failed": 4,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) many at once, guests and POS, through two application instances: all placed, all different, all where they belong",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) goes on into the next second when all 900 numbers of one are used",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) says so, and stores nothing, when it finds no free number",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) keeps the format, and the database still refuses a duplicate from anywhere else",
+     "message": "TestTimeoutError: Test timed out in 5000ms.",
+     "diff": []
+    }
+   ],
+   "timeouts": 4
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "ok": true,
+ "at": "2026-12-25T10:40:44.981Z",
+ "sha256": {
+  "watchdog.mjs": "be5e47e6791245a84118c435fa8c0e18ac8945256c0997f9fd51999c3d573d2b",
+  "guarded.mjs": "b7fff58d1a445bfcf41f2662c43e1298ff826acde8ba55b39379f45dbb860731"
+ },
+ "readingEveryMs": 250,
+ "stopMs": {
+  "smallest": 187.3,
+  "largest": 2025.5
+ },
+ "out": [
+  {
+   "what": "threshold in bytes: 751,619,276 stops, 751,619,277 does not; both show as 0.70",
+   "ok": true,
+   "seen": {
+    "floor": 751619276.8
+   }
+  },
+  {
+   "what": "healthy: runs to its end",
+   "ok": true,
+   "seen": {
+    "status": "ENDED",
+    "exit": 0,
+    "signal": null,
+    "seconds": 2,
+    "minBytes": 2147483648,
+    "minGiB": 2,
+    "readings": 5,
+    "longestGapMs": 265,
+    "leftBehind": [],
+    "latched": false,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-1.json"
+   }
+  },
+  {
+   "what": "exit code of the workload is passed on",
+   "ok": true,
+   "seen": {
+    "status": "ENDED",
+    "exit": 3,
+    "signal": null,
+    "seconds": 1,
+    "minBytes": 2147483648,
+    "minGiB": 2,
+    "readings": 2,
+    "longestGapMs": 264,
+    "leftBehind": [],
+    "latched": false,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-2.json"
+   }
+  },
+  {
+   "what": "at the limit from above: runs on",
+   "ok": true,
+   "seen": {
+    "status": "ENDED",
+    "exit": 0,
+    "signal": null,
+    "seconds": 2,
+    "minBytes": 751619277,
+    "minGiB": 0.7,
+    "readings": 6,
+    "longestGapMs": 265,
+    "leftBehind": [],
+    "latched": false,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-3.json"
+   }
+  },
+  {
+   "what": "one byte under the limit: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "memory under 0.7 GiB",
+    "bytes": 751619276,
+    "signalledMs": 2.5,
+    "goneMs": 204.9,
+    "left": [],
+    "minBytes": 751619276,
+    "readings": 1,
+    "longestGapMs": 257,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-4.json"
+   }
+  },
+  {
+   "what": "0.73, 0.17, 0.73: stopped by the single low reading",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "memory under 0.7 GiB",
+    "bytes": 182536110,
+    "signalledMs": 1.3,
+    "goneMs": 194.7,
+    "left": [],
+    "minBytes": 182536110,
+    "readings": 2,
+    "longestGapMs": 264,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-5.json"
+   }
+  },
+  {
+   "what": "no next workload after a stop",
+   "ok": true,
+   "seen": {
+    "status": "REFUSED",
+    "why": "latched: memory under 0.7 GiB"
+   }
+  },
+  {
+   "what": "telemetry missing: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry invalid",
+    "bytes": null,
+    "signalledMs": 0.9,
+    "goneMs": 200.7,
+    "left": [],
+    "minBytes": 2147483648,
+    "readings": 2,
+    "longestGapMs": 252,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-6.json"
+   }
+  },
+  {
+   "what": "telemetry not a number: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry invalid",
+    "bytes": null,
+    "signalledMs": 1.2,
+    "goneMs": 202.6,
+    "left": [],
+    "minBytes": 2147483648,
+    "readings": 2,
+    "longestGapMs": 264,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-7.json"
+   }
+  },
+  {
+   "what": "telemetry negative: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry invalid",
+    "bytes": -1,
+    "signalledMs": 1,
+    "goneMs": 193.8,
+    "left": [],
+    "minBytes": -1,
+    "readings": 2,
+    "longestGapMs": 260,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-8.json"
+   }
+  },
+  {
+   "what": "telemetry more than installed: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry invalid",
+    "bytes": 1125899906842624,
+    "signalledMs": 1.2,
+    "goneMs": 187.3,
+    "left": [],
+    "minBytes": 2147483648,
+    "readings": 2,
+    "longestGapMs": 253,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-9.json"
+   }
+  },
+  {
+   "what": "telemetry stale: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry stale",
+    "bytes": 3221225472,
+    "signalledMs": 1.9,
+    "goneMs": 188.5,
+    "left": [],
+    "minBytes": 2147483648,
+    "readings": 2,
+    "longestGapMs": 262,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-10.json"
+   }
+  },
+  {
+   "what": "telemetry source fails: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry invalid",
+    "bytes": null,
+    "signalledMs": 1.9,
+    "goneMs": 194,
+    "left": [],
+    "minBytes": 2147483648,
+    "readings": 2,
+    "longestGapMs": 266,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-11.json"
+   }
+  },
+  {
+   "what": "telemetry text: stopped",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "telemetry invalid",
+    "bytes": "3221225472",
+    "signalledMs": 1.7,
+    "goneMs": 197.4,
+    "left": [],
+    "minBytes": 2147483648,
+    "readings": 2,
+    "longestGapMs": 263,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-12.json"
+   }
+  },
+  {
+   "what": "1.49 GiB at the start: refused",
+   "ok": true,
+   "seen": {
+    "status": "REFUSED",
+    "why": "less than 1.5 GiB free at the start",
+    "bytes": 1599875318,
+    "latched": false,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-13.json"
+   }
+  },
+  {
+   "what": "no telemetry at the start: refused",
+   "ok": true,
+   "seen": {
+    "status": "REFUSED",
+    "why": "telemetry invalid",
+    "bytes": null,
+    "latched": false,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-14.json"
+   }
+  },
+  {
+   "what": "second defence: if the stop signal fails, the workload stops itself",
+   "ok": true,
+   "seen": {
+    "status": "STOPPED",
+    "why": "memory under 0.7 GiB",
+    "bytes": 536870912,
+    "signalledMs": 0.7,
+    "goneMs": 2025.5,
+    "left": [],
+    "minBytes": 536870912,
+    "readings": 1,
+    "longestGapMs": 250,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-15.json"
+   }
+  },
+  {
+   "what": "a workload that nothing stops: STOP_FAILED after 5 s, latched",
+   "ok": true,
+   "seen": {
+    "status": "STOP_FAILED",
+    "why": "memory under 0.7 GiB",
+    "bytes": 536870912,
+    "signalledMs": 0.7,
+    "goneMs": 5013.8,
+    "left": [
+     16700
+    ],
+    "minBytes": 536870912,
+    "readings": 1,
+    "longestGapMs": 261,
+    "latched": true,
+    "latch": "F:/DineFlow-Review-Packages/M3G_CP20_AUTHOR_20261225T102936Z-claude/evidence/watchdog/latch-16.json"
+   }
+  },
+  {
+   "what": "the watchdog dies: the workload and its child stop themselves",
+   "ok": true,
+   "seen": {
+    "pids": [
+     4076,
+     26392
+    ],
+    "ms": 30
+   }
+  },
+  {
+   "what": "a workload without a watchdog does not start",
+   "ok": true,
+   "seen": 74
+  },
+  {
+   "what": "protected services: same start time, running, never restarted",
+   "ok": true,
+   "seen": [
+    "/dineflow-postgres-dev 2026-12-25T08:52:43.829333097Z true 0",
+    "/dineflow-postgres-test 2026-12-25T08:52:43.821238022Z true 0",
+    "/dineflow-m1a-postgres 2026-12-25T08:52:43.824231228Z true 0"
+   ]
+  }
+ ]
+}

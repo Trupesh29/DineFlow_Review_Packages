@@ -1,0 +1,85 @@
+{
+  "milestone": "M2E_FINAL_ACCEPTANCE",
+  "verdict": "M2E VERIFIED AND FROZEN",
+  "applicationTestCheckpoint": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb",
+  "dataset": "ramanam",
+  "applicationChanges": [
+    "apps/api/src/modules/service/service.service.ts",
+    "apps/api/src/modules/billing/tests/m2e.int.test.ts"
+  ],
+  "verification": [
+    { "command": "pnpm typecheck", "exitCode": 0, "result": "PASS" },
+    { "command": "pnpm lint", "exitCode": 0, "result": "PASS" },
+    { "command": "pnpm build", "exitCode": 0, "result": "PASS", "note": "Operations bundle emitted the existing >500 kB advisory." },
+    { "command": "pnpm test", "exitCode": 0, "result": "PASS", "tests": 32 },
+    { "command": "pnpm test:dev-config", "exitCode": 0, "result": "PASS", "tests": 7 },
+    { "command": "node --test scripts/verification/harness-safety.test.mjs", "exitCode": 0, "result": "PASS", "tests": 11, "livePostgresProbe": true },
+    {
+      "command": "pnpm test:int",
+      "exitCode": 0,
+      "result": "PASS",
+      "tests": 41,
+      "database": "dineflow_verify_int_20261215t185555z_ecfed272",
+      "postRunDatabasePresent": false
+    },
+    {
+      "command": "pnpm verify:m2d:ramanam",
+      "exitCode": 0,
+      "result": "PASS",
+      "runId": "20261215T185733Z-abc91eb8",
+      "cleanupOk": true,
+      "evidence": "verify-m2d-ramanam.manifest.json"
+    },
+    {
+      "command": "pnpm verify:m2e:ramanam",
+      "exitCode": 0,
+      "result": "PASS",
+      "runId": "20261215T185812Z-c1c478a9",
+      "cleanupOk": true,
+      "evidence": "verify-m2e-ramanam.manifest.json"
+    },
+    {
+      "command": "pnpm verify:m1",
+      "exitCode": 0,
+      "result": "PASS",
+      "runId": "20261215T185859Z-1a52c3fb",
+      "hostNode": "v24.13.1",
+      "patchedNode": "v24.24.0",
+      "integrationTests": 41,
+      "httpBrowserTests": 3,
+      "httpsBrowserTests": 1,
+      "m1aRealtimeBrowserTests": 1,
+      "cleanupOk": true,
+      "evidence": "verify-m1.manifest.json"
+    }
+  ],
+  "guestEmptyBill": {
+    "httpStatus": 409,
+    "errorCode": "EMPTY_OR_ZERO_TOTAL_BILL",
+    "message": "Your bill has no accepted items yet. You can continue ordering.",
+    "sessionAfterRejection": "OPEN",
+    "billAfterRejection": "DRAFT",
+    "billTotalMinorAfterRejection": "0",
+    "revisionPaymentReceiptCounts": [0, 0, 0],
+    "serviceRequestCount": 0,
+    "guestAuthorization": "APPROVED",
+    "tableStatus": "OCCUPIED"
+  },
+  "positiveCheckout": {
+    "billTotalMinor": "17850",
+    "billRequest": "OPEN",
+    "idempotentReplay": "same request returned",
+    "conflictingReplay": "409 IDEMPOTENCY_CONFLICT",
+    "settlement": "PASS",
+    "effectivePayments": 1,
+    "receipts": 1
+  },
+  "m1Cleanup": {
+    "processesRemoved": 13,
+    "verificationNetworkRemoved": true,
+    "runOwnedDatabasesRemoved": true,
+    "manifestCleanupOk": true
+  },
+  "historicalFailureEvidencePreserved": "20261215T105741Z-c56ccb9a",
+  "m2fStarted": false
+}

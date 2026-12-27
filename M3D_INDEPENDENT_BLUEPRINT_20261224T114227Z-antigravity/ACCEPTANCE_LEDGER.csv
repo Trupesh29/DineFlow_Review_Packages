@@ -1,0 +1,25 @@
+test_id,registry_id,checkpoint,risk,scenario,disposition
+MD-01,M3-MIG-01,M3D CP08,R1,Fresh migration replay creates BIGINT NO CYCLE sequence at 1,NOT_RUN
+MD-02,M3-MIG-01,M3D CP08,R1,Upgrade replay from M3C (10 -> 11 migrations) preserves all rows & checksums,NOT_RUN
+MD-03,M3-MIG-01,M3D CP08,R1,Prisma 7.10.1 migrate status & migrate diff drift gate (stop condition),NOT_RUN
+MD-04,M3-MIG-02,M3D CP08,R1,M3C application runs cleanly on 11-migration schema (rollback compatibility),NOT_RUN
+MD-05,M3-SYNC-07,M3D CP09,R1,Guest order allocates ORD-000001+ via native sequence,NOT_RUN
+MD-06,M3-SYNC-07,M3D CP09,R1,POS order allocates ORD-000001+ via same shared function,NOT_RUN
+MD-07,M3-SYNC-07,M3D CP09,R1,Formatting beyond 999999 (ORD-1000000) without truncation or Number loss,NOT_RUN
+MD-08,M3-SYNC-07,M3D CP09,R1,Historical ORD-HHMMSS-nnn rows untouched and render cleanly in UI,NOT_RUN
+MD-09,M3-SYNC-07,M3D CP09,R1,Rolled-back order leaves gap; zero partial business rows,NOT_RUN
+MD-10,M3-SYNC-07,M3D CP09,R1,Idempotent replay returns original displayNumber and consumes no new number,NOT_RUN
+MD-11,M3-SYNC-07,M3D CP09,R1,Multi-process concurrency (e.g. 20 workers x 10 orders) produces 0 duplicates,NOT_RUN
+MD-12,M3-SYNC-07,M3D CP09,R1,Missing/forbidden/exhausted sequence fails closed with 503 ORDER_NUMBER_UNAVAILABLE,NOT_RUN
+MD-13,M3-SYNC-07,M3D CP09,R1,No fallback to clock/random allocator remains in order-number.ts,NOT_RUN
+MD-14,M3-SYNC-07,M3D CP09,R1,Preflight rejects existing ^ORD-[0-9]{6,}$ collision before migration,NOT_RUN
+MD-15,M3-SYNC-07,M3D CP09,R1,New restaurant draws safely from global sequence without DDL or collision,NOT_RUN
+MD-16,M3-SYNC-07,M3D CP09,R1,Backup/restore preserves sequence state; no auto-setval on startup,NOT_RUN
+MD-17,M3-SYNC-06,M3D CP09,R1,Deterministic barrier race: POS + guest same dishes in opposite order (0 deadlocks),NOT_RUN
+MD-18,M3-FIN-01,M3D CP09,R0,Financial baseline T1-T8 regression (256726 paise, 9 receipts),NOT_RUN
+MD-19,M3-GST-05,M3D CP10,R2,Guest order view displays guest's own preparation notes cleanly,NOT_RUN
+MD-20,M3-NOTE-01,M3D CP10,R1,Control/bidi normalization identical for guest and POS (240 char limit),NOT_RUN
+MD-21,M3-NOTE-05,M3D CP10,R2,Note field displays 'request, not an allergy guarantee' disclaimer,NOT_RUN
+MD-22,M3-GST-04,M3D CP10,R2,Price-required dishes offer staff help and cannot be added,NOT_RUN
+MD-23,M3-GST-07,M3D CP11,R2,Kitchen station-scoped sold-out toggle (ONLY if D-09 approved),NOT_RUN
+MD-24,M3-G-RES-01,All,R1,Protected 95-table DB fingerprints and historical packages untouched,NOT_RUN

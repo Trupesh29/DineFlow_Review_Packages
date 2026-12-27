@@ -1,0 +1,5 @@
+PASS T7 POS order committed, answer lost {"lost":201,"t7":{"orders":1,"qty":1,"subtotal":13000}}
+PASS T8 is not blocked by T7 and orders normally {"warnOnB":false,"bEnabled":true,"t8":{"orders":1,"qty":1,"subtotal":13000},"t7":{"orders":1,"qty":1,"subtotal":13000}}
+PASS back on T7: warning shown, re-entered larger order cannot be sent {"warnBack":true,"disabled":true,"t7":{"orders":1,"qty":1,"subtotal":13000}}
+PASS check reports T7 order received and asks about the remainder, no mutation {"leftover":true,"t7":{"orders":1,"qty":1,"subtotal":13000}}
+PASS Remove them leaves T7 with exactly the one order (13000) and T8 with one (13000) {"t7":{"orders":1,"qty":1,"subtotal":13000},"t8":{"orders":1,"qty":1,"subtotal":13000},"errors":[]}

@@ -1,0 +1,34 @@
+{
+ "checks": [
+  {
+   "check": "eleven migrations on an empty database",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "the seed runs",
+   "ok": true,
+   "seen": null
+  },
+  {
+   "check": "8 tables, 2 areas, 16 categories, 106 entries, 104 fixed, 2 price required, 4 stations",
+   "ok": true,
+   "seen": "8/2/16/106/104/2/4"
+  },
+  {
+   "check": "the seed uses no number",
+   "ok": true,
+   "seen": null
+  }
+ ],
+ "runs": [
+  {
+   "label": "fresh",
+   "command": "prisma migrate deploy",
+   "database": "dineflow_verify_m3b_ead64109_m_fresh",
+   "exit": 0,
+   "ms": 2564,
+   "out": "Datasource \"db\": PostgreSQL database \"dineflow_verify_m3b_ead64109_m_fresh\", schema \"public\" at \"127.0.0.1:52078\"\n\n11 migrations found in prisma/migrations\n\nApplying migration `20261212183405_m1b_foundation_init`\nApplying migration `20261212184924_m1c_identity_rbac_sessions`\nApplying migration `20261213121000_m2a_restaurant_menu_tables_f03`\nApplying migration `20261213140000_m2b_sessions_guest_credentials_bill`\nApplying migration `20261213153000_m2a_ramanam_pricing_tagline_order`\nApplying migration `20261213190000_m2c_ordering_engine`\nApplying migration `20261214090000_m2d_service_requests`\nApplying migration `20261215000000_m2e_billing_revisions_payments_receipts`\nApplying migration `20261216000000_m2f_exceptions_and_adjustments`\nApplying migration `20261216120000_m2f_adjustment_bill_fk`\nApplying migration `20261224130000_m3d_order_display_number`\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261212183405_m1b_foundation_init/\n    └─ migration.sql\n  └─ 20261212184924_m1c_identity_rbac_sessions/\n    └─ migration.sql\n  └─ 20261213121000_m2a_restaurant_menu_tables_f03/\n    └─ migration.sql\n  └─ 20261213140000_m2b_sessions_guest_credentials_bill/\n    └─ migration.sql\n  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/\n    └─ migration.sql\n  └─ 20261213190000_m2c_ordering_engine/\n    └─ migration.sql\n  └─ 20261214090000_m2d_service_requests/\n    └─ migration.sql\n  └─ 20261215000000_m2e_billing_revisions_payments_receipts/\n    └─ migration.sql\n  └─ 20261216000000_m2f_exceptions_and_adjustments/\n    └─ migration.sql\n  └─ 20261216120000_m2f_adjustment_bill_fk/\n    └─ migration.sql\n  └─ 20261224130000_m3d_order_display_number/\n    └─ migration.sql\n\nAll migrations have been successfully applied.\nOrder number sequence READY: the name is free and no order has a number of the new form\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+  }
+ ]
+}

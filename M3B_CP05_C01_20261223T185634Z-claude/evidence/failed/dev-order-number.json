@@ -1,0 +1,46 @@
+{
+ "workspace": "fin",
+ "database": "dineflow_verify_int_20261223t190137z_eaa856d4",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 10,
+  "failed": 3,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/order-number.int.test.ts",
+   "startedAt": "2026-12-23T19:01:40.233Z",
+   "seconds": 18,
+   "exit": 1,
+   "passed": 10,
+   "failed": 3,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) an order still being written is not waited for, and nothing is lost when it is given up",
+     "message": "AssertionError: expected null to deeply equal [ 201, 'ORD-100600-551' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) goes on into the next second when all 900 numbers of one are used",
+     "message": "AssertionError: expected [ 201, 'ORD-101101-100' ] to deeply equal [ 201, 'ORD-101101-550' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP05-C01 order display numbers (PostgreSQL integration) says so, and stores nothing, when it finds no free number",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 503, 'ORDER_NUMBER_UNAVAILABLE' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

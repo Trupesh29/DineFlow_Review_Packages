@@ -1,0 +1,14 @@
+299a300,308
+>   /** Another open transaction also holds this many of the stored numbers: still taken, but refused in one step instead of two. Trying hundreds takes seconds. */
+>   const alsoHold = async (v: Visit, count: number) => {
+>     await gate.query('BEGIN');
+>     const held = await gate.query(
+>       `SELECT pg_advisory_xact_lock($2, hashtext(restaurant_id || ':' || display_number)) FROM (SELECT * FROM orders WHERE session_id = $1 ORDER BY display_number LIMIT $3) o`,
+>       [v.id, 0x0d1f_0001, count],
+>     );
+>     expect(held.rowCount).toBe(count);
+>   };
+304a314
+>     await alsoHold(old!, 600);
+312a323
+>     await alsoHold(old!, 1800);

@@ -1,0 +1,38 @@
+[
+ {
+  "name": "MF-04-a-trace-outside-the-transaction",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "six taken numbers",
+  "edits": [
+   [
+    "      const payment = await tx.payment.create({\n        data: {\n          restaurantId: bill.restaurantId,\n          billId: bill.id,\n          billRevisionId: bill.currentRevision.id,\n          status: 'EFFECTIVE',",
+    "      await this.prisma.auditLog.create({ data: { restaurantId: bill.restaurantId, actorType: 'STAFF', actorId: staff.id, action: 'bill.settling', targetType: 'bill', targetId: bill.id, details: {} } });\n      const payment = await tx.payment.create({\n        data: {\n          restaurantId: bill.restaurantId,\n          billId: bill.id,\n          billRevisionId: bill.currentRevision.id,\n          status: 'EFFECTIVE',"
+   ]
+  ]
+ },
+ {
+  "name": "MF-14-paid-twice-corrected",
+  "file": "apps/api/src/modules/billing/billing.service.ts",
+  "tests": [
+   "receipt-number"
+  ],
+  "expect": "MF-05",
+  "edits": [
+   [
+    "      if (bill.status === 'SETTLED') {\n        throw new ConflictException({\n          error: { code: 'BILL_ALREADY_SETTLED', message: 'This bill has already been settled.' },",
+    "      if (bill.status === ('NEVER' as string)) {\n        throw new ConflictException({\n          error: { code: 'BILL_ALREADY_SETTLED', message: 'This bill has already been settled.' },"
+   ],
+   [
+    "where: { billId: bill.id, status: { in: ['EFFECTIVE', 'UNCERTAIN'] } },",
+    "where: { billId: bill.id, status: 'UNCERTAIN' },"
+   ],
+   [
+    "bill.status === 'FINALIZED' || bill.status === 'PAYMENT_REVERSED') {",
+    "bill.status === 'SETTLED' || bill.status === 'FINALIZED' || bill.status === 'PAYMENT_REVERSED') {"
+   ]
+  ]
+ }
+]

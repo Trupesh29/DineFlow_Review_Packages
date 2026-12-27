@@ -1,0 +1,104 @@
+{
+  "ok": true,
+  "database": "dineflow_verify_m3b_1220cbe8_q02_xver",
+  "m3cRoot": "F:\\DineFlow-m3c-q02",
+  "m3dRoot": "F:\\DineFlow-m3d-q02",
+  "checks": [
+    {
+      "name": "initial-schema-10-migrations-no-sequence",
+      "ok": true,
+      "detail": {
+        "initMig": 10,
+        "initSeq": 0
+      }
+    },
+    {
+      "name": "m3c-pre-open-visit",
+      "ok": true,
+      "detail": 201
+    },
+    {
+      "name": "m3c-pre-legacy-order-format",
+      "ok": true,
+      "detail": "ORD-151400-887"
+    },
+    {
+      "name": "m3c-pre-guest-claim",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "migration-10-to-11-preserves-history",
+      "ok": true,
+      "detail": {
+        "postMig": 11,
+        "seqMeta": {
+          "data_type": "bigint",
+          "start_value": 1,
+          "increment_by": 1,
+          "cache_size": 1,
+          "cycle": false
+        }
+      }
+    },
+    {
+      "name": "m3c-on-11mig-creates-legacy-order-with-note",
+      "ok": true,
+      "detail": "ORD-151405-232"
+    },
+    {
+      "name": "cross-version-retry-m3c-to-m3d-same-order",
+      "ok": true,
+      "detail": {
+        "orig": "ORD-151405-232",
+        "replay": "ORD-151405-232"
+      }
+    },
+    {
+      "name": "cross-version-retry-changed-payload-409",
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "code": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "name": "m3d-allocates-ORD-000001",
+      "ok": true,
+      "detail": "ORD-000001"
+    },
+    {
+      "name": "m3d-reads-legacy-and-sequential",
+      "ok": true,
+      "detail": [
+        "ORD-000001",
+        "ORD-151405-232",
+        "ORD-151400-887"
+      ]
+    },
+    {
+      "name": "m3c-rollback-reads-ORD-000001",
+      "ok": true,
+      "detail": [
+        "ORD-000001",
+        "ORD-151405-232",
+        "ORD-151400-887"
+      ]
+    },
+    {
+      "name": "m3c-rollback-creates-legacy-no-collision",
+      "ok": true,
+      "detail": "ORD-151411-189"
+    },
+    {
+      "name": "m3d-return-progresses-to-ORD-000002",
+      "ok": true,
+      "detail": "ORD-000002"
+    },
+    {
+      "name": "final-order-count-5-distinct",
+      "ok": true,
+      "detail": "5|5"
+    }
+  ]
+}

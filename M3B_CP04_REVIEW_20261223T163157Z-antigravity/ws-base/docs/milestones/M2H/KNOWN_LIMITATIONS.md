@@ -1,0 +1,9 @@
+# M2H — Known Limitations
+
+1. **Fingerprint scope limitation:** Dual-method SQL row/content hashes in `resource-audit.mjs` prove zero data/row mutations on the 89 protected tables, and SHA-256 checksums prove immutability of the 120 historical files. Row hashes alone do not verify external DDL, sequence, or privilege metadata.
+2. **Host resource environment:** Verification ran on a Windows host with 12 GB RAM alongside Docker Desktop WSL2 (`vmmemWSL`). Cold `node:24.24.0-alpine` frozen installs and Argon2id hashing run significantly slower than Linux CI, explaining the bounded test/stage budgets recorded in `FINDINGS_MATRIX.md`.
+3. **Shared host Playwright cache:** Unrelated projects on the same machine share `C:\Users\trupe\AppData\Local\ms-playwright` (observed pruning `chromium_headless_shell-1259` during `20261220T160900Z-311fd28d`). Reinstalling `chromium` resolved it.
+4. **Transient `504` on `ac96c93`:** While `7ca9381` added HTTP/1.1 upstream keepalive and aligned Node `keepAliveTimeout`/`headersTimeout` and subsequent runs showed zero `504`s, the transient Docker Desktop NAT stall is not claimed definitively root-caused by a single passing rerun.
+5. **Local raw logs excluded from Git:** Multi-MB raw terminal logs remain locally under `docs/milestones/M2H/evidence/*.log` and `docs/evidence/verification-runs/M2/20261220T172029Z-580e7800/logs/` and are not committed to avoid bloating repository history.
+6. **Preexisting untracked directories preserved:** `Ramanam_Menu.pdf`, `docs/milestones/M2F_INDEPENDENT_ACCEPTANCE/evidence/ALT-ORDER-20261216T075139Z-b8ab4063/`, `docs/milestones/M2F_RT01_INDEPENDENT_ACCEPTANCE/`, `docs/milestones/M2G_INDEPENDENT_ACCEPTANCE/`, and `docs/milestones/R03_INTEGRATED_REVIEW/evidence/owner-responsive-after-*` were left untouched.
+7. **Remote CI / deployment:** Not executed; all verification was local in `F:\DineFlow`.

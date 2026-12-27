@@ -1,0 +1,26 @@
+[
+ {
+  "file": "sessions/tests/m2b.int.test.ts",
+  "exit": 0,
+  "seededTablesWithAVisitAfterwards": "T1:OPEN"
+ },
+ {
+  "sql": "UPDATE dining_sessions SET status='CLOSED', closed_at=now() WHERE status<>'CLOSED'",
+  "seededTablesWithAVisitAfterwards": "none"
+ },
+ {
+  "file": "restaurant/tests/m2a.int.test.ts",
+  "exit": 0,
+  "seededTablesWithAVisitAfterwards": "none"
+ },
+ {
+  "file": "auth/tests/auth.int.test.ts",
+  "exit": 0,
+  "seededTablesWithAVisitAfterwards": "none"
+ },
+ {
+  "file": "health/tests/health.int.test.ts",
+  "exit": 0,
+  "seededTablesWithAVisitAfterwards": "none"
+ }
+]

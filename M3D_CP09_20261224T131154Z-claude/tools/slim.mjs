@@ -1,0 +1,2 @@
+// node slim.mjs <file ...>  Keeps, per listed folder, the file count and one hash over sorted "hash  path" lines. (CP08 hashed the list in reading order, which varies: a false alarm, explained in the CP09 package.)
+import { readFileSync, writeFileSync } from 'node:fs'; for (const f of process.argv.slice(2)) { const j = JSON.parse(readFileSync(f)); j.packages = Object.fromEntries(Object.entries(j.packages).map(([k, v]) => [k, { count: v.count, aggregate: v.aggregate, unreadable: v.unreadable }])); writeFileSync(f, JSON.stringify(j, null, 1) + '\n'); }

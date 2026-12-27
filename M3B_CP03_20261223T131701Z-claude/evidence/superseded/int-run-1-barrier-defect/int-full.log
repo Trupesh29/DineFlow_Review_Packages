@@ -1,0 +1,405 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t133421z_198407ee", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/w3/apps/api
+
+(node:23460) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:1908) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:78116) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:49672) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:17184) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"8c1e865b-d871-4db1-8219-7146248cab7c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":167}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"0a01b61e-b477-4c58-9fe6-658a85531c94","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":186}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+{"level":"info","requestId":"b28c25ab-66e1-4f77-af2a-33bf95ac3fa2","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":32}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"b373f761-2bd7-4495-a701-e0f3656b9625","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":200,"durationMs":4687}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"24b50301-f1b0-4c09-a357-1195c7559f04","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":94}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"2135ac6f-75b2-4737-9866-e5ddca3400fd","method":"POST","path":"/api/v1/staff/sessions/a69df366-9b26-403c-af37-84dc5d1a0f51/close","statusCode":200,"durationMs":4886}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"5de09234-4ff6-4638-9a5f-a4d5f81c303f","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":287}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"f306894b-9e4c-45b2-b261-ab6966312631","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":22}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"af8c113a-e1f4-4d32-8d95-ad800560eec0","method":"GET","path":"/api/v1/guest/session","statusCode":401,"durationMs":9}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"ca64f8f2-e4a3-4230-a0aa-d6b76c7c8668","method":"GET","path":"/api/v1/guest/orders","statusCode":401,"durationMs":12}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"421ef1a4-36b7-466a-b8d3-1eb47c638e27","method":"GET","path":"/api/v1/guest/bill","statusCode":401,"durationMs":15}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"81fc699b-f095-4b22-9c51-4dd5153bd3a0","method":"GET","path":"/api/v1/guest/receipt","statusCode":401,"durationMs":11}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"2e6b0962-ada7-4f2a-8f44-837418a6de7a","method":"GET","path":"/api/v1/guest/service-requests","statusCode":401,"durationMs":13}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"5db3bbd3-8def-410e-9a48-b717a22086b7","method":"POST","path":"/api/v1/staff/sessions/6b7a6739-b233-415f-9e1b-749a8ffe2c01/close","statusCode":200,"durationMs":364}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"bd951606-bf10-49a5-8314-dbd4e09b69a3","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":409,"durationMs":252}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+{"level":"info","requestId":"5c912a19-37ae-4188-940a-936c06b3224d","method":"POST","path":"/api/v1/guest/sessions/claim","statusCode":401,"durationMs":12}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"4f54ae77-0708-4c60-83fd-65b42303eea6","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":197}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"40436de3-efed-4c9d-acd1-925e1053855e","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":181}
+
+stdout | src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration)
+{"level":"info","requestId":"7522507c-fa0a-4d0a-bde2-7f778651b8a9","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":307}
+
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts (28 tests | 2 failed) 78843ms
+   ❯ M3B CP03 direct guest claim (PostgreSQL integration) (28)
+     ❯ M3-S04: claim against closing the visit (2)
+       × claim first: closing ends the access at once, on the socket too 5049ms
+       × closing first: the claim is refused and leaves no credential 5019ms
+(node:42252) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:34940) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+{"level":"info","requestId":"8705444b-9105-4dfc-8b1d-ee53da8bf12a","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":323}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+{"level":"info","requestId":"5f0155ae-85ae-48a1-aaba-1f9196b6666e","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":391}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+{"level":"info","requestId":"d026e27d-cd46-40c8-8484-58e219677f68","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":930}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+{"level":"info","requestId":"5048aed8-1fe5-47c2-9687-fe6169333f13","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":295}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > notices every kind of real change
+{"level":"info","requestId":"9dbe6c1c-15c7-46eb-aae5-3c6bec3dfa5e","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":248}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > notices every kind of real change
+{"level":"info","requestId":"6dfa6cee-76e9-4821-b121-12636f2bdb6d","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":560}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > visit first: rotation is refused and the visit keeps its locator
+{"level":"info","requestId":"d4e3d84e-3a50-4363-9870-d6a79a35e516","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":287}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > two rotations from the same page: one succeeds, with one audit record
+{"level":"info","requestId":"9139f8e3-57ab-44bb-9abd-0dd232ff2839","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":323}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > two rotations from the same page: one succeeds, with one audit record
+{"level":"info","requestId":"424d9171-88cf-4ce6-ab74-0da356c088ea","method":"POST","path":"/api/v1/admin/tables/1511860d-0641-4f73-9629-97565c55ea9b/rotate-qr","statusCode":200,"durationMs":566}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > two rotations from the same page: one succeeds, with one audit record
+{"level":"info","requestId":"8da50c24-91bd-42d3-82e9-319bd3ed3d14","method":"POST","path":"/api/v1/admin/tables/1511860d-0641-4f73-9629-97565c55ea9b/rotate-qr","statusCode":409,"durationMs":472}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > two rotations from the same page: one succeeds, with one audit record
+{"level":"info","requestId":"ca527bec-d8dc-463e-9e97-c1071cc9526e","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":231}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > two rotations from the same page: one succeeds, with one audit record
+{"level":"info","requestId":"830fed46-abfc-4758-a94a-47557dd7051c","method":"GET","path":"/api/v1/guest/tables/tbl_8bKQIUmTT9n3_PHT","statusCode":200,"durationMs":67}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration)
+{"level":"info","requestId":"16bfddd6-cf8c-41ef-b329-dc3b94d24d53","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":609}
+
+stdout | src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration)
+{"level":"info","requestId":"06edeba5-2232-4ce3-8627-70162d317a95","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":449}
+
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts (16 tests | 4 failed) 63579ms
+   ❯ M3B CP02 table QR management (PostgreSQL integration) (16)
+     ❯ CP02-R-01: what the before and after comparison can see (3)
+       × ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up 5027ms
+       × notices every kind of real change 5045ms
+     ❯ M3-I-QR-03: rotation against opening a visit, both orders (3)
+       × visit first: rotation is refused and the visit keeps its locator 5020ms
+       × two rotations from the same page: one succeeds, with one audit record 5024ms
+(node:32304) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:31200) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:57492) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"63b661df-d091-400b-b061-4a340fd6765a","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":593}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"f0340166-8b5e-4a56-8166-487faa312fa6","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":555}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"9cba6442-5a69-4582-920f-02f4e2a22334","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":50}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"b8aea32d-6588-4733-b6c0-7b1407a59c42","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":636}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"6526b0fc-64f7-44bf-a7be-142c62856fb0","method":"POST","path":"/api/v1/staff/orders/da7abcdc-a5f1-45d6-a784-452d71a6da50/accept","statusCode":200,"durationMs":1428}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"02930605-227a-4a50-bcbe-3c1783451677","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":251}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"269be2a4-065e-4798-9d65-cb94ccd94c7f","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":524}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+{"level":"info","requestId":"0dcc9c32-b514-4231-91c4-a477b709fb55","method":"POST","path":"/api/v1/staff/orders/8be8c182-052f-4fb4-bdad-48080b0925ab/accept","statusCode":200,"durationMs":672}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"a5779de5-3327-418e-b05c-c1eb0b04df76","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":400}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"46cb48c4-e6a0-4617-96f6-3e5938e4e630","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":306}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"ef6e1b9d-d817-4a9d-b168-0367af4f9213","method":"POST","path":"/api/v1/guest/sessions/bootstrap","statusCode":200,"durationMs":71}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"70b04866-ddc2-47f5-988e-861da8aea7f7","method":"POST","path":"/api/v1/guest/orders/initial","statusCode":201,"durationMs":658}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"81c18846-b206-4b9a-bcc0-6e0544cacdba","method":"POST","path":"/api/v1/staff/orders/c2ea2881-77c2-48f1-bc83-9174dab770f4/accept","statusCode":200,"durationMs":703}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"ac7d3357-b197-4869-89df-aeff1f07d833","method":"POST","path":"/api/v1/guest/session/promote","statusCode":200,"durationMs":154}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"248705a0-ee1d-4032-9ef2-b91135ae1f33","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":341}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"f12a80ad-4a32-4891-b472-c536e6faf579","method":"POST","path":"/api/v1/guest/orders/reconcile","statusCode":200,"durationMs":555}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"9361487b-e765-490d-9d6e-c38a584b1019","method":"POST","path":"/api/v1/staff/orders/e63ede2d-7629-4c1b-bc33-59a89b8ccbc5/reject","statusCode":200,"durationMs":385}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"bb3c21e2-78b3-43c1-8ada-cb72ccf5e897","method":"POST","path":"/api/v1/guest/orders/reconcile","statusCode":200,"durationMs":66}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"c1396f41-5162-45cb-949e-db7ed174cc74","method":"POST","path":"/api/v1/guest/orders","statusCode":409,"durationMs":75}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"4d794896-1a3c-44f2-994e-e0aac0da8ef1","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":222}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"334eb83e-77d2-4b59-a211-9a2e8ce6a3ca","method":"POST","path":"/api/v1/guest/orders/reconcile","statusCode":200,"durationMs":326}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"42a5875a-a79f-43f9-8441-2172716b9f8d","method":"POST","path":"/api/v1/staff/orders/0b46ab95-153d-4126-96c7-6ec7b57480e5/reject","statusCode":200,"durationMs":201}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"a71ef8dd-f1a8-41ef-8490-8b9c2a285757","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":340}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"2027033a-112f-41da-99b0-50831e77850d","method":"POST","path":"/api/v1/guest/orders/reconcile","statusCode":200,"durationMs":546}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+{"level":"info","requestId":"e402d158-15e2-41f6-97bd-4dfe830a39de","method":"POST","path":"/api/v1/staff/orders/a2ec22d3-5fef-4939-9872-56ac5c38f14e/reject","statusCode":200,"durationMs":247}
+
+stdout | src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > does the same for the first order, on the browser bootstrap, without issuing a credential
+{"level":"info","requestId":"26bbafd7-cc20-499f-882d-c50b3c2a5574","method":"POST","path":"/api/v1/guest/orders","statusCode":201,"durationMs":268}
+
+ ❯ src/modules/orders/tests/reconciliation.int.test.ts (6 tests | 3 failed) 34216ms
+   ❯ unanswered order submissions are settled before anything else (PostgreSQL integration) (6)
+     × reports a committed additional order as it now stands and writes nothing 5483ms
+     × settles a submit and a check that arrive together one way only 5282ms
+     × does the same for the first order, on the browser bootstrap, without issuing a credential 250ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > reports a committed additional order as it now stands and writes nothing
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/orders/tests/reconciliation.int.test.ts:186:3
+    184|     post('/guest/orders/initial/reconcile', { observedSessionId }, hea…
+    185|
+    186|   it('reports a committed additional order as it now stands and writes…
+       |   ^
+    187|     const v = await approvedVisit();
+    188|     const key = newKey();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > settles a submit and a check that arrive together one way only
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/orders/tests/reconciliation.int.test.ts:221:3
+    219|   });
+    220|
+    221|   it('settles a submit and a check that arrive together one way only',…
+       |   ^
+    222|     const v = await approvedVisit();
+    223|     for (let round = 0; round < 8; round += 1) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/modules/orders/tests/reconciliation.int.test.ts > unanswered order submissions are settled before anything else (PostgreSQL integration) > does the same for the first order, on the browser bootstrap, without issuing a credential
+PrismaClientKnownRequestError: 
+Invalid `prisma.guestCredential.deleteMany()` invocation in
+C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/w3/apps/api/src/modules/orders/tests/reconciliation.int.test.ts:61:34
+
+  58 await prisma.order.deleteMany();
+  59 await prisma.serviceRequest.deleteMany();
+  60 await prisma.bill.deleteMany();
+→ 61 await prisma.guestCredential.deleteMany(
+Foreign key constraint violated on the constraint: `orders_submitted_by_guest_id_restaurant_id_fkey`
+ ❯ vn.handleRequestError ../../node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/RequestHandler.ts:238:13
+ ❯ vn.handleAndLogRequestError ../../node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/RequestHandler.ts:184:12
+ ❯ vn.request ../../node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/RequestHandler.ts:153:12
+ ❯ a ../../node_modules/.pnpm/@prisma+client@7.10.1_prism_05dd38e5e54bd2df129994f139986ef9/node_modules/@prisma/client/src/runtime/getPrismaClient.ts:1012:24
+ ❯ cleanDynamicData src/modules/orders/tests/reconciliation.int.test.ts:61:5
+     59|     await prisma.serviceRequest.deleteMany();
+     60|     await prisma.bill.deleteMany();
+     61|     await prisma.guestCredential.deleteMany();
+       |     ^
+     62|     await prisma.guestBootstrap.deleteMany();
+     63|     await prisma.waiterAssignment.deleteMany();
+ ❯ src/modules/orders/tests/reconciliation.int.test.ts:96:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > ignores exactly the columns the dispatcher writes, through claim, retry, lost lease, delivery and giving up
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:221:5
+    219|     });
+    220|
+    221|     it('ignores exactly the columns the dispatcher writes, through cla…
+       |     ^
+    222|       await deliveringByHand(async (dispatcher) => {
+    223|         const visits = [await openVisit(await newTable()), await openV…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > CP02-R-01: what the before and after comparison can see > notices every kind of real change
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:251:5
+    249|     });
+    250|
+    251|     it('notices every kind of real change', async () => {
+       |     ^
+    252|       const table = await newTable();
+    253|       const visit = (await openVisit(table)).body.id as string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > visit first: rotation is refused and the visit keeps its locator
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:292:5
+    290|
+    291|   describe('M3-I-QR-03: rotation against opening a visit, both orders'…
+    292|     it('visit first: rotation is refused and the visit keeps its locat…
+       |     ^
+    293|       const table = await newTable();
+    294|       const [opened, rotated] = await inOrder(table, () => openVisit(t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/modules/restaurant/tests/qr-management.int.test.ts > M3B CP02 table QR management (PostgreSQL integration) > M3-I-QR-03: rotation against opening a visit, both orders > two rotations from the same page: one succeeds, with one audit record
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/restaurant/tests/qr-management.int.test.ts:317:5
+    315|     });
+    316|
+    317|     it('two rotations from the same page: one succeeds, with one audit…
+       |     ^
+    318|       const table = await newTable();
+    319|       const [first, second] = await inOrder(table, () => rotate(table)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > claim first: closing ends the access at once, on the socket too
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:492:5
+    490|
+    491|   describe('M3-S04: claim against closing the visit', () => {
+    492|     it('claim first: closing ends the access at once, on the socket to…
+       |     ^
+    493|       const { table, visit } = await openTable();
+    494|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/modules/sessions/tests/guest-claim.int.test.ts > M3B CP03 direct guest claim (PostgreSQL integration) > M3-S04: claim against closing the visit > closing first: the claim is refused and leaves no credential
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/modules/sessions/tests/guest-claim.int.test.ts:504:5
+    502|     });
+    503|
+    504|     it('closing first: the claim is refused and leaves no credential',…
+       |     ^
+    505|       const { table, visit } = await openTable();
+    506|       const guest = browser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  3 failed | 11 passed (14)
+      Tests  9 failed | 104 passed (113)
+   Start at  19:04:35
+   Duration  806.53s (tests 94%, import 6%)
+
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\w3\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/health/tests/health.int.test.ts src/modules/auth/tests/auth.int.test.ts src/modules/restaurant/tests/m2a.int.test.ts src/modules/restaurant/tests/qr-management.int.test.ts src/modules/sessions/tests/m2b.int.test.ts src/modules/sessions/tests/guest-claim.int.test.ts src/modules/orders/tests/m2c.int.test.ts src/modules/orders/tests/idempotency.int.test.ts src/modules/orders/tests/reconciliation.int.test.ts src/modules/kitchen/tests/m2d.int.test.ts src/modules/billing/tests/m2e.int.test.ts src/modules/billing/tests/m2f.int.test.ts src/modules/billing/tests/r04h.int.test.ts src/realtime/tests/realtime-auth-revocation.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

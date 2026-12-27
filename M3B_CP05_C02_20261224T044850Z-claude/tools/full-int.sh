@@ -1,0 +1,3 @@
+# bash full-int.sh <fresh copy>  Repository runner first (nothing cached), then both enforced orders. Every exit code is the runner's own.
+F=$1; T=$(cd "$(dirname "$0")" && pwd -W); G=$T/../evidence/green; : > $G/full-int.txt; r=0; cd $F; date -u +%FT%TZ > $G/int-started.txt; node scripts/verification/run-int-tests.mjs > $G/int-fresh.log 2>&1; e=$?; echo "exit $e" > $G/int-fresh.exit.txt; echo "repository runner exit $e" >> $G/full-int.txt; [ $e = 0 ] || r=1; cd $T
+for o in "int-largest-first all" "int-smallest-first all-reversed"; do set -- $o; node int-order.mjs $F $G/$1 $2 > $G/$1.txt; e=$?; echo "$1 exit $e $(tail -1 $G/$1.txt)" >> $G/full-int.txt; [ $e = 0 ] || r=1; done; echo "full-int exit $r" >> $G/full-int.txt; exit $r

@@ -1,0 +1,122 @@
+[
+ {
+  "name": "empty-note-as-null",
+  "file": "apps/operations/src/features/waiter-pos/posSubmission.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "exactly what M3D sent",
+  "edits": [
+   [
+    "...(c.note ? { instructions: c.note } : {})",
+    "instructions: c.note ?? null"
+   ]
+  ]
+ },
+ {
+  "name": "same-entry-whatever-the-note",
+  "file": "apps/operations/src/features/waiter-pos/posCarts.ts",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "different notes are different entries",
+  "edits": [
+   [
+    "lineKey: `${dish}::${note}`",
+    "lineKey: dish"
+   ]
+  ]
+ },
+ {
+  "name": "note-only-with-enter",
+  "file": "apps/operations/src/features/waiter-pos/LineNote.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "right after typing",
+  "edits": [
+   [
+    "onBlur={() => void commit()}",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "refused-note-is-forgotten",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "more than 20",
+  "edits": [
+   [
+    "if (noted === 'refused') throw new Error(",
+    "if (noted === 'refused') console.debug("
+   ]
+  ]
+ },
+ {
+  "name": "new-price-taken-silently",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "PF-01",
+  "edits": [
+   [
+    "  const repriced = unanswered\n",
+    "  const repriced = unanswered || quoteQuery.data\n"
+   ]
+  ]
+ },
+ {
+  "name": "confirm-without-reason",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "why the order cannot be sent",
+  "edits": [
+   [
+    "                aria-describedby=\"pos-confirm-reason\"\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "button-without-name",
+  "file": "apps/operations/src/features/waiter-pos/WaiterPosPanel.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "every button on a line",
+  "edits": [
+   [
+    "aria-label={`One more ${what}`}",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "escape-ignored",
+  "file": "apps/operations/src/features/waiter-pos/OptionsDialog.tsx",
+  "cwd": "apps/operations",
+  "unit": [
+   "src/features/waiter-pos"
+  ],
+  "expect": "closes with Escape",
+  "edits": [
+   [
+    "e.key === 'Escape'",
+    "e.key === 'Never'"
+   ]
+  ]
+ }
+]

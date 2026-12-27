@@ -1,0 +1,4 @@
+# bash static.sh <workspace>  Build, types, lint, lockfile and forbidden-content checks; one line and exit code each.
+W=$1; O=$(dirname "$0")/../evidence/essential-logs; cd $W; : > $O/static.log; r=0
+step() { n=$1; shift; echo "### $n: $*" >> $O/static.log; "$@" >> $O/static.log 2>&1; e=$?; echo "$n exit $e" | tee -a $O/static.txt; [ $e = 0 ] || r=1; }
+: > $O/static.txt; step build pnpm build; step typecheck pnpm typecheck; step lint pnpm lint; step lint-tests npx eslint tests/e2e/m3b tests/e2e/m3c tests/e2e/m3d scripts/verification/m3; step test-code-not-built bash -c '! ls apps/api/dist/testing 2>/dev/null && ! grep -rlE "historicalFirstOrder|guardSeededMenu" apps/api/dist'; step lockfile bash -c 'git diff --quiet HEAD -- pnpm-lock.yaml package.json pnpm-workspace.yaml "apps/*/package.json" ":!apps/api/package.json" "packages/*/package.json"'; exit $r

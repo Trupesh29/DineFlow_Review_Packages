@@ -1,0 +1,24 @@
+﻿(node:89768) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (3.2088ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (1.1783ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (2.2735ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.8507ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (1.2902ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (5.5033ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.4179ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.67ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (1.6825ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.7019ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (18233.3434ms)
+✔ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (12896.8752ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (103291.4631ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134682.0799
+=== COMMIT: 3a434b097b3581638b7743f019f360c9eda8f7e0 | CMD: node --test scripts/verification/harness-safety.test.mjs | EXIT: 0 | DURATION: 134.8s ===

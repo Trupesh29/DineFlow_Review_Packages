@@ -1,0 +1,440 @@
+{
+  "candidate": "469ebadd5271a622ea0c83f8c7517f015b1380f7",
+  "startedAt": "2026-12-23T08:30:42.320Z",
+  "scenarios": {
+    "S1": {
+      "click": 2993,
+      "atLogin": 3038,
+      "logout": {
+        "m": "POST",
+        "p": "/api/v1/auth/logout",
+        "start": 3011,
+        "end": 3036,
+        "status": 204
+      },
+      "socketEvents": [
+        {
+          "at": 3028,
+          "event": "staff.revoked"
+        }
+      ],
+      "requestsFromClick": [
+        {
+          "m": "POST",
+          "p": "/api/v1/auth/logout",
+          "start": 3011,
+          "end": 3036,
+          "status": 204
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 3029,
+          "end": 3048,
+          "status": 401
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills",
+          "start": 3030,
+          "end": 3050,
+          "status": 401
+        }
+      ],
+      "errors": [
+        {
+          "at": 83,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 3048,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 3050,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ]
+    },
+    "S2": {
+      "click": 526,
+      "atLogin": 587,
+      "heldStatuses": [
+        200,
+        401
+      ],
+      "requests": [
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 74,
+          "end": 77,
+          "status": 401
+        },
+        {
+          "m": "POST",
+          "p": "/api/v1/auth/login",
+          "start": 167,
+          "end": 296,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills",
+          "start": 307,
+          "end": 356,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/ops/workspace/owner",
+          "start": 308,
+          "end": 326,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills/75de5700-2373-4399-b7f6-d50542c0b29e",
+          "start": 358,
+          "end": 398,
+          "status": null,
+          "failed": "net::ERR_ABORTED"
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 425,
+          "end": 439,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills",
+          "start": 443,
+          "end": 590,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/ops/workspace/owner",
+          "start": 450,
+          "end": 464,
+          "status": 200
+        },
+        {
+          "m": "POST",
+          "p": "/api/v1/auth/logout",
+          "start": 564,
+          "end": 585,
+          "status": 204
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 581,
+          "end": 596,
+          "status": 401
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills",
+          "start": 583,
+          "end": 599,
+          "status": 401
+        },
+        {
+          "m": "POST",
+          "p": "/api/v1/auth/login",
+          "start": 3648,
+          "end": 3783,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/kitchen/stations",
+          "start": 3786,
+          "end": 3808,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/ops/workspace/kitchen/stations/c7f45956-32a3-44eb-84b5-a3ba18abc88a",
+          "start": 3811,
+          "end": 3825,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/kitchen/stations/c7f45956-32a3-44eb-84b5-a3ba18abc88a/tasks",
+          "start": 3811,
+          "end": 3837,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 6332,
+          "end": 6347,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 7879,
+          "end": 7896,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/kitchen/stations",
+          "start": 7899,
+          "end": 7919,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/ops/workspace/kitchen/stations/c7f45956-32a3-44eb-84b5-a3ba18abc88a",
+          "start": 7922,
+          "end": 7936,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/kitchen/stations/c7f45956-32a3-44eb-84b5-a3ba18abc88a/tasks",
+          "start": 7923,
+          "end": 7959,
+          "status": 200
+        },
+        {
+          "m": "POST",
+          "p": "/api/v1/auth/logout",
+          "start": 7947,
+          "end": 7966,
+          "status": 204
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/auth/me",
+          "start": 7961,
+          "end": 7975,
+          "status": 401
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/kitchen/stations",
+          "start": 7962,
+          "end": 7979,
+          "status": 401
+        },
+        {
+          "m": "POST",
+          "p": "/api/v1/auth/login",
+          "start": 8013,
+          "end": 8142,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills",
+          "start": 8146,
+          "end": 9743,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/ops/workspace/cashier",
+          "start": 8146,
+          "end": 8161,
+          "status": 200
+        },
+        {
+          "m": "GET",
+          "p": "/api/v1/billing/bills/75de5700-2373-4399-b7f6-d50542c0b29e",
+          "start": 9745,
+          "end": null,
+          "status": null
+        }
+      ],
+      "socketEvents": [
+        {
+          "at": 581,
+          "event": "staff.revoked"
+        },
+        {
+          "at": 7961,
+          "event": "staff.revoked"
+        }
+      ],
+      "errors": [
+        {
+          "at": 77,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 596,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 599,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 7975,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 7977,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "fixture: T1 visit with accepted POS order",
+      "passed": false,
+      "detail": {}
+    },
+    {
+      "name": "S1 manager sees private billing data before sign-out",
+      "passed": true,
+      "detail": {
+        "markers": [
+          "T1",
+          "136.50"
+        ]
+      }
+    },
+    {
+      "name": "S1 logout POST succeeds",
+      "passed": true,
+      "detail": {
+        "m": "POST",
+        "p": "/api/v1/auth/logout",
+        "start": 3011,
+        "end": 3036,
+        "status": 204
+      }
+    },
+    {
+      "name": "S1 reaches /login; no private data left in the DOM",
+      "passed": true,
+      "detail": {
+        "billMarkers": [
+          "136.50"
+        ],
+        "leftover": []
+      }
+    },
+    {
+      "name": "S1 no protected 2xx response for a request started after logout completed",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "S1 no retry loop: no protected request starts >1s after reaching /login",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "S1 401 count is bounded (<= 4) and classified",
+      "passed": true,
+      "detail": [
+        {
+          "p": "/api/v1/auth/me",
+          "start": 3029,
+          "end": 3048,
+          "vsLogoutEnd": -7
+        },
+        {
+          "p": "/api/v1/billing/bills",
+          "start": 3030,
+          "end": 3050,
+          "vsLogoutEnd": -6
+        }
+      ]
+    },
+    {
+      "name": "S1 no uncaught page exception",
+      "passed": true,
+      "detail": [
+        {
+          "at": 83,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 3048,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "at": 3050,
+          "console": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ]
+    },
+    {
+      "name": "S1 browser Back after sign-out shows no private data and gets no protected 2xx",
+      "passed": true,
+      "detail": {
+        "url": "about:blank",
+        "backReqs": []
+      }
+    },
+    {
+      "name": "S2 delayed 200 billing response (server answered before logout) delivered after sign-out does not reappear",
+      "passed": true,
+      "detail": {
+        "heldStatuses": [
+          200,
+          401
+        ],
+        "held": 2,
+        "onLogin": true,
+        "leaked": []
+      }
+    },
+    {
+      "name": "S2 kitchen account after manager sign-out: no manager billing data shown, no billing read",
+      "passed": true,
+      "detail": {
+        "billingCalls": []
+      }
+    },
+    {
+      "name": "S2 kitchen cannot open the owner/manager workspace",
+      "passed": true,
+      "detail": {
+        "url": "http://127.0.0.1:8128/ops/forbidden"
+      }
+    },
+    {
+      "name": "S2 cashier: no stale billing data before its own read completes; fresh data afterwards",
+      "passed": true,
+      "detail": {
+        "cashierHeld": true,
+        "staleShown": [],
+        "fresh": true
+      }
+    },
+    {
+      "name": "S2 no uncaught page exception",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "S3 old manager cookie is refused after logout (no authorization weakening)",
+      "passed": true,
+      "detail": {
+        "before": 200,
+        "logout": 204,
+        "replayBills": 401,
+        "replayMe": 401
+      }
+    }
+  ],
+  "billMarkers": [
+    "136.50"
+  ],
+  "failed": 1,
+  "completedAt": "2026-12-23T08:31:06.700Z"
+}

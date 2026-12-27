@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3b\legacy-first-order.spec.ts:107:3 › @waiter rejects the stranded order, then enters it once in POS (7.2s)
+
+
+  1) tests\e2e\m3b\legacy-first-order.spec.ts:107:3 › @waiter rejects the stranded order, then enters it once in POS 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/was never verified, so it cannot be accepted\. Reject it first\. Do not enter it in POS until/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/was never verified, so it cannot be accepted\. Reject it first\. Do not enter it in POS until/) with timeout 5000ms
+      - waiting for getByText(/was never verified, so it cannot be accepted\. Reject it first\. Do not enter it in POS until/)
+
+
+      79 | async function tryToAccept(staff: Page) {
+      80 |   await staff.getByRole('button', { name: 'Verify & accept' }).click();
+    > 81 |   await expect(staff.getByText(REJECT_FIRST)).toBeVisible();
+         |                                               ^
+      82 |   await expect(staff.getByText(NOW_POS)).toHaveCount(0);
+      83 |   expect(work()).toBe('QR PENDING | 0 | 0 | 0');
+      84 | }
+        at tryToAccept (C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\b5\tests\e2e\m3b\legacy-first-order.spec.ts:81:47)
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\b5\tests\e2e\m3b\legacy-first-order.spec.ts:109:5
+
+    Error Context: F:\DineFlow-Review-Packages\M3B_CP05_IMPLEMENTATION_20261223T172635Z-claude\evidence\legacy-first-order-red\waiter\artifacts\m3b-legacy-first-order--wa-dad2c--then-enters-it-once-in-POS\error-context.md
+
+  1 failed
+    tests\e2e\m3b\legacy-first-order.spec.ts:107:3 › @waiter rejects the stranded order, then enters it once in POS 

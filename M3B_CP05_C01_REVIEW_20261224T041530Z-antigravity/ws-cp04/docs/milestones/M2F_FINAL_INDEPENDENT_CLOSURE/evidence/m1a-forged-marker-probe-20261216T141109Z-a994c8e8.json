@@ -1,0 +1,38 @@
+{
+  "runId": "20261216T141109Z-a994c8e8",
+  "database": "dineflow_verify_m1a_20261216t141109z_a994c8e8",
+  "target": "run-owned disposable M1A database on local port 5433",
+  "migrationStatus": "PASS",
+  "negativeContext": {
+    "databaseUrlPresent": true,
+    "runIdEnvironmentPresent": false,
+    "ownedDatabaseEnvironmentPresent": false,
+    "residentMarkerRunId": "foreign-run-id",
+    "residentProofMatchesProvisionedRun": false
+  },
+  "m1aIntegrationTestExit": "PASS",
+  "testRunnerTimeoutsMs": {
+    "hook": 60000,
+    "test": 60000
+  },
+  "testOutput": [
+    " Test Files  1 passed (1)",
+    "      Tests  3 passed (3)",
+    "   Duration  4.14s (import 57%, tests 41%, transform 2%)"
+  ],
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 0,
+      "containers": [],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m1a_20261216t141109z_a994c8e8"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "cleanupError": null,
+  "conclusion": "The M1A integration guard accepted a foreign marker when DINEFLOW_RUN_ID and DINEFLOW_M1A_OWNED_DB were absent."
+}

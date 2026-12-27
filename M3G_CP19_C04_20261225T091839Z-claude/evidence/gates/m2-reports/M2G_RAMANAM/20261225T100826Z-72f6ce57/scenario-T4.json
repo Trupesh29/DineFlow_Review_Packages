@@ -1,0 +1,134 @@
+{
+  "id": "T4",
+  "name": "Financial Exception (Uncertainty, Unpaid Departure, Party B Independence, Manager Recovery)",
+  "tableNumber": "T4",
+  "status": "PASS",
+  "durationMs": 6530,
+  "positiveControls": [
+    "Uncertainty -> FAILED",
+    "UNPAID_EXCEPTION close + clean",
+    "Party B settled ₹136.50",
+    "Historical Card ₹231.00"
+  ],
+  "negativeControls": [
+    "Cashier 403 on UNPAID_EXCEPTION close",
+    "Cashier blocked on historical settle",
+    "Old Party A guest revoked 401"
+  ],
+  "invariantsVerified": [
+    "INV-01",
+    "INV-04",
+    "INV-05",
+    "INV-07",
+    "INV-09"
+  ],
+  "expectedFinancial": {
+    "t4a": {
+      "key": "T4-A",
+      "tableNumber": "T4",
+      "partyLabel": "T4 Party A Unpaid Exception & Historical Recovery",
+      "lines": [
+        {
+          "itemId": "ram-item-rava-masala-dosa",
+          "name": "Rava Masala Dosa",
+          "station": "Dosa",
+          "quantity": 1,
+          "unitPriceMinor": "22000",
+          "source": "QR"
+        }
+      ],
+      "adjustments": [],
+      "grossAcceptedMinor": "22000",
+      "adjustmentMinor": "0",
+      "adjustedSubtotalMinor": "22000",
+      "cgstMinor": "550",
+      "sgstMinor": "550",
+      "payableMinor": "23100",
+      "paymentMethod": "CARD_EXTERNAL",
+      "cashTenderMinor": null,
+      "changeMinor": null,
+      "closureOutcome": "UNPAID_EXCEPTION",
+      "settledHistorical": true,
+      "effectiveReceiptCount": 1
+    },
+    "t4b": {
+      "key": "T4-B",
+      "tableNumber": "T4",
+      "partyLabel": "T4 Party B Independent Visit",
+      "lines": [
+        {
+          "itemId": "ram-item-plain-dosa",
+          "name": "Plain Dosa",
+          "station": "Dosa",
+          "quantity": 1,
+          "unitPriceMinor": "13000",
+          "source": "POS"
+        }
+      ],
+      "adjustments": [],
+      "grossAcceptedMinor": "13000",
+      "adjustmentMinor": "0",
+      "adjustedSubtotalMinor": "13000",
+      "cgstMinor": "325",
+      "sgstMinor": "325",
+      "payableMinor": "13650",
+      "paymentMethod": "CASH",
+      "cashTenderMinor": "15000",
+      "changeMinor": "1350",
+      "closureOutcome": "SETTLED",
+      "settledHistorical": false,
+      "effectiveReceiptCount": 1
+    }
+  },
+  "observedFinancial": {
+    "t4a": {
+      "session_id": "09f84269-245a-4e01-bea2-6b6b0b960818",
+      "session_status": "CLOSED",
+      "closure_outcome": "UNPAID_EXCEPTION",
+      "opened_at": "2026-12-25T10:08:39.123",
+      "bill_id": "ce627d94-19d7-4471-9cbe-a6c2803e596a",
+      "bill_status": "SETTLED",
+      "subtotal_minor": "22000",
+      "adjustment_minor": "0",
+      "cgst_minor": "550",
+      "sgst_minor": "550",
+      "total_minor": "23100",
+      "current_revision_id": "54f6a28e-98d5-4fd3-b200-c233a179ccbf",
+      "current_revisions": 1,
+      "effective_payments": 1,
+      "effective_paid_minor": "23100",
+      "effective_method": "CARD_EXTERNAL",
+      "effective_tender_minor": null,
+      "effective_change_minor": null,
+      "effective_receipts": 1,
+      "unresolved_requests": 0,
+      "unserved_tasks": 0
+    },
+    "t4b": {
+      "session_id": "a7ab0f78-8c75-441e-ba56-40ecdf1db2d9",
+      "session_status": "CLOSED",
+      "closure_outcome": "SETTLED",
+      "opened_at": "2026-12-25T10:08:42.598",
+      "bill_id": "1fbdf0ea-65e0-4554-9fe4-16c3a428ce27",
+      "bill_status": "SETTLED",
+      "subtotal_minor": "13000",
+      "adjustment_minor": "0",
+      "cgst_minor": "325",
+      "sgst_minor": "325",
+      "total_minor": "13650",
+      "current_revision_id": "f3ea02cd-f83f-4c7a-9614-018df2c99118",
+      "current_revisions": 1,
+      "effective_payments": 1,
+      "effective_paid_minor": "13650",
+      "effective_method": "CASH",
+      "effective_tender_minor": "15000",
+      "effective_change_minor": "1350",
+      "effective_receipts": 1,
+      "unresolved_requests": 0,
+      "unserved_tasks": 0
+    }
+  },
+  "screenshots": [
+    "C:\\Users\\trupe\\AppData\\Local\\Temp\\claude\\s\\627585686553\\scratchpad\\g19\\docs\\evidence\\verification-runs\\M2G_RAMANAM\\20261225T100826Z-72f6ce57\\screenshots/t4-manager-historical-recovery-1440.png"
+  ]
+}

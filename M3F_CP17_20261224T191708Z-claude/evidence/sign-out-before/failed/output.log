@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+  x  1 tests\e2e\m3f\sign-out.spec.ts:88:3 › @failed MF-26, MF-27: the request never reaches the server (7.4s)
+
+
+  1) tests\e2e\m3f\sign-out.spec.ts:88:3 › @failed MF-26, MF-27: the request never reaches the server 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sign-out is not confirmed' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sign-out is not confirmed' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Sign-out is not confirmed' })
+
+
+      102 |       expect(activeSessions('waiter')).toBe(before - 1);
+      103 |     } else {
+    > 104 |       await expect(notConfirmed(page)).toBeVisible();
+          |                                        ^
+      105 |       await picture(page, `${tag.slice(1)}-not-confirmed`);
+      106 |       expect(activeSessions('waiter'), 'the server still counts it').toBe(before);
+      107 |       expect(await stored(page, CART), 'unsent dishes wait').toHaveLength(1);
+        at C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\mw\tests\e2e\m3f\sign-out.spec.ts:104:40
+
+    Error Context: F:\DineFlow-Review-Packages\M3F_CP17_20261224T191708Z-claude\evidence\sign-out-before\failed\artifacts\m3f-sign-out--failed-MF-26-30cc6-st-never-reaches-the-server\error-context.md
+
+  1 failed
+    tests\e2e\m3f\sign-out.spec.ts:88:3 › @failed MF-26, MF-27: the request never reaches the server 

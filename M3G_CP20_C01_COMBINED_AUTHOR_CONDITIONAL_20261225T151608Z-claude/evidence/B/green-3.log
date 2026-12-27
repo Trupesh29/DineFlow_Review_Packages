@@ -1,0 +1,710 @@
+
+##### 1. src/modules/billing/tests/bill-history.int.test.ts exit 0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g21/apps/api[39m
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"6061133c-2a02-4f37-803a-760054198879","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":199}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"208a3118-ed40-4f1a-a625-8510d1c1a78c","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":158}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"93226011-b790-4ca3-8d49-08d73dbd9135","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":148}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"8d4f1e60-d6d3-4dc8-a8b8-3f0e0acabd05","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":158}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"9ca65f53-f5b1-4aba-a25d-ed823b3a3c41","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":162}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"fa6a5d0e-5187-4f42-851c-91914e290637","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":38}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"4eab1bcb-356c-4342-a98b-a18c3ed08874","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":68}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"c2c8a680-7126-441c-aa54-64a0ab34c661","method":"POST","path":"/api/v1/staff/sessions/403a114c-3032-4d6a-89dd-9c729656de8d/pos-orders","statusCode":201,"durationMs":123}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"533fd9c3-fba2-462e-94d1-58315eb73f55","method":"POST","path":"/api/v1/billing/sessions/403a114c-3032-4d6a-89dd-9c729656de8d/begin-checkout","statusCode":201,"durationMs":115}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"175b9f7c-3deb-42ed-8f79-b825fb5eda2a","method":"POST","path":"/api/v1/billing/bills/a811003b-0c5a-4260-80d8-e7f73c3c3772/finalize","statusCode":201,"durationMs":143}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man empty history is one empty page
+[22m[39m{"level":"info","requestId":"d0a0287e-2761-493b-ad59-ce562061be12","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":47}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 1 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"fb1cf39b-79bc-4dbb-af06-4ffbbf3446a2","method":"POST","path":"/api/v1/billing/bills/a811003b-0c5a-4260-80d8-e7f73c3c3772/settle","statusCode":201,"durationMs":113}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 1 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"17dfa9a6-3451-4e24-998c-102f51437839","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 1 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ad9dcb7e-b887-42ca-9f30-e2c3e9e119c1","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ba09dd7a-901a-41b0-a92a-96470c48c77a","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ea9c7a3b-9d8f-4f42-9ce4-52d6c8dad9eb","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":33}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"41c8438a-7a35-413c-a05e-0d9d4a4292dc","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MC4zNDRafGY4Mjk2ZWQzLTg1YzAtNGRiNy1hNTEyLTgxNDkyYzQzZjU2Yg","statusCode":200,"durationMs":30}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"39d159be-c5f5-4de1-a710-ba7481987aff","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozOC4zNDRafDljNDMzZDZjLTAxZGQtNDI1OC05ZjY3LWNkMzQyZWRjYWJjNQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"acbd3b88-3f5e-422d-aa63-5419a2b5d731","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"50c155a5-7d78-4215-bc98-549b9e67ffcf","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMy4zNDRafGY5MGM0OWM4LWU3NzgtNDNiMS05ZmM1LTNhNmNkMzAzMzAyZg","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"eb0a30d2-9228-42af-970b-99ef22b0d06f","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMS4zNDRafDQ2MGVmY2VkLTk0MzEtNDExNC04MTczLTU1YzczOTc1OTcyNQ","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"bc087e66-6f21-415d-81f4-3253c8709572","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyOS4zNDRafDEwOGMxY2NkLWJjZDctNDU5ZS1hMzFkLWU1MjU0ZTViYTAwZQ","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 50 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d59ebf1f-8fa5-4c71-b5c7-8c925b86f9eb","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi4zNDRafDVhNGQ0MTkyLTM5ZGEtNDdiMS1iOWFmLTJlY2I3MzNmNDM0NA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"5e2be5a7-bbf3-4970-b5de-3b6465943675","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"3074ea8c-8bbe-44a7-aa88-3277b06417a3","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi4zNDRafDVhNGQ0MTkyLTM5ZGEtNDdiMS1iOWFmLTJlY2I3MzNmNDM0NA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"9bd89242-c3f9-42c7-90e2-cdbdafcb63d2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"eb56f6b3-ae3e-4703-b0db-df01a1c839c2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MS4zNDRafDkwNGE1YzFlLWI3NWUtNGQ0ZC05OGVmLWEwYWI5OTgyMzZmNg","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ccbe1927-dce5-449b-8c5c-980e6f81e016","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozOC4zNDRafGIzNDMwYzRhLWY5MWQtNDQxNS1iODE3LWYyMDZjNTBhNTk4Nw","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"c7fc07a6-734c-40b9-856d-62320ebbdd59","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDY3N2M1ZDJkLWE5YzItNGUxOC05ZjY3LTc1MjdjMmNhYzAyZA","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"f972c75a-4d24-465f-bc75-374ab74f7494","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC4zNDRafDg2YThlMzczLTdiM2ItNDQ5Zi05NWMyLThkZDVmNmVkNjc3Mg","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"2bae276c-a0c9-40fe-a0c7-653c9db36540","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMS4zNDRafGZhMTIyNzM1LTQ0MzgtNDc3Ni05ODFjLWZhNTVkYjg2MWZhZg","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"8528d28f-565a-409f-a22d-09aedc9a162c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyOS4zNDRafDcyNjkwMjI5LWRhNWYtNDFkYS05OGMwLWM3NzdkZGVjOTg5Yw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 51 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"0c1f89f6-641b-4f4e-88df-aedb93bea431","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyNy4zNDRafDgyNjk4YjZlLTVmMjEtNGRjOC04ZDYwLTJiYzFkYTJhOGZlZg","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"852c84ef-d19d-47be-92c3-843603acc5c9","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"09e5f4b3-8d11-4cd7-ac9d-2b133ec014e4","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC45OTdafGQ5MzAyM2M3LWIyYjUtNDQxNy1hN2JiLTJhZmVkODhhMjkyMw","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"028e16c1-50af-432c-bd71-2c3e3a4b4f0f","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi4zNDRafDVhNGQ0MTkyLTM5ZGEtNDdiMS1iOWFmLTJlY2I3MzNmNDM0NA","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"9788f698-44b6-4e5d-8095-baf8e02b58a3","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ec68b9c7-5bd5-4407-abd9-95d0754d96cb","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MS45OTdafGVhYmRkZmVjLTIzYTEtNDMyMS1iYmQyLTY4MjViNjY1ZWE0Mw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"0d188923-57b8-4a07-9ccd-102b453eee30","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MC45OTdafDUxYzM0YzA5LTBhNzgtNDNiMy1hMDkwLWNmZjU5MGQ0NGExZQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"f2085ce4-c1b5-4775-9184-1ee4dc8c3fa2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozOS45OTdafDkwOWFiNTBhLTVlN2UtNDcwMy04NGVhLTVlY2RlYTRiMWQ2Zg","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d809b9ab-26e7-42eb-8be4-3da3e8a35e40","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozOC4zNDRafGIzNDMwYzRhLWY5MWQtNDQxNS1iODE3LWYyMDZjNTBhNTk4Nw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"2d452469-e7c4-4d5d-9f96-5aafde43f830","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozNy4zNDRafGM1NjZkMTlhLTExY2QtNDA2My1iMmE3LWZjYzJmMTk2MDBhYQ","statusCode":200,"durationMs":33}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"30581164-6da9-4d6a-8aa1-b5d3724a76a8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"352e4b9c-1c02-4fb5-8348-80a230601cf0","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC45OTdafGVjZGEyNjU3LWVmZTUtNGMwMS05MzlmLTY5MmMzNTdlMzFjNw","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"492ccf25-212e-4b77-a5ec-4a4a7e9fa6f6","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMy45OTdafDVhMjM2MTkxLWNlY2EtNDM3MS1iYTU1LTRmMWM2OGZhOTdmZg","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"b5d532b3-e04e-428c-b9d8-05caf74f4608","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMi45OTdafDBiYzA0N2UwLTE5NTYtNGNiNi1iMDhkLThjMGRjNWYwOTdjMw","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"3ce34b92-1401-4923-accd-7f6af3eb2045","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMS4zNDRafGZhMTIyNzM1LTQ0MzgtNDc3Ni05ODFjLWZhNTVkYjg2MWZhZg","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"ef06c559-49f7-41e8-95d4-d342f92124e7","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MTozMC4zNDRafDNiYjA2NWMzLTQ0NjYtNGJlMy04ZjhhLTYwMThiNmI3ZTY5Nw","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d11cd6ba-59c7-40ef-81a7-90e6529e45bb","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyOS4zNDRafDEwOGMxY2NkLWJjZDctNDU5ZS1hMzFkLWU1MjU0ZTViYTAwZQ","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"fb9cd2ec-5e81-4539-b0b0-2d2fd3ac8317","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyNy45OTdafDk3MTIxYWNiLTQ2YmMtNGFlMS04ZWI1LTA4OTljYjVkOTYwMA","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"d48d022f-ee11-41f5-954a-2fa33acb284a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi45OTdafDIwODk4MTIwLTU5ZmQtNDA3ZS05YTk5LTU5NjIzZjZlZWY1Zg","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"27b37967-b6ab-4072-a2a6-746403c081ed","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyNC45OTdafGUyMzExMzgzLTFlYmMtNDA0Zi1hNDY5LTdlNjRmOGYyMzQ4NA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"18dafde6-1599-45af-b0de-dd27d5b91684","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyMi45OTdafDZlMzhlY2IzLTFjZWItNGVlZC05MzU4LTkzNTFlMTZlZTg0YQ","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mwith 123 settled bills, going through the pages shows each exactly once, newest first
+[22m[39m{"level":"info","requestId":"2c62ea71-0df8-4e40-a1e8-fc37d439749a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=7&cursor=MjAyNi0xMi0yNVQxNDo0MToyMC45OTdafDEyYzg5Yzk1LTAwYWEtNDU2NS1iOTlmLTk3NDFiNDdmYzk2OA","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"2fd7cd8f-68a1-432c-9e00-e1f7d6274e34","method":"GET","path":"/api/v1/billing/bills","statusCode":409,"durationMs":16}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"0e63c7ad-8195-45d3-bb97-f11e4c5d69a4","method":"GET","path":"/api/v1/billing/bills?status=SETTLED","statusCode":409,"durationMs":14}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"04f3b4f0-1e2c-45a4-9ec3-6461df2265ea","method":"GET","path":"/api/v1/billing/bills?status=DRAFT","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"548a7a59-dd0f-4f75-b0f0-d46b582473d7","method":"GET","path":"/api/v1/billing/bills","statusCode":200,"durationMs":37}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"61615cf0-4aae-48e0-8dcd-02fd7b9091eb","method":"GET","path":"/api/v1/billing/bills?status=SETTLED","statusCode":200,"durationMs":30}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe list of an older page stays complete up to 50 settled bills; above that it asks for a reload instead of showing less
+[22m[39m{"level":"info","requestId":"28be77e0-f3f4-4b5a-ade5-f90be0aa2a28","method":"GET","path":"/api/v1/billing/bills?status=","statusCode":200,"durationMs":34}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"2ddc7f62-d916-4540-b917-ff1078dcb996","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"91f034ac-db95-4873-bacb-5180b40b525b","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":44}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"40aab9ae-9aed-4d01-81ab-8325229036ad","method":"POST","path":"/api/v1/staff/sessions/ab4bf3c8-e6d4-4c47-ae93-14824b35a356/pos-orders","statusCode":201,"durationMs":90}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"9a4c258b-4930-4675-ba56-59f782efedd4","method":"POST","path":"/api/v1/billing/sessions/ab4bf3c8-e6d4-4c47-ae93-14824b35a356/begin-checkout","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"017f03f8-4056-4f3b-a71f-acd72b94cf49","method":"POST","path":"/api/v1/billing/bills/350e32ab-ad1f-497f-9a51-e9fcc53389af/finalize","statusCode":201,"durationMs":75}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"4ece574b-5f27-4989-a1fd-196baa2ae024","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"4f9bc61e-137c-453a-b0e1-d3d88699a0dc","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":41}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"9e8938a9-a8bd-4586-bd5d-0326d92b4a48","method":"POST","path":"/api/v1/staff/sessions/b1c91fd2-8172-436a-8f15-b7cff089973f/pos-orders","statusCode":201,"durationMs":81}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"63a9a444-fa78-4df8-bb9e-92422742d1cd","method":"POST","path":"/api/v1/billing/sessions/b1c91fd2-8172-436a-8f15-b7cff089973f/begin-checkout","statusCode":201,"durationMs":70}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"02a049af-e683-4d6a-bc34-b09e7f106051","method":"POST","path":"/api/v1/billing/bills/759b9725-2194-418d-8b1c-8d42d7e90d0d/finalize","statusCode":201,"durationMs":83}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"5281c865-3a4c-40c8-8a5b-65baaeee5625","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"2845cb65-ac9d-4897-9cc5-8cc92a0beb97","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":46}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"fcf2031f-25e8-4469-8581-172bbd7f35c7","method":"POST","path":"/api/v1/staff/sessions/13d4e1cf-e104-47d2-933b-181906296a7f/pos-orders","statusCode":201,"durationMs":83}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"cb772b46-ff14-4765-a497-185fa6adb624","method":"POST","path":"/api/v1/billing/sessions/13d4e1cf-e104-47d2-933b-181906296a7f/begin-checkout","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"21586e68-3210-4347-a913-dd3a2be825eb","method":"POST","path":"/api/v1/billing/bills/469457d0-cff4-4e30-a8ed-e8f3dc1391cd/finalize","statusCode":201,"durationMs":72}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"079af7b2-5467-4cc9-ac3e-574722a5bd56","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"336194de-fdf7-45c1-8a59-a8d14165784a","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"b3abf87b-8b18-4b32-8645-1da44fc4677b","method":"POST","path":"/api/v1/staff/sessions/777a8797-d536-469b-b3aa-5247fe187e1d/pos-orders","statusCode":201,"durationMs":73}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"41a39f29-2cf5-4e69-99f5-16314a739be7","method":"POST","path":"/api/v1/billing/sessions/777a8797-d536-469b-b3aa-5247fe187e1d/begin-checkout","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"23012334-78d9-4276-bbd8-7c78e5fa977c","method":"POST","path":"/api/v1/billing/bills/32a4cf9b-8a31-4b76-9311-a08a9997900c/finalize","statusCode":201,"durationMs":77}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"4e2ad040-6dae-4c62-8faf-d42d816d7e4b","method":"POST","path":"/api/v1/billing/bills/350e32ab-ad1f-497f-9a51-e9fcc53389af/settle","statusCode":201,"durationMs":71}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"1660c7bd-4394-4275-9652-eca3c8a37ef1","method":"POST","path":"/api/v1/billing/bills/350e32ab-ad1f-497f-9a51-e9fcc53389af/reverse-settlement","statusCode":201,"durationMs":74}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"8800dc98-70f7-44e6-97fe-9099ac16f233","method":"POST","path":"/api/v1/billing/bills/759b9725-2194-418d-8b1c-8d42d7e90d0d/settle","statusCode":201,"durationMs":75}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"a178af13-cb3d-4ec8-a841-403fbb4d14b8","method":"POST","path":"/api/v1/billing/bills/469457d0-cff4-4e30-a8ed-e8f3dc1391cd/settle","statusCode":201,"durationMs":67}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"af204cc0-285e-4607-90e3-67b28510a92b","method":"GET","path":"/api/v1/billing/bills?view=history&limit=10","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"d45a3776-d38d-464c-bae8-9d77814c0f57","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"2e6ad4b7-934d-4179-a731-059082ba739a","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"de15f32d-4014-4ba0-8d8b-b51da9119400","method":"GET","path":"/api/v1/billing/bills?view=history&limit=10","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe money at the top covers every bill and payment on every page of both views, to the paisa
+[22m[39m{"level":"info","requestId":"28f88f09-8148-4378-a818-124d5a956de2","method":"GET","path":"/api/v1/billing/bills?view=history&limit=10&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MS4zNDRafGNmYTQzMjA5LWE2NzgtNDlkMC05YjU3LThmNWY1MDY2ZGEyNQ","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"c9ade35c-7f9e-41b2-ae9d-44d034f14226","method":"GET","path":"/api/v1/billing/bills?view=history&limit=50","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"56118b53-7dbc-4981-b215-ed9e545729fe","method":"GET","path":"/api/v1/billing/bills?view=history&limit=50&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC45OTdafGQ5MzAyM2M3LWIyYjUtNDQxNy1hN2JiLTJhZmVkODhhMjkyMw","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"74d3ee32-4699-4dfb-85f6-38390698fd15","method":"GET","path":"/api/v1/billing/bills?view=history&limit=50&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi4zNDRafDVhNGQ0MTkyLTM5ZGEtNDdiMS1iOWFmLTJlY2I3MzNmNDM0NA","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"3ac77b4e-99d5-46dc-837e-6059a314cc8b","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"27dc5ab4-51da-4a93-9e0d-dd65ab8a341c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"12e9669b-4e68-46e3-886e-0a60bebd0a2c","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"b9968499-cf79-461a-949f-56ef44fd8c92","method":"POST","path":"/api/v1/staff/sessions/d019d59f-bca9-4aeb-b473-fddce55fa6ef/pos-orders","statusCode":201,"durationMs":91}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"6988b5ad-0baf-4aa8-9904-13ba47618e74","method":"POST","path":"/api/v1/billing/sessions/d019d59f-bca9-4aeb-b473-fddce55fa6ef/begin-checkout","statusCode":201,"durationMs":79}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"a35a5807-7914-41d4-83e8-d8951d13959c","method":"POST","path":"/api/v1/billing/bills/365c0165-c9c8-478f-aba0-0b28c0fd7c62/finalize","statusCode":201,"durationMs":85}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"0892cda3-246a-49e7-91f3-0bccc775322c","method":"POST","path":"/api/v1/billing/bills/460efced-9431-4114-8173-55c739759725/correct-payment-method","statusCode":201,"durationMs":75}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"13e3f0ea-a12d-4946-986d-cc3cec022935","method":"POST","path":"/api/v1/billing/bills/365c0165-c9c8-478f-aba0-0b28c0fd7c62/settle","statusCode":201,"durationMs":78}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"1e964733-bc4d-4f6a-ba27-c64131aa91e1","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC45OTdafGQ5MzAyM2M3LWIyYjUtNDQxNy1hN2JiLTJhZmVkODhhMjkyMw","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"c872202e-4f45-43d8-bebb-efb2d6ff30a1","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi4zNDRafDJiODM0NGM0LTdkYWYtNDEwMS04MWVkLTBmZmQ1MDg2YTgyZA","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"e8eed937-4e98-4914-a650-6f24571c61fb","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"14ef9442-6014-4ebe-b888-0a584fbf6888","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNS4zNDRafGQ3MTY1YmI1LTA3YjEtNDZjNy1iNjM5LTdlZjFmYjBiMGFhNA","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost
+[22m[39m{"level":"info","requestId":"581a69d0-fcd4-4c53-91ea-3944f062ea99","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi45OTdafDA0N2UzNTM1LWQ1MjQtNGM2Mi1iZDMyLWI5ZjhjMzM3Y2UwNA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"27e6ae01-3aae-48b2-9440-774317756cc9","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"bac0355c-ac29-4b7e-a851-e4dc7c7a7aca","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":39}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"20e82869-2e51-4f9c-8992-970416e56749","method":"POST","path":"/api/v1/staff/sessions/5e723b38-77fb-4455-a9a3-597dd59c74b8/pos-orders","statusCode":201,"durationMs":66}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"f82903bd-c1c3-4057-a9a8-ecc8b32c857c","method":"POST","path":"/api/v1/billing/sessions/5e723b38-77fb-4455-a9a3-597dd59c74b8/begin-checkout","statusCode":201,"durationMs":65}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4ae314af-65b1-4afe-b89a-b06440f3078e","method":"POST","path":"/api/v1/billing/bills/adef6606-0816-4de8-b7a6-40218f7086fa/finalize","statusCode":201,"durationMs":71}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4c659173-1449-477f-9793-25785c22d943","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"73028031-c572-40a5-8c11-4c0a0d5bd698","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":38}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"2f4dd50d-bb03-4556-ba3d-c628fc576016","method":"POST","path":"/api/v1/staff/sessions/2e40818b-053e-4dff-9103-c670b479b7fc/pos-orders","statusCode":201,"durationMs":71}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"42e59b05-5b39-428f-b120-b5aced0a8578","method":"POST","path":"/api/v1/billing/sessions/2e40818b-053e-4dff-9103-c670b479b7fc/begin-checkout","statusCode":201,"durationMs":65}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"fec16126-de44-46ea-8bcb-4b8e61507f29","method":"POST","path":"/api/v1/billing/bills/f661b1d5-913e-42b6-8e88-c76e5e2a3700/finalize","statusCode":201,"durationMs":72}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"1712922e-b5f7-47e3-ba5d-ce3b932b794e","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"ccf20535-49bc-4556-ac9b-80c481438a84","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":39}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"74f9c283-a8d4-46f1-952c-ed916dc2b6e9","method":"POST","path":"/api/v1/staff/sessions/4adf481a-82b3-4cb5-93fa-5cdf56626994/pos-orders","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"f74223de-bb50-41fc-9e55-0469688ba577","method":"POST","path":"/api/v1/billing/sessions/4adf481a-82b3-4cb5-93fa-5cdf56626994/begin-checkout","statusCode":201,"durationMs":64}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"df2ff4ea-4876-476e-b2ab-becba473e45f","method":"POST","path":"/api/v1/billing/bills/80d13431-5a94-4273-9f7c-1f2aa393aca9/finalize","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"6f28f134-af3b-42a3-a79e-e5b47b96e0c2","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"9ed1c135-b3e3-41a4-8042-6be055dd053b","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":39}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"0b609241-e58c-44ad-a601-55887d4fb971","method":"POST","path":"/api/v1/staff/sessions/577f0e06-df99-40e2-befa-a7bc336f7b72/pos-orders","statusCode":201,"durationMs":67}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"9cdd120e-3fbb-49d1-adb4-c0a054e0c840","method":"POST","path":"/api/v1/billing/sessions/577f0e06-df99-40e2-befa-a7bc336f7b72/begin-checkout","statusCode":201,"durationMs":62}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"5b17ad8a-4f36-489f-99e4-2d621dafa509","method":"POST","path":"/api/v1/billing/bills/46c76020-d4e2-4163-b16c-d437295b4fa4/finalize","statusCode":201,"durationMs":77}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"e46d71a4-b5bd-4632-beab-a2de7f1abb45","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"398fb4e6-7d89-4fa1-8721-f7c1426fc323","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":45}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"6608355b-d0a9-4d89-8680-e7da5b52a14e","method":"POST","path":"/api/v1/staff/sessions/23a81026-e836-47e6-8aaf-bdc62b43c7ae/pos-orders","statusCode":201,"durationMs":77}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"76b35bb1-5647-4e3b-9c76-a5a980483404","method":"POST","path":"/api/v1/billing/sessions/23a81026-e836-47e6-8aaf-bdc62b43c7ae/begin-checkout","statusCode":201,"durationMs":79}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"b54b5ce4-2555-4b82-b1d9-a0741dbcee02","method":"POST","path":"/api/v1/billing/bills/395b287a-5b0b-4eca-b5c5-f806ad7df4c2/finalize","statusCode":201,"durationMs":70}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"e6c3a0c5-e93d-4b0f-870b-3b1f17f52002","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4192bfbb-72de-49e7-ab6f-48ec9e618651","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":42}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"675bd40f-9c54-4e49-bd9c-59ae51e4b368","method":"POST","path":"/api/v1/staff/sessions/b73e7ce0-d52c-4e0d-9877-f0f48e33ceb3/pos-orders","statusCode":201,"durationMs":67}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"a577752d-d4e7-4792-bc4c-c18513b6487b","method":"POST","path":"/api/v1/billing/sessions/b73e7ce0-d52c-4e0d-9877-f0f48e33ceb3/begin-checkout","statusCode":201,"durationMs":69}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"d541bcf0-f96d-4144-b21e-676bd7f6c8d1","method":"POST","path":"/api/v1/billing/bills/3cd6cb14-8ab1-44e5-97c1-2b1db4344859/finalize","statusCode":201,"durationMs":73}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"2ba4d6bc-804b-4028-85cd-f74ebbc1f37e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9","statusCode":200,"durationMs":74}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"677a71a6-d4a2-49c1-8f44-c9d33a96369e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11","statusCode":200,"durationMs":79}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"f283838a-f93c-43b5-9322-653a1f1d877c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MS45OTdafGVhYmRkZmVjLTIzYTEtNDMyMS1iYmQyLTY4MjViNjY1ZWE0Mw","statusCode":200,"durationMs":63}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"bfc326af-4b49-46f5-bc08-dd5ae5651f24","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MS45OTdafDJkZGYxNjMzLTA5MTYtNGQ5OC05YjQzLWVkY2UxODk4OThlZA","statusCode":200,"durationMs":61}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"97255c65-4627-4998-98b5-ccbd71946bfa","method":"POST","path":"/api/v1/billing/bills/f661b1d5-913e-42b6-8e88-c76e5e2a3700/settle","statusCode":201,"durationMs":173}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"c304c3a0-8c42-4f2d-9733-7b89c836b529","method":"POST","path":"/api/v1/billing/bills/80d13431-5a94-4273-9f7c-1f2aa393aca9/settle","statusCode":201,"durationMs":176}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"db443857-40ab-4d45-bd67-3b49827d90b8","method":"POST","path":"/api/v1/billing/bills/adef6606-0816-4de8-b7a6-40218f7086fa/settle","statusCode":201,"durationMs":202}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"76b7bf44-4eef-41b5-93fd-e55c3f61873e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTozOS45OTdafGE0ZGQ1YjMwLTE5ZTQtNDE3NC1iNjFjLWU0OTY0MWY1MWE1Mw","statusCode":200,"durationMs":50}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"38c141f4-191d-49df-9816-9ee6754b50e4","method":"POST","path":"/api/v1/billing/bills/3cd6cb14-8ab1-44e5-97c1-2b1db4344859/settle","statusCode":201,"durationMs":199}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"c5687851-8524-4043-8012-0f6462700dd5","method":"POST","path":"/api/v1/billing/bills/395b287a-5b0b-4eca-b5c5-f806ad7df4c2/settle","statusCode":201,"durationMs":201}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"cca19d6f-184f-4571-9a51-96e97eaccb2d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTo0MC4zNDRafGY4Mjk2ZWQzLTg1YzAtNGRiNy1hNTEyLTgxNDkyYzQzZjU2Yg","statusCode":200,"durationMs":56}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"0c2bf38c-807b-4492-9894-0378cbe5d7a9","method":"POST","path":"/api/v1/billing/bills/46c76020-d4e2-4163-b16c-d437295b4fa4/settle","statusCode":201,"durationMs":229}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"95426c66-dfb5-4b8f-a334-e8fbe5363907","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTozNy45OTdafDRkZGQ4OGYxLTJiNzYtNDI5ZS1iYjFlLTNmYjVjMzdkZDY2YQ","statusCode":200,"durationMs":32}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"03e1fb33-b232-4c7d-9395-914748c7e640","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTozOC45OTdafGQzZjA4MmU5LTFlMjEtNDZjYi05NDQxLTMwMDk2MjliZTFjNw","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"ed80838f-986a-4b87-980b-011814f20843","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"a050cc19-b022-4ed0-835a-e48269574462","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTozNy4zNDRafGM5NTQ3YmRiLTEyNmMtNDE2NC1hODM5LTliNDExY2QxYTkyMw","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"cbc3514b-6f24-463a-9534-a212a0a1db8c","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTozNS45OTdafGU1MWVhYTA3LWZkM2YtNGZjZC1hM2MxLTVjYWRlNzJlOGViNA","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"b98bf021-20df-4a49-ad60-5998a6413f0d","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC4zNDRafDlmZmMxZTRkLWRhNTUtNDFjNi1iNDk4LTZlMWVlMDA1MGIzMQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4cc60217-14ca-44a5-8a69-42845c7ca115","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTozNC4zNDRafGZhOGJmNWM4LTIwMDYtNGRiYy1hOTQzLWIxMjQ4NjY3YWRjOA","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"563815b6-3268-475d-b4d7-5bfb946ca61b","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTozMi4zNDRafGQxMjRjNzRkLThhOGItNGM1Mi05MzAwLTkwZjgyZTJlOTRmNQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"75cf5bca-a0be-4aaa-924d-8c4e495c959b","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTozMi45OTdafDVlYThkMGNlLWRkY2ItNGEyMC04YTRmLTlkZGRhZTBkZDY1Zg","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"66adbcc6-f0fc-4410-ba77-36b7940546fd","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MTozMC4zNDRafDRjYmY0NzVhLTdmOGYtNDcyNC1iNmFiLTBjNDZkY2U5NzEzZQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"4014c7d0-195b-4090-b0fa-f287be47e33e","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MTozMS4zNDRafGZhMTIyNzM1LTQ0MzgtNDc3Ni05ODFjLWZhNTVkYjg2MWZhZg","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"9eb8dea6-776c-4d37-a353-4770654da5e7","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MToyOC45OTdafDI0NjIzMDY2LWEyNjUtNDFjNy1hY2U0LWRkZWYzNDQ1ZmNmOQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"fe80286a-0e91-44fd-a322-61d41cb2bb21","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MToyOS45OTdafGE3M2UxYzg5LWM2NjMtNDlkNC1iZDgxLTE1ZTgzMTNiNDA3MQ","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"a2e68575-c240-4a72-974b-f5ac04f5501a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi45OTdafDIwODk4MTIwLTU5ZmQtNDA3ZS05YTk5LTU5NjIzZjZlZWY1Zg","statusCode":200,"durationMs":33}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"252c96e7-a7bf-4010-9061-f186c21525cf","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MToyOC4zNDRafDdlZWQzODBlLTFkMGUtNGIzMi04OGNhLWY5YTljZDdkMjhlNw","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"22bc22bb-9df3-46b8-a2a7-c73dd778a49f","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MToyMy45OTdafDNlMzY3MTA0LWYxN2ItNDA4Yy1iMDMwLTc4MTg4MjNjNGY5Mg","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"fbedd133-a6c9-4207-9e2f-e8b564aec486","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MToyNi45OTdafDIwODk4MTIwLTU5ZmQtNDA3ZS05YTk5LTU5NjIzZjZlZWY1Zg","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"a6a92e0b-ef17-4aff-9a02-13369bdab7a7","method":"GET","path":"/api/v1/billing/bills?view=history&limit=11&cursor=MjAyNi0xMi0yNVQxNDo0MToxOS45OTdafGVlMWY4MjI4LWJlYmMtNGQ5YS1hZjYyLWYzNzQyZGI1ZWRhZQ","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"bf822cef-e40f-4d55-a3d0-20c85f3ce6cb","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MToyNC45OTdafDJkMTFlMWRhLTZhNTgtNDJlMC1iNTA0LTlhNDc5NjYyZTE0ZQ","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"1359f15c-7ee3-444d-bc6e-f75931e886e8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=9&cursor=MjAyNi0xMi0yNVQxNDo0MToyMS45OTdafDdmMWUxMTlkLTFjM2YtNDRhNy1hMzg0LTU2NTA4ODdjNTFkZA","statusCode":200,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"9fd13ff6-2815-48b3-af49-82c849b7f7c3","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"6a03e49c-4545-4c88-b896-a8ebbe935309","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mbills that are settled while the pages are read are never shown twice or left out by the reload
+[22m[39m{"level":"info","requestId":"33323433-5767-4914-947d-175794d3823f","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNy45OTdafDYxZTNmMDcyLWYxOWEtNDA0Ny04ZTYyLTA4Nzg0MjBiNTI3ZQ","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"85a1579f-fd3f-4573-80ed-3c4b79d6cf22","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":34}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"32bd3978-9217-477b-b8c1-99a09bce43ad","method":"GET","path":"/api/v1/billing/bills?view=active&cursor=MjAyNi0xMi0yNVQxNDo0MDo0My42NjFafGY2OTdiNGQ0LTY1MmUtNGUwMy05MDMzLWQ5YjA0YWM4NmVmMQ","statusCode":200,"durationMs":30}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"408588c9-7df4-4bb1-9aae-9a750d4f53ce","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":31}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"eda24efe-8a5f-4023-94c7-5be9456d6e28","method":"GET","path":"/api/v1/billing/bills?status=UNPAID_EXCEPTION","statusCode":409,"durationMs":14}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mmore than 200 open bills: the first answer says so, and the next page has the rest
+[22m[39m{"level":"info","requestId":"0deecfd3-e5f3-465e-836c-fe5ad0ba9e58","method":"GET","path":"/api/v1/billing/bills?status=PAYMENT_REVERSED","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"024a534f-8fcf-46ba-a4f7-fe263645849c","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":23}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"23227c1a-896e-41b8-92a6-c5ed86dead5e","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":40}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"d705886b-47c2-417f-8182-6b9a872e4250","method":"POST","path":"/api/v1/staff/sessions/4e0d951d-ae03-495d-9645-324b7f79c0ae/pos-orders","statusCode":201,"durationMs":81}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2man open bill keeps its reasons why it cannot be paid yet
+[22m[39m{"level":"info","requestId":"0b3cc7d1-4629-4cef-8898-56bd1ebb80c5","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":39}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?status=PAID
+[22m[39m{"level":"info","requestId":"f95ed6d0-05b4-4547-b236-18b1c2c85f0c","method":"GET","path":"/api/v1/billing/bills?status=PAID","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?status=settled
+[22m[39m{"level":"info","requestId":"de813c5d-d29b-45c6-9143-e3480f58d7b2","method":"GET","path":"/api/v1/billing/bills?status=settled","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?status=DRAFT&status=SETTLED
+[22m[39m{"level":"info","requestId":"b095c7f8-e061-44cf-bb3b-298ab1921d02","method":"GET","path":"/api/v1/billing/bills?status=DRAFT&status=SETTLED","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=all
+[22m[39m{"level":"info","requestId":"51c4a7e7-b1ab-42f2-bee0-7a24852abeab","method":"GET","path":"/api/v1/billing/bills?view=all","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=
+[22m[39m{"level":"info","requestId":"0a4d315c-0174-443d-925f-15f7f8ee3cc3","method":"GET","path":"/api/v1/billing/bills?view=","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&view=active
+[22m[39m{"level":"info","requestId":"5c1589b8-93a9-4b7e-a55d-1d17f409e16a","method":"GET","path":"/api/v1/billing/bills?view=history&view=active","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=0
+[22m[39m{"level":"info","requestId":"e404f4c9-0789-4ba7-9531-51197e4bf593","method":"GET","path":"/api/v1/billing/bills?view=history&limit=0","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=101
+[22m[39m{"level":"info","requestId":"301e1754-ffbd-4579-9e85-5cbc51e18199","method":"GET","path":"/api/v1/billing/bills?view=history&limit=101","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=active&limit=201
+[22m[39m{"level":"info","requestId":"9e1d6eb0-66d5-43a5-a40d-11a6ea782dbb","method":"GET","path":"/api/v1/billing/bills?view=active&limit=201","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=ten
+[22m[39m{"level":"info","requestId":"57106561-0265-45e9-83f0-ef7f463a9d4a","method":"GET","path":"/api/v1/billing/bills?view=history&limit=ten","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=-1
+[22m[39m{"level":"info","requestId":"cb3280d2-bab5-4d25-96b0-5fa811ae9e89","method":"GET","path":"/api/v1/billing/bills?view=history&limit=-1","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=1.5
+[22m[39m{"level":"info","requestId":"b72faaed-b266-4eff-9895-fe5c6d5ba535","method":"GET","path":"/api/v1/billing/bills?view=history&limit=1.5","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&limit=
+[22m[39m{"level":"info","requestId":"093f1f6f-6fbd-44b9-9c6e-9bf88924a7f8","method":"GET","path":"/api/v1/billing/bills?view=history&limit=","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?limit=5
+[22m[39m{"level":"info","requestId":"0a91b871-4cff-4b7a-87d3-5c997b9a3d90","method":"GET","path":"/api/v1/billing/bills?limit=5","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?cursor=abc
+[22m[39m{"level":"info","requestId":"ea019c01-b25c-4b82-a767-131041de6e08","method":"GET","path":"/api/v1/billing/bills?cursor=abc","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&status=SETTLED
+[22m[39m{"level":"info","requestId":"06f613a3-e75b-4b12-941a-7f9da8e3e235","method":"GET","path":"/api/v1/billing/bills?view=history&status=SETTLED","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=abc
+[22m[39m{"level":"info","requestId":"c88c31ff-218c-4c9b-a3d7-21a35466cf78","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=abc","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=
+[22m[39m{"level":"info","requestId":"2f48778b-9413-488a-b77d-03578eebf609","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=","statusCode":400,"durationMs":14}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=MjAyNi05OS05OVQwMDowMDowMC4wMDBafHg
+[22m[39m{"level":"info","requestId":"ade708cd-5f77-4be0-b922-4d6e1f16dc7e","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi05OS05OVQwMDowMDowMC4wMDBafHg","statusCode":400,"durationMs":12}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=MjAyNi0xMi0yNVQwMDowMDowMC4wMDBafCcgT1IgMT0x
+[22m[39m{"level":"info","requestId":"714cada9-6dc8-42f4-9856-01665504cca9","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQwMDowMDowMC4wMDBafCcgT1IgMT0x","statusCode":400,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2ma request it does not understand gets 400: ?view=history&cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+[22m[39m{"level":"info","requestId":"ddcaadea-e1ee-43ac-97c2-316a99cbd417","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","statusCode":400,"durationMs":11}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"cff3b264-1b95-4167-9c52-64e7296fccd1","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":147}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"7c45e99c-9e2e-4f73-8c3d-66d39e6fd7d2","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"bb43b7c3-b1ca-434e-a200-55fce161c1db","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"ed8c9fb5-4831-482e-ab93-319cfe51dd7d","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"6ab9e625-92f5-4526-8e2e-88c47f805b4b","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNy45OTdafDYxZTNmMDcyLWYxOWEtNDA0Ny04ZTYyLTA4Nzg0MjBiNTI3ZQ","statusCode":200,"durationMs":25}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"20cf30bc-83bb-4448-9e14-fef224ad27d9","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"3a1c86bc-d181-4770-88b0-52ca74a96a79","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"4733b541-9680-4832-a577-74def272229e","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozMy42OTdafDI2YThmNmY4LWMxODgtNDgxNC05MGVlLWViMWFhMWZkMGFjZA","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"8d71edb5-14a7-4744-a50a-405a424b7a80","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"38c5cfea-fd0c-407f-99e8-608fe2ee1a98","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":28}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"c8dea8cb-4b74-4add-a157-d9bb86fa30dd","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNy45OTdafDYxZTNmMDcyLWYxOWEtNDA0Ny04ZTYyLTA4Nzg0MjBiNTI3ZQ","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"bab0f8ee-c3d7-4726-90bb-95b286dfa307","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"1d6e5159-9e76-433b-9697-f91a56b135de","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"bd1c8fd6-2141-46e8-ae45-5352496dd56d","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozMy42OTdafDI2YThmNmY4LWMxODgtNDgxNC05MGVlLWViMWFhMWZkMGFjZA","statusCode":200,"durationMs":27}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"94f7fed8-b1bc-4c95-810a-3503065f0ae9","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":403,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"16078b67-96d1-4185-ae6d-a23d06af0df4","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":403,"durationMs":15}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"79a442d0-d2ac-4b6b-9595-5649e4dbeb11","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":40}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"851ef8db-250a-4556-9a94-f917674c9c56","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":200,"durationMs":47}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"5d61d021-d9fa-4956-b2a0-9b88b3b46cad","method":"GET","path":"/api/v1/billing/bills?view=active","statusCode":401,"durationMs":0}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"49080f1f-6b34-41e5-97bb-3ce05c5e2269","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":403,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"44b85022-9e65-456d-8e96-e295a72525a3","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":403,"durationMs":13}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"b227b48d-7c08-49f5-844f-cd4450ae7362","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":26}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"1fb8c966-c604-4e17-be8f-1eb56005a07e","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mshows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills
+[22m[39m{"level":"info","requestId":"0e1b13f6-d246-4f17-b48e-7178240e9503","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":401,"durationMs":1}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"bb904bdc-8182-49d5-9325-a597844760f4","method":"GET","path":"/api/v1/billing/bills?view=history","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"6a6c86b1-9b8b-4b59-9c97-759fa5242e61","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MTozNi4zNDRafDRhNjU4MzU0LTdlNjktNGZhYi05OWIwLWE3NzAzNzI2YzNlOA","statusCode":200,"durationMs":29}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"9acf9902-28e2-4c04-979d-15de2a8404a2","method":"GET","path":"/api/v1/billing/bills?view=history&cursor=MjAyNi0xMi0yNVQxNDo0MToyNy45OTdafDYxZTNmMDcyLWYxOWEtNDA0Ny04ZTYyLTA4Nzg0MjBiNTI3ZQ","statusCode":200,"durationMs":24}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"b6924e06-04d5-422a-bfb6-893303088fda","method":"GET","path":"/api/v1/billing/bills/defe46a3-fb2c-49ee-9fa6-1c1275022a8e","statusCode":200,"durationMs":22}
+
+[90mstdout[2m | src/modules/billing/tests/bill-history.int.test.ts[2m > [22m[2mbill lists in pages (PostgreSQL integration)[2m > [22m[2mthe oldest settled bill still opens with its receipt
+[22m[39m{"level":"info","requestId":"f934a59d-b695-4268-a44f-e9415aa9c2b8","method":"GET","path":"/api/v1/billing/receipts/26f7f47c-b04f-4730-8037-de58155bc5fe","statusCode":200,"durationMs":15}
+
+ [32m✓[39m src/modules/billing/tests/bill-history.int.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 12335[2mms[22m[39m
+   [32m✓[39m bill lists in pages (PostgreSQL integration) [2m(34)[22m
+     [33m[2m✓[22m[39m with 50 settled bills, going through the pages shows each exactly once, newest first[33m 342[2mms[22m[39m
+     [33m[2m✓[22m[39m with 51 settled bills, going through the pages shows each exactly once, newest first[33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m with 123 settled bills, going through the pages shows each exactly once, newest first[33m 644[2mms[22m[39m
+     [33m[2m✓[22m[39m the money at the top covers every bill and payment on every page of both views, to the paisa[33m 1710[2mms[22m[39m
+     [33m[2m✓[22m[39m a bill that changes while someone goes through the pages is at the front after the next reload, and no other is lost[33m 747[2mms[22m[39m
+     [33m[2m✓[22m[39m bills that are settled while the pages are read are never shown twice or left out by the reload[33m 2374[2mms[22m[39m
+     [33m[2m✓[22m[39m shows and adds up only the bills of the own restaurant, whatever cursor is sent, and only to those who may see bills[33m 807[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 21:11:35
+[2m   Duration [22m 14.51s[2m (tests 86%, import 12%, transform 2%)[22m
+
+JSON report written to F:/DineFlow-Review-Packages/M3G_CP20_C01_COMBINED_AUTHOR_20261225T151608Z-claude/evidence/B/green-3.0.report.json
+(node:27092) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

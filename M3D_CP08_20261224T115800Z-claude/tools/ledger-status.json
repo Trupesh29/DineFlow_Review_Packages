@@ -1,0 +1,16 @@
+{"md":{
+"MD-01":["AUTHOR_VERIFIED","evidence/migration/fresh-seed.json; evidence/prisma-gate/runs.json","Database part"],
+"MD-02":["AUTHOR_VERIFIED","evidence/migration/upgrade.json",""],
+"MD-03":["AUTHOR_VERIFIED","evidence/migration/upgrade.json","Repeated in CP09 with new orders beside the old ones"],
+"MD-04":["AUTHOR_VERIFIED","evidence/migration/upgrade.json",""],
+"MD-05":["AUTHOR_VERIFIED","evidence/migration/upgrade.json; evidence/migration/sequence.json","The value 1 as an order number: CP09"],
+"MD-17":["AUTHOR_VERIFIED","evidence/migration/sequence.json","Database probes only; the application's format: CP09"],
+"MD-21":["AUTHOR_VERIFIED","evidence/reconciliation.json",""],
+"MD-22":["AUTHOR_VERIFIED","evidence/migration/upgrade.json; evidence/migration/old-app.json","M3-MIG-02 stays open until CP09"],
+"MD-24":["AUTHOR_VERIFIED","evidence/reconciliation.json; CANDIDATE_MANIFEST.json",""]},
+"extra":[
+["CP08-01","Prisma 7.10.1 accepts the standalone sequence","M3-MIG-01","P1","No difference names the sequence; history equals database","Added column is reported; missing sequence is caught by the catalog check","AUTHOR_VERIFIED","evidence/prisma-gate/runs.json","29 checks"],
+["CP08-02","The check before the migration cannot be left out","M3-MIG-01","P1","migrate deploy and dev stop before the database is reached","Hook removed: the test fails","AUTHOR_VERIFIED","evidence/essential-logs/mutant-no-hook.txt; evidence/essential-logs/harness.log","Going around it needs another configuration file or raw SQL"],
+["CP08-03","Taken numbers and names are refused in any restaurant","M3-MIG-01","P1","Nothing changes, not even the history","Old-style numbers alone pass","AUTHOR_VERIFIED","evidence/migration/upgrade.json","6 refusals"],
+["CP08-04","Backup, restore and operator recovery","M3-MIG-02","P2","Next number is free","Restore without the position begins at 1","AUTHOR_VERIFIED","evidence/migration/sequence.json",""],
+["CP08-05","Rights of a separate application role","M3-MIG-01","P2","USAGE is needed and enough; setval denied","No USAGE: 42501","AUTHOR_VERIFIED","evidence/migration/sequence.json","Hosting obligation G06"]]}

@@ -1,0 +1,68 @@
+[2026-12-25T07:25:22.393Z] === STAGE 3: HOST (v24.13.1) BACKEND, WORKSPACE & HARNESS SAFETY REGRESSION ===
+[2026-12-25T07:25:22.393Z] $ node --test scripts/verification/harness-safety.test.mjs scripts/verification/m1-tls.test.mjs
+(node:78952) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ 1. rejects persistent development database before mutation (1.2007ms)
+✔ 2. rejects unauthorized, remote, or mismatched database targets (0.2659ms)
+✔ 3. accepts uniquely owned disposable databases on authorized local ports (1.221ms)
+✔ 4. rejects historical evidence directories as writable destinations (0.4369ms)
+✔ 5. separate verification runs produce distinct non-overlapping run directories (0.5022ms)
+✔ 6 & 7. controlled stage failure invokes cleanup only for registered run-owned resources (2.2548ms)
+✔ 8 & 9. mandatory test failure or cleanup failure cannot produce overall PASS (0.2026ms)
+✔ 10. database ownership proofs are unique 64-hex secrets bound to run and db (0.3232ms)
+✔ 11. rejects missing ownership metadata and mismatched proof at registration and cleanup (0.7533ms)
+✔ 12. already-absent disposable database is reported safely without dropping another target (0.4129ms)
+✔ 13. live PostgreSQL forged-context rejection probe and duplicate-adopt prevention (1541.1347ms)
+✖ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (1201.4814ms)
+✔ 15. F05: real M1A integration entry point rejects forged/missing ownership with zero writes and passes valid control (31135.5147ms)
+▶ M1 offline TLS: OpenSSL resolution (fail closed)
+  ✔ resolves a real OpenSSL >= 3 with provenance (0.5692ms)
+  ✔ missing OpenSSL everywhere throws (0.3328ms)
+  ✔ an explicit override that does not exist throws and never falls back (0.3378ms)
+  ✔ OpenSSL major version below 3 throws (0.3512ms)
+  ✔ a non-OpenSSL toolkit (LibreSSL) throws (0.2377ms)
+  ✔ an OpenSSL binary that cannot execute throws (0.2298ms)
+  ✔ version parser (0.6901ms)
+✔ M1 offline TLS: OpenSSL resolution (fail closed) (3.3344ms)
+▶ M1 offline TLS: generation and independent validation
+  ✔ happy path: valid self-signed cert, matching key, SAN, <=24h, cross-checked pin (241.3153ms)
+  ✔ the private key never appears in provenance (154.1725ms)
+  ✔ wrong SAN is rejected (122.3822ms)
+  ✔ missing localhost SAN is rejected (91.7518ms)
+  ✔ key mismatch is rejected (215.7667ms)
+  ✔ validity longer than 24h is rejected (114.8932ms)
+  ✔ RSA key below 2048 bits is rejected (91.605ms)
+  ✔ expired (not currently valid) certificate is rejected (101.7871ms)
+  ✔ pin mismatch is rejected (225.274ms)
+  ✔ a corrupted certificate is rejected (84.9781ms)
+  ✔ generation fails closed when OpenSSL generation errors (0.6653ms)
+✔ M1 offline TLS: generation and independent validation (1445.2414ms)
+ℹ tests 31
+ℹ suites 2
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33968.1143
+
+✖ failing tests:
+
+test at scripts\verification\harness-safety.test.mjs:349:1
+✖ 14. M1A Stage 7 rejects missing/persistent/foreign URLs and cleans only owned disposable DB after failure (1201.4814ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '1'
+  
+      at TestContext.<anonymous> (file:///C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/scripts/verification/harness-safety.test.mjs:415:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+[2026-12-25T07:25:56.427Z] VERIFICATION FAILED: Command failed: node --test scripts/verification/harness-safety.test.mjs scripts/verification/m1-tls.test.mjs
+[2026-12-25T07:25:56.430Z] Run manifest & log written to docs/evidence/verification-runs/M1/20261225T072522Z-5e911157 | Final Status: FAIL

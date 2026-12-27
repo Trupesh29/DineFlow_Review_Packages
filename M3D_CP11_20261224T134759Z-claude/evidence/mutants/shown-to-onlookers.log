@@ -1,0 +1,41 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/dw/apps/operations
+
+ ❯ src/features/kitchen-menu/StationDishesPanel.test.tsx (8 tests | 1 failed) 577ms
+   ❯ sold-out control (8)
+     × is not offered to who only looks: managers, owners, or a cook at a station that is not theirs 40ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  19:27:44
+   Duration  2.24s (environment 37%, import 31%, tests 28%, transform 5%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/kitchen-menu/StationDishesPanel.test.tsx > sold-out control > is not offered to who only looks: managers, owners, or a cook at a station that is not theirs
+AssertionError: expected <button …(4)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  aria-controls="station-dishes"
+  aria-expanded="false"
+  class="inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 min-h-12"
+  style="background-color: var(--df-surface); color: var(--df-text-primary); border: 1px solid var(--df-border-control); min-height: var(--df-control-kitchen);"
+>
+  Sold out / available
+</button>
+
+ ❯ src/features/kitchen-menu/StationDishesPanel.test.tsx:121:76
+    119|     await show();
+    120|     fireEvent.click(screen.getByRole('tab', { name: /Beverages/ }));
+    121|     expect(screen.queryByRole('button', { name: 'Sold out / available'…
+       |                                                                            ^
+    122|     cleanup();
+    123|     user.permissions = ['kitchen:read', 'kitchen:all_stations'];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

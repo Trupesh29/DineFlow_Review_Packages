@@ -1,0 +1,9 @@
+222c222
+<       tables: Array<{ id: string; qrIdentifier: string; version: number }>;
+---
+>       tables: Array<{ id: string; tableNumber: string; qrIdentifier: string; version: number }>;
+224c224,225
+<     const t1 = cfg.tables[0]!;
+---
+>     // The seeded T1 by name: earlier files may leave tables with open visits, and some of those sort before it.
+>     const t1 = cfg.tables.find((t) => t.tableNumber === 'T1')!;

@@ -1,0 +1,38 @@
+{
+  "milestone": "M2E_FINAL_ACCEPTANCE",
+  "applicationTestCheckpoint": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb",
+  "historicalConditionalEvidenceCommit": "691bd8a204c78639d202a7d858a0984bbf242088",
+  "dataset": "ramanam",
+  "verdict": "M2E VERIFIED AND FROZEN — Financial checkout, zero-total lifecycle protection across guest and cashier entry points, immutable bill revisions, verified manual settlement, receipts, connected operations and required regressions independently accepted. READY FOR M2F PLANNING AND SEPARATE IMPLEMENTATION AUTHORIZATION.",
+  "findings": [
+    {
+      "id": "M2E-F01",
+      "severity": "P1",
+      "status": "closed",
+      "scope": "zero-total financial invariant via guest BILL service-request entry point",
+      "reproductionRun": "20261215T105741Z-c56ccb9a",
+      "evidence": "evidence/zero-total-bill-probe.json",
+      "closureRun": "dineflow_verify_int_20261215t185555z_ecfed272",
+      "closureCheckpoint": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb",
+      "closureReport": "M2E_F01_FINAL_CORRECTION_AND_CLOSURE.md",
+      "actual": "New guest BILL request for an empty/zero DRAFT bill returns 409 EMPTY_OR_ZERO_TOTAL_BILL before durable side effects. Persisted session remains OPEN and guest remains APPROVED. Positive checkout, replay/conflict behavior, concurrency and settlement pass.",
+      "regression": "Permanent integration test uses the reachable approved guest flow, pending then rejected first order, persisted zero-side-effect checks, ordinary WATER request, positive second order, BILL idempotency/concurrency and cashier settlement.",
+      "result": "41/41 integration tests; complete M1, M2D and M2E verification passed; run-owned resources cleaned."
+    },
+    { "id": "M2E-F02", "status": "closed" },
+    { "id": "V01", "status": "not_reproduced" },
+    { "id": "V02", "status": "closed" },
+    { "id": "V03", "status": "closed" },
+    { "id": "V04", "status": "closed" },
+    { "id": "V05", "status": "closed" },
+    { "id": "M2E-F03", "status": "closed" },
+    { "id": "M2E-G01", "status": "closed" },
+    { "id": "M2E-G02", "status": "closed_non_blocking_print_detail_clarified" },
+    { "id": "M2A_M2B_M2C_M2D_BASELINE", "status": "preserved" }
+  ],
+  "m2eFrozen": true,
+  "m2fStarted": false,
+  "m2eVerifiedTagCreated": true,
+  "m2eVerifiedTagTarget": "cd5ba1a3816d53c452b88ef05b960cc1f9656fdb",
+  "applicationSourceModified": true
+}

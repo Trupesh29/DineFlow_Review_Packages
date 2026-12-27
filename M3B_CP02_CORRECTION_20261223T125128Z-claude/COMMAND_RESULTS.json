@@ -1,0 +1,226 @@
+{
+ "proof": [
+  {
+   "command": "bash tools/int.sh <candidate copy> ... race-probe.int.test.ts (old helper)",
+   "exit": 1,
+   "note": "intended: forces CP02-R-01",
+   "log": "evidence/race-probe-old-helper.log"
+  },
+  {
+   "command": "bash tools/int.sh <candidate copy> ... qr-management.int.test.ts",
+   "exit": 0,
+   "result": "16 of 16",
+   "log": "evidence/int-first-corrected.log"
+  },
+  {
+   "command": "bash tools/int.sh <original copy> ... qr-management.int.test.ts",
+   "exit": 1,
+   "result": "8 failed, 8 passed; intended",
+   "log": "evidence/int-original-corrected-test.log"
+  }
+ ],
+ "repeatedRuns": [
+  {
+   "run": "02",
+   "startedAt": "2026-12-23T12:56:42Z",
+   "finishedAt": "2026-12-23T12:57:30Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "01",
+   "startedAt": "2026-12-23T12:56:42Z",
+   "finishedAt": "2026-12-23T12:57:30Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "03",
+   "startedAt": "2026-12-23T12:57:31Z",
+   "finishedAt": "2026-12-23T12:58:17Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "04",
+   "startedAt": "2026-12-23T12:57:31Z",
+   "finishedAt": "2026-12-23T12:58:17Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "06",
+   "startedAt": "2026-12-23T12:58:17Z",
+   "finishedAt": "2026-12-23T12:58:38Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "05",
+   "startedAt": "2026-12-23T12:58:17Z",
+   "finishedAt": "2026-12-23T12:58:38Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "08",
+   "startedAt": "2026-12-23T12:58:38Z",
+   "finishedAt": "2026-12-23T12:58:50Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "07",
+   "startedAt": "2026-12-23T12:58:38Z",
+   "finishedAt": "2026-12-23T12:58:51Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "10",
+   "startedAt": "2026-12-23T12:58:51Z",
+   "finishedAt": "2026-12-23T12:59:03Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "09",
+   "startedAt": "2026-12-23T12:58:51Z",
+   "finishedAt": "2026-12-23T12:59:03Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "11",
+   "startedAt": "2026-12-23T12:59:03Z",
+   "finishedAt": "2026-12-23T12:59:15Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  },
+  {
+   "run": "12",
+   "startedAt": "2026-12-23T12:59:03Z",
+   "finishedAt": "2026-12-23T12:59:15Z",
+   "exit": 0,
+   "tests": " Tests 16 passed (16)"
+  }
+ ],
+ "regression": [
+  {
+   "name": "api-integration-full",
+   "command": "bash F:/DineFlow-Review-Packages/M3B_CP02_CORRECTION_20261223T125128Z-claude/tools/int.sh C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/ws F:/DineFlow-Review-Packages/M3B_CP02_CORRECTION_20261223T125128Z-claude/evidence/regression/api-integration-output.log",
+   "startedAt": "2026-12-23T12:59:48Z",
+   "finishedAt": "2026-12-23T13:01:33Z",
+   "exit": 0
+  },
+  {
+   "name": "api-unit",
+   "command": "pnpm run test",
+   "startedAt": "2026-12-23T13:01:33Z",
+   "finishedAt": "2026-12-23T13:01:36Z",
+   "exit": 0
+  },
+  {
+   "name": "api-types",
+   "command": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+   "startedAt": "2026-12-23T13:01:36Z",
+   "finishedAt": "2026-12-23T13:01:42Z",
+   "exit": 0
+  },
+  {
+   "name": "lint",
+   "command": "node node_modules/eslint/bin/eslint.js apps packages",
+   "startedAt": "2026-12-23T13:01:42Z",
+   "finishedAt": "2026-12-23T13:01:50Z",
+   "exit": 0
+  },
+  {
+   "name": "harness",
+   "command": "node --test scripts/verification tests",
+   "exit": 0,
+   "result": "109 of 109"
+  },
+  {
+   "name": "label check",
+   "command": "node tools/long-labels.mjs",
+   "exit": 0,
+   "result": "every code read correctly; emoji text clipped"
+  }
+ ],
+ "environment": [
+  {
+   "startedAt": "2026-12-23T12:59:40.191Z",
+   "finishedAt": "2026-12-23T12:59:40.309Z",
+   "purpose": "create owned network",
+   "command": "docker network create --label dineflow.m3b.run=M3B_CP02_REVIEW_20261223T124047Z-antigravity dineflow-m3b-fd49c166-net",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T12:59:40.310Z",
+   "finishedAt": "2026-12-23T12:59:40.374Z",
+   "purpose": "create owned volume",
+   "command": "docker volume create --label dineflow.m3b.run=M3B_CP02_REVIEW_20261223T124047Z-antigravity dineflow-m3b-fd49c166-data",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T12:59:40.374Z",
+   "finishedAt": "2026-12-23T12:59:40.785Z",
+   "purpose": "start isolated PostgreSQL",
+   "command": "docker run -d --name dineflow-m3b-fd49c166-pg --label dineflow.m3b.run=M3B_CP02_REVIEW_20261223T124047Z-antigravity --network dineflow-m3b-fd49c166-net --restart no -p 127.0.0.1:60849:5432 -v dineflow-m3b-fd49c166-data:/var/lib/postgresql/data -e POSTGRES_USER=dineflow -e POSTGRES_DB=postgres -e POSTGRES_PASSWORD postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T12:59:42.776Z",
+   "finishedAt": "2026-12-23T12:59:42.919Z",
+   "purpose": "create template database",
+   "command": "docker exec -i dineflow-m3b-fd49c166-pg psql -U dineflow -d postgres -X -q -t -A -v ON_ERROR_STOP=1",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T12:59:42.919Z",
+   "finishedAt": "2026-12-23T12:59:46.112Z",
+   "purpose": "migrate template",
+   "command": "C:\\Program Files\\nodejs\\node.exe node_modules/prisma/build/index.js migrate deploy",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T12:59:46.113Z",
+   "finishedAt": "2026-12-23T12:59:48.143Z",
+   "purpose": "seed template",
+   "command": "C:\\Program Files\\nodejs\\node.exe scripts/dev/run-seed.mjs",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T12:59:48.797Z",
+   "finishedAt": "2026-12-23T12:59:48.995Z",
+   "purpose": "clone labels",
+   "command": "docker exec -i dineflow-m3b-fd49c166-pg psql -U dineflow -d postgres -X -q -t -A -v ON_ERROR_STOP=1",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T13:02:18.491Z",
+   "finishedAt": "2026-12-23T13:02:18.855Z",
+   "purpose": "remove owned container",
+   "command": "docker rm -f dineflow-m3b-fd49c166-pg",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T13:02:18.856Z",
+   "finishedAt": "2026-12-23T13:02:18.962Z",
+   "purpose": "remove owned volume",
+   "command": "docker volume rm dineflow-m3b-fd49c166-data",
+   "exit": 0
+  },
+  {
+   "startedAt": "2026-12-23T13:02:18.963Z",
+   "finishedAt": "2026-12-23T13:02:19.199Z",
+   "purpose": "remove owned network",
+   "command": "docker network rm dineflow-m3b-fd49c166-net",
+   "exit": 0
+  }
+ ],
+ "reviewerFailure": {
+  "preserved": "F:/DineFlow-Review-Packages/M3B_CP02_REVIEW_20261223T124047Z-antigravity/evidence/int-full.log",
+  "result": "81 of 82"
+ }
+}

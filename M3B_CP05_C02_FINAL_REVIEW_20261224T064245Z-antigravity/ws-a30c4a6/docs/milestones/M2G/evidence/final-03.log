@@ -1,0 +1,38 @@
+﻿Scope: 7 of 8 workspace projects
+apps/api test$ vitest run src/modules/health/tests/health.unit.test.ts src/modules/auth/tests/auth.unit.test.ts src/database/test-db-guard.unit.test.ts src/modules/orders/tests/m2c.unit.test.ts src/modules/billing/tests/m2e.unit.test.ts src/modules/billing/tests/m2f.unit.test.ts src/modules/outbox/tests/outbox.dispatcher.unit.test.ts
+apps/operations test$ vitest run
+apps/guest test$ vitest run
+apps/api test:  RUN  v5.1.2 F:/DineFlow/apps/api
+apps/operations test:  RUN  v5.1.2 F:/DineFlow/apps/operations
+apps/guest test:  RUN  v5.1.2 F:/DineFlow/apps/guest
+apps/api test:  ✓ src/database/test-db-guard.unit.test.ts (5 tests) 32ms
+apps/api test:  ✓ src/modules/outbox/tests/outbox.dispatcher.unit.test.ts (2 tests) 11ms
+apps/api test:  ✓ src/modules/orders/tests/m2c.unit.test.ts (4 tests) 9ms
+apps/api test:  ✓ src/modules/billing/tests/m2e.unit.test.ts (3 tests) 10ms
+apps/api test:  ✓ src/modules/billing/tests/m2f.unit.test.ts (4 tests) 11ms
+apps/guest test:  ✓ src/app/App.test.tsx (1 test) 188ms
+apps/guest test:  Test Files  1 passed (1)
+apps/guest test:       Tests  1 passed (1)
+apps/guest test:    Start at  20:32:00
+apps/guest test:    Duration  9.79s (environment 57%, import 36%, transform 4%, tests 2%)
+apps/guest test: Done
+apps/api test:  ✓ src/modules/auth/tests/auth.unit.test.ts (11 tests) 1686ms
+apps/api test:    ✓ M1C Auth & Security (unit) (11)
+apps/api test:      ✓ hashes and verifies passwords with Argon2id 866ms
+apps/api test:      ✓ auto-discovers all registered NestJS controllers and enforces unambiguous authorization policies 780ms
+apps/api test:  ✓ src/modules/health/tests/health.unit.test.ts (5 tests) 17ms
+apps/api test:  Test Files  7 passed (7)
+apps/api test:       Tests  34 passed (34)
+apps/api test:    Start at  20:32:00
+apps/api test:    Duration  11.60s (import 91%, tests 4%, transform 3%, worker 2%)
+apps/api test: Done
+apps/operations test:  ✓ src/features/waiter-serving/WaiterPanels.perRowPending.test.tsx (3 tests) 994ms
+apps/operations test:    ✓ Waiter per-row pending isolation (3)
+apps/operations test:      ✓ disables only the active ready item when Mark served is in flight 507ms
+apps/operations test:  ✓ src/app/App.test.tsx (1 test) 202ms
+apps/operations test:  Test Files  2 passed (2)
+apps/operations test:       Tests  4 passed (4)
+apps/operations test:    Start at  20:32:00
+apps/operations test:    Duration  20.14s (environment 50%, import 44%, tests 4%, transform 1%)
+apps/operations test: Done
+=== COMMIT: 3a434b097b3581638b7743f019f360c9eda8f7e0 | CMD: pnpm test | EXIT: 0 | DURATION: 27.2s ===

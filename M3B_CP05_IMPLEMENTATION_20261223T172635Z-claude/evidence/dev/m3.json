@@ -1,0 +1,77 @@
+{
+ "workspace": "ws",
+ "database": "dineflow_verify_int_20261223t174310z_b35ec608",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 4,
+  "passed": 94,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/orders/tests/m2c.int.test.ts",
+   "startedAt": "2026-12-23T17:43:34.406Z",
+   "seconds": 36,
+   "exit": 0,
+   "passed": 5,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/orders/tests/release-pending-orders.int.test.ts",
+   "startedAt": "2026-12-23T17:44:10.651Z",
+   "seconds": 82,
+   "exit": 0,
+   "passed": 53,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 3,
+   "file": "src/modules/sessions/tests/guest-claim.int.test.ts",
+   "startedAt": "2026-12-23T17:45:32.998Z",
+   "seconds": 28,
+   "exit": 1,
+   "passed": 26,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-05 and 06: the retired first-order admission beside direct claims is closed for every visit, claimed or not, also after expiry and release",
+     "message": "AssertionError: expected [ 201, undefined ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    },
+    {
+     "test": "M3B CP03 direct guest claim (PostgreSQL integration) M3-I-ACC-05 and 06: the retired first-order admission beside direct claims never turns an unverified credential into access, repeats no stored answer, and its check still works after a claim",
+     "message": "AssertionError: expected [ 409, 'IDEMPOTENCY_CONFLICT' ] to deeply equal [ 410, 'CLAIM_REQUIRED' ]",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  },
+  {
+   "position": 4,
+   "file": "src/realtime/tests/realtime-auth-revocation.int.test.ts",
+   "startedAt": "2026-12-23T17:46:01.441Z",
+   "seconds": 32,
+   "exit": 0,
+   "passed": 10,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  }
+ ]
+}

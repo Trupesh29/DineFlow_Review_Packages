@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; node api-end.mjs C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g22 540 3 & node api-end.mjs C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g20 540 3 & wait

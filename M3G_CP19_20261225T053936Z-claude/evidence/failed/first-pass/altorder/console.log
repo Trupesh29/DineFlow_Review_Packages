@@ -1,0 +1,178 @@
+$ prisma migrate deploy
+Order number sequence READY: the name is free and no order has a number of the new form
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261225t071557z_fab25db1", schema "public" at "127.0.0.1:63756"
+
+11 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+Applying migration `20261224130000_m3d_order_display_number`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+  └─ 20261224130000_m3d_order_display_number/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+[alt-order] Executing src/realtime/tests/realtime-auth-revocation.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+(node:47988) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:46:03
+   Duration  11.30s (tests 81%, import 15%, transform 4%)
+
+[alt-order] Executing src/modules/billing/tests/m2f.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+(node:66484) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:46:15
+   Duration  11.71s (tests 85%, import 12%, transform 3%)
+
+[alt-order] Executing src/modules/billing/tests/m2e.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+(node:42628) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:46:28
+   Duration  13.58s (tests 87%, import 10%, transform 2%)
+
+[alt-order] Executing src/modules/kitchen/tests/m2d.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+(node:27176) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  12:46:42
+   Duration  8.22s (tests 79%, import 17%, transform 3%)
+
+[alt-order] Executing src/modules/orders/tests/m2c.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+(node:73608) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:46:51
+   Duration  6.41s (tests 75%, import 22%, transform 4%)
+
+[alt-order] Executing src/modules/sessions/tests/m2b.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:46:59
+   Duration  5.50s (tests 69%, import 25%, transform 5%)
+
+[alt-order] Executing src/modules/restaurant/tests/m2a.int.test.ts...
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/g19/apps/api
+
+stdout | src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+{"level":"info","requestId":"562626f8-0ef7-46bb-a476-c5157a2be190","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":142}
+
+stdout | src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+{"level":"info","requestId":"3be62b4e-cbd7-48e7-9c12-fc092c67dc90","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":125}
+
+stdout | src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+{"level":"info","requestId":"b10dc474-6fec-48b1-a888-47eb94283a7d","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":128}
+
+stdout | src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+{"level":"info","requestId":"38ac5ee3-5a3a-4546-946b-57273147b830","method":"GET","path":"/api/v1/admin/config","statusCode":403,"durationMs":13}
+
+stdout | src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+{"level":"info","requestId":"89cdd3ad-84e7-47e0-86a4-5d21f5169888","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":32}
+
+stdout | src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+{"level":"info","requestId":"5cb18f3b-2aeb-4bf8-8053-af526c939e39","method":"POST","path":"/api/v1/admin/tables/c70af4b6-8035-40d6-a5fc-e61e16ec4b9d/rotate-qr","statusCode":409,"durationMs":22}
+
+(node:79772) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts (5 tests | 1 failed) 6512ms
+   ❯ M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) (5)
+     × enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability 479ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/restaurant/tests/m2a.int.test.ts > M2A Restaurant Domain Foundation & F-03 Integrity (PostgreSQL integration) > enforces Owner-only admin config, QR rotation, pricingVersion bump, and kitchen-scoped availability
+AssertionError: expected 409 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 409
+
+ ❯ src/modules/restaurant/tests/m2a.int.test.ts:235:27
+    233|       body: JSON.stringify({ expectedVersion: t1.version }),
+    234|     });
+    235|     expect(rotRes.status).toBe(200);
+       |                           ^
+    236|     const rotated = (await rotRes.json()) as { qrIdentifier: string; v…
+    237|     expect(rotated.qrIdentifier).not.toBe(t1.qrIdentifier);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:47:05
+   Duration  8.27s (tests 80%, import 16%, transform 3%)
+
+undefined
+C:\Users\trupe\AppData\Local\Temp\claude\s\627585686553\scratchpad\g19\apps\api:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run --no-file-parallelism src/modules/restaurant/tests/m2a.int.test.ts
+[alt-order] FAILED: Command failed: pnpm --filter @dineflow/api exec vitest run --no-file-parallelism src/modules/restaurant/tests/m2a.int.test.ts
+[alt-order] Evidence: docs\evidence\verification-runs\M2F_ALT_ORDER\20261225T071557Z-fab25db1 | Final Status: FAIL

@@ -1,0 +1,110 @@
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_int_20261223t131001z_5570aeb1", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ vitest run --no-file-parallelism src/modules/restaurant/tests/race-probe.int.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mF:/DineFlow-Review-Packages/M3B_CP02_RETEST_20261223T130551Z-antigravity/ws/apps/api[39m
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"8cdc035d-da20-46ee-9551-78e932516c1b","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":183}
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)
+[22m[39m{"level":"info","requestId":"e960c42c-dffb-4ed7-8622-588f05febda3","method":"POST","path":"/api/v1/auth/login","statusCode":200,"durationMs":156}
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01 with the snapshot helper as it was
+[22m[39m{"level":"info","requestId":"78e506da-0cb2-436c-9e2e-e3a4a4893b05","method":"POST","path":"/api/v1/admin/tables","statusCode":201,"durationMs":47}
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01 with the snapshot helper as it was
+[22m[39m{"level":"info","requestId":"34c192d6-d21d-4298-94e9-8a78a71cb4ee","method":"POST","path":"/api/v1/staff/sessions","statusCode":201,"durationMs":72}
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01 with the snapshot helper as it was
+[22m[39m{"level":"info","requestId":"c5df516c-ce84-4ac6-8b26-364dbf982066","method":"GET","path":"/api/v1/admin/config","statusCode":200,"durationMs":44}
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01 with the snapshot helper as it was
+[22m[39m{"level":"info","requestId":"b23baf5f-6ef0-4dfe-8381-3c287d26e550","method":"POST","path":"/api/v1/admin/tables/9bbc0352-0b93-49f2-96e6-53c450b4085f/rotate-qr","statusCode":409,"durationMs":31}
+
+[90mstdout[2m | src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22m[2mM3B CP02 table QR management (PostgreSQL integration)[2m > [22m[2mCP02-R-01 with the snapshot helper as it was
+[22m[39mPROBE {"rotation":[409,"TABLE_HAS_ACTIVE_VISIT"],"changedByRotation":[],"rowColumnsChangedByRotation":[],"dispatcher":{"sent":1,"retried":0,"failed":0},"changedByDispatcher":["event_outbox"],"before":"1:8fcdb41f0d1727715fa21af9910e2a5a","after":"1:1892bf7e978fc2d0ce2224397d69594b","rowColumnsChangedByDispatcher":["status","updated_at","published_at"],"values":{"status":["PENDING","SENT"],"updated_at":["2026-12-23T13:10:10.646","2026-12-23T13:10:10.815"],"published_at":[null,"2026-12-23T13:10:10.814"]},"allColumns":["id","status","attempts","event_id","created_at","last_error","updated_at","lease_owner","lease_until","published_at","next_attempt_at"],"oldHelperNoticesChangedTypeAndPayload":false}
+
+ [31m❯[39m src/modules/restaurant/tests/race-probe.int.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 3308[2mms[22m[39m
+   [31m❯[39m M3B CP02 table QR management (PostgreSQL integration) [2m(1)[22m
+[31m     [31m×[31m CP02-R-01 with the snapshot helper as it was[39m[33m 371[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/modules/restaurant/tests/race-probe.int.test.ts[2m > [22mM3B CP02 table QR management (PostgreSQL integration)[2m > [22mCP02-R-01 with the snapshot helper as it was
+[31m[1mAssertionError[22m: expected { …(14) } to deeply equal { …(14) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,11 +1,11 @@[39m
+[2m  {[22m
+[2m    "audit_logs": "4:1825065df06f55f89e6cd8d3a0af58c8",[22m
+[2m    "bill_items": "0:d41d8cd98f00b204e9800998ecf8427e",[22m
+[2m    "bills": "1:561af36e4cf935203bd1f5faba763368",[22m
+[2m    "dining_sessions": "1:78fb1d6f2382543c5284086690a61f29",[22m
+[32m-   "event_outbox": "1:8fcdb41f0d1727715fa21af9910e2a5a",[39m
+[31m+   "event_outbox": "1:1892bf7e978fc2d0ce2224397d69594b",[39m
+[2m    "guest_bootstraps": "0:d41d8cd98f00b204e9800998ecf8427e",[22m
+[2m    "guest_credentials": "0:d41d8cd98f00b204e9800998ecf8427e",[22m
+[2m    "kitchen_tasks": "0:d41d8cd98f00b204e9800998ecf8427e",[22m
+[2m    "order_items": "0:d41d8cd98f00b204e9800998ecf8427e",[22m
+[2m    "orders": "0:d41d8cd98f00b204e9800998ecf8427e",[22m
+
+[36m [2m❯[22m src/modules/restaurant/tests/race-probe.int.test.ts:[2m157:19[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:40:05
+[2m   Duration [22m 5.14s[2m (tests 67%, import 28%, transform 5%)[22m
+
+F:\DineFlow-Review-Packages\M3B_CP02_RETEST_20261223T130551Z-antigravity\ws\apps\api:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @dineflow/api@0.1.0 test:int:raw: `vitest run --no-file-parallelism src/modules/restaurant/tests/race-probe.int.test.ts`
+Exit status 1
+[run-int-tests] FAILED: Command failed: pnpm --filter @dineflow/api test:int:raw

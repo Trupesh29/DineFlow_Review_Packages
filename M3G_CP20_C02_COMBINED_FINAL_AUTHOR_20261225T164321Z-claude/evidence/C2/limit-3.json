@@ -1,0 +1,65 @@
+{
+ "workspace": "g22",
+ "database": "dineflow_verify_int_20261225t170242z_ab3d53b8",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 3,
+  "passed": 45,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/auth/tests/in-flight-limit.int.test.ts",
+   "startedAt": "2026-12-25T17:02:46.374Z",
+   "seconds": 21,
+   "exit": 1,
+   "passed": 9,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "changes under way at the same time (PostgreSQL integration) a staff sign-in: four changes reach the busy visit, sixty wait without a connection, more are refused at once",
+     "message": "AssertionError: expected 3 to be 4 // Object.is equality",
+     "diff": []
+    },
+    {
+     "test": "changes under way at the same time (PostgreSQL integration) forty changes of one waiter in the same moment all succeed when nothing holds them up",
+     "message": "AssertionError: expected 429 to be 201 // Object.is equality",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  },
+  {
+   "position": 2,
+   "file": "src/modules/sessions/tests/guest-claim.int.test.ts",
+   "startedAt": "2026-12-25T17:03:07.592Z",
+   "seconds": 13,
+   "exit": 0,
+   "passed": 28,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  },
+  {
+   "position": 3,
+   "file": "src/modules/orders/tests/shared-dishes.int.test.ts",
+   "startedAt": "2026-12-25T17:03:20.883Z",
+   "seconds": 9,
+   "exit": 0,
+   "passed": 8,
+   "failed": 0,
+   "notRun": 0,
+   "failures": [],
+   "timeouts": 0
+  }
+ ]
+}

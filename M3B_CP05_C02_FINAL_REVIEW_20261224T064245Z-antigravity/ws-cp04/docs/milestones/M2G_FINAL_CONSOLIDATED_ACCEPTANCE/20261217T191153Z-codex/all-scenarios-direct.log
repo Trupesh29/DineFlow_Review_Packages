@@ -1,0 +1,101 @@
+[verify:m2g:scenario] Provisioning fresh owned environment for T1...
+$ prisma migrate deploy
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "dineflow_verify_m2g_t1_20261217t194155z_9cd3dc9a", schema "public" at "127.0.0.1:5435"
+
+10 migrations found in prisma/migrations
+
+Applying migration `20261212183405_m1b_foundation_init`
+Applying migration `20261212184924_m1c_identity_rbac_sessions`
+Applying migration `20261213121000_m2a_restaurant_menu_tables_f03`
+Applying migration `20261213140000_m2b_sessions_guest_credentials_bill`
+Applying migration `20261213153000_m2a_ramanam_pricing_tagline_order`
+Applying migration `20261213190000_m2c_ordering_engine`
+Applying migration `20261214090000_m2d_service_requests`
+Applying migration `20261215000000_m2e_billing_revisions_payments_receipts`
+Applying migration `20261216000000_m2f_exceptions_and_adjustments`
+Applying migration `20261216120000_m2f_adjustment_bill_fk`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261212183405_m1b_foundation_init/
+    └─ migration.sql
+  └─ 20261212184924_m1c_identity_rbac_sessions/
+    └─ migration.sql
+  └─ 20261213121000_m2a_restaurant_menu_tables_f03/
+    └─ migration.sql
+  └─ 20261213140000_m2b_sessions_guest_credentials_bill/
+    └─ migration.sql
+  └─ 20261213153000_m2a_ramanam_pricing_tagline_order/
+    └─ migration.sql
+  └─ 20261213190000_m2c_ordering_engine/
+    └─ migration.sql
+  └─ 20261214090000_m2d_service_requests/
+    └─ migration.sql
+  └─ 20261215000000_m2e_billing_revisions_payments_receipts/
+    └─ migration.sql
+  └─ 20261216000000_m2f_exceptions_and_adjustments/
+    └─ migration.sql
+  └─ 20261216120000_m2f_adjustment_bill_fk/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+$ node ../../scripts/dev/run-seed.mjs
+Seeded ramanam demonstration identity data.
+
+Running 1 test using 1 worker
+
+(node:140108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T1 (1.1s)
+
+
+  1) tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T1 
+
+    TypeError: Cannot read properties of undefined (reading 'push')
+
+       at m2g\actors\actor-harness.ts:103
+
+      101 |       value.includes('/socket.io/') && value.includes('net::ERR_INTERNET_DISCONNECTED');
+      102 |     const safeDetail = expected401 ? `expected 401 ${pathname}` : expectedOfflineSocket ? 'expected T7 offline WebSocket refusal' : `${pathname} ${value.slice(0, 300)}`;
+    > 103 |     (expected401 || expectedOfflineSocket ? sink.expectedConsoleErrors : sink.consoleErrors).push(`[${label}] ${safeDetail}`);
+          |                                                                                              ^
+      104 |   });
+      105 |   page.on('response', (res) => {
+      106 |     if (res.status() >= 500) {
+        at _Page.<anonymous> (F:\DineFlow\tests\e2e\m2g\actors\actor-harness.ts:103:94)
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Sign in to DineFlow' })
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Sign in to DineFlow' }) with timeout 15000ms
+      - waiting for getByRole('heading', { name: 'Sign in to DineFlow' })
+      - Test ended.
+
+
+       at m2g\actors\actor-harness.ts:130
+
+      128 |
+      129 |   await page.goto(`${cfg.baseUrl}/ops/login`);
+    > 130 |   await expect(page.getByRole('heading', { name: 'Sign in to DineFlow' })).toBeVisible({ timeout: 15_000 });
+          |                                                                            ^
+      131 |   await page.getByLabel('Email').fill(opts.email);
+      132 |   await page.getByRole('textbox', { name: 'Password' }).fill(cfg.demoPass);
+      133 |   await page.getByRole('button', { name: 'Sign in' }).click();
+        at loginOpsActor (F:\DineFlow\tests\e2e\m2g\actors\actor-harness.ts:130:76)
+        at F:\DineFlow\tests\e2e\m2g\m2g-scenarios.spec.ts:27:78
+
+    Error Context: docs\evidence\verification-runs\M2G_RAMANAM\20261217T194155Z-9cd3dc9a\playwright-artifacts\m2g-m2g-scenarios-M2G-Rama-df705-ional-Scenarios-Scenario-T1\error-context.md
+
+  1 failed
+    tests\e2e\m2g\m2g-scenarios.spec.ts:23:5 › M2G Ramanam — Independent Operational Scenarios › Scenario T1 
+[verify:m2g:scenario] T1 FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-scenarios.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261217T194155Z-9cd3dc9a\playwright-artifacts"
+[verify:m2g:scenario] T1 Evidence: docs\evidence\verification-runs\M2G_RAMANAM\20261217T194155Z-9cd3dc9a | Final Status: FAIL
+[verify:m2g:scenario] FAILED: Command failed: pnpm exec playwright test tests/e2e/m2g/m2g-scenarios.spec.ts --workers=1 --output="F:\DineFlow\docs\evidence\verification-runs\M2G_RAMANAM\20261217T194155Z-9cd3dc9a\playwright-artifacts"

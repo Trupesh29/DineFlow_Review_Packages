@@ -1,0 +1,109 @@
+{
+ "id": "T7",
+ "result": "PASS",
+ "seconds": 11,
+ "redirectedReads": 2,
+ "database": {
+  "visits": {
+   "CLOSED/SETTLED": 1
+  },
+  "bills": {
+   "SETTLED": 1
+  },
+  "payments": [
+   "EFFECTIVE CASH 18900"
+  ],
+  "receipts": 1,
+  "exceptions": null,
+  "adjustments": null,
+  "tables": {
+   "AVAILABLE": 8
+  }
+ },
+ "diagnostics": {
+  "pageErrors": [],
+  "consoleErrors": [
+   "[T7-Guest] /assets/index-BMKZMgqO.js WebSocket connection to 'ws://127.0.0.1:27441/socket.io/?EIO=4&transport=websocket' failed: Error in connection establishment: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "expectedConsoleErrors": 10,
+  "http5xx": []
+ },
+ "error": null,
+ "report": {
+  "id": "T7",
+  "name": "Connectivity Interruption & Authoritative Reconnect Convergence",
+  "tableNumber": "T7",
+  "status": "PASS",
+  "durationMs": 4252,
+  "positiveControls": [
+   "Offline interruption tolerated by staff/kitchen",
+   "Guest reconnect converges to SERVED",
+   "CASH ₹189.00 settled cleanly"
+  ],
+  "negativeControls": [
+   "No duplicate order on reconnect",
+   "T7 guest denied /staff/floor"
+  ],
+  "invariantsVerified": [
+   "INV-02",
+   "INV-04",
+   "INV-05",
+   "INV-06",
+   "INV-08"
+  ],
+  "expectedFinancial": {
+   "key": "T7",
+   "tableNumber": "T7",
+   "partyLabel": "T7 Connectivity Interruption & Recovery",
+   "lines": [
+    {
+     "itemId": "ram-item-crispy-cheese-idli",
+     "name": "Crispy Cheese Idli",
+     "station": "Main Kitchen",
+     "quantity": 1,
+     "unitPriceMinor": "18000",
+     "source": "QR"
+    }
+   ],
+   "adjustments": [],
+   "grossAcceptedMinor": "18000",
+   "adjustmentMinor": "0",
+   "adjustedSubtotalMinor": "18000",
+   "cgstMinor": "450",
+   "sgstMinor": "450",
+   "payableMinor": "18900",
+   "paymentMethod": "CASH",
+   "cashTenderMinor": "20000",
+   "changeMinor": "1100",
+   "closureOutcome": "SETTLED",
+   "settledHistorical": false,
+   "effectiveReceiptCount": 1
+  },
+  "observedFinancial": {
+   "session_id": "9dd439c6-63a6-4241-bc99-4c31ff007d7f",
+   "session_status": "CLOSED",
+   "closure_outcome": "SETTLED",
+   "opened_at": "2026-12-24T20:59:34.814",
+   "bill_id": "5ec96bf3-2a65-4ce0-8218-1537c367d3cf",
+   "bill_status": "SETTLED",
+   "subtotal_minor": "18000",
+   "adjustment_minor": "0",
+   "cgst_minor": "450",
+   "sgst_minor": "450",
+   "total_minor": "18900",
+   "current_revision_id": "639e9954-a1c6-4d16-bfa0-c93733babad8",
+   "current_revisions": 1,
+   "effective_payments": 1,
+   "effective_paid_minor": "18900",
+   "effective_method": "CASH",
+   "effective_tender_minor": "20000",
+   "effective_change_minor": "1100",
+   "effective_receipts": 1,
+   "unresolved_requests": 0,
+   "unserved_tasks": 0
+  },
+  "screenshots": [
+   "F:/DineFlow-Review-Packages/M3F_COMBINED_INDEPENDENT_20261224T204713Z-antigravity/evidence/workflows/T7/t7-reconnected-settled-390.png"
+  ]
+ }
+}

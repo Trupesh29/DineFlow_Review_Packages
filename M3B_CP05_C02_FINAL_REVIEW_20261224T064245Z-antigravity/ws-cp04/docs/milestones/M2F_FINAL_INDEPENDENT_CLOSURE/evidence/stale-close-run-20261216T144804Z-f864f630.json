@@ -1,0 +1,140 @@
+{
+  "runId": "20261216T144804Z-f864f630",
+  "gitSha": "efed3255781a48756105a2f8714785ba6f578c63",
+  "dataset": "ramanam",
+  "database": "dineflow_verify_m2fr_20261216t144804z_f864f630",
+  "target": "run-owned disposable M2F reproduction database on test server port 5435",
+  "browserTestStatus": "PASS_REPRODUCED",
+  "browserResult": {
+    "reproduction": "CONFIRMED: old close response changed Family B T1 from OCCUPIED to CLEANING while retaining Family B table version.",
+    "initialCloseConflict": {
+      "code": "STALE_VERSION",
+      "message": "Dining session was modified. Refresh and retry.",
+      "requestBody": {
+        "departureConfirmed": true,
+        "expectedVersion": 1
+      }
+    },
+    "refreshedCloseRetryStatus": 200,
+    "closeResponseStatus": 200,
+    "closeResponseBody": {
+      "sessionId": "5c145867-c910-49cc-9607-b913601287ca",
+      "tableId": "5576aa5c-0ef3-4957-9301-e2fffa00a757",
+      "tableNumber": "T1",
+      "sessionStatus": "CLOSED",
+      "sessionVersion": 3,
+      "closureOutcome": "SETTLED",
+      "tableOperationalStatus": "CLEANING",
+      "tableVersion": 3,
+      "revokedGuestCount": 0,
+      "billStatus": "SETTLED"
+    },
+    "closeRequestBody": {
+      "departureConfirmed": true,
+      "expectedVersion": 2
+    },
+    "closeResponseTableVersion": 3,
+    "closedSessionId": "5c145867-c910-49cc-9607-b913601287ca",
+    "newVisitBeforeDelayedResponse": {
+      "id": "5576aa5c-0ef3-4957-9301-e2fffa00a757",
+      "areaId": "3d635942-f863-4a3a-b125-872ce38c2116",
+      "areaName": "Main Hall",
+      "tableNumber": "T1",
+      "capacity": 4,
+      "operationalStatus": "OCCUPIED",
+      "active": true,
+      "gridX": 0,
+      "gridY": 0,
+      "version": 5,
+      "activeSession": {
+        "id": "094e80fb-aeb4-45aa-8ba7-6db52201bbbc",
+        "guestCount": 2,
+        "status": "OPEN",
+        "openedAt": "2026-12-16T14:52:41.014Z",
+        "primaryWaiterId": "ca5f4d96-986f-4913-bd2b-c101f96e7108",
+        "primaryWaiterName": "Rahul Verma",
+        "guestAccessStatus": "NONE",
+        "pendingPromotionReady": false,
+        "version": 1
+      }
+    },
+    "staleMutationUiState": "CLEANING",
+    "tableVersionAfterStaleMutationReconciliation": 5,
+    "serverStateWhileHeld": {
+      "operationalStatus": "OCCUPIED",
+      "version": 5,
+      "sessionId": "094e80fb-aeb4-45aa-8ba7-6db52201bbbc"
+    },
+    "eventualRefetchState": "OCCUPIED"
+  },
+  "historicalBrowserResult": {
+    "status": "PASS",
+    "dataset": "ramanam",
+    "historicalVisit": "CLOSED / UNPAID_EXCEPTION",
+    "visiblePayable": "₹136.50",
+    "screenshot": "F:\\DineFlow\\docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\screenshots\\historical-unpaid-manager-ui-20261216T144804Z-f864f630.png",
+    "settlement": "PASS via Manager UI",
+    "receipt": "EFFECTIVE"
+  },
+  "testOutput": [
+    "[1/2] docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:41:1 › holds a committed old close response until a newer T1 session is visible",
+    "[2/2] docs\\milestones\\M2F_FINAL_INDEPENDENT_CLOSURE\\probes\\stale-close-mutation.spec.ts:201:1 › captures authorized historical unpaid settlement in the Manager UI",
+    "  2 passed (4.1m)"
+  ],
+  "actualDatabaseProof": {
+    "table_number": "T3",
+    "table_status": "CLEANING",
+    "table_version": 3,
+    "session_id": "ef1ae97f-78af-457f-929b-82eeaf77cc8f",
+    "session_status": "CLOSED",
+    "session_version": 2,
+    "closure_outcome": "UNPAID_EXCEPTION",
+    "bill_id": "43875e27-88e9-4a02-9ed1-1a4b5ab99e7a",
+    "bill_status": "SETTLED",
+    "bill_total_minor": "13650",
+    "current_revision_id": "9aadd454-6c51-4584-99ae-f356f0a3b565",
+    "revisions": [
+      {
+        "id": "9aadd454-6c51-4584-99ae-f356f0a3b565",
+        "bill_id": "43875e27-88e9-4a02-9ed1-1a4b5ab99e7a",
+        "revision_number": 1,
+        "status": "CURRENT",
+        "total_minor": "13650"
+      }
+    ],
+    "payments": [
+      {
+        "id": "ad7ce70f-136e-4199-8b6f-5dd76753ab0f",
+        "bill_id": "43875e27-88e9-4a02-9ed1-1a4b5ab99e7a",
+        "bill_revision_id": "9aadd454-6c51-4584-99ae-f356f0a3b565",
+        "status": "EFFECTIVE",
+        "amount_minor": "13650",
+        "method": "CASH"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "5962191a-4f2d-4af5-a631-9aba4fc62bd3",
+        "bill_id": "43875e27-88e9-4a02-9ed1-1a4b5ab99e7a",
+        "payment_id": "ad7ce70f-136e-4199-8b6f-5dd76753ab0f",
+        "status": "EFFECTIVE"
+      }
+    ]
+  },
+  "cleanup": {
+    "ok": true,
+    "errors": [],
+    "cleaned": {
+      "processes": 2,
+      "containers": [
+        "dineflow-m2f-stale-20261216t144804z_f864f630"
+      ],
+      "networks": [],
+      "databases": [
+        "dineflow_verify_m2fr_20261216t144804z_f864f630"
+      ],
+      "absentDatabases": []
+    }
+  },
+  "stageError": null
+}

@@ -1,0 +1,41 @@
+{
+ "workspace": "fx",
+ "database": "dineflow_verify_int_20261224t190305z_456150c4",
+ "runnerCache": false,
+ "oneProcessPerFile": true,
+ "total": {
+  "files": 1,
+  "passed": 9,
+  "failed": 2,
+  "notRun": 0,
+  "timeouts": 0
+ },
+ "ok": false,
+ "crashed": null,
+ "cleanupOk": true,
+ "order": [
+  {
+   "position": 1,
+   "file": "src/modules/menu/tests/menu-events.int.test.ts",
+   "startedAt": "2026-12-24T19:03:09.534Z",
+   "seconds": 12,
+   "exit": 1,
+   "passed": 9,
+   "failed": 2,
+   "notRun": 0,
+   "failures": [
+    {
+     "test": "M3F CP16 menu events (PostgreSQL integration) MF-15 M3-I-SYNC-01: a dish that moves to another station: stored, one event; undone, none",
+     "message": "AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]",
+     "diff": []
+    },
+    {
+     "test": "M3F CP16 menu events (PostgreSQL integration) MF-16, MF-17: a new price and a move reach waiter, manager, owner, the stations concerned and phones of open visits; nobody else, and never a price",
+     "message": "Error: expected { waiter: 2, manager: 2, …(7) } to deeply equal { waiter: 2, manager: 2, …(7) }",
+     "diff": []
+    }
+   ],
+   "timeouts": 0
+  }
+ ]
+}

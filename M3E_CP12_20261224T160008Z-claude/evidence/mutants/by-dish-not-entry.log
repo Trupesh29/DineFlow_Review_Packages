@@ -1,0 +1,42 @@
+
+ RUN  v5.1.2 C:/Users/trupe/AppData/Local/Temp/claude/s/627585686553/scratchpad/mw/apps/operations
+
+ ❯ src/features/waiter-pos/posCarts.test.ts (24 tests | 1 failed) 48ms
+   ❯ what a sent order takes with it (4)
+     × the entries it held, not another entry of the same dish 7ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 67 passed (68)
+   Start at  21:44:51
+   Duration  4.66s (tests 46%, environment 31%, import 20%, transform 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/waiter-pos/posCarts.test.ts > what a sent order takes with it > the entries it held, not another entry of the same dish
+AssertionError: expected [ [ 'b', 2 ] ] to deeply equal [ [ 'new', 1 ], [ 'b', 2 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "new",
+-     1,
+-   ],
+-   [
+      "b",
+      2,
+    ],
+  ]
+
+ ❯ src/features/waiter-pos/posCarts.test.ts:70:59
+     68|   it('the entries it held, not another entry of the same dish', () => {
+     69|     const rest = withoutSent(draft(line('new', 1), line('b', 3, 'vada'…
+     70|     expect(rest.lines.map((l) => [l.lineId, l.quantity])).toEqual([['n…
+       |                                                           ^
+     71|   });
+     72|   it('once for each key', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
